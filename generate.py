@@ -2,10 +2,10 @@
 # -*- coding: utf-8 -*-
 """
 مولّد الدعوات — يقرأ كل ملفات الطلبات في orders/*.json ويولّد:
-  invitations/<slug>/index.html   صفحة الدعوة الجاهزة
-  invitations/<slug>/qr.html      صفحة QR قابلة للطباعة
-  invitations/<slug>/order.json   نسخة من الطلب للأرشيف
-  index.html                      فهرس بكل الدعوات في جذر المستودع
+  <slug>/index.html   صفحة الدعوة الجاهزة (في جذر المستودع)
+  <slug>/qr.html      صفحة QR قابلة للطباعة
+  <slug>/order.json   نسخة من الطلب للأرشيف
+  index.html          فهرس بكل الدعوات في جذر المستودع
 تشغيل: python3 generate.py   (مكتبة قياسية فقط)
 """
 import json
@@ -15,15 +15,13 @@ from datetime import datetime, date
 from pathlib import Path
 
 # ================= إعدادات =================
-REPO = "dawat"            # اسم مستودع GitHub — عدّله هنا بعد إنشاء المستودع
-GITHUB_USER = "tarekhafiz25"
-DEFAULT_PLATFORM_URL = "https://wa.me/201000783581"   # رابط «منصة دعواتنا» أسفل كل دعوة
+PUBLIC_BASE = "https://afrahna.pages.dev"   # الرابط العام للاستضافة (Cloudflare Pages) — يمكن تغييره لاحقًا إلى دومين مخصص
+DEFAULT_PLATFORM_URL = "https://wa.me/201000783581"   # رابط «أفراحنا» أسفل كل دعوة
 EGYPT_TZ = "+02:00"
 
 ROOT = Path(__file__).resolve().parent
 TEMPLATE = ROOT / "template" / "invitation.html"
 ORDERS_DIR = ROOT / "orders"
-OUT_DIR = ROOT / "invitations"
 ASSETS_AUDIO = ROOT / "assets" / "audio"
 
 # ================= الآيات =================
@@ -106,11 +104,11 @@ def date_texts(iso_date):
 
 
 def public_url(slug):
-    return f"https://{GITHUB_USER}.github.io/{REPO}/invitations/{slug}/"
+    return f"{PUBLIC_BASE}/{slug}/"
 
 
 def build_playlist(order, verse):
-    """قائمة تشغيل نسبية من صفحة الدعوة: ../../assets/audio/..."""
+    """قائمة تشغيل نسبية من صفحة الدعوة: ../assets/audio/..."""
     names = []
     audio = order.get("audio") or {}
     basmala = audio.get("basmala", verse["basmala"])
@@ -123,7 +121,7 @@ def build_playlist(order, verse):
     missing = [n for n in names if not (ASSETS_AUDIO / n).exists()]
     if missing:
         print(f"  ⚠ ملفات صوت غير موجودة في assets/audio: {missing}")
-    return json.dumps([f"../../assets/audio/{n}" for n in names], ensure_ascii=False)
+    return json.dumps([f"../assets/audio/{n}" for n in names], ensure_ascii=False)
 
 
 def monogram_for(order):
@@ -176,7 +174,7 @@ QR_TEMPLATE = """<!DOCTYPE html>
     <div class="url">%%URL%%</div>
     <button onclick="window.print()">طباعة</button>
   </div>
-  <script src="../../assets/qrcode.js"></script>
+  <script src="../assets/qrcode.js"></script>
   <script>
     var qr = qrcode(0, 'M');
     qr.addData('%%URL%%');
@@ -232,7 +230,7 @@ def generate_order(order, template_html):
         html = html.replace(f"%%{k}%%", str(v))
     leftovers = sorted(set(re.findall(r"%%[A-Z_0-9]+%%", html)))
 
-    out = OUT_DIR / slug
+    out = ROOT / slug
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(html, encoding="utf-8")
     (out / "order.json").write_text(json.dumps(order, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -246,14 +244,14 @@ def generate_order(order, template_html):
 
 def write_index(generated):
     rows = "\n".join(
-        f'<li><a href="invitations/{slug}/">{names}</a> — {d} · <a href="invitations/{slug}/qr.html">QR</a></li>'
+        f'<li><a href="{slug}/">{names}</a> — {d} · <a href="{slug}/qr.html">QR</a></li>'
         for slug, names, d in generated)
     html = f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>منصة دعواتنا — كل الدعوات</title>
+<title>أفراحنا — كل الدعوات</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
 <style>body{{font-family:'Cairo',sans-serif;background:#faf5ea;color:#46351f;padding:30px 18px;max-width:640px;margin:0 auto}}a{{color:#b08a2e;font-weight:700}}li{{margin:10px 0;line-height:1.9}}</style>
 </head>
@@ -279,7 +277,7 @@ def main():
         order = json.loads(f.read_text(encoding="utf-8"))
         slug, names, d, leftovers = generate_order(order, template_html)
         generated.append((slug, names, d))
-        print(f"✓ {slug}: {names} — {d} → invitations/{slug}/index.html + qr.html")
+        print(f"✓ {slug}: {names} — {d} → {slug}/index.html + qr.html")
         if leftovers:
             problems.append((slug, leftovers))
             print(f"  ⚠ عناصر لم تُستبدل في {slug}: {leftovers}")
