@@ -2,10 +2,10 @@
 
 نظام دعوات إلكترونية (زفاف، خطوبة، تخرج، إجازة قرآن، سبوع، عيد ميلاد) من «أفراحنا»:
 العميل يدفع، وبعد التأكد من الدفع تولّد الدعوة من نموذج جاهز — من غير أي برمجة إضافية.
-الدعوات منشورة على Cloudflare Pages، ولينك كل دعوة قصير باسم العروسين:
+الدعوات منشورة على Netlify، ولينك كل دعوة قصير باسم العروسين:
 
 ```
-https://afrahna.pages.dev/mohamed-asmaa
+https://afrahna.netlify.app/mohamed-asmaa
 ```
 
 ## طريقة الاستخدام (بعد تأكيد الدفع)
@@ -15,21 +15,21 @@ https://afrahna.pages.dev/mohamed-asmaa
 اللينك بيظهر كبير وجاهز للنسخ في أعلى صفحة التشغيل (Step Summary)، وشكله:
 
 ```
-https://afrahna.pages.dev/<slug>/
+https://afrahna.netlify.app/<slug>/
 ```
 
 ومع كل دعوة تتولّد صفحة QR جاهزة للطباعة على نفس اللينك + `qr.html`، والدعوة نفسها فيها رابط «QR للدعوة» أسفل الصفحة.
 
-## الاستضافة على Cloudflare Pages
+## الاستضافة على Netlify
 
-الاستضافة الأساسية على Cloudflare Pages (سريعة ومجانية) وتُربط بالمستودع مرة واحدة فقط:
+الاستضافة الأساسية على Netlify (سريعة ومجانية) وتُربط بالمستودع مرة واحدة فقط:
 
-1. افتح [Cloudflare Dashboard](https://dash.cloudflare.com) ← **Workers & Pages** ← **Create** ← **Pages** ← **Connect to Git** واختر هذا المستودع.
+1. افتح [Netlify](https://app.netlify.com) ← **Add new site** ← **Import an existing project** ← **GitHub** واختر هذا المستودع (الموقع الحالي مربوط وجاهز باسم `afrahna`).
 2. إعدادات البناء (Build settings):
-   - **Production branch:** `main`
+   - **Branch to deploy:** `main`
    - **Build command:** (فارغ — لا يوجد أمر بناء)
-   - **Build output directory:** `/` (جذر المستودع — اكتب `/` أو اتركه على الجذر)
-3. بعد أول نشر هيكون الموقع على `https://afrahna.pages.dev`، وكل دعوة جديدة يولّدها الـ workflow وتتحفظ في المستودع هتتنشر تلقائيًا على Cloudflare.
+   - **Publish directory:** `.` (جذر المستودع)
+3. الموقع منشور على `https://afrahna.netlify.app`، وكل دعوة جديدة يولّدها الـ workflow وتتحفظ في المستودع هتتنشر تلقائيًا على Netlify.
 
 > قيمة الرابط العام مضبوطة في `generate.py` في المتغير `PUBLIC_BASE` — لو ربطت دومين مخصص لاحقًا عدّلها هناك بس.
 
@@ -42,7 +42,7 @@ https://afrahna.pages.dev/<slug>/
 ## الإعداد أول مرة فقط
 
 1. أنشئ مستودع GitHub **عام (Public)** جديد وارفعه بمحتويات هذا المجلد كما هي.
-2. اربط المستودع بـ Cloudflare Pages كما في القسم السابق.
+2. اربط المستودع بـ Netlify كما في القسم السابق.
 3. (اختياري) لو عندك صورة قاعة لعميل: ارفعها في `assets/` باسم `hall-<slug>.jpg` وفعّل خيار «صورة القاعة» في النموذج.
 
 ## النموذج المختصر
