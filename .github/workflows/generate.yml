@@ -1,0 +1,209 @@
+name: Generate Invitation
+
+# طريقتان للتشغيل:
+# 1) من تبويب Actions: عبّي النموذج القصير ودوس Run — يتولّد الطلب والدعوة تلقائيًا.
+# 2) أي Push يضيف/يعدّل ملف في orders/ يعيد توليد كل الدعوات.
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "اسم اللينك بالإنجليزية (مثال: ahmed-lamia)"
+        required: true
+        type: string
+      groom:
+        description: "اسم العريس (للزفاف والخطوبة)"
+        required: false
+        type: string
+      bride:
+        description: "اسم العروسة (للزفاف والخطوبة)"
+        required: false
+        type: string
+      honoree:
+        description: "اسم المحتفى به (للتخرج والإجازة والسبوع وأعياد الميلاد)"
+        required: false
+        type: string
+      date:
+        description: "تاريخ المناسبة (YYYY-MM-DD)"
+        required: true
+        type: string
+      time_from:
+        description: "من الساعة (24h — مثال 19:30)"
+        required: false
+        default: "19:30"
+        type: string
+      time_to:
+        description: "إلى الساعة (24h — مثال 23:00)"
+        required: false
+        default: "23:00"
+        type: string
+      hall:
+        description: "اسم القاعة / المكان"
+        required: false
+        type: string
+      address:
+        description: "عنوان المكان"
+        required: false
+        type: string
+      maps_url:
+        description: "رابط موقع المكان على خرائط جوجل"
+        required: false
+        type: string
+      whatsapp:
+        description: "رقم واتساب استقبال التهاني (بالصيغة الدولية، مثال 201xxxxxxxxx)"
+        required: true
+        type: string
+      occasion:
+        description: "نوع المناسبة"
+        required: true
+        default: wedding
+        type: choice
+        options: [wedding, engagement, graduation, ijazah, sebo3, birthday]
+      color:
+        description: "لون الظرف والثيم"
+        required: true
+        default: emerald
+        type: choice
+        options: [emerald, ivory, rose, navy, burgundy, violet]
+      verse:
+        description: "الآية والتلاوة"
+        required: true
+        default: rum21
+        type: choice
+        options: [rum21, rum21-minshawi, taha114, mujadila11, isra9, muzammil4, kahf46]
+      nasheed:
+        description: "النشيد (أصوات فقط بدون موسيقى)"
+        required: true
+        default: baraka
+        type: choice
+        options: [baraka, baraka-full, omar, truelove, layla, none]
+      # ---- حقول متقدمة (اختيارية) ----
+      whatsapp2:
+        description: "اختياري: رقم واتساب العروسة (نسخة ثانية للتهاني)"
+        required: false
+        type: string
+      initials:
+        description: "اختياري: حروف الختم الذهبي (مثال A & L) — يتحسب تلقائيًا لو فاضي"
+        required: false
+        type: string
+      hall_photo:
+        description: "اختياري: توجد صورة قاعة في assets باسم hall-<slug>.jpg"
+        required: false
+        default: false
+        type: boolean
+
+  push:
+    paths:
+      - "orders/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-invitation
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Write order file from form (workflow_dispatch only)
+        if: github.event_name == 'workflow_dispatch' && inputs.slug != ''
+        env:
+          IN_SLUG: ${{ inputs.slug }}
+          IN_OCCASION: ${{ inputs.occasion }}
+          IN_GROOM: ${{ inputs.groom }}
+          IN_BRIDE: ${{ inputs.bride }}
+          IN_HONOREE: ${{ inputs.honoree }}
+          IN_DATE: ${{ inputs.date }}
+          IN_FROM: ${{ inputs.time_from }}
+          IN_TO: ${{ inputs.time_to }}
+          IN_HALL: ${{ inputs.hall }}
+          IN_ADDRESS: ${{ inputs.address }}
+          IN_MAPS: ${{ inputs.maps_url }}
+          IN_WA: ${{ inputs.whatsapp }}
+          IN_WA2: ${{ inputs.whatsapp2 }}
+          IN_COLOR: ${{ inputs.color }}
+          IN_INITIALS: ${{ inputs.initials }}
+          IN_VERSE: ${{ inputs.verse }}
+          IN_NASHEED: ${{ inputs.nasheed }}
+          IN_HALL_PHOTO: ${{ inputs.hall_photo }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          order = {
+              "slug": os.environ["IN_SLUG"].strip(),
+              "occasion": os.environ.get("IN_OCCASION") or "wedding",
+              "groom_name": os.environ.get("IN_GROOM", ""),
+              "bride_name": os.environ.get("IN_BRIDE", ""),
+              "groom_name_en": "",
+              "bride_name_en": "",
+              "honoree_name": os.environ.get("IN_HONOREE", ""),
+              "honoree_name_en": "",
+              "date": os.environ["IN_DATE"].strip(),
+              "time_from": os.environ.get("IN_FROM") or "19:30",
+              "time_to": os.environ.get("IN_TO") or "23:00",
+              "cake_time": "21:00",
+              "dinner_time": "22:00",
+              "hall_name": os.environ.get("IN_HALL", ""),
+              "hall_address": os.environ.get("IN_ADDRESS", ""),
+              "maps_url": os.environ.get("IN_MAPS", ""),
+              "whatsapp": os.environ.get("IN_WA", "").replace("+", "").replace(" ", ""),
+              "whatsapp2": os.environ.get("IN_WA2", "").replace("+", "").replace(" ", ""),
+              "color": os.environ.get("IN_COLOR") or "emerald",
+              "initials": os.environ.get("IN_INITIALS", ""),
+              "verse": os.environ.get("IN_VERSE") or "rum21",
+              "nasheed": os.environ.get("IN_NASHEED") or "baraka",
+              "hall_photo": os.environ.get("IN_HALL_PHOTO", "false") == "true",
+              "platform_url": "",
+          }
+          Path("orders").mkdir(exist_ok=True)
+          path = Path("orders") / f"{order['slug']}.json"
+          path.write_text(json.dumps(order, ensure_ascii=False, indent=2), encoding="utf-8")
+          print(f"Wrote {path}")
+          PY
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate invitations
+        run: python3 generate.py
+
+      - name: Publish links to the run summary (copy-ready)
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+          OWNER: ${{ github.repository_owner }}
+          NEW_SLUG: ${{ inputs.slug }}
+        run: |
+          {
+            echo "# 🎉 الدعوة جاهزة — انسخ اللينك وابعه للعميل"
+            echo ""
+            if [ -n "$NEW_SLUG" ] && [ -f "invitations/$NEW_SLUG/index.html" ]; then
+              echo "## 👉 https://$OWNER.github.io/$REPO_NAME/invitations/$NEW_SLUG/"
+              echo ""
+              echo "صفحة QR للطباعة: https://$OWNER.github.io/$REPO_NAME/invitations/$NEW_SLUG/qr.html"
+              echo ""
+            fi
+            echo "### كل الدعوات المنشورة:"
+            for d in invitations/*/; do
+              s=$(basename "$d")
+              echo "- **$s**: https://$OWNER.github.io/$REPO_NAME/invitations/$s/"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit generated invitations back
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add orders invitations index.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Generate invitations [skip ci]"
+            git push
+          fi
