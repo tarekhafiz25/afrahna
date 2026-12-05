@@ -985,16 +985,16 @@
       </article>
       <article class="ex-card reveal">
         <div class="imgbox">
-          <img src="assets/envelope-emerald.webp" alt="ظرف دعوة أحمد العطار ولمياء لبيب الأخضر الزمردي" loading="lazy" />
+          <img src="assets/envelope-emerald.webp" alt="ظرف دعوة محمد وأسماء الأخضر الزمردي" loading="lazy" />
         </div>
         <div class="ex-body">
-          <h3>أحمد ولمياء — الأخضر الزمردي</h3>
+          <h3>محمد وأسماء — الأخضر الزمردي</h3>
           <p class="ex-meta">الخميس 10 ديسمبر 2026 — قاعة ياسمينا جاردن، العصافرة، الإسكندرية</p>
           <p>الدعوة الثانية بلون اتصمم خصيصًا ليليق بإضاءة قاعة ياسمينا جاردن الذهبية: ظرف زمردي غامق بختم ذهبي، ونفس التجربة الكاملة من التلاوة للعدّاد للتهاني.</p>
           <div class="ex-actions">
             <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://tarekhafiz25.github.io/Mahmoud-Dina/mahmoud-dina-wedding-invitation.html">جرّب نفس التجربة حية</a>
           </div>
-          <p class="tpl-note">التجربة الحية دي بلون الذهبي العاجي — دعوة أحمد ولمياء شغالة بنفس التجربة تمامًا بلونها الزمردي.</p>
+          <p class="tpl-note">التجربة الحية دي بلون الذهبي العاجي — دعوة محمد وأسماء شغالة بنفس التجربة تمامًا بلونها الزمردي.</p>
         </div>
       </article>
     </div>
@@ -1749,12 +1749,12 @@
   });
 
   /* ---------- formatting helpers ---------- */
-  function formatDateAr(iso){
+  function formatDateEn(iso){
     if(!iso) return "";
     var d = new Date(iso + "T12:00:00");
     if(isNaN(d.getTime())) return iso;
     try{
-      return new Intl.DateTimeFormat("ar-EG",{weekday:"long", day:"numeric", month:"long", year:"numeric"}).format(d);
+      return new Intl.DateTimeFormat("en-US",{weekday:"long", day:"numeric", month:"long", year:"numeric"}).format(d);
     }catch(e){ return iso; }
   }
   function formatTimeAr(t){
@@ -1947,7 +1947,7 @@
       var h = val("honoreeName"), o = val("orgName");
       el("sumNames").textContent = h ? (h + (o ? " — " + o : "")) : "—";
     }
-    el("sumDate").textContent = val("weddingDate") ? formatDateAr(val("weddingDate")) : "—";
+    el("sumDate").textContent = val("weddingDate") ? formatDateEn(val("weddingDate")) : "—";
     var tf = formatTimeAr(val("timeFrom")), tt = formatTimeAr(val("timeTo"));
     el("sumTimes").textContent = (tf || tt) ? ("من " + (tf || "…") + " حتى " + (tt || "…")) : "—";
     var hn = val("hallName"), ha = val("hallAddress");
@@ -1969,7 +1969,7 @@
       el("pvNames").textContent = val("honoreeName") || "الاسم هيظهر هنا";
       el("pvSeal").textContent = val("honoreeName") || "الاسم الكامل على الختم";
     }
-    el("pvDate").textContent = val("weddingDate") ? formatDateAr(val("weddingDate")) : "اختار التاريخ وشوفه هنا فورًا";
+    el("pvDate").textContent = val("weddingDate") ? formatDateEn(val("weddingDate")) : "اختار التاريخ وشوفه هنا فورًا";
     el("pvHall").textContent = val("hallName") ? (val("hallName") + (val("hallAddress") ? " — " + val("hallAddress") : "")) : "اسم القاعة هيظهر هنا";
 
     var bill = computeBill();
@@ -2059,7 +2059,7 @@
       lines.push("نقش ختم فتح الظرف: اسم المحتفى به كاملًا (" + val("honoreeName") + ")");
       if(val("orgName") && !isNewSingle()) lines.push((key === "ijazah" ? "الشيخ المُجيز: " : "الجامعة / الجهة: ") + val("orgName"));
     }
-    lines.push("تاريخ المناسبة: " + formatDateAr(val("weddingDate")) + " (" + val("weddingDate") + ")");
+    lines.push("تاريخ المناسبة: " + formatDateEn(val("weddingDate")) + " (" + val("weddingDate") + ")");
     lines.push("الحضور: من " + formatTimeAr(val("timeFrom")) + " حتى " + formatTimeAr(val("timeTo")));
     lines.push((couple ? "القاعة: " : "مكان الحفل: ") + val("hallName"));
     lines.push("العنوان: " + val("hallAddress"));

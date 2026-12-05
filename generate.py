@@ -96,11 +96,16 @@ def fmt_time_12h(hhmm):
 
 
 def date_texts(iso_date):
+    # التاريخ يُعرض بالإنجليزية دائمًا (أرقام لاتينية) — طلب صاحب المنصة لأن العرض العربي كان يظهر بشكل خاطئ
     d = date.fromisoformat(iso_date)
     wd = d.weekday()  # Monday=0
-    ar = f"{WEEKDAYS_AR[wd]} {ar_num(d.day)} {MONTHS_AR[d.month - 1]} {ar_num(d.year)}"
     en = f"{WEEKDAYS_EN[wd]}, {MONTHS_EN[d.month - 1]} {d.day}, {d.year}"
-    return ar, en
+    return en, en
+
+
+def cap_en(name):
+    """تنسيق الاسم الإنجليزي للعرض: أول حرف من كل كلمة كبير (Mohamed / Asmaa) مهما كانت طريقة كتابته في الطلب."""
+    return str(name).title()
 
 
 def public_url(slug):
@@ -139,10 +144,10 @@ def names_lines(order):
     occ = order.get("occasion", "wedding")
     if occ in ("wedding", "engagement"):
         ar = f"{order.get('groom_name','')} و {order.get('bride_name','')}"
-        en = f"{order.get('groom_name_en','')} & {order.get('bride_name_en','')}"
+        en = f"{cap_en(order.get('groom_name_en',''))} & {cap_en(order.get('bride_name_en',''))}"
     else:
         ar = order.get("honoree_name", "")
-        en = order.get("honoree_name_en", "") or ar
+        en = cap_en(order.get("honoree_name_en", "")) or ar
     return ar, en
 
 

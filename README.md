@@ -5,7 +5,7 @@
 الدعوات منشورة على Cloudflare Pages، ولينك كل دعوة قصير باسم العروسين:
 
 ```
-https://afrahna.pages.dev/ahmed-lamia
+https://afrahna.pages.dev/mohamed-asmaa
 ```
 
 ## طريقة الاستخدام (بعد تأكيد الدفع)
