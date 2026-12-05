@@ -219,8 +219,11 @@ def generate_order(order, template_html):
         "HALL_NAME": order.get("hall_name", ""),
         "HALL_ADDRESS": order.get("hall_address", ""),
         "MAPS_URL": order.get("maps_url", ""),
-        "WHATSAPP_NUMBER": order.get("whatsapp", ""),
-        "WHATSAPP_NUMBER_2": order.get("whatsapp2", ""),
+        # وضع التجربة (demo): لا تُستخدم أي أرقام مخزّنة — الزائر يكتب رقمه بنفسه داخل الدعوة،
+        # ورابط المنصة أسفل الدعوة يبقى رابط الموقع العام بدون أي رقم واتساب (لحماية الخصوصية)
+        "WHATSAPP_NUMBER": "" if order.get("demo") else order.get("whatsapp", ""),
+        "WHATSAPP_NUMBER_2": "" if order.get("demo") else order.get("whatsapp2", ""),
+        "DEMO": "1" if order.get("demo") else "0",
         "COLOR": order.get("color", "emerald"),
         "MONOGRAM": monogram_for(order),
         "VERSE_TEXT": order.get("verse_text") or verse["text"],
@@ -228,7 +231,7 @@ def generate_order(order, template_html):
         "VERSE_REF_EN": verse["ref_en"],
         "AUDIO_PLAYLIST": build_playlist(order, verse),
         "HALL_PHOTO": "1" if order.get("hall_photo") else "0",
-        "PLATFORM_URL": order.get("platform_url") or DEFAULT_PLATFORM_URL,
+        "PLATFORM_URL": PUBLIC_BASE if order.get("demo") else (order.get("platform_url") or DEFAULT_PLATFORM_URL),
     }
     html = template_html
     for k, v in values.items():
