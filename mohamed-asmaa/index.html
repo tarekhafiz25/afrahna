@@ -79,7 +79,7 @@
   /* form */
   form { text-align:start; }
   label.f { display:block; font-weight:700; font-size:14px; margin:14px 0 6px; }
-  input[type=text], input[type=number], textarea, select { width:100%; font-family:inherit; font-size:15px; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+  input[type=text], input[type=number], input[type=tel], textarea, select { width:100%; font-family:inherit; font-size:15px; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
   textarea { min-height:74px; resize:vertical; }
   .seg { display:flex; gap:8px; }
   .seg label { flex:1; border:1px solid var(--line); border-radius:10px; padding:10px; text-align:center; cursor:pointer; font-size:14px; font-weight:700; background:var(--bg); }
@@ -94,6 +94,10 @@
   footer.sig { text-align:center; padding:10px 0 26px; color:var(--muted); font-size:13px; }
   footer.sig a { color:var(--gold); text-decoration:none; font-weight:700; }
   .hidden { display:none !important; }
+  /* demo mode */
+  .demo-badge { display:inline-block; background:#c0392b; color:#fff; font-weight:800; font-size:13.5px; padding:7px 18px; border-radius:999px; box-shadow:0 2px 10px rgba(0,0,0,.28); }
+  .demo-badge-env { position:absolute; top:16px; left:50%; transform:translateX(-50%); z-index:5; white-space:nowrap; }
+  .demo-note { color:var(--muted); font-size:13px; margin-top:6px; line-height:1.9; }
 </style>
 </head>
 <body class="c-emerald">
@@ -105,6 +109,7 @@
     <svg id="wreath" viewBox="0 0 200 200"></svg>
     <div class="mono-text">M & A</div>
   </div>
+  <div id="demoBadgeEnv" class="demo-badge demo-badge-env hidden" data-ar="🎭 نسخة تجريبية للعرض" data-en="🎭 Demo preview">🎭 نسخة تجريبية للعرض</div>
   <div id="tapHint">المس لفتح الدعوة<br>TAP TO OPEN</div>
 </div>
 
@@ -122,6 +127,7 @@
 <main id="page">
 
   <section id="heroSec">
+    <div id="demoBadge" class="demo-badge hidden" style="margin-bottom:14px;" data-ar="🎭 نسخة تجريبية للعرض" data-en="🎭 Demo preview">🎭 نسخة تجريبية للعرض</div>
     <div class="basmala serif">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
     <p class="verse serif">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</p>
     <div class="verse-ref" data-ar="سورة الروم — الآية ٢١" data-en="Surah Ar-Rum — Verse 21">سورة الروم — الآية ٢١</div>
@@ -163,6 +169,11 @@
   <section id="wishSec">
     <h2 class="sec-title" data-ar="أرسل تهنئتك" data-en="Send Your Wishes">أرسل تهنئتك</h2>
     <form id="wishForm" novalidate>
+      <div id="demoNumRow" class="hidden">
+        <label class="f" for="w-my-num" data-ar="رقم واتسابك للتجربة" data-en="Your WhatsApp number (for the trial)">رقم واتسابك للتجربة</label>
+        <input type="tel" id="w-my-num" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel">
+        <p class="demo-note" data-ar="دي نسخة تجريبية للعرض: اكتب رقمك أنت، والتهنئة هتتبعت على رقمك عشان تجربها بنفسك." data-en="This is a demo preview: enter your own number and the wishes will be sent to you so you can try it yourself.">دي نسخة تجريبية للعرض: اكتب رقمك أنت، والتهنئة هتتبعت على رقمك عشان تجربها بنفسك.</p>
+      </div>
       <div id="recipientRow" class="hidden">
         <label class="f" data-ar="التهنئة تروح لمين؟" data-en="Who receives your wishes?">التهنئة تروح لمين؟</label>
         <div class="seg" id="recipientSeg">
@@ -217,7 +228,7 @@
     <p class="invite-line" data-ar="شكرًا لمشاركتكم أجمل لحظاتنا" data-en="Thank you for sharing our happiest moments">شكرًا لمشاركتكم أجمل لحظاتنا</p>
   </section>
 
-  <footer class="sig"><span data-ar="صُنعت عبر" data-en="Made with">صُنعت عبر</span> <a href="https://wa.me/201000783581" target="_blank" rel="noopener" data-ar="منصة دعواتنا" data-en="Our Invitations Platform">منصة دعواتنا</a> · <a href="qr.html" data-ar="QR للدعوة" data-en="Invitation QR">QR للدعوة</a></footer>
+  <footer class="sig"><span data-ar="صُنعت عبر" data-en="Made with">صُنعت عبر</span> <a href="https://afrahna.netlify.app" target="_blank" rel="noopener" data-ar="منصة دعواتنا" data-en="Our Invitations Platform">منصة دعواتنا</a> · <a href="qr.html" data-ar="QR للدعوة" data-en="Invitation QR">QR للدعوة</a></footer>
 </main>
 
 <script>
@@ -229,7 +240,8 @@ const DATE_ISO = "2026-12-10T19:30:00+02:00";
 const TIME_FROM = "7:30 PM", TIME_TO = "11:00 PM";
 const TIME_FROM_24 = "19:30", TIME_TO_24 = "23:00";
 const CAKE_TIME = "9:00 PM", DINNER_TIME = "10:00 PM";
-const WA1 = "201000783581", WA2 = "";
+const WA1 = "", WA2 = "";
+const DEMO = "1";
 const HALL_PHOTO = "0";
 const NAMES_AR = "محمد و أسماء", NAMES_EN = "Mohamed & Asmaa";
 const PLAYLIST = ["../assets/audio/basmala-alafasy.mp3", "../assets/audio/rum-21-alafasy.mp3", "../assets/audio/baraka-chorus.mp3"];
@@ -402,7 +414,12 @@ document.getElementById('envelopeScreen').addEventListener('click', function(){
 });
 
 /* ===== Congratulations form ===== */
-if (WA2){ document.getElementById('recipientRow').classList.remove('hidden'); }
+if (WA2 && DEMO !== '1'){ document.getElementById('recipientRow').classList.remove('hidden'); }
+if (DEMO === '1'){
+  document.getElementById('demoBadge').classList.remove('hidden');
+  document.getElementById('demoBadgeEnv').classList.remove('hidden');
+  document.getElementById('demoNumRow').classList.remove('hidden');
+}
 let photoFile = null;
 const photoInput = document.getElementById('w-photo');
 document.getElementById('photoBox').addEventListener('click', function(){ photoInput.click(); });
@@ -417,7 +434,15 @@ document.querySelectorAll('input[name="w-attend"]').forEach(function(r){
     document.getElementById('companionsRow').style.display = (document.querySelector('input[name="w-attend"]:checked').value === 'yes') ? '' : 'none';
   });
 });
+function normalizePhone(raw){
+  let n = String(raw || '').replace(/[\s\-()]/g, '');
+  if (n.charAt(0) === '+') n = n.slice(1);
+  if (/^01\d{9}$/.test(n)) return '20' + n.substring(1);   /* 01xxxxxxxxx (مصري) -> 20xxxxxxxxxx */
+  if (/^\d{10,15}$/.test(n)) return n;                     /* رقم دولي كامل كما هو */
+  return '';
+}
 function currentRecipient(){
+  if (DEMO === '1') return normalizePhone(document.getElementById('w-my-num').value);
   if (WA2){ const v = document.querySelector('input[name="rcpt"]:checked'); return (v && v.value === '2') ? WA2 : WA1; }
   return WA1;
 }
@@ -448,6 +473,7 @@ document.getElementById('wishForm').addEventListener('submit', function(e){
   const msg = document.getElementById('w-msg').value.trim();
   if (!name){ document.getElementById('w-name').focus(); return; }
   if (!msg){ document.getElementById('w-msg').focus(); return; }
+  if (DEMO === '1' && !normalizePhone(document.getElementById('w-my-num').value)){ document.getElementById('w-my-num').focus(); return; }
   lastMsg = composeMessage();
   const num = currentRecipient();
   const waURL = 'https://wa.me/' + num + '?text=' + encodeURIComponent(lastMsg);
