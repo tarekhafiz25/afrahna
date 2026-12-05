@@ -176,23 +176,25 @@ jobs:
 
       - name: Publish links to the run summary (copy-ready)
         env:
-          REPO_NAME: ${{ github.event.repository.name }}
-          OWNER: ${{ github.repository_owner }}
+          PUBLIC_BASE: "https://afrahna.pages.dev"
           NEW_SLUG: ${{ inputs.slug }}
         run: |
           {
             echo "# 🎉 الدعوة جاهزة — انسخ اللينك وابعه للعميل"
             echo ""
-            if [ -n "$NEW_SLUG" ] && [ -f "invitations/$NEW_SLUG/index.html" ]; then
-              echo "## 👉 https://$OWNER.github.io/$REPO_NAME/invitations/$NEW_SLUG/"
+            if [ -n "$NEW_SLUG" ] && [ -f "$NEW_SLUG/index.html" ]; then
+              echo "## 👉 $PUBLIC_BASE/$NEW_SLUG/"
               echo ""
-              echo "صفحة QR للطباعة: https://$OWNER.github.io/$REPO_NAME/invitations/$NEW_SLUG/qr.html"
+              echo "صفحة QR للطباعة: $PUBLIC_BASE/$NEW_SLUG/qr.html"
               echo ""
             fi
             echo "### كل الدعوات المنشورة:"
-            for d in invitations/*/; do
+            for d in */; do
               s=$(basename "$d")
-              echo "- **$s**: https://$OWNER.github.io/$REPO_NAME/invitations/$s/"
+              case "$s" in assets|template|orders) continue ;; esac
+              if [ -f "$d/index.html" ]; then
+                echo "- **$s**: $PUBLIC_BASE/$s/"
+              fi
             done
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -200,7 +202,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add orders invitations index.html
+          git add -A
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
