@@ -1,8 +1,8 @@
 name: Generate Invitation
 
-# طريقتان للتشغيل:
-# 1) من تبويب Actions: عبّي النموذج القصير ودوس Run — يتولّد الطلب والدعوة تلقائيًا.
-# 2) أي Push يضيف/يعدّل ملف في orders/ يعيد توليد كل الدعوات.
+# طريقة التشغيل الوحيدة: من تبويب Actions — عبّي النموذج القصير ودوس Run،
+# فيتولّد الطلب والدعوة تلقائيًا. (لا يوجد تشغيل تلقائي عند أي Push؛
+# حذفنا مشغّل push على orders/ عمدًا حتى لا يعيد حفظ الناتج تشغيل الـ workflow.)
 on:
   workflow_dispatch:
     inputs:
@@ -18,8 +18,20 @@ on:
         description: "اسم العروسة (للزفاف والخطوبة)"
         required: false
         type: string
+      groom_name_en:
+        description: "اختياري: اسم العريس بالإنجليزية (Groom name in English)"
+        required: false
+        type: string
+      bride_name_en:
+        description: "اختياري: اسم العروسة بالإنجليزية (Bride name in English)"
+        required: false
+        type: string
       honoree:
         description: "اسم المحتفى به (للتخرج والإجازة والسبوع وأعياد الميلاد)"
+        required: false
+        type: string
+      honoree_name_en:
+        description: "اختياري: اسم المحتفى به بالإنجليزية (Honoree name in English)"
         required: false
         type: string
       date:
@@ -91,10 +103,6 @@ on:
         default: false
         type: boolean
 
-  push:
-    paths:
-      - "orders/**"
-
 permissions:
   contents: write
 
@@ -116,7 +124,10 @@ jobs:
           IN_OCCASION: ${{ inputs.occasion }}
           IN_GROOM: ${{ inputs.groom }}
           IN_BRIDE: ${{ inputs.bride }}
+          IN_GROOM_EN: ${{ inputs.groom_name_en }}
+          IN_BRIDE_EN: ${{ inputs.bride_name_en }}
           IN_HONOREE: ${{ inputs.honoree }}
+          IN_HONOREE_EN: ${{ inputs.honoree_name_en }}
           IN_DATE: ${{ inputs.date }}
           IN_FROM: ${{ inputs.time_from }}
           IN_TO: ${{ inputs.time_to }}
@@ -139,10 +150,10 @@ jobs:
               "occasion": os.environ.get("IN_OCCASION") or "wedding",
               "groom_name": os.environ.get("IN_GROOM", ""),
               "bride_name": os.environ.get("IN_BRIDE", ""),
-              "groom_name_en": "",
-              "bride_name_en": "",
+              "groom_name_en": os.environ.get("IN_GROOM_EN", "").strip(),
+              "bride_name_en": os.environ.get("IN_BRIDE_EN", "").strip(),
               "honoree_name": os.environ.get("IN_HONOREE", ""),
-              "honoree_name_en": "",
+              "honoree_name_en": os.environ.get("IN_HONOREE_EN", "").strip(),
               "date": os.environ["IN_DATE"].strip(),
               "time_from": os.environ.get("IN_FROM") or "19:30",
               "time_to": os.environ.get("IN_TO") or "23:00",
@@ -206,6 +217,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Generate invitations [skip ci]"
+            git commit -m "Generate invitations"
             git push
           fi
