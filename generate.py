@@ -5,7 +5,7 @@
   <slug>/index.html   صفحة الدعوة الجاهزة (في جذر المستودع)
   <slug>/qr.html      صفحة QR قابلة للطباعة
   <slug>/order.json   نسخة من الطلب للأرشيف
-  index.html          فهرس بكل الدعوات في جذر المستودع
+  list.html           قائمة بكل الدعوات في جذر المستودع (index.html في الجذر هي صفحة البيع الرئيسية — لا تُمسّ)
 تشغيل: python3 generate.py   (مكتبة قياسية فقط)
 """
 import json
@@ -242,7 +242,7 @@ def generate_order(order, template_html):
     return slug, names_ar, date_ar, leftovers
 
 
-def write_index(generated):
+def write_list(generated):
     rows = "\n".join(
         f'<li><a href="{slug}/">{names}</a> — {d} · <a href="{slug}/qr.html">QR</a></li>'
         for slug, names, d in generated)
@@ -263,7 +263,7 @@ def write_index(generated):
 </body>
 </html>
 """
-    (ROOT / "index.html").write_text(html, encoding="utf-8")
+    (ROOT / "list.html").write_text(html, encoding="utf-8")
 
 
 def main():
@@ -281,8 +281,8 @@ def main():
         if leftovers:
             problems.append((slug, leftovers))
             print(f"  ⚠ عناصر لم تُستبدل في {slug}: {leftovers}")
-    write_index(generated)
-    print(f"\nتم توليد {len(generated)} دعوة + index.html في الجذر.")
+    write_list(generated)
+    print(f"\nتم توليد {len(generated)} دعوة + list.html في الجذر.")
     for slug, names, d in generated:
         print(f"  {public_url(slug)}")
     return 1 if problems else 0
