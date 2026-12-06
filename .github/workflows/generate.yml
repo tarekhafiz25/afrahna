@@ -90,7 +90,7 @@ on:
         options: [baraka, baraka-full, omar, truelove, layla, none]
       # ---- حقول متقدمة (اختيارية) ----
       whatsapp2:
-        description: "اختياري: رقم واتساب العروسة (نسخة ثانية للتهاني)"
+        description: "اختياري: رقم واتساب العروسة — هتتولد لها دعوة مستقلة بلينك وQR خاصين بيها ورقمها بس"
         required: false
         type: string
       initials:
@@ -194,9 +194,15 @@ jobs:
             echo "# 🎉 الدعوة جاهزة — انسخ اللينك وابعه للعميل"
             echo ""
             if [ -n "$NEW_SLUG" ] && [ -f "$NEW_SLUG/index.html" ]; then
-              echo "## 👉 $PUBLIC_BASE/$NEW_SLUG/"
+              echo "## 👉 نسخة العريس: $PUBLIC_BASE/$NEW_SLUG/"
               echo ""
               echo "صفحة QR للطباعة: $PUBLIC_BASE/$NEW_SLUG/qr.html"
+              echo ""
+            fi
+            if [ -n "$NEW_SLUG" ] && [ -f "$NEW_SLUG-bride/index.html" ]; then
+              echo "## 👰 نسخة العروسة (دعوة مستقلة برقمها بس): $PUBLIC_BASE/$NEW_SLUG-bride/"
+              echo ""
+              echo "صفحة QR للطباعة: $PUBLIC_BASE/$NEW_SLUG-bride/qr.html"
               echo ""
             fi
             echo "### كل الدعوات المنشورة:"
