@@ -416,6 +416,63 @@ var OCCASION_SYMBOLS = { wedding: "rings", engagement: "ring-heart", graduation:
 function symbolSvg(occasion){
   return _symbolSvg(SYMBOLS[OCCASION_SYMBOLS[occasion] || "laurel"]);
 }
+/* حروف المونوغرام + شعار الميدالية — نفس initials_for و medallion_svg في generate.py بالظبط */
+function _escText(s){
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function initialsFor(order){
+  var raw = order.initials;
+  if (raw){
+    var letters = String(raw).split("").filter(function(c){ return /[A-Za-z\u00C0-\u024F\u0400-\u04FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(c); });
+    if (letters.length){
+      return [letters[0].toUpperCase(), letters.length > 1 ? letters[1].toUpperCase() : null];
+    }
+  }
+  var occ = order.occasion || "wedding";
+  if (occ === "wedding" || occ === "engagement"){
+    var g = String(order.groom_name_en || order.groom_name || "").trim().charAt(0).toUpperCase();
+    var b = String(order.bride_name_en || order.bride_name || "").trim().charAt(0).toUpperCase();
+    return [g || null, b || null];
+  }
+  var h = String(order.honoree_name_en || order.honoree_name || "").trim().charAt(0).toUpperCase();
+  return [h || null, null];
+}
+var _TEXT_ATTRS = 'font-family="\'Playfair Display\',\'Amiri\',serif" font-style="italic" font-weight="600" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central"';
+function _initialText(x, y, size, label){
+  return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" ' + _TEXT_ATTRS + '>' + _escText(label) + '</text>';
+}
+var _BENEATH = {
+  "cap": ["", "90", "15"],
+  "mushaf": [' transform="translate(0 -4)"', "92", "13.5"],
+  "balloons": [' transform="translate(50 48) scale(0.84) translate(-50 -48)"', "94", "13.5"],
+  "laurel": [' transform="translate(50 48) scale(0.82) translate(-50 -48)"', "94", "13.5"]
+};
+var MEDALLION_RINGS = '<circle cx="35" cy="57" r="20"/><circle cx="65" cy="57" r="20"/><path d="M50 10 L53.5 18.5 L50 27 L46.5 18.5 Z" fill="currentColor" stroke="none"/>';
+function medallionSvg(order){
+  var occ = order.occasion || "wedding";
+  var key = OCCASION_SYMBOLS[occ] || "laurel";
+  var ini = initialsFor(order);
+  var first = ini[0], second = ini[1];
+  if (!first) return symbolSvg(occ);
+  var inner = SYMBOLS[key];
+  if (key === "rings"){
+    inner = MEDALLION_RINGS;
+    if (second) inner += _initialText("35", "58", "15.5", first) + _initialText("65", "58", "15.5", second);
+    else inner += _initialText("35", "58", "15.5", first);
+  } else if (key === "ring-heart"){
+    inner += _initialText("50", "60", "13", second ? (first + " & " + second) : first);
+  } else if (key === "crescent"){
+    inner += _initialText("45", "52", "17", first);
+  } else {
+    var b = _BENEATH[key];
+    var transform = b[0], y = b[1], size = b[2];
+    if (second && key === "cap") size = "13";
+    var label = second ? (first + " & " + second) : first;
+    if (transform) inner = "<g" + transform + ">" + inner + "</g>";
+    inner += _initialText("50", y, size, label);
+  }
+  return _symbolSvg(inner);
+}
 function couplePhotoSection(order){
   var photo = order.photo || order.couple_photo;
   if (!photo || order.demo) return "";
@@ -461,6 +518,7 @@ function renderInvitation(order, templateHtml, slug, recipient, archiveOrder){
     ["COLOR", color],
     ["STYLE", style],
     ["OCCASION_SYMBOL", symbolSvg(occ)],
+    ["OCCASION_MEDALLION", medallionSvg(order)],
     ["COUPLE_PHOTO_SECTION", couplePhotoSection(order)],
     ["MONOGRAM", monogramFor(order)],
     ["VERSE_TEXT", order.verse_text || verse.text],
