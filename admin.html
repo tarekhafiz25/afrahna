@@ -89,12 +89,14 @@
   <p class="sub">صفحة خاصة بصاحب المنصة فقط — إنشاء الدعوات وإدارة العملاء</p>
   <div class="card">
     <h2>الدخول بكلمة السر</h2>
+    <p class="note">ادخل بكلمة السر من أي تليفون أو كمبيوتر — مش محتاج تلزق مفتاح GitHub في كل جهاز. مفتاح النشر محفوظ <b>مشفّرًا</b>، وكلمة السر القوية هي الوحيدة اللي بتفكّ تشفيره؛ من غيرها محدش يقدر يوصل للمفتاح حتى لو شاف ملف التشفير نفسه. ما تستخدمش كلمة السر دي في أي مكان تاني، وما تشاركهاش مع أي حد.</p>
     <form id="gateForm">
       <label class="f" for="gatePass">كلمة السر</label>
       <input type="password" id="gatePass" class="ltr" autocomplete="current-password" placeholder="••••••••">
-      <div class="center"><button class="btn btn-gold" type="submit">دخول</button></div>
-      <div class="err" id="gateErr">كلمة السر غير صحيحة — حاول مرة أخرى.</div>
+      <div class="center"><button class="btn btn-gold" type="submit" id="gateBtn">دخول</button></div>
+      <div class="err" id="gateErr"></div>
     </form>
+    <div class="center" style="margin-top:14px"><button class="btn btn-ghost btn-sm" id="gateManualBtn" type="button">أو الصق المفتاح يدويًا على هذا الجهاز فقط</button></div>
   </div>
 </div>
 
@@ -109,6 +111,51 @@
     <input type="password" id="tokenInput" class="ltr" autocomplete="off" placeholder="github_pat_…">
     <div class="center"><button class="btn btn-teal" id="tokenSaveBtn" type="button">حفظ المفتاح والدخول</button></div>
     <div class="err" id="tokenErr"></div>
+    <div class="center" style="margin-top:14px"><button class="btn btn-ghost btn-sm" id="tokenBackBtn" type="button">الرجوع للدخول بكلمة السر</button></div>
+  </div>
+</div>
+
+<!-- ================= إعداد الدخول من أي جهاز (مرة واحدة) ================= -->
+<div id="setupView" class="wrap hidden">
+  <h1 class="brand">إدارة <b>أفراحنا</b> 🔐</h1>
+  <p class="sub">إعداد لمرة واحدة فقط — بعده تدخل بكلمة السر بس من أي جهاز</p>
+  <div class="card">
+    <h2>إعداد الدخول من أي جهاز</h2>
+    <p class="note">دي خطوة بتتعمل <b>مرة واحدة بس</b>: اختار كلمة سر قوية والصق مفتاح GitHub، وهنحفظ المفتاح <b>مشفّرًا</b> بكلمة السر دي في ملف <span class="ltr">vault.json</span>. بعدها من أي جهاز: افتح الصفحة واكتب كلمة السر بس — المفتاح هيتفكّ تشفيره على جهازك ويدخّلك فورًا. المفتاح الصريح وكلمة السر الصريحة مش بيتحفظوا في أي ملف أبدًا.</p>
+    <form id="setupForm">
+      <label class="f" for="setupPass1">كلمة سر جديدة</label>
+      <input type="password" id="setupPass1" class="ltr" autocomplete="new-password" placeholder="١٢ حرف على الأقل">
+      <p class="note">١٢ حرف على الأقل — جرّب جملة سهلة التذكّر عليك وصعبة التخمين على غيرك (٣–٤ كلمات مثلًا). ما تستخدمهاش في أي مكان تاني، وما تشاركهاش مع حد.</p>
+      <label class="f" for="setupPass2">أكّد كلمة السر</label>
+      <input type="password" id="setupPass2" class="ltr" autocomplete="new-password" placeholder="نفس كلمة السر مرة تانية">
+      <label class="f" for="setupToken">مفتاح GitHub (Token)</label>
+      <input type="password" id="setupToken" class="ltr" autocomplete="off" placeholder="github_pat_…">
+      <p class="note">مفتاح Fine-grained بصلاحية <b>Contents: Read and write</b> على مستودعين: <span class="ltr">afrahna</span> و<span class="ltr">afrahna-crm</span>.</p>
+      <div class="center"><button class="btn btn-gold" type="submit" id="setupBtn">إنشاء الخزنة والدخول</button></div>
+      <div class="err" id="setupErr"></div>
+    </form>
+    <p class="note" style="margin-top:12px">⚠️ لو نسيت كلمة السر دي، المفتاح المشفّر مش هيتفتح تاني. الحل وقتها بسيط: احذف ملف <span class="ltr">vault.json</span> من مستودع <span class="ltr">afrahna</span>، وافتح الصفحة دي واعمل الإعداد من الأول بالمفتاح.</p>
+  </div>
+</div>
+
+<!-- ================= تغيير كلمة السر ================= -->
+<div id="passView" class="wrap hidden">
+  <h1 class="brand">إدارة <b>أفراحنا</b> 🔐</h1>
+  <p class="sub">تغيير كلمة سر الدخول — المفتاح نفسه مش بيتغيّر، بيتعاد تشفيره بس</p>
+  <div class="card">
+    <h2>تغيير كلمة السر</h2>
+    <p class="note">اكتب كلمة سر جديدة قوية (١٢ حرف على الأقل — جملة سهلة عليك وصعبة التخمين على غيرك، وما تستخدمهاش في أي مكان تاني). هيتعاد تشفير المفتاح بيها فورًا، ومن لحظتها الدخول من أي جهاز هيبقى بالجديدة بس.</p>
+    <form id="passForm">
+      <label class="f" for="newPass1">كلمة السر الجديدة</label>
+      <input type="password" id="newPass1" class="ltr" autocomplete="new-password" placeholder="١٢ حرف على الأقل">
+      <label class="f" for="newPass2">أكّد كلمة السر الجديدة</label>
+      <input type="password" id="newPass2" class="ltr" autocomplete="new-password" placeholder="نفس كلمة السر مرة تانية">
+      <div class="center">
+        <button class="btn btn-gold" type="submit" id="passSaveBtn">حفظ كلمة السر الجديدة</button>
+        <button class="btn btn-ghost" type="button" id="passCancelBtn">إلغاء</button>
+      </div>
+      <div class="err" id="passErr"></div>
+    </form>
   </div>
 </div>
 
@@ -117,6 +164,7 @@
   <div class="topbar">
     <h1 class="brand" style="text-align:right;margin:0">إدارة <b>أفراحنا</b></h1>
     <div>
+      <button class="btn btn-ghost btn-sm" id="changePassBtn" type="button">🔐 تغيير كلمة السر</button>
       <button class="btn btn-ghost btn-sm" id="changeTokenBtn" type="button">🔑 تغيير المفتاح</button>
       <button class="btn btn-ghost btn-sm" id="lockBtn" type="button">🔒 قفل</button>
     </div>
@@ -321,7 +369,6 @@
 /* منطق نقي قابل للاختبار: نسخة طبق الأصل من generate.py + أدوات الروابط والأكواد.
    لا يعتمد على DOM ولا على الشبكة. */
 var PUBLIC_BASE = "https://tarekhafiz25.github.io/afrahna";
-var OWNER_HASH = "9dfd60a87c2ebd4b1cc0bbf36829109d6613e52ce5bdf528116c6dd4d8f1bd5f"; /* SHA-256 لكلمة سر المدير */
 var GH_OWNER = "tarekhafiz25";
 var REPO_PUBLIC = "afrahna";
 var REPO_CRM = "afrahna-crm";
@@ -589,9 +636,42 @@ function b64urlDecodeJson(s){
   var str = (typeof TextDecoder !== "undefined") ? new TextDecoder("utf-8").decode(bytes) : Buffer.from(bytes).toString("utf8");
   return JSON.parse(str);
 }
-function sha256Hex(text){
-  return crypto.subtle.digest("SHA-256", utf8Bytes(text)).then(function(buf){
-    return Array.from(new Uint8Array(buf)).map(function(b){ return (b < 16 ? "0" : "") + b.toString(16); }).join("");
+/* ---------- خزنة الدخول (vault): المفتاح مشفّر بكلمة السر ----------
+   المفتاح بيتحفظ في ملف vault.json (في المستودع العام) مشفّرًا بـ AES-256-GCM،
+   ومفتاح التشفير بيتشتق من كلمة سر المالك بـ PBKDF2-SHA256 (٣١٠ آلاف جولة
+   وملح عشوائي ١٦ بايت وIV عشوائي ١٢ بايت لكل تشفير). كلمة السر الصريحة
+   والمفتاح الصريح مش بيظهروا في أي ملف أبدًا — فك التشفير بيتم على الجهاز. */
+var VAULT_KDF_ITER = 310000;
+function vaultRandomBytes(n){
+  var b = new Uint8Array(n);
+  if (crypto.getRandomValues) crypto.getRandomValues(b);
+  else for (var i = 0; i < n; i++) b[i] = Math.floor(Math.random() * 256);
+  return b;
+}
+function vaultDeriveKey(password, saltBytes, iterations){
+  return crypto.subtle.importKey("raw", utf8Bytes(password), "PBKDF2", false, ["deriveKey"]).then(function(base){
+    return crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt: saltBytes, iterations: iterations, hash: "SHA-256" },
+      base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  });
+}
+function vaultEncrypt(password, token){
+  var salt = vaultRandomBytes(16), iv = vaultRandomBytes(12);
+  return vaultDeriveKey(password, salt, VAULT_KDF_ITER).then(function(key){
+    return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, utf8Bytes(token));
+  }).then(function(ct){
+    return { v: 1, kdf: "PBKDF2-SHA256", iter: VAULT_KDF_ITER,
+             salt: bytesToB64(salt), iv: bytesToB64(iv), data: bytesToB64(new Uint8Array(ct)) };
+  });
+}
+function vaultDecrypt(password, vault){
+  if (!vault || vault.v !== 1 || !vault.salt || !vault.iv || !vault.data)
+    return Promise.reject(new Error("vault: صيغة ملف غير صالحة"));
+  return vaultDeriveKey(password, b64ToBytes(vault.salt), vault.iter || VAULT_KDF_ITER).then(function(key){
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(vault.iv) }, key, b64ToBytes(vault.data));
+  }).then(function(pt){
+    var bytes = new Uint8Array(pt);
+    return (typeof TextDecoder !== "undefined") ? new TextDecoder("utf-8").decode(bytes) : Buffer.from(bytes).toString("utf8");
   });
 }
 function slugifyEn(s){
@@ -708,25 +788,95 @@ var state = {
   lastResults: [], lastOrder: null
 };
 
-/* ================= البوابة والمفتاح ================= */
+/* ================= البوابة والخزنة والمفتاح ================= */
+var VAULT_URL = PUBLIC_BASE + "/vault.json";
 function showView(name){
   el("gateView").classList.toggle("hidden", name !== "gate");
+  el("setupView").classList.toggle("hidden", name !== "setup");
   el("tokenView").classList.toggle("hidden", name !== "token");
+  el("passView").classList.toggle("hidden", name !== "pass");
   el("appView").classList.toggle("hidden", name !== "app");
+}
+function enterApp(){
+  if (!ghToken()){ showView("gate"); return; }
+  showView("app"); initApp();
+}
+async function fetchVault(){
+  var res = await fetch(VAULT_URL + "?t=" + Date.now(), { cache: "no-store" });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error("تعذّر تحميل ملف الدخول (كود " + res.status + ") — اتأكد من اتصالك وحاول تاني.");
+  return res.json();
 }
 el("gateForm").addEventListener("submit", async function(ev){
   ev.preventDefault();
   showErr("gateErr", "");
+  var pass = el("gatePass").value;
+  if (!pass){ showErr("gateErr", "اكتب كلمة السر الأول."); return; }
+  var btn = el("gateBtn"); btn.disabled = true; btn.textContent = "جارٍ التحقق…";
   try {
-    var h = await sha256Hex(el("gatePass").value);
-    if (h === OWNER_HASH){ sessionStorage.setItem("afrahna_unlocked", "1"); enterApp(); }
-    else showErr("gateErr", "كلمة السر غير صحيحة — حاول مرة أخرى.");
-  } catch (e) { showErr("gateErr", "تعذّر التحقق من كلمة السر في هذا المتصفح."); }
+    var vault = await fetchVault();
+    if (!vault){ showView("setup"); toast("أهلًا بيك! دي أول مرة — جهّز الدخول من أي جهاز (خطوة واحدة بس)."); return; }
+    var token = null;
+    try { token = await vaultDecrypt(pass, vault); } catch (e) { token = null; }
+    if (!token){ showErr("gateErr", "كلمة السر غير صحيحة"); return; }
+    localStorage.setItem("afrahna_token", token);
+    sessionStorage.setItem("afrahna_unlocked", "1");
+    el("gatePass").value = "";
+    enterApp();
+  } catch (e) { showErr("gateErr", e.message || "تعذّر تسجيل الدخول."); }
+  btn.disabled = false; btn.textContent = "دخول";
 });
-function enterApp(){
-  if (!ghToken()){ showView("token"); return; }
-  showView("app"); initApp();
-}
+el("gateManualBtn").addEventListener("click", function(){ showView("token"); });
+el("tokenBackBtn").addEventListener("click", function(){ showView("gate"); });
+el("setupForm").addEventListener("submit", async function(ev){
+  ev.preventDefault();
+  showErr("setupErr", "");
+  var p1 = el("setupPass1").value, p2 = el("setupPass2").value;
+  var token = el("setupToken").value.trim();
+  if (p1.length < 12){ showErr("setupErr", "كلمة السر قصيرة — لازم ١٢ حرف على الأقل. جرّب جملة سهلة عليك وصعبة على غيرك."); return; }
+  if (p1 !== p2){ showErr("setupErr", "كلمتا السر غير متطابقتين — اكتبهما زي بعض بالظبط."); return; }
+  if (!token){ showErr("setupErr", "الصق مفتاح GitHub الأول."); return; }
+  var btn = el("setupBtn"); btn.disabled = true; btn.textContent = "جارٍ الإعداد…";
+  try {
+    var repos = [REPO_PUBLIC, REPO_CRM];
+    for (var i = 0; i < repos.length; i++){
+      var res = await ghFetch(ghUrl(repos[i], ""), { method: "GET" }, token);
+      if (!res.ok) throw new Error(ghErrMsg(res.status, repos[i], ""));
+    }
+    localStorage.setItem("afrahna_token", token);
+    var vault = await vaultEncrypt(p1, token);
+    await apiPutFile(REPO_PUBLIC, "vault.json", JSON.stringify(vault, null, 2), "إعداد خزنة الدخول (vault.json) — دخول الإدارة بكلمة السر من أي جهاز");
+    sessionStorage.setItem("afrahna_unlocked", "1");
+    el("setupPass1").value = ""; el("setupPass2").value = ""; el("setupToken").value = "";
+    showView("app"); initApp();
+    toast("تم الإعداد ✓ من دلوقتي تدخل بكلمة السر بس من أي جهاز");
+  } catch (e) { showErr("setupErr", e.message || "تعذّر إتمام الإعداد."); }
+  btn.disabled = false; btn.textContent = "إنشاء الخزنة والدخول";
+});
+el("changePassBtn").addEventListener("click", function(){
+  showErr("passErr", "");
+  el("newPass1").value = ""; el("newPass2").value = "";
+  showView("pass");
+});
+el("passCancelBtn").addEventListener("click", function(){ showView("app"); });
+el("passForm").addEventListener("submit", async function(ev){
+  ev.preventDefault();
+  showErr("passErr", "");
+  var p1 = el("newPass1").value, p2 = el("newPass2").value;
+  if (p1.length < 12){ showErr("passErr", "كلمة السر قصيرة — لازم ١٢ حرف على الأقل."); return; }
+  if (p1 !== p2){ showErr("passErr", "كلمتا السر غير متطابقتين — اكتبهما زي بعض بالظبط."); return; }
+  var token = ghToken();
+  if (!token){ showErr("passErr", "لا يوجد مفتاح محفوظ على هذا الجهاز — سجّل الدخول الأول."); return; }
+  var btn = el("passSaveBtn"); btn.disabled = true; btn.textContent = "جارٍ الحفظ…";
+  try {
+    var vault = await vaultEncrypt(p1, token);
+    await apiPutFile(REPO_PUBLIC, "vault.json", JSON.stringify(vault, null, 2), "تغيير كلمة سر الإدارة — إعادة تشفير الخزنة (vault.json)");
+    el("newPass1").value = ""; el("newPass2").value = "";
+    showView("app");
+    toast("تم تغيير كلمة السر ✓ الدخول من أي جهاز بقى بالجديدة بس");
+  } catch (e) { showErr("passErr", e.message || "تعذّر تغيير كلمة السر."); }
+  btn.disabled = false; btn.textContent = "حفظ كلمة السر الجديدة";
+});
 el("tokenSaveBtn").addEventListener("click", async function(){
   var token = el("tokenInput").value.trim();
   showErr("tokenErr", "");
