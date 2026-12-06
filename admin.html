@@ -62,6 +62,8 @@
   /* result links */
   .linkbox{background:#FFFDF7;border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;margin:10px 0;direction:ltr;text-align:left;word-break:break-all;font-size:14.5px}
   .linkbox a{color:var(--emerald);font-weight:700}
+  /* recovery code display */
+  .codebox{background:#FFFDF7;border:2px dashed var(--gold);border-radius:12px;padding:16px 12px;margin:14px 0;direction:ltr;text-align:center;font-size:clamp(19px,5.4vw,26px);font-weight:800;letter-spacing:1.5px;word-break:break-all;color:var(--emerald-deep);user-select:all}
   /* tables */
   .tblwrap{overflow-x:auto}
   table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
@@ -97,6 +99,7 @@
       <div class="err" id="gateErr"></div>
     </form>
     <div class="center" style="margin-top:14px"><button class="btn btn-ghost btn-sm" id="gateManualBtn" type="button">أو الصق المفتاح يدويًا على هذا الجهاز فقط</button></div>
+    <div class="center" style="margin-top:6px"><button class="btn btn-ghost btn-sm" id="gateForgotBtn" type="button">نسيت كلمة السر؟</button></div>
   </div>
 </div>
 
@@ -134,7 +137,7 @@
       <div class="center"><button class="btn btn-gold" type="submit" id="setupBtn">إنشاء الخزنة والدخول</button></div>
       <div class="err" id="setupErr"></div>
     </form>
-    <p class="note" style="margin-top:12px">⚠️ لو نسيت كلمة السر دي، المفتاح المشفّر مش هيتفتح تاني. الحل وقتها بسيط: احذف ملف <span class="ltr">vault.json</span> من مستودع <span class="ltr">afrahna</span>، وافتح الصفحة دي واعمل الإعداد من الأول بالمفتاح.</p>
+    <p class="note" style="margin-top:12px">⚠️ بعد الإعداد هيظهرلك <b>«كود استرجاع»</b> — احفظه في مكان آمن (الشاشة اللي هتظهر بعد الإعداد فيها أزرار تبعته لنفسك واتساب أو إيميل): بيه تقدر تعيّن كلمة سر جديدة لو نسيتها. ولو ضاع الكود كمان ونسيت كلمة السر، الحل الأخير: احذف ملف <span class="ltr">vault.json</span> من مستودع <span class="ltr">afrahna</span> واعمل الإعداد من الأول بالمفتاح.</p>
   </div>
 </div>
 
@@ -144,7 +147,7 @@
   <p class="sub">تغيير كلمة سر الدخول — المفتاح نفسه مش بيتغيّر، بيتعاد تشفيره بس</p>
   <div class="card">
     <h2>تغيير كلمة السر</h2>
-    <p class="note">اكتب كلمة سر جديدة قوية (١٢ حرف على الأقل — جملة سهلة عليك وصعبة التخمين على غيرك، وما تستخدمهاش في أي مكان تاني). هيتعاد تشفير المفتاح بيها فورًا، ومن لحظتها الدخول من أي جهاز هيبقى بالجديدة بس.</p>
+    <p class="note">اكتب كلمة سر جديدة قوية (١٢ حرف على الأقل — جملة سهلة عليك وصعبة التخمين على غيرك، وما تستخدمهاش في أي مكان تاني). هيتعاد تشفير المفتاح بيها فورًا، ومن لحظتها الدخول من أي جهاز هيبقى بالجديدة بس. وبيتولّد معاها <b>كود استرجاع جديد</b> (القديم بيبطل يشتغل) — هيظهرلك بعد الحفظ عشان تحفظه.</p>
     <form id="passForm">
       <label class="f" for="newPass1">كلمة السر الجديدة</label>
       <input type="password" id="newPass1" class="ltr" autocomplete="new-password" placeholder="١٢ حرف على الأقل">
@@ -156,6 +159,52 @@
       </div>
       <div class="err" id="passErr"></div>
     </form>
+  </div>
+</div>
+
+<!-- ================= استرجاع الدخول بكود الاسترجاع ================= -->
+<div id="recoveryView" class="wrap hidden">
+  <h1 class="brand">إدارة <b>أفراحنا</b> 🔐</h1>
+  <p class="sub">نسيت كلمة السر؟ كود الاسترجاع اللي حفظته وقت الإعداد يرجّعك</p>
+  <div class="card">
+    <h2>استرجاع الدخول بكود الاسترجاع</h2>
+    <p class="note">اكتب <b>كود الاسترجاع</b> اللي حفظته وقت الإعداد (هتلاقيه في الرسالة اللي بعتها لنفسك واتساب أو إيميل). لو الكود صح، هتعيّن كلمة سر جديدة على طول — وهيتولّد لك كود استرجاع <b>جديد</b> والكود اللي استخدمته هيبطل يشتغل.</p>
+    <div id="recoveryNoCode" class="err"></div>
+    <form id="recoveryForm">
+      <label class="f" for="recoveryCodeInput">كود الاسترجاع</label>
+      <input type="text" id="recoveryCodeInput" class="ltr" autocomplete="off" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX">
+      <div class="center"><button class="btn btn-teal" type="submit" id="recoveryCheckBtn">تحقق من الكود</button></div>
+      <div class="err" id="recoveryErr"></div>
+    </form>
+    <form id="recoveryPassForm" class="hidden">
+      <p><span class="ok-badge">✓ الكود صحيح — المفتاح اتفكّ بنجاح</span></p>
+      <label class="f" for="recoveryPass1">كلمة سر جديدة</label>
+      <input type="password" id="recoveryPass1" class="ltr" autocomplete="new-password" placeholder="١٢ حرف على الأقل">
+      <p class="note">١٢ حرف على الأقل — جملة سهلة التذكّر عليك وصعبة التخمين على غيرك، وما تستخدمهاش في أي مكان تاني.</p>
+      <label class="f" for="recoveryPass2">أكّد كلمة السر الجديدة</label>
+      <input type="password" id="recoveryPass2" class="ltr" autocomplete="new-password" placeholder="نفس كلمة السر مرة تانية">
+      <div class="center"><button class="btn btn-gold" type="submit" id="recoverySaveBtn">تعيين كلمة السر الجديدة</button></div>
+      <div class="err" id="recoveryPassErr"></div>
+    </form>
+    <div class="center" style="margin-top:14px"><button class="btn btn-ghost btn-sm" id="recoveryBackBtn" type="button">الرجوع للدخول بكلمة السر</button></div>
+  </div>
+</div>
+
+<!-- ================= كود الاسترجاع (بعد الإعداد / الاسترجاع / تغيير كلمة السر) ================= -->
+<div id="codeView" class="wrap hidden">
+  <h1 class="brand">إدارة <b>أفراحنا</b> 🛟</h1>
+  <p class="sub">احفظ الكود ده دلوقتي — مش هيظهر تاني</p>
+  <div class="card">
+    <h2>كود الاسترجاع بتاعك</h2>
+    <p class="note">الكود ده هو مفتاح النجاة بتاع حسابك: بيه لوحده تقدر تعيّن كلمة سر جديدة لو نسيتها. <b>اللي معاه الكود ده يقدر يتحكم في حسابك</b> — فاحفظه في مكان آمن خاص بيك، و<b>ما تشاركه مع أي حد أبدًا</b>؛ مفيش أي حد من «أفراحنا» هيطلبه منك في أي وقت.</p>
+    <div class="codebox" id="recoveryCodeBig">————</div>
+    <div class="center">
+      <button class="btn btn-teal" type="button" id="codeCopyBtn">📋 نسخ الكود</button>
+      <a class="btn btn-wa" id="codeWaBtn" href="#" target="_blank" rel="noopener">إرسالها لنفسي واتساب</a>
+      <a class="btn btn-gold" id="codeMailBtn" href="#" target="_blank" rel="noopener">إرسالها لإيميلي</a>
+    </div>
+    <label class="checkline"><input type="checkbox" id="codeSavedChk"><span>حفظت الكود في مكان آمن (واتساب/إيميل/ورقة) — وفاهم إن الكود ده لوحده يقدر يعيّن كلمة سر جديدة، وإن أي كود استرجاع قديم بطّل يشتغل من دلوقتي.</span></label>
+    <div class="center"><button class="btn btn-gold" type="button" id="codeContinueBtn" disabled>متابعة للدخول</button></div>
   </div>
 </div>
 
@@ -636,11 +685,15 @@ function b64urlDecodeJson(s){
   var str = (typeof TextDecoder !== "undefined") ? new TextDecoder("utf-8").decode(bytes) : Buffer.from(bytes).toString("utf8");
   return JSON.parse(str);
 }
-/* ---------- خزنة الدخول (vault): المفتاح مشفّر بكلمة السر ----------
+/* ---------- خزنة الدخول (vault): المفتاح مشفّر بكلمة السر + كود استرجاع ----------
    المفتاح بيتحفظ في ملف vault.json (في المستودع العام) مشفّرًا بـ AES-256-GCM،
-   ومفتاح التشفير بيتشتق من كلمة سر المالك بـ PBKDF2-SHA256 (٣١٠ آلاف جولة
-   وملح عشوائي ١٦ بايت وIV عشوائي ١٢ بايت لكل تشفير). كلمة السر الصريحة
-   والمفتاح الصريح مش بيظهروا في أي ملف أبدًا — فك التشفير بيتم على الجهاز. */
+   ومفاتيح التشفير بتتشتق بـ PBKDF2-SHA256 (٣١٠ آلاف جولة وملح عشوائي ١٦ بايت
+   وIV عشوائي ١٢ بايت لكل تشفير). الخزنة (v2) فيها قيدان لنفس المفتاح:
+   main مشفّر بكلمة السر، وrecovery مشفّر بكود استرجاع عشوائي عالي العشوائية
+   بيقدر بيه المالك يعيّن كلمة سر جديدة لو نسيها (والكود بيتدوّر مع كل
+   استرجاع أو تغيير كلمة سر). الخزنات القديمة (v1) لسه بتتفك بكلمة السر.
+   كلمة السر الصريحة والمفتاح الصريح وكود الاسترجاع الصريح مش بيظهروا في
+   أي ملف أبدًا — فك التشفير بيتم على الجهاز. */
 var VAULT_KDF_ITER = 310000;
 function vaultRandomBytes(n){
   var b = new Uint8Array(n);
@@ -655,24 +708,68 @@ function vaultDeriveKey(password, saltBytes, iterations){
       base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
   });
 }
-function vaultEncrypt(password, token){
+function vaultEncryptEntry(secret, token){
   var salt = vaultRandomBytes(16), iv = vaultRandomBytes(12);
-  return vaultDeriveKey(password, salt, VAULT_KDF_ITER).then(function(key){
+  return vaultDeriveKey(secret, salt, VAULT_KDF_ITER).then(function(key){
     return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, utf8Bytes(token));
   }).then(function(ct){
-    return { v: 1, kdf: "PBKDF2-SHA256", iter: VAULT_KDF_ITER,
+    return { kdf: "PBKDF2-SHA256", iter: VAULT_KDF_ITER,
              salt: bytesToB64(salt), iv: bytesToB64(iv), data: bytesToB64(new Uint8Array(ct)) };
   });
 }
-function vaultDecrypt(password, vault){
-  if (!vault || vault.v !== 1 || !vault.salt || !vault.iv || !vault.data)
-    return Promise.reject(new Error("vault: صيغة ملف غير صالحة"));
-  return vaultDeriveKey(password, b64ToBytes(vault.salt), vault.iter || VAULT_KDF_ITER).then(function(key){
-    return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(vault.iv) }, key, b64ToBytes(vault.data));
+function vaultDecryptEntry(secret, entry){
+  if (!entry || !entry.salt || !entry.iv || !entry.data)
+    return Promise.reject(new Error("vault: صيغة قيد غير صالحة"));
+  return vaultDeriveKey(secret, b64ToBytes(entry.salt), entry.iter || VAULT_KDF_ITER).then(function(key){
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(entry.iv) }, key, b64ToBytes(entry.data));
   }).then(function(pt){
     var bytes = new Uint8Array(pt);
     return (typeof TextDecoder !== "undefined") ? new TextDecoder("utf-8").decode(bytes) : Buffer.from(bytes).toString("utf8");
   });
+}
+/* كود الاسترجاع: ٢٤ حرفًا من أبجدية واضحة بلا حروف/أرقام متشابهة (31 رمزًا ≈ 119 بت عشوائية)،
+   بيتعرض في ٦ مجموعات من ٤. التطبيع عند الإدخال: حروف كبيرة وحذف أي مسافات/شُرط. */
+var RECOVERY_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function generateRecoveryCode(){
+  var out = "";
+  while (out.length < 24){
+    var bytes = vaultRandomBytes(32);
+    for (var i = 0; i < bytes.length && out.length < 24; i++){
+      var b = bytes[i];
+      if (b >= 248) continue; /* 248 = 31×8: رفض البايتات المنحازة */
+      out += RECOVERY_ALPHABET.charAt(b % 31);
+    }
+  }
+  var groups = [];
+  for (var j = 0; j < out.length; j += 4) groups.push(out.slice(j, j + 4));
+  return groups.join("-");
+}
+function normalizeRecoveryCode(s){
+  return String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+function vaultBuildVault(password, token, recoveryCode){
+  return Promise.all([
+    vaultEncryptEntry(password, token),
+    recoveryCode ? vaultEncryptEntry(normalizeRecoveryCode(recoveryCode), token) : Promise.resolve(null)
+  ]).then(function(entries){
+    var v = { v: 2, main: entries[0] };
+    if (entries[1]) v.recovery = entries[1];
+    return v;
+  });
+}
+function vaultDecrypt(password, vault){
+  if (!vault) return Promise.reject(new Error("vault: صيغة ملف غير صالحة"));
+  if (vault.v === 2 && vault.main) return vaultDecryptEntry(password, vault.main);
+  if (vault.v === 1) return vaultDecryptEntry(password, vault);
+  return Promise.reject(new Error("vault: صيغة ملف غير صالحة"));
+}
+function vaultHasRecovery(vault){
+  return !!(vault && vault.v === 2 && vault.recovery && vault.recovery.data);
+}
+function vaultDecryptRecovery(code, vault){
+  if (!vaultHasRecovery(vault))
+    return Promise.reject(new Error("vault: لا يوجد كود استرجاع لهذه الخزنة"));
+  return vaultDecryptEntry(normalizeRecoveryCode(code), vault.recovery);
 }
 function slugifyEn(s){
   return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
@@ -795,6 +892,8 @@ function showView(name){
   el("setupView").classList.toggle("hidden", name !== "setup");
   el("tokenView").classList.toggle("hidden", name !== "token");
   el("passView").classList.toggle("hidden", name !== "pass");
+  el("recoveryView").classList.toggle("hidden", name !== "recovery");
+  el("codeView").classList.toggle("hidden", name !== "code");
   el("appView").classList.toggle("hidden", name !== "app");
 }
 function enterApp(){
@@ -807,6 +906,92 @@ async function fetchVault(){
   if (!res.ok) throw new Error("تعذّر تحميل ملف الدخول (كود " + res.status + ") — اتأكد من اتصالك وحاول تاني.");
   return res.json();
 }
+/* ================= كود الاسترجاع: شاشة الحفظ ================= */
+var OWNER_WHATSAPP_INTL = "201000783581";
+var OWNER_EMAIL = "tarekhafiz25@gmail.com";
+var recoveryToken = null; /* المفتاح المفكوك أثناء جلسة الاسترجاع — في الذاكرة بس */
+function recoveryCodeMessage(code){
+  return "🔐 أفراحنا — كود استرجاع صفحة الإدارة\nالكود: " + code + "\n⚠️ الكود ده لوحده يقدر يعيّن كلمة سر جديدة لصفحة الإدارة — احفظه في مكان آمن، وما تشاركه مع أي حد أبدًا.";
+}
+function showRecoveryCode(code){
+  el("recoveryCodeBig").textContent = code;
+  el("codeWaBtn").href = "https://wa.me/" + OWNER_WHATSAPP_INTL + "?text=" + encodeURIComponent(recoveryCodeMessage(code));
+  el("codeMailBtn").href = "mailto:" + OWNER_EMAIL + "?subject=" + encodeURIComponent("أفراحنا — كود استرجاع صفحة الإدارة") + "&body=" + encodeURIComponent(recoveryCodeMessage(code));
+  el("codeSavedChk").checked = false;
+  el("codeContinueBtn").disabled = true;
+  showView("code");
+}
+el("codeSavedChk").addEventListener("change", function(){
+  el("codeContinueBtn").disabled = !el("codeSavedChk").checked;
+});
+el("codeCopyBtn").addEventListener("click", async function(){
+  var code = el("recoveryCodeBig").textContent;
+  try { await navigator.clipboard.writeText(code); toast("اتنسخ الكود ✓ الصقه في مكان آمن"); }
+  catch (e) {
+    var r = document.createRange(); r.selectNodeContents(el("recoveryCodeBig"));
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    toast("الكود متحدّد — انسخه يدويًا");
+  }
+});
+el("codeContinueBtn").addEventListener("click", function(){ enterApp(); });
+/* ================= استرجاع الدخول ================= */
+el("gateForgotBtn").addEventListener("click", function(){
+  showErr("recoveryErr", ""); showErr("recoveryPassErr", "");
+  el("recoveryNoCode").style.display = "none"; el("recoveryNoCode").innerHTML = "";
+  el("recoveryCodeInput").value = ""; el("recoveryPass1").value = ""; el("recoveryPass2").value = "";
+  el("recoveryForm").classList.remove("hidden");
+  el("recoveryPassForm").classList.add("hidden");
+  recoveryToken = null;
+  showView("recovery");
+});
+el("recoveryBackBtn").addEventListener("click", function(){ recoveryToken = null; showView("gate"); });
+el("recoveryForm").addEventListener("submit", async function(ev){
+  ev.preventDefault();
+  showErr("recoveryErr", "");
+  el("recoveryNoCode").style.display = "none"; el("recoveryNoCode").innerHTML = "";
+  var code = el("recoveryCodeInput").value;
+  if (!normalizeRecoveryCode(code)){ showErr("recoveryErr", "اكتب كود الاسترجاع الأول."); return; }
+  var btn = el("recoveryCheckBtn"); btn.disabled = true; btn.textContent = "جارٍ التحقق…";
+  try {
+    var vault = await fetchVault();
+    if (!vault){ showErr("recoveryErr", "لا توجد خزنة دخول أصلًا — ارجع لشاشة الدخول واعمل الإعداد أول مرة."); return; }
+    if (!vaultHasRecovery(vault)){
+      var nc = el("recoveryNoCode");
+      nc.innerHTML = "الخزنة دي اتعملت <b>من غير كود استرجاع</b> (نسخة قديمة من الخزنة)، فمفيش استرجاع بالكود ليها. الحل اليدوي: احذف ملف <span class=\"ltr\">vault.json</span> من مستودع <span class=\"ltr\">afrahna</span> على موقع GitHub، وبعدين افتح الصفحة دي واعمل «إعداد الدخول من أي جهاز» من الأول بمفتاح GitHub — ووقتها احفظ كود الاسترجاع الجديد.";
+      nc.style.display = "block";
+      return;
+    }
+    var token = null;
+    try { token = await vaultDecryptRecovery(code, vault); } catch (e) { token = null; }
+    if (!token){ showErr("recoveryErr", "كود الاسترجاع غير صحيح — راجعه من الرسالة اللي حفظته فيها (واتساب/إيميل) وحاول تاني."); return; }
+    recoveryToken = token;
+    el("recoveryCodeInput").value = "";
+    el("recoveryForm").classList.add("hidden");
+    el("recoveryPassForm").classList.remove("hidden");
+  } catch (e) { showErr("recoveryErr", e.message || "تعذّر التحقق من الكود."); }
+  btn.disabled = false; btn.textContent = "تحقق من الكود";
+});
+el("recoveryPassForm").addEventListener("submit", async function(ev){
+  ev.preventDefault();
+  showErr("recoveryPassErr", "");
+  var p1 = el("recoveryPass1").value, p2 = el("recoveryPass2").value;
+  if (p1.length < 12){ showErr("recoveryPassErr", "كلمة السر قصيرة — لازم ١٢ حرف على الأقل."); return; }
+  if (p1 !== p2){ showErr("recoveryPassErr", "كلمتا السر غير متطابقتين — اكتبهما زي بعض بالظبط."); return; }
+  if (!recoveryToken){ showErr("recoveryPassErr", "انتهت جلسة الاسترجاع — ارجع واكتب كود الاسترجاع من الأول."); return; }
+  var btn = el("recoverySaveBtn"); btn.disabled = true; btn.textContent = "جارٍ الحفظ…";
+  try {
+    var token = recoveryToken; recoveryToken = null;
+    var newCode = generateRecoveryCode();
+    var vault = await vaultBuildVault(p1, token, newCode);
+    localStorage.setItem("afrahna_token", token);
+    await apiPutFile(REPO_PUBLIC, "vault.json", JSON.stringify(vault, null, 2), "استرجاع الدخول: تعيين كلمة سر جديدة وتدوير كود الاسترجاع (vault.json)");
+    sessionStorage.setItem("afrahna_unlocked", "1");
+    el("recoveryPass1").value = ""; el("recoveryPass2").value = "";
+    showRecoveryCode(newCode);
+    toast("تم تعيين كلمة السر الجديدة ✓ احفظ كود الاسترجاع الجديد — القديم بطّل يشتغل");
+  } catch (e) { showErr("recoveryPassErr", e.message || "تعذّر تعيين كلمة السر الجديدة."); }
+  btn.disabled = false; btn.textContent = "تعيين كلمة السر الجديدة";
+});
 el("gateForm").addEventListener("submit", async function(ev){
   ev.preventDefault();
   showErr("gateErr", "");
@@ -844,12 +1029,15 @@ el("setupForm").addEventListener("submit", async function(ev){
       if (!res.ok) throw new Error(ghErrMsg(res.status, repos[i], ""));
     }
     localStorage.setItem("afrahna_token", token);
-    var vault = await vaultEncrypt(p1, token);
+    var vault = await vaultBuildVault(p1, token, null);
     await apiPutFile(REPO_PUBLIC, "vault.json", JSON.stringify(vault, null, 2), "إعداد خزنة الدخول (vault.json) — دخول الإدارة بكلمة السر من أي جهاز");
+    var recCode = generateRecoveryCode();
+    vault = await vaultBuildVault(p1, token, recCode);
+    await apiPutFile(REPO_PUBLIC, "vault.json", JSON.stringify(vault, null, 2), "إضافة كود الاسترجاع لخزنة الدخول (vault.json)");
     sessionStorage.setItem("afrahna_unlocked", "1");
     el("setupPass1").value = ""; el("setupPass2").value = ""; el("setupToken").value = "";
-    showView("app"); initApp();
-    toast("تم الإعداد ✓ من دلوقتي تدخل بكلمة السر بس من أي جهاز");
+    showRecoveryCode(recCode);
+    toast("تم الإعداد ✓ احفظ كود الاسترجاع قبل المتابعة — من دلوقتي تدخل بكلمة السر بس من أي جهاز");
   } catch (e) { showErr("setupErr", e.message || "تعذّر إتمام الإعداد."); }
   btn.disabled = false; btn.textContent = "إنشاء الخزنة والدخول";
 });
@@ -869,11 +1057,12 @@ el("passForm").addEventListener("submit", async function(ev){
   if (!token){ showErr("passErr", "لا يوجد مفتاح محفوظ على هذا الجهاز — سجّل الدخول الأول."); return; }
   var btn = el("passSaveBtn"); btn.disabled = true; btn.textContent = "جارٍ الحفظ…";
   try {
-    var vault = await vaultEncrypt(p1, token);
-    await apiPutFile(REPO_PUBLIC, "vault.json", JSON.stringify(vault, null, 2), "تغيير كلمة سر الإدارة — إعادة تشفير الخزنة (vault.json)");
+    var newCode = generateRecoveryCode();
+    var vault = await vaultBuildVault(p1, token, newCode);
+    await apiPutFile(REPO_PUBLIC, "vault.json", JSON.stringify(vault, null, 2), "تغيير كلمة سر الإدارة — إعادة تشفير الخزنة وتدوير كود الاسترجاع (vault.json)");
     el("newPass1").value = ""; el("newPass2").value = "";
-    showView("app");
-    toast("تم تغيير كلمة السر ✓ الدخول من أي جهاز بقى بالجديدة بس");
+    showRecoveryCode(newCode);
+    toast("تم تغيير كلمة السر ✓ احفظ كود الاسترجاع الجديد — القديم بطّل يشتغل");
   } catch (e) { showErr("passErr", e.message || "تعذّر تغيير كلمة السر."); }
   btn.disabled = false; btn.textContent = "حفظ كلمة السر الجديدة";
 });
