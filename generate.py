@@ -15,7 +15,7 @@ from datetime import datetime, date
 from pathlib import Path
 
 # ================= إعدادات =================
-PUBLIC_BASE = "https://afrahna.netlify.app"   # الرابط العام للاستضافة (Netlify) — يمكن تغييره لاحقًا إلى دومين مخصص
+PUBLIC_BASE = "https://tarekhafiz25.github.io/afrahna"   # الرابط العام للاستضافة (GitHub Pages) — يمكن تغييره لاحقًا إلى دومين مخصص
 DEFAULT_PLATFORM_URL = "https://wa.me/201000783581"   # رابط «أفراحنا» أسفل كل دعوة
 EGYPT_TZ = "+02:00"
 

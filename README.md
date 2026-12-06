@@ -2,10 +2,10 @@
 
 نظام دعوات إلكترونية (زفاف، خطوبة، تخرج، إجازة قرآن، سبوع، عيد ميلاد) من «أفراحنا»:
 العميل يدفع، وبعد التأكد من الدفع تولّد الدعوة من نموذج جاهز — من غير أي برمجة إضافية.
-الدعوات منشورة على Netlify، ولينك كل دعوة قصير باسم العروسين:
+الدعوات منشورة على GitHub Pages، ولينك كل دعوة باسم العروسين:
 
 ```
-https://afrahna.netlify.app/mohamed-asmaa
+https://tarekhafiz25.github.io/afrahna/mohamed-asmaa
 ```
 
 ## طريقة الاستخدام (بعد تأكيد الدفع)
@@ -15,34 +15,28 @@ https://afrahna.netlify.app/mohamed-asmaa
 اللينك بيظهر كبير وجاهز للنسخ في أعلى صفحة التشغيل (Step Summary)، وشكله:
 
 ```
-https://afrahna.netlify.app/<slug>/
+https://tarekhafiz25.github.io/afrahna/<slug>/
 ```
 
 ومع كل دعوة تتولّد صفحة QR جاهزة للطباعة على نفس اللينك + `qr.html`، والدعوة نفسها فيها رابط «QR للدعوة» أسفل الصفحة.
 
-## الاستضافة على Netlify
+## الاستضافة على GitHub Pages
 
-الاستضافة الأساسية على Netlify (سريعة ومجانية) وتُربط بالمستودع مرة واحدة فقط:
+الاستضافة الأساسية على GitHub Pages (مجانية) من نفس المستودع، ومفعّلة وجاهزة:
 
-1. افتح [Netlify](https://app.netlify.com) ← **Add new site** ← **Import an existing project** ← **GitHub** واختر هذا المستودع (الموقع الحالي مربوط وجاهز باسم `afrahna`).
-2. إعدادات البناء (Build settings):
-   - **Branch to deploy:** `main`
-   - **Build command:** (فارغ — لا يوجد أمر بناء)
-   - **Publish directory:** `.` (جذر المستودع)
-3. الموقع منشور على `https://afrahna.netlify.app`، وكل دعوة جديدة يولّدها الـ workflow وتتحفظ في المستودع هتتنشر تلقائيًا على Netlify.
+من إعدادات المستودع **Settings ← Pages ← Deploy from a branch ← فرع `main` والمجلد `/ (root)` ← Save**.
+الموقع منشور على `https://tarekhafiz25.github.io/afrahna`، وكل دعوة جديدة يولّدها الـ workflow وتتحفظ في المستودع هتتنشر تلقائيًا على GitHub Pages.
 
 > قيمة الرابط العام مضبوطة في `generate.py` في المتغير `PUBLIC_BASE` — لو ربطت دومين مخصص لاحقًا عدّلها هناك بس.
 
-### بديل احتياطي: GitHub Pages
+### ملحوظة: Netlify
 
-لو احتجتها في أي وقت، GitHub Pages شغالة كبديل من نفس المستودع:
-من إعدادات المستودع **Settings ← Pages ← Deploy from a branch ← فرع `main` والمجلد `/ (root)` ← Save**،
-وساعتها الدعوات هتكون على `https://tarekhafiz25.github.io/<اسم-المستودع>/<slug>/`.
+كانت الاستضافة الأساسية على Netlify، لكن النشر الإنتاجي هناك توقّف (اعتمادات دورة الفوترة خلصت)، فبقت الاستضافة الأساسية GitHub Pages. لو رجع نشر Netlify في أي وقت، يكفي تعديل `PUBLIC_BASE` في `generate.py` ورابط ملخّص الـ workflow في `.github/workflows/generate.yml`.
 
 ## الإعداد أول مرة فقط
 
 1. أنشئ مستودع GitHub **عام (Public)** جديد وارفعه بمحتويات هذا المجلد كما هي.
-2. اربط المستودع بـ Netlify كما في القسم السابق.
+2. فعّل GitHub Pages على المستودع كما في القسم السابق.
 3. (اختياري) لو عندك صورة قاعة لعميل: ارفعها في `assets/` باسم `hall-<slug>.jpg` وفعّل خيار «صورة القاعة» في النموذج.
 
 ## النموذج المختصر
