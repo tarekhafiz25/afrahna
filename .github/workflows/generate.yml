@@ -187,7 +187,7 @@ jobs:
 
       - name: Publish links to the run summary (copy-ready)
         env:
-          PUBLIC_BASE: "https://afrahna.netlify.app"
+          PUBLIC_BASE: "https://tarekhafiz25.github.io/afrahna"
           NEW_SLUG: ${{ inputs.slug }}
         run: |
           {
