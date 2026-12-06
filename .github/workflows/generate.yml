@@ -75,19 +75,25 @@ on:
         required: true
         default: emerald
         type: choice
-        options: [emerald, ivory, rose, navy, burgundy, violet]
+        options: [emerald, ivory, rose, navy, burgundy, violet, turquoise, peach, lavender, charcoal]
+      style:
+        description: "زخرفة الدعوة (royal كلاسيك، floral ورد، geometric هندسي، minimal بسيط)"
+        required: true
+        default: royal
+        type: choice
+        options: [royal, floral, geometric, minimal]
       verse:
         description: "الآية والتلاوة"
         required: true
         default: rum21
         type: choice
-        options: [rum21, rum21-minshawi, taha114, mujadila11, isra9, muzammil4, kahf46]
+        options: [rum21, rum21-minshawi, rum21-husary, taha114, mujadila11, isra9, muzammil4, kahf46]
       nasheed:
         description: "النشيد (أصوات فقط بدون موسيقى)"
         required: true
         default: baraka
         type: choice
-        options: [baraka, baraka-full, omar, truelove, layla, none]
+        options: [baraka, baraka-full, omar, truelove, rest, layla, talaa, none]
       # ---- حقول متقدمة (اختيارية) ----
       whatsapp2:
         description: "اختياري: رقم واتساب العروسة — هتتولد لها دعوة مستقلة بلينك وQR خاصين بيها ورقمها بس"
@@ -137,6 +143,7 @@ jobs:
           IN_WA: ${{ inputs.whatsapp }}
           IN_WA2: ${{ inputs.whatsapp2 }}
           IN_COLOR: ${{ inputs.color }}
+          IN_STYLE: ${{ inputs.style }}
           IN_INITIALS: ${{ inputs.initials }}
           IN_VERSE: ${{ inputs.verse }}
           IN_NASHEED: ${{ inputs.nasheed }}
@@ -165,6 +172,7 @@ jobs:
               "whatsapp": os.environ.get("IN_WA", "").replace("+", "").replace(" ", ""),
               "whatsapp2": os.environ.get("IN_WA2", "").replace("+", "").replace(" ", ""),
               "color": os.environ.get("IN_COLOR") or "emerald",
+              "style": os.environ.get("IN_STYLE") or "royal",
               "initials": os.environ.get("IN_INITIALS", ""),
               "verse": os.environ.get("IN_VERSE") or "rum21",
               "nasheed": os.environ.get("IN_NASHEED") or "baraka",
