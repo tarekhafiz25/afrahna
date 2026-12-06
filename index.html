@@ -9,7 +9,7 @@
 <title>أفراحنا — زفاف وخطوبة وتخرج وإجازة وسبوع وعيد ميلاد بـ 249 جنيه بدل 350</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#FFFBF2;
@@ -426,8 +426,8 @@
   .promo-field{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
   .promo-field .field{margin-bottom:0}
   .promo-note{color:var(--muted);font-size:.9rem;font-weight:600;margin:2px 0 0}
-  .live-preview .pv-medallion{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#0E5563,#083F4A);border:2px solid var(--gold-bright);box-shadow:0 2px 8px rgba(0,0,0,.35);display:grid;place-items:center;pointer-events:none}
-  .live-preview .pv-medallion svg{width:24px;height:24px;display:block}
+  .live-preview .pv-medallion{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#0E5563,#083F4A);border:2px solid var(--gold-bright);box-shadow:0 2px 8px rgba(0,0,0,.35);display:grid;place-items:center;pointer-events:none}
+  .live-preview .pv-medallion svg{width:32px;height:32px;display:block}
   .custom-card{max-width:760px;margin:0 auto;background:var(--bg);border:2px solid var(--gold-bright);border-radius:20px;padding:8px 26px 30px;box-shadow:0 10px 30px rgba(8,63,74,.08)}
   .custom-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
   .create-btn{width:100%;font-size:1.2rem;padding:16px}
@@ -1782,14 +1782,41 @@
   var TEMPLATE_TINTS = { gold:"#E9D9AE", emerald:"#0C3B2E", rose:"#B76E79", navy:"#16294D", burgundy:"#5E1224", violet:"#4B2E83", turquoise:"#2E8C83", peach:"#E0A173", lavender:"#A58BD0", charcoal:"#26262B" };
   var STYLES = { royal:"كلاسيكية", floral:"ورود", geometric:"هندسية إسلامية", minimal:"عصرية بسيطة" };
   var SVG_OPEN = '<svg viewBox="0 0 48 48" fill="none" stroke="#FFB300" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
-  var OCC_SYMBOLS = {
-    wedding: SVG_OPEN + '<circle cx="18.5" cy="28" r="10"/><circle cx="29.5" cy="28" r="10"/><path d="M24 6l-3.2 4.2L24 13.5l3.2-3.3z" fill="#FFB300" stroke="none"/></svg>',
-    engagement: SVG_OPEN + '<circle cx="24" cy="30" r="10.5"/><path d="M24 8.5c1.2-1.9 4.4-1.9 5.3.2.7 1.7-.3 3.4-1.8 4.7L24 16.6l-3.5-3.2C19 12.1 18 10.4 18.7 8.7c.9-2.1 4.1-2.1 5.3-.2z" fill="#FFB300" stroke="none"/></svg>',
-    graduation: SVG_OPEN + '<path d="M24 13l19 8-19 8L5 21z"/><path d="M14.5 26.5V34c0 2.2 4.3 4 9.5 4s9.5-1.8 9.5-4v-7.5"/><path d="M43 21v10"/></svg>',
-    ijazah: SVG_OPEN + '<path d="M24 15c-3-2.5-7.2-3.6-12-3.6v20c4.8 0 9 1.1 12 3.6 3-2.5 7.2-3.6 12-3.6v-20c-4.8 0-9 1.1-12 3.6z"/><path d="M24 15v20"/><path d="M13 41.5L24 37l11 4.5"/><path d="M24 4v3M16.5 5.5l1.5 2.5M31.5 5.5L30 8"/></svg>',
-    sabou: SVG_OPEN + '<path d="M31 5a15.5 15.5 0 1 0 10 25.5A12.5 12.5 0 0 1 31 5z"/><path d="M37 8l.9 2.1L40 11l-2.1.9L37 14l-.9-2.1L34 11l2.1-.9z" fill="#FFB300" stroke="none"/><circle cx="34" cy="34" r="3.6"/><path d="M31.5 36.8L27 42"/></svg>',
-    birthday: SVG_OPEN + '<ellipse cx="17" cy="14.5" rx="6.5" ry="8.5"/><ellipse cx="31.5" cy="12" rx="5.5" ry="7.5"/><path d="M17 23l1.2 2.4L19.5 23M31.5 19.5l1 2 1-2"/><path d="M18.2 25.4C20 30 21.5 32 24 35M32.5 21.5C30.5 27 27.5 31 24 35"/><path d="M15 41h18M16.5 41v-3.5h15V41M24 37.5v-2.6M24 32.4v.6"/></svg>'
+  var OCC_SYMBOL_INNERS = {
+    wedding: '<circle cx="17.5" cy="28" r="9.5"/><circle cx="30.5" cy="28" r="9.5"/><path d="M24 6l-3.2 4.2L24 13.5l3.2-3.3z" fill="#FFB300" stroke="none"/>',
+    engagement: '<circle cx="24" cy="30" r="10.5"/><path d="M24 8.5c1.2-1.9 4.4-1.9 5.3.2.7 1.7-.3 3.4-1.8 4.7L24 16.6l-3.5-3.2C19 12.1 18 10.4 18.7 8.7c.9-2.1 4.1-2.1 5.3-.2z" fill="#FFB300" stroke="none"/>',
+    graduation: '<path d="M24 13l19 8-19 8L5 21z"/><path d="M14.5 26.5V34c0 2.2 4.3 4 9.5 4s9.5-1.8 9.5-4v-7.5"/><path d="M43 21v10"/>',
+    ijazah: '<path d="M24 15c-3-2.5-7.2-3.6-12-3.6v20c4.8 0 9 1.1 12 3.6 3-2.5 7.2-3.6 12-3.6v-20c-4.8 0-9 1.1-12 3.6z"/><path d="M24 15v20"/><path d="M13 41.5L24 37l11 4.5"/><path d="M24 4v3M16.5 5.5l1.5 2.5M31.5 5.5L30 8"/>',
+    sabou: '<path d="M31 5a15.5 15.5 0 1 0 10 25.5A12.5 12.5 0 0 1 31 5z"/><path d="M37 8l.9 2.1L40 11l-2.1.9L37 14l-.9-2.1L34 11l2.1-.9z" fill="#FFB300" stroke="none"/><circle cx="34" cy="34" r="3.6"/><path d="M31.5 36.8L27 42"/>',
+    birthday: '<ellipse cx="17" cy="14.5" rx="6.5" ry="8.5"/><ellipse cx="31.5" cy="12" rx="5.5" ry="7.5"/><path d="M17 23l1.2 2.4L19.5 23M31.5 19.5l1 2 1-2"/><path d="M18.2 25.4C20 30 21.5 32 24 35M32.5 21.5C30.5 27 27.5 31 24 35"/><path d="M15 41h18M16.5 41v-3.5h15V41M24 37.5v-2.6M24 32.4v.6"/>'
   };
+  /* حروف المحتفى بهم جوه رمز المعاينة — بخط سيريف مائل انسيابي زي الدعوة النهائية */
+  var PV_TEXT_ATTRS = 'font-family="\'Playfair Display\',\'Amiri\',serif" font-style="italic" font-weight="600" fill="#FFB300" stroke="none" text-anchor="middle" dominant-baseline="central"';
+  function pvText(x, y, size, label){
+    return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" ' + PV_TEXT_ATTRS + '>' + escapeHtml(label) + '</text>';
+  }
+  function pvSymbol(occ, first, second){
+    var inner = OCC_SYMBOL_INNERS[occ] || OCC_SYMBOL_INNERS.wedding;
+    if(first){
+      var label = second ? (first + " & " + second) : first;
+      if(occ === "engagement"){
+        inner += pvText(24, 30.5, second ? 7 : 9, label);
+      } else if(occ === "sabou"){
+        inner += pvText(26, 21.5, 8.5, first);
+      } else if(occ === "graduation"){
+        inner += pvText(24, 44.5, 7.5, label);
+      } else if(occ === "ijazah"){
+        inner += pvText(24, 45, 6, label);
+      } else if(occ === "birthday"){
+        inner += pvText(24, 45.5, 7, label);
+      } else if(second){
+        inner += pvText(17.5, 28.5, 9, first) + pvText(30.5, 28.5, 9, second);
+      } else {
+        inner += pvText(17.5, 28.5, 9, first);
+      }
+    }
+    return SVG_OPEN + inner + '</svg>';
+  }
   function isNewSingle(){ var k = occKey(); return k === "sabou" || k === "birthday"; }
   function bundlePrice(){ if(isCouple()) return 199; if(occKey()==="graduation" || occKey()==="ijazah") return 149; return 0; }
   function bundleVisible(){ return bundlePrice() > 0; }
@@ -2149,7 +2176,14 @@
     /* live preview */
     el("pvImg").src = TEMPLATE_IMGS[radioVal("template")] || TEMPLATE_IMGS.gold;
     el("pvImgWrap").style.background = TEMPLATE_TINTS[radioVal("template")] || TEMPLATE_TINTS.gold;
-    el("pvMedallion").innerHTML = OCC_SYMBOLS[occKey()] || OCC_SYMBOLS.wedding;
+    var pvFirst = "", pvSecond = "";
+    if(isCouple()){
+      pvFirst = (val("groomInitial") || "M").toUpperCase();
+      pvSecond = (val("brideInitial") || "A").toUpperCase();
+    } else {
+      pvFirst = val("honoreeName") ? val("honoreeName").charAt(0) : "";
+    }
+    el("pvMedallion").innerHTML = pvSymbol(occKey(), pvFirst, pvSecond);
     el("pvOcc").textContent = (OCCASIONS[occKey()] || {}).name + " — " + (TEMPLATES[radioVal("template")] || "");
     if(isCouple()){
       var pg = val("groomName"), pb = val("brideName");
