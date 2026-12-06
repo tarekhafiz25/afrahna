@@ -169,6 +169,84 @@ def symbol_svg(occasion):
     return _symbol_svg(SYMBOLS[OCCASION_SYMBOLS.get(occasion, "laurel")])
 
 
+def _esc_text(s):
+    """هروب XMLي بسيط لنص يُحقن جوه SVG."""
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def initials_for(order):
+    """حروف المونوغرام (حرف أول، حرف ثانٍ أو None) — نفس اشتقاق monogram_for:
+    من حقل initials الجاهز لو موجود، وإلا حروف إنجليزية من الأسماء الإنجليزية."""
+    raw = order.get("initials")
+    if raw:
+        letters = [c for c in str(raw) if c.isalpha()]
+        if letters:
+            return letters[0].upper(), (letters[1].upper() if len(letters) > 1 else None)
+    occ = order.get("occasion", "wedding")
+    if occ in ("wedding", "engagement"):
+        g = (order.get("groom_name_en") or order.get("groom_name") or "").strip()[:1].upper()
+        b = (order.get("bride_name_en") or order.get("bride_name") or "").strip()[:1].upper()
+        return (g or None), (b or None)
+    h = (order.get("honoree_name_en") or order.get("honoree_name") or "").strip()[:1].upper()
+    return (h or None), None
+
+
+# سمات نص الحروف داخل الشعار: خط سيريف مائل انسيابي بلون الشعار نفسه
+_TEXT_ATTRS = ('font-family="\'Playfair Display\',\'Amiri\',serif" font-style="italic" font-weight="600" '
+               'fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central"')
+
+
+def _initial_text(x, y, size, label):
+    return f'<text x="{x}" y="{y}" font-size="{size}" {_TEXT_ATTRS}>{_esc_text(label)}</text>'
+
+
+# مناسبات بيتحط الحرف فيها تحت الرمز: key -> (تحويل اختياري لمجموعة الرمز عشان يفضى مكان، y النص، حجم الخط)
+_BENEATH = {
+    "cap": ("", "90", "15"),
+    "mushaf": (' transform="translate(0 -4)"', "92", "13.5"),
+    "balloons": (' transform="translate(50 48) scale(0.84) translate(-50 -48)"', "94", "13.5"),
+    "laurel": (' transform="translate(50 48) scale(0.82) translate(-50 -48)"', "94", "13.5"),
+}
+
+
+# خاتما الميدالية: متباعدان قليلًا عن خاتمي الرمز العادي عشان كل حرف يقعد جوه خاتمه
+# من غير ما يلمس قوس الخاتم التاني (الرمز العادي للـ QR والسطر الصغير يفضل زي ما هو)
+MEDALLION_RINGS = ('<circle cx="35" cy="57" r="20"/><circle cx="65" cy="57" r="20"/>'
+                   '<path d="M50 10 L53.5 18.5 L50 27 L46.5 18.5 Z" fill="currentColor" stroke="none"/>')
+
+
+def medallion_svg(order):
+    """شعار المناسبة مدموجة فيه حروف المحتفى بهم بشكل انسيابي — لميدالية ختم الظرف وشعار البطل جوه الدعوة.
+    الزفاف: حرف العريس في الخاتم الشمال وحرف العروسة في الخاتم اليمين. الخطوبة: الحرفان جوه الخاتم الواحد.
+    السبوع: حرف المولود جوه فتحة الهلال. الباقي: الحرف (أو الحرفان) تحت الرمز. من غير حروف يرجع الرمز العادي."""
+    occ = order.get("occasion", "wedding")
+    key = OCCASION_SYMBOLS.get(occ, "laurel")
+    first, second = initials_for(order)
+    if not first:
+        return symbol_svg(occ)
+    inner = SYMBOLS[key]
+    if key == "rings":
+        inner = MEDALLION_RINGS
+        if second:
+            inner += _initial_text("35", "58", "15.5", first) + _initial_text("65", "58", "15.5", second)
+        else:
+            inner += _initial_text("35", "58", "15.5", first)
+    elif key == "ring-heart":
+        label = f"{first} & {second}" if second else first
+        inner += _initial_text("50", "60", "13", label)
+    elif key == "crescent":
+        inner += _initial_text("45", "52", "17", first)
+    else:
+        transform, y, size = _BENEATH[key]
+        if second and key == "cap":
+            size = "13"
+        label = f"{first} & {second}" if second else first
+        if transform:
+            inner = f"<g{transform}>" + inner + "</g>"
+        inner += _initial_text("50", y, size, label)
+    return _symbol_svg(inner)
+
+
 def couple_photo_section(order):
     """قسم صورة العروسين/المحتفى به — يظهر بس لو الطلب فيه صورة (photo/couple_photo)
     ومش نسخة تجريبية. الصورة نفسها couple.jpg جنب الدعوة (بيرفعها الأدمن)."""
@@ -344,6 +422,7 @@ def render_invitation(order, template_html, slug, recipient, archive_order):
         "COLOR": color,
         "STYLE": style,
         "OCCASION_SYMBOL": symbol_svg(occ),
+        "OCCASION_MEDALLION": medallion_svg(order),
         "COUPLE_PHOTO_SECTION": couple_photo_section(order),
         "MONOGRAM": monogram_for(order),
         "VERSE_TEXT": order.get("verse_text") or verse["text"],
