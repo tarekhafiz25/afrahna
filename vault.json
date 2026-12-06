@@ -3,8 +3,15 @@
   "main": {
     "kdf": "PBKDF2-SHA256",
     "iter": 310000,
-    "salt": "XlV+zjH6pqfqfaupQAqVbg==",
-    "iv": "3n93rzTRFq7H6bXS",
-    "data": "XeVVlplYoJzX43ImLVDCnAr/PKZuLt7on4bt9YSml4nX4YnUPnbUD011qFQ8vqMAtdx+i/aNOkKkmMFjdMIUEBlgE/M0B7USYci1IXqnEn3mQ0rdchbs6u6pD4zCMF6cRlV79yJKhemgKOYfLg=="
+    "salt": "c0sC1pgdsXVvYQ4DBr3Vew==",
+    "iv": "yyPo+HReelhaSrWC",
+    "data": "ge4ZjRHcqkwhhNzdqKJxo+XE/2Bo0UBTuFJMCyUYqoNrSvNRYCn9gROzZueAEpoUPk7xOuNAt0BLYr5pFg6Je8lXZ5OsVZd2P1g5ihbYPxOO3uY+aL87oFHEC14rJmQs4kEdSetNT4488cuoEQ=="
+  },
+  "recovery": {
+    "kdf": "PBKDF2-SHA256",
+    "iter": 310000,
+    "salt": "X51ulqZ03775w1UpbpRgZQ==",
+    "iv": "j7II/RGpIABpbb+1",
+    "data": "0Ajbt1BNfz9yylhOzjwDpVHSqTM7DZ7g9SLvMfFtq7ZgihnLDZF+SjUIuKP9GbkYmApI1e3gkZhQRvCR4mWOrWe58ATlF/NOJ8KtfbUVMCTgwWZknYJ2XsEQOrIU8ZoAD+8+KBgiCtQi3LA+6g=="
   }
 }
