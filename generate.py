@@ -39,6 +39,11 @@ VERSES = {
         "ref_ar": "سورة الروم — الآية ٢١", "ref_en": "Surah Ar-Rum — Verse 21",
         "basmala": "basmala-minshawi", "audio": "rum-21-minshawi",
     },
+    "rum21-husary": {
+        "text": "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ",
+        "ref_ar": "سورة الروم — الآية ٢١", "ref_en": "Surah Ar-Rum — Verse 21",
+        "basmala": "basmala-husary", "audio": "rum-21-husary",
+    },
     "taha114": {
         "text": "وَقُل رَّبِّ زِدْنِي عِلْمًا",
         "ref_ar": "سورة طه — الآية ١١٤", "ref_en": "Surah Ta-Ha — Verse 114",
@@ -74,9 +79,105 @@ NASHEEDS = {
     "baraka-full": "baraka-full",       # «بارك الله لكما» كامل
     "omar": "omar-esa-wedding",         # نشيد زفاف عمر عيسى
     "truelove": "maher-zain-true-love", # ماهر زين — True Love
+    "rest": "wedding-nasheed-2",        # ماهر زين — For the Rest of My Life
     "layla": "fi-layla",                # في ليلة من الليالي
+    "talaa": "talaa-vocals",            # طلع البدر علينا — عمر عيسى (للسبوع والميلاد)
     "none": None,
 }
+
+# ================= الألوان =================
+# المفتاح هو اسم الثيم في القالب (body.c-<key>) واسم صورة الظرف assets/envelope-<key>.webp
+COLORS = {
+    "emerald": "الأخضر الزمردي",
+    "ivory": "الذهبي العاجي",
+    "rose": "الوردي الرومانسي",
+    "navy": "الكحلي الملكي",
+    "burgundy": "العنابي الفاخر",
+    "violet": "البنفسجي الملكي",
+    "turquoise": "التركوازي",
+    "peach": "الخوخي",
+    "lavender": "اللافندر",
+    "charcoal": "الفحمي الليلي",
+}
+DEFAULT_COLOR = "emerald"
+
+# ================= الزخارف (ستايلات) =================
+# royal = الشكل الحالي الافتراضي، وتُمرَّر للقالب في data-style على <body>
+STYLES = {"royal", "floral", "geometric", "minimal"}
+DEFAULT_STYLE = "royal"
+
+# ================= رموز المناسبات =================
+# شعار ذهبي (SVG خطّي، لونه currentColor) لكل مناسبة: بيتحط في ميدالية ختم الظرف
+# وفوق الأسماء جوه الدعوة وعلى صفحة الـ QR — بيُختار تلقائيًا من نوع المناسبة.
+def _symbol_svg(inner):
+    return ('<svg class="occ-symbol" viewBox="0 0 100 100" fill="none" stroke="currentColor" '
+            'stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            + inner + '</svg>')
+
+
+SYMBOLS = {
+    # زفاف: خاتمين متشابكين + لمعة
+    "rings": '<circle cx="38" cy="56" r="21"/><circle cx="62" cy="56" r="21"/>'
+             '<path d="M50 10 L53.5 18.5 L50 27 L46.5 18.5 Z" fill="currentColor" stroke="none"/>',
+    # خطوبة: خاتم واحد وقلب صغير
+    "ring-heart": '<circle cx="50" cy="59" r="22"/>'
+                  '<path d="M50 37 C41 30 31 25 31 18.5 C31 13.5 35 10.5 39.5 10.5 C44 10.5 48 13 50 17 '
+                  'C52 13 56 10.5 60.5 10.5 C65 10.5 69 13.5 69 18.5 C69 25 59 30 50 37 Z" fill="currentColor" stroke="none"/>',
+    # تخرج: قبعة تخرج بشراشيب
+    "cap": '<path d="M50 25 L91 42 L50 59 L9 42 Z" fill="currentColor" stroke="none"/>'
+           '<path d="M33 51.5 L50 59 L67 51.5 V65 C67 72.5 33 72.5 33 65 Z" fill="currentColor" stroke="none" opacity=".78"/>'
+           '<path d="M91 42 V62"/><circle cx="91" cy="67" r="4.2" fill="currentColor" stroke="none"/>'
+           '<circle cx="50" cy="42" r="3.4" fill="currentColor" stroke="none"/>',
+    # إجازة قرآن: مصحف مفتوح على كرسي (رحال) بأشعة نور
+    "mushaf": '<path d="M50 5 V14 M30.5 9.5 L35.5 16.5 M69.5 9.5 L64.5 16.5"/>'
+              '<path d="M50 57 C41 48 27 45 17 49 V27 C27 23 41 26 50 35 C59 26 73 23 83 27 V49 C73 45 59 48 50 57 Z"/>'
+              '<path d="M50 35 V57"/>'
+              '<path d="M24 33 C31 31 38 32.5 44 36 M24 41 C31 39 38 40.5 44 44 M56 36 C62 32.5 69 31 76 33 M56 44 C62 40.5 69 39 76 41" stroke-width="2.8"/>'
+              '<path d="M35 79 L65 61 M65 79 L35 61"/>',
+    # سبوع: هلال (دائرتان بقاعدة evenodd — قصّ مضمون في كل المتصفحات) وخشخيشة ونجمة
+    "crescent": '<path d="M47 14 A36 36 0 1 0 47 86 A36 36 0 1 0 47 14 Z M61 21 A29 29 0 1 0 61 79 A29 29 0 1 0 61 21 Z" fill="currentColor" stroke="none" fill-rule="evenodd"/>'
+                '<path d="M64 29 L66.3 35.7 L73 38 L66.3 40.3 L64 47 L61.7 40.3 L55 38 L61.7 35.7 Z" fill="currentColor" stroke="none"/>'
+                '<circle cx="66" cy="63" r="8"/><circle cx="66" cy="63" r="2.4" fill="currentColor" stroke="none"/>'
+                '<path d="M72 69 L78 77" stroke-width="5.5"/>',
+    # عيد ميلاد: بالونات وتورتة صغيرة
+    "balloons": '<ellipse cx="35" cy="30" rx="14" ry="17"/>'
+                '<path d="M35 47 L31.8 53.5 H38.2 Z" fill="currentColor" stroke="none"/>'
+                '<path d="M35 53.5 C34 57 35 59 36.5 61"/>'
+                '<ellipse cx="64" cy="26" rx="12" ry="15"/>'
+                '<path d="M64 41 L61 47 H67 Z" fill="currentColor" stroke="none"/>'
+                '<path d="M64 47 C63 50.5 62.5 52 61 54"/>'
+                '<path d="M44 74 V66.5 M50 74 V64.5 M56 74 V66.5"/>'
+                '<ellipse cx="44" cy="62.8" rx="2.4" ry="3.6" fill="currentColor" stroke="none"/>'
+                '<ellipse cx="50" cy="60.8" rx="2.4" ry="3.6" fill="currentColor" stroke="none"/>'
+                '<ellipse cx="56" cy="62.8" rx="2.4" ry="3.6" fill="currentColor" stroke="none"/>'
+                '<path d="M34 88 V75 H66 V88"/><path d="M34 75 C40 79 45 75.5 50 78.5 C55 75.5 60 79 66 75"/>'
+                '<path d="M25 88 H75"/>',
+    # احتياطي لأي مناسبة غير معروفة: غصن غار (الشكل الأصلي)
+    "laurel": '<path d="M50 90 C49 73 49 49 50 31"/>'
+              '<path d="M50 29 C45.5 21 45.5 13 50 6 C54.5 13 54.5 21 50 29 Z" fill="currentColor" stroke="none"/>'
+              '<path d="M47 61 C38 59 31.5 52 30.5 43 C39.5 45 46 51.5 47 61 Z" fill="currentColor" stroke="none"/>'
+              '<path d="M53 61 C62 59 68.5 52 69.5 43 C60.5 45 54 51.5 53 61 Z" fill="currentColor" stroke="none"/>'
+              '<path d="M47 76 C39 74.5 33 68.5 32 60 C40.5 61.5 46 67.5 47 76 Z" fill="currentColor" stroke="none"/>'
+              '<path d="M53 76 C61 74.5 67 68.5 68 60 C59.5 61.5 54 67.5 53 76 Z" fill="currentColor" stroke="none"/>',
+}
+OCCASION_SYMBOLS = {"wedding": "rings", "engagement": "ring-heart", "graduation": "cap",
+                    "ijazah": "mushaf", "sebo3": "crescent", "birthday": "balloons"}
+
+
+def symbol_svg(occasion):
+    """شعار المناسبة كـ SVG كامل — مناسبة غير معروفة ترجع لغصن الغار."""
+    return _symbol_svg(SYMBOLS[OCCASION_SYMBOLS.get(occasion, "laurel")])
+
+
+def couple_photo_section(order):
+    """قسم صورة العروسين/المحتفى به — يظهر بس لو الطلب فيه صورة (photo/couple_photo)
+    ومش نسخة تجريبية. الصورة نفسها couple.jpg جنب الدعوة (بيرفعها الأدمن)."""
+    photo = order.get("photo") or order.get("couple_photo")
+    if not photo or order.get("demo"):
+        return ""
+    return ('<section id="photoSec">\n'
+            '    <div class="couple-frame"><img src="couple.jpg" alt="" loading="lazy"></div>\n'
+            '  </section>')
 
 WEEKDAYS_AR = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]
 MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
@@ -166,6 +267,8 @@ QR_TEMPLATE = """<!DOCTYPE html>
   .card { max-width:520px; margin:0 auto; background:#fff; border:2px solid #d4af37; border-radius:20px; padding:30px 22px 26px; }
   h1 { font-family:'Amiri',serif; font-size:30px; color:#8a6d1f; margin:0 0 4px; }
   .date { color:#8a764f; margin-bottom:18px; }
+  .sym { width:54px; margin:0 auto 12px; color:#b8912f; }
+  .sym svg { width:100%; height:auto; display:block; }
   #qr svg { width:min(76vw,380px); height:auto; }
   .url { direction:ltr; font-size:13.5px; color:#6b5a33; word-break:break-all; margin-top:16px; }
   .hint { margin-top:8px; font-size:15px; }
@@ -177,6 +280,7 @@ QR_TEMPLATE = """<!DOCTYPE html>
   <div class="card">
     <h1>%%NAMES%%</h1>
     <div class="date">%%DATE_TEXT%%</div>
+    <div class="sym">%%SYMBOL%%</div>
     <div id="qr"></div>
     <div class="hint">امسح الكود بكاميرا الموبايل لفتح الدعوة</div>
     <div class="url">%%URL%%</div>
@@ -199,6 +303,14 @@ def render_invitation(order, template_html, slug, recipient, archive_order):
     رقم المستلم الثاني لا يصل إلى هذه الدعوة أبدًا (لا في الصفحة ولا في نسخة الطلب المؤرشفة)."""
     occ = order.get("occasion", "wedding")
     verse = VERSES[order.get("verse") or DEFAULT_VERSE.get(occ, "rum21")]
+    color = order.get("color") or DEFAULT_COLOR
+    if color not in COLORS:
+        print(f"  ⚠ لون غير معروف: {color} — سيُستخدم {DEFAULT_COLOR}")
+        color = DEFAULT_COLOR
+    style = order.get("style") or DEFAULT_STYLE
+    if style not in STYLES:
+        print(f"  ⚠ زخرفة غير معروفة: {style} — ستُستخدم {DEFAULT_STYLE}")
+        style = DEFAULT_STYLE
     names_ar, names_en = names_lines(order)
     date_ar, date_en = date_texts(order["date"])
     time_from, time_to = order.get("time_from", "19:30"), order.get("time_to", "23:00")
@@ -229,7 +341,10 @@ def render_invitation(order, template_html, slug, recipient, archive_order):
         "WHATSAPP_NUMBER": "" if order.get("demo") else recipient,
         "WHATSAPP_NUMBER_2": "",
         "DEMO": "1" if order.get("demo") else "0",
-        "COLOR": order.get("color", "emerald"),
+        "COLOR": color,
+        "STYLE": style,
+        "OCCASION_SYMBOL": symbol_svg(occ),
+        "COUPLE_PHOTO_SECTION": couple_photo_section(order),
         "MONOGRAM": monogram_for(order),
         "VERSE_TEXT": order.get("verse_text") or verse["text"],
         "VERSE_REF_AR": verse["ref_ar"],
@@ -251,6 +366,7 @@ def render_invitation(order, template_html, slug, recipient, archive_order):
     qr = (QR_TEMPLATE
           .replace("%%NAMES%%", names_ar)
           .replace("%%DATE_TEXT%%", date_ar)
+          .replace("%%SYMBOL%%", symbol_svg(occ))
           .replace("%%URL%%", public_url(slug)))
     (out / "qr.html").write_text(qr, encoding="utf-8")
     return slug, names_ar, date_ar, leftovers
