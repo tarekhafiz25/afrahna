@@ -5,6 +5,9 @@
   <slug>/index.html   صفحة الدعوة الجاهزة (في جذر المستودع)
   <slug>/qr.html      صفحة QR قابلة للطباعة
   <slug>/order.json   نسخة من الطلب للأرشيف
+  <slug>-bride/       لو الطلب فيه رقم واتساب ثانٍ (whatsapp2): دعوة مستقلة للعروسة
+                      بنفس الشكل (index.html + qr.html + order.json) وبرقمها هي بس —
+                      خصوصية كاملة: رقم أي طرف لا يظهر في دعوة الطرف التاني
   list.html           قائمة بكل الدعوات في جذر المستودع (index.html في الجذر هي صفحة البيع الرئيسية — لا تُمسّ)
 تشغيل: python3 generate.py   (مكتبة قياسية فقط)
 """
@@ -191,8 +194,9 @@ QR_TEMPLATE = """<!DOCTYPE html>
 """
 
 
-def generate_order(order, template_html):
-    slug = order["slug"]
+def render_invitation(order, template_html, slug, recipient, archive_order):
+    """يبني دعوة واحدة برقم مستلم واحد فقط: index.html + qr.html + order.json تحت <slug>/.
+    رقم المستلم الثاني لا يصل إلى هذه الدعوة أبدًا (لا في الصفحة ولا في نسخة الطلب المؤرشفة)."""
     occ = order.get("occasion", "wedding")
     verse = VERSES[order.get("verse") or DEFAULT_VERSE.get(occ, "rum21")]
     names_ar, names_en = names_lines(order)
@@ -219,9 +223,11 @@ def generate_order(order, template_html):
         "HALL_NAME": order.get("hall_name", ""),
         "HALL_ADDRESS": order.get("hall_address", ""),
         "MAPS_URL": order.get("maps_url", ""),
-        # وضع التجربة (demo): لا تُستخدم أي أرقام مخزّنة — الزائر يكتب رقمه بنفسه داخل الدعوة
-        "WHATSAPP_NUMBER": "" if order.get("demo") else order.get("whatsapp", ""),
-        "WHATSAPP_NUMBER_2": "" if order.get("demo") else order.get("whatsapp2", ""),
+        # كل دعوة فيها رقم مستلم واحد فقط (نموذج الخصوصية): الرقم الثاني لا يُمرَّر أبدًا،
+        # فلا يظهر زرار التبديل بين العريس والعروسة داخل أي دعوة.
+        # وفي وضع التجربة (demo) لا تُستخدم أي أرقام مخزّنة — الزائر يكتب رقمه بنفسه داخل الدعوة.
+        "WHATSAPP_NUMBER": "" if order.get("demo") else recipient,
+        "WHATSAPP_NUMBER_2": "",
         "DEMO": "1" if order.get("demo") else "0",
         "COLOR": order.get("color", "emerald"),
         "MONOGRAM": monogram_for(order),
@@ -241,7 +247,7 @@ def generate_order(order, template_html):
     out = ROOT / slug
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(html, encoding="utf-8")
-    (out / "order.json").write_text(json.dumps(order, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out / "order.json").write_text(json.dumps(archive_order, ensure_ascii=False, indent=2), encoding="utf-8")
     qr = (QR_TEMPLATE
           .replace("%%NAMES%%", names_ar)
           .replace("%%DATE_TEXT%%", date_ar)
@@ -250,10 +256,40 @@ def generate_order(order, template_html):
     return slug, names_ar, date_ar, leftovers
 
 
+def generate_order(order, template_html):
+    """يولّد دعوة الطلب — ودعوة ثانية مستقلة للعروسة لو فيه رقم واتساب ثانٍ (whatsapp2).
+
+    نموذج الخصوصية: نسخة العريس <slug>/ فيها رقمه بس، ونسخة العروسة <slug>-bride/
+    فيها رقمها بس — بلينك وQR خاصين بيها — ورقم أي طرف لا يظهر في نسخة الطرف التاني أبدًا.
+    الطلبات برقم واحد (أو التجريبية demo) تتولّد دعوة واحدة زي ما هي بالظبط.
+    يرجّع قائمة نتائج: (slug, names, date, leftovers, label) — label فاضي للأساسية
+    و«نسخة العروسة» لنسخة العروسة عشان تتعرض في list.html."""
+    slug = order["slug"]
+    demo = bool(order.get("demo"))
+    wa1 = "" if demo else str(order.get("whatsapp", "") or "").strip()
+    wa2 = "" if demo else str(order.get("whatsapp2", "") or "").strip()
+
+    # نسخة الطلب المؤرشفة جوه مجلد العريس: من غير رقم العروسة
+    groom_archive = dict(order)
+    if wa2:
+        groom_archive["whatsapp2"] = ""
+    results = [(*render_invitation(order, template_html, slug, wa1, groom_archive), "")]
+
+    if wa2:
+        bride_slug = f"{slug}-bride"
+        # نسخة الطلب المؤرشفة جوه مجلد العروسة: رقمها هي في خانة المستلم، ومن غير رقم العريس
+        bride_archive = dict(order)
+        bride_archive["slug"] = bride_slug
+        bride_archive["whatsapp"] = wa2
+        bride_archive["whatsapp2"] = ""
+        results.append((*render_invitation(order, template_html, bride_slug, wa2, bride_archive), "نسخة العروسة"))
+    return results
+
+
 def write_list(generated):
     rows = "\n".join(
-        f'<li><a href="{slug}/">{names}</a> — {d} · <a href="{slug}/qr.html">QR</a></li>'
-        for slug, names, d in generated)
+        f'<li><a href="{slug}/">{names}</a> — {d} · <a href="{slug}/qr.html">QR</a>{f" · ({label})" if label else ""}</li>'
+        for slug, names, d, label in generated)
     html = f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -283,15 +319,16 @@ def main():
     generated, problems = [], []
     for f in order_files:
         order = json.loads(f.read_text(encoding="utf-8"))
-        slug, names, d, leftovers = generate_order(order, template_html)
-        generated.append((slug, names, d))
-        print(f"✓ {slug}: {names} — {d} → {slug}/index.html + qr.html")
-        if leftovers:
-            problems.append((slug, leftovers))
-            print(f"  ⚠ عناصر لم تُستبدل في {slug}: {leftovers}")
+        for slug, names, d, leftovers, label in generate_order(order, template_html):
+            generated.append((slug, names, d, label))
+            tag = f" ({label})" if label else ""
+            print(f"✓ {slug}: {names} — {d}{tag} → {slug}/index.html + qr.html")
+            if leftovers:
+                problems.append((slug, leftovers))
+                print(f"  ⚠ عناصر لم تُستبدل في {slug}: {leftovers}")
     write_list(generated)
     print(f"\nتم توليد {len(generated)} دعوة + list.html في الجذر.")
-    for slug, names, d in generated:
+    for slug, names, d, label in generated:
         print(f"  {public_url(slug)}")
     return 1 if problems else 0
 
