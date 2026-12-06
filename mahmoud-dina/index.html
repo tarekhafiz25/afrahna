@@ -94,6 +94,7 @@
   footer.sig { text-align:center; padding:10px 0 26px; color:var(--muted); font-size:13px; }
   footer.sig a { color:var(--gold); text-decoration:none; font-weight:700; }
   footer.sig .sig-url { display:inline-block; margin-top:5px; direction:ltr; font-size:14px; letter-spacing:.4px; }
+  footer.sig .sig-cta { display:inline-block; margin-top:7px; font-size:13px; }
   .hidden { display:none !important; }
   /* demo mode */
   .demo-badge { display:inline-block; background:#c0392b; color:#fff; font-weight:800; font-size:13.5px; padding:7px 18px; border-radius:999px; box-shadow:0 2px 10px rgba(0,0,0,.28); }
@@ -229,7 +230,7 @@
     <p class="invite-line" data-ar="شكرًا لمشاركتكم أجمل لحظاتنا" data-en="Thank you for sharing our happiest moments">شكرًا لمشاركتكم أجمل لحظاتنا</p>
   </section>
 
-  <footer class="sig"><span data-ar="صُنعت عبر" data-en="Made with">صُنعت عبر</span> <a href="https://afrahna.netlify.app" target="_blank" rel="noopener" data-ar="أفراحنا" data-en="Afrahna">أفراحنا</a> · <a href="qr.html" data-ar="QR للدعوة" data-en="Invitation QR">QR للدعوة</a><br><a class="sig-url" href="https://afrahna.netlify.app" target="_blank" rel="noopener">afrahna.netlify.app</a></footer>
+  <footer class="sig"><span data-ar="صُنعت عبر" data-en="Made with">صُنعت عبر</span> <a href="https://afrahna.netlify.app" target="_blank" rel="noopener" data-ar="أفراحنا" data-en="Afrahna">أفراحنا</a> · <a href="qr.html" data-ar="QR للدعوة" data-en="Invitation QR">QR للدعوة</a><br><a class="sig-url" href="https://afrahna.netlify.app" target="_blank" rel="noopener">afrahna.netlify.app</a><br><span class="sig-cta"><span data-ar="عايز تعمل دعوتك؟" data-en="Want your own invitation?">عايز تعمل دعوتك؟</span> <a href="https://afrahna.netlify.app" target="_blank" rel="noopener">afrahna.netlify.app</a> <span data-ar="أو واتساب" data-en="or WhatsApp">أو واتساب</span> <a href="https://wa.me/201000783581" target="_blank" rel="noopener" dir="ltr">01000783581</a></span></footer>
 </main>
 
 <script>
@@ -283,6 +284,7 @@ const I18N = {
         bless:'بارك الله لكما وبارك عليكما وجمع بينكما في خير', blessGen:'بارك الله فيكم وجعلها مناسبة مباركة',
         comp:'عدد المرافقين', song:'أغنية أطلبها', photo:'أرفقت صورة حلوة مع التهنئة',
         madeBy:'صُنعت هذه الدعوة عبر أفراحنا',
+        cta:'لو عايز تعمل دعوتك زي دي، ابعتلنا على اللينك أو واتساب: 01000783581',
         progWed:[['استقبال الضيوف','أهلًا بكم، القاعة تفتح أبوابها'],['تقطيع التورتة','تورتة الفرح والاحتفال'],['حفل العشاء','بوفيه العشاء على شرف ضيوفنا'],['ختام الحفل','شكرًا لحضوركم ومشاركتكم فرحتنا']],
         progGen:[['الحفل','أهلًا بكم جميعًا']] },
   en: { tour:'Auto tour of the invitation…', paused:'Paused — tap the screen to continue', stop:'Stop',
@@ -290,6 +292,7 @@ const I18N = {
         bless:'May Allah bless you both and unite you in goodness', blessGen:'May Allah bless you and make it a blessed occasion',
         comp:'Companions', song:'Song I request', photo:'I attached a nice photo with my wishes',
         madeBy:'Made with Afrahna',
+        cta:'Want your own invitation like this? Message us via the link or WhatsApp: 01000783581',
         progWed:[['Guest Reception','Welcome — doors open'],['Cake Cutting','The wedding cake celebration'],['Dinner','Dinner buffet in honor of our guests'],['Closing','Thank you for celebrating with us']],
         progGen:[['The Celebration','Welcome, everyone']] }
 };
@@ -468,7 +471,7 @@ function composeMessage(){
     '🌹 ' + (isWed ? d.bless : d.blessGen) + ' 🌹';
   if (photoFile) full += '\n📸 ' + d.photo;
   /* توقيع المنصة — آخر سطور الرسالة دائمًا، والرابط وحده في سطر ليظهر قابلًا للنقر في واتساب */
-  full += '\n\n✨🌸✨🌸✨\n' + d.madeBy + '\nhttps://afrahna.netlify.app';
+  full += '\n\n✨🌸✨🌸✨\n' + d.madeBy + '\n' + d.cta + '\nhttps://afrahna.netlify.app';
   return full;
 }
 let lastMsg = '';
