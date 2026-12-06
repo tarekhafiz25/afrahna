@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>إدارة أفراحنا — إنشاء الدعوات والعملاء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFBF2; --bg-soft:#FFEFDA; --surface:#FFFFFF; --ink:#3A2317; --muted:#5A4A3A;
+    --gold:#B25F00; --gold-bright:#FFB300; --gold-soft:#FFE9BD;
+    --coral:#C7501F; --coral-deep:#A63E14; --coral-soft:#FBE7DA;
+    --teal:#2E9E93; --emerald:#0B7A74; --emerald-deep:#083F4A; --emerald-soft:#D9F4EF;
+    --line:#F0D5A8; --danger:#B3261E; --wa:#1DA851; --wa-dark:#128C4B;
+    --shadow:0 18px 40px rgba(194,109,0,.15); --radius:18px; color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,sans-serif;font-size:16px;line-height:1.75}
+  .wrap{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+  h1.brand{font-family:"Amiri",serif;font-size:30px;margin:6px 0 2px;text-align:center}
+  h1.brand b{color:var(--gold)}
+  .sub{text-align:center;color:var(--muted);margin:0 0 18px;font-size:14.5px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin:16px 0}
+  .card h2{margin:0 0 12px;font-size:19px;color:var(--emerald-deep)}
+  .card h3{margin:18px 0 8px;font-size:16.5px;color:var(--emerald-deep)}
+  label.f{display:block;font-weight:700;font-size:14px;margin:13px 0 5px}
+  input[type=text],input[type=tel],input[type=number],input[type=date],input[type=time],input[type=password],select,textarea{
+    width:100%;font-family:inherit;font-size:15.5px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#FFFDF7;color:var(--ink)}
+  textarea{min-height:64px;resize:vertical}
+  .ltr{direction:ltr;text-align:left}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media (max-width:560px){.row2{grid-template-columns:1fr}}
+  .btn{display:inline-block;font-family:inherit;cursor:pointer;text-decoration:none;border:none;border-radius:999px;padding:12px 26px;font-size:15.5px;font-weight:800;margin:6px 4px 0}
+  .btn-gold{background:linear-gradient(135deg,#FFC21C,#FF9500);color:#3A2200;box-shadow:0 10px 24px rgba(255,149,0,.35)}
+  .btn-teal{background:var(--emerald);color:#fff}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+  .btn-danger{background:transparent;border:1.5px solid var(--danger);color:var(--danger);padding:6px 14px;font-size:13.5px}
+  .btn-sm{padding:7px 16px;font-size:14px}
+  .btn[disabled]{opacity:.55;cursor:wait}
+  .center{text-align:center}
+  .note{color:var(--muted);font-size:13.5px;line-height:1.9}
+  .err{background:#FDECEA;border:1px solid var(--danger);color:var(--danger);border-radius:10px;padding:10px 14px;font-weight:700;display:none;margin-top:12px}
+  .ok-badge{display:inline-block;background:var(--emerald-soft);color:var(--emerald-deep);border:1px solid var(--teal);border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px}
+  .bad-badge{display:inline-block;background:var(--coral-soft);color:var(--coral-deep);border:1px solid var(--coral);border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px}
+  .banner{background:var(--emerald-soft);border:1px solid var(--teal);border-radius:12px;padding:12px 16px;margin:14px 0;font-weight:700}
+  /* tabs */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+  .tabs button{font-family:inherit;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 20px;font-size:15px;font-weight:800}
+  .tabs button.on{background:var(--emerald);border-color:var(--emerald);color:#fff}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .topbar .mini{font-size:13px}
+  /* progress */
+  #progressList{list-style:none;margin:12px 0 0;padding:0}
+  #progressList li{padding:7px 10px;border-bottom:1px dashed var(--line);color:var(--muted)}
+  #progressList li.run{color:var(--ink);font-weight:700}
+  #progressList li.done{color:var(--emerald);font-weight:700}
+  #progressList li.fail{color:var(--danger);font-weight:800}
+  /* result links */
+  .linkbox{background:#FFFDF7;border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;margin:10px 0;direction:ltr;text-align:left;word-break:break-all;font-size:14.5px}
+  .linkbox a{color:var(--emerald);font-weight:700}
+  /* tables */
+  .tblwrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 7px;text-align:right;vertical-align:top}
+  th{color:var(--emerald-deep);white-space:nowrap}
+  td input[type=text]{padding:6px 8px;font-size:13.5px}
+  td select{padding:6px 8px;font-size:13.5px}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+  .stat{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+  .stat .n{font-size:24px;font-weight:800;color:var(--gold)}
+  .inv-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#FFFDF7}
+  .inv-card .t{font-weight:800}
+  .checkline{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-weight:700}
+  .checkline input{width:20px;height:20px;margin-top:5px;accent-color:var(--emerald)}
+  #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--emerald-deep);color:#fff;padding:11px 22px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;text-align:center}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<!-- ================= بوابة كلمة السر ================= -->
+<div id="gateView" class="wrap">
+  <h1 class="brand">إدارة <b>أفراحنا</b> 🔐</h1>
+  <p class="sub">صفحة خاصة بصاحب المنصة فقط — إنشاء الدعوات وإدارة العملاء</p>
+  <div class="card">
+    <h2>الدخول بكلمة السر</h2>
+    <form id="gateForm">
+      <label class="f" for="gatePass">كلمة السر</label>
+      <input type="password" id="gatePass" class="ltr" autocomplete="current-password" placeholder="••••••••">
+      <div class="center"><button class="btn btn-gold" type="submit">دخول</button></div>
+      <div class="err" id="gateErr">كلمة السر غير صحيحة — حاول مرة أخرى.</div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= إعداد مفتاح GitHub ================= -->
+<div id="tokenView" class="wrap hidden">
+  <h1 class="brand">إدارة <b>أفراحنا</b> 🔑</h1>
+  <p class="sub">خطوة واحدة أول مرة فقط: ربط الصفحة بحساب GitHub للنشر التلقائي</p>
+  <div class="card">
+    <h2>مفتاح GitHub (Token)</h2>
+    <p class="note">الصق مفتاح وصول GitHub خاص بيك (Fine-grained token) عنده صلاحية <b>Contents: Read and write</b> على مستودعين: <span class="ltr">afrahna</span> و<span class="ltr">afrahna-crm</span>. المفتاح بيتحفظ في متصفحك انت بس (على جهازك) ومش بيتبعت لأي حد تاني — كل عمليات النشر بتتم من جهازك لحسابك مباشرة.</p>
+    <label class="f" for="tokenInput">المفتاح</label>
+    <input type="password" id="tokenInput" class="ltr" autocomplete="off" placeholder="github_pat_…">
+    <div class="center"><button class="btn btn-teal" id="tokenSaveBtn" type="button">حفظ المفتاح والدخول</button></div>
+    <div class="err" id="tokenErr"></div>
+  </div>
+</div>
+
+<!-- ================= التطبيق ================= -->
+<div id="appView" class="wrap hidden">
+  <div class="topbar">
+    <h1 class="brand" style="text-align:right;margin:0">إدارة <b>أفراحنا</b></h1>
+    <div>
+      <button class="btn btn-ghost btn-sm" id="changeTokenBtn" type="button">🔑 تغيير المفتاح</button>
+      <button class="btn btn-ghost btn-sm" id="lockBtn" type="button">🔒 قفل</button>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabsBar">
+    <button type="button" data-tab="generate" class="on">✨ إنشاء دعوة</button>
+    <button type="button" data-tab="codes">🏷️ أكواد الخصم</button>
+    <button type="button" data-tab="crm">👥 العملاء</button>
+    <button type="button" data-tab="list">📋 الدعوات والإحصائيات</button>
+  </nav>
+
+  <!-- ========== تبويب إنشاء دعوة ========== -->
+  <section id="tab-generate">
+    <div id="prefillBanner" class="banner hidden">📩 تم تعبئة بيانات الطلب تلقائيًا من رابط الإدارة — راجعها، أضف الصور لو مطلوبة، ثم دوس «إنشاء الدعوة».</div>
+    <form id="genForm" class="card">
+      <h2>بيانات الدعوة</h2>
+      <div class="row2">
+        <div><label class="f" for="f-occasion">المناسبة</label>
+          <select id="f-occasion">
+            <option value="wedding">زفاف</option><option value="engagement">خطوبة / كتب كتاب</option>
+            <option value="graduation">تخرج</option><option value="ijazah">إجازة قرآن</option>
+            <option value="sebo3">سبوع</option><option value="birthday">عيد ميلاد</option>
+          </select></div>
+        <div><label class="f" for="f-color">لون التصميم</label>
+          <select id="f-color">
+            <option value="emerald">الأخضر الزمردي</option><option value="ivory">الذهبي العاجي</option>
+            <option value="rose">الوردي الرومانسي</option><option value="navy">الكحلي الملكي</option>
+            <option value="burgundy">العنابي الفاخر</option><option value="violet">البنفسجي الملكي</option>
+            <option value="turquoise">التركوازي</option><option value="peach">الخوخي</option>
+            <option value="lavender">اللافندر</option><option value="charcoal">الفحمي الليلي</option>
+          </select></div>
+        <div><label class="f" for="f-style">الزخرفة (الستايل)</label>
+          <select id="f-style">
+            <option value="royal">ملكي (الافتراضي)</option><option value="floral">ورود</option>
+            <option value="geometric">هندسي إسلامي</option><option value="minimal">مينيمال عصري</option>
+          </select></div>
+      </div>
+      <div id="coupleFields">
+        <div class="row2">
+          <div><label class="f" for="f-groom">اسم العريس</label><input type="text" id="f-groom"></div>
+          <div><label class="f" for="f-bride">اسم العروسة</label><input type="text" id="f-bride"></div>
+          <div><label class="f" for="f-groom-en">اسم العريس بالإنجليزية</label><input type="text" id="f-groom-en" class="ltr"></div>
+          <div><label class="f" for="f-bride-en">اسم العروسة بالإنجليزية</label><input type="text" id="f-bride-en" class="ltr"></div>
+        </div>
+      </div>
+      <div id="singleFields" class="hidden">
+        <div class="row2">
+          <div><label class="f" for="f-honoree">اسم المحتفى به</label><input type="text" id="f-honoree"></div>
+          <div><label class="f" for="f-honoree-en">اسم المحتفى به بالإنجليزية</label><input type="text" id="f-honoree-en" class="ltr"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div><label class="f" for="f-initials">حروف الختم الذهبي (اختياري — تُحسب تلقائيًا)</label><input type="text" id="f-initials" class="ltr" placeholder="M &amp; A"></div>
+        <div><label class="f" for="f-slug">اسم اللينك (slug) — إنجليزي بحروف صغيرة وشرطات</label><input type="text" id="f-slug" class="ltr" placeholder="mohamed-asmaa"></div>
+        <div><label class="f" for="f-date">تاريخ المناسبة</label><input type="date" id="f-date"></div>
+        <div><label class="f" for="f-from">الحضور من</label><input type="time" id="f-from" value="19:30"></div>
+        <div><label class="f" for="f-to">حتى</label><input type="time" id="f-to" value="23:00"></div>
+        <div><label class="f" for="f-cake">تقطيع التورتة</label><input type="time" id="f-cake" value="21:00"></div>
+        <div><label class="f" for="f-dinner">العشاء</label><input type="time" id="f-dinner" value="22:00"></div>
+      </div>
+      <div class="row2">
+        <div><label class="f" for="f-hall">اسم القاعة / المكان</label><input type="text" id="f-hall"></div>
+        <div><label class="f" for="f-address">العنوان</label><input type="text" id="f-address"></div>
+      </div>
+      <label class="f" for="f-maps">رابط الموقع على خرائط جوجل</label>
+      <input type="text" id="f-maps" class="ltr" placeholder="https://maps.app.goo.gl/…">
+      <div class="row2">
+        <div><label class="f" for="f-wa">رقم واتساب التهاني (العميل/العريس) — بالصيغة الدولية</label><input type="tel" id="f-wa" class="ltr" placeholder="20xxxxxxxxxx"></div>
+        <div><label class="f" for="f-wa2">رقم واتساب العروسة (اختياري — هيولّد لها دعوة مستقلة)</label><input type="tel" id="f-wa2" class="ltr" placeholder="20xxxxxxxxxx"></div>
+        <div><label class="f" for="f-verse">الآية والتلاوة</label>
+          <select id="f-verse">
+            <option value="rum21">الروم ٢١ — العفاسي</option><option value="rum21-minshawi">الروم ٢١ — المنشاوي</option>
+            <option value="rum21-husary">الروم ٢١ — الحصري</option>
+            <option value="taha114">طه ١١٤ — العفاسي</option><option value="mujadila11">المجادلة ١١ — العفاسي</option>
+            <option value="isra9">الإسراء ٩ — العفاسي</option><option value="muzammil4">المزمل ٤ — العفاسي</option>
+            <option value="kahf46">الكهف ٤٦ — العفاسي</option>
+          </select></div>
+        <div><label class="f" for="f-nasheed">النشيد (أصوات فقط)</label>
+          <select id="f-nasheed">
+            <option value="baraka">بارك الله لكما — من الكورس</option><option value="baraka-full">بارك الله لكما — كامل</option>
+            <option value="omar">نشيد زفاف — عمر عيسى</option><option value="truelove">ماهر زين — True Love</option>
+            <option value="rest">ماهر زين — For the Rest of My Life</option>
+            <option value="layla">في ليلة من الليالي</option><option value="talaa">طلع البدر علينا — عمر عيسى</option>
+            <option value="none">بدون نشيد</option>
+          </select></div>
+      </div>
+
+      <h3>الصور</h3>
+      <p class="note" id="photoHint"></p>
+      <div class="row2">
+        <div><label class="f" for="f-hallphoto-file">صورة القاعة (اختياري — تظهر في قسم القاعة بالدعوة)</label><input type="file" id="f-hallphoto-file" accept="image/*"></div>
+        <div><label class="f" for="f-couplephoto-file">صورة العروسين/المحتفى به (اختياري — تُحفظ مع ملفات الدعوة)</label><input type="file" id="f-couplephoto-file" accept="image/*"></div>
+      </div>
+      <label class="checkline"><input type="checkbox" id="f-hallphoto-check"><span>توجد صورة قاعة مرفوعة مسبقًا لهذه الدعوة (إظهارها في الدعوة من غير رفع جديد)</span></label>
+
+      <h3>الحساب والخصم</h3>
+      <div class="row2">
+        <div><label class="f" for="f-total">إجمالي الطلب قبل أي خصم (جنيه)</label><input type="number" id="f-total" min="0" step="1" placeholder="249"></div>
+        <div><label class="f" for="f-promo">كود الخصم اللي العميل كتبه (لو كتب)</label><input type="text" id="f-promo" class="ltr" placeholder="AFR-XXXXXX"></div>
+      </div>
+      <div id="promoStatus" style="margin-top:10px"></div>
+      <label class="f" for="f-items">بنود الطلب (سطر لكل بند — بتتسجل في سجل العميل)</label>
+      <textarea id="f-items"></textarea>
+      <label class="f" for="f-notes">ملحوظات (من العميل + ملحوظة الصوتيات)</label>
+      <textarea id="f-notes"></textarea>
+      <label class="checkline"><input type="checkbox" id="f-catalog"><span>عرض نسخة في كتالوج الأعمال (نسخة عرض من غير أرقام — demo)</span></label>
+
+      <div class="center" style="margin-top:16px">
+        <button class="btn btn-gold" id="generateBtn" type="submit">✨ إنشاء الدعوة</button>
+      </div>
+      <div class="err" id="genErr"></div>
+      <ol id="progressList"></ol>
+    </form>
+
+    <div id="resultPanel" class="card hidden">
+      <h2>🎉 الدعوة جاهزة</h2>
+      <div id="resultLinks"></div>
+      <div class="center">
+        <a class="btn btn-wa" id="sendClientBtn" href="#" target="_blank" rel="noopener">📲 إرسال الدعوة للعميل واتساب</a>
+      </div>
+      <p class="note">ملحوظة: GitHub Pages بياخد دقيقة أو اتنين عشان اللينك يشتغل بعد النشر.</p>
+    </div>
+  </section>
+
+  <!-- ========== تبويب أكواد الخصم ========== -->
+  <section id="tab-codes" class="hidden">
+    <div class="card">
+      <h2>إنشاء كود خصم لعميل</h2>
+      <p class="note">الكود بيتربط برقم موبايل عميل واحد وبيشتغل <b>مرة واحدة بس</b> لما نفس الرقم يطلب. الأكواد محفوظة في المستودع الخاص <span class="ltr">afrahna-crm</span> بس — مش بتظهر في الموقع العام أبدًا، وتفعيلها بيتم من صفحة الإدارة هنا وقت إنشاء الدعوة (العميل بيكتب الكود في طلبه، وانت بتفعّله أو ترفضه).</p>
+      <div class="row2">
+        <div><label class="f" for="c-phone">رقم موبايل العميل</label><input type="tel" id="c-phone" class="ltr" placeholder="01xxxxxxxxx"></div>
+        <div><label class="f" for="c-percent">نسبة الخصم %</label><input type="number" id="c-percent" min="1" max="90" value="10"></div>
+        <div><label class="f" for="c-code">الكود (اختياري — سيبه فاضي وهيتولّد تلقائيًا)</label><input type="text" id="c-code" class="ltr" placeholder="AFR-XXXXXX"></div>
+      </div>
+      <div class="center"><button class="btn btn-teal" id="codeCreateBtn" type="button">➕ إنشاء الكود</button></div>
+      <div class="err" id="codeErr"></div>
+    </div>
+    <div class="card">
+      <h2>الأكواد الحالية</h2>
+      <div id="codesState" class="note">جارٍ التحميل…</div>
+      <div class="tblwrap"><table id="codesTable" class="hidden">
+        <thead><tr><th>الكود</th><th>رقم العميل</th><th>الخصم</th><th>الحالة</th><th>اتعمل إمتى</th><th>استُخدم</th><th></th></tr></thead>
+        <tbody id="codesBody"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ========== تبويب العملاء CRM ========== -->
+  <section id="tab-crm" class="hidden">
+    <div class="card">
+      <h2>👥 سجل العملاء (خاص — مستودع afrahna-crm)</h2>
+      <p class="note">بيانات العملاء محفوظة في مستودع GitHub <b>خاص</b> ومش بتظهر في الموقع العام أبدًا. كل دعوة بتتنشئ من هنا بتتسجل تلقائيًا.</p>
+      <div class="row2">
+        <div><label class="f" for="crmSearch">بحث بالاسم أو الرقم</label><input type="text" id="crmSearch"></div>
+        <div style="display:flex;align-items:flex-end;gap:8px">
+          <button class="btn btn-ghost btn-sm" id="crmReloadBtn" type="button">🔄 تحديث</button>
+          <button class="btn btn-ghost btn-sm" id="crmExportBtn" type="button">⬇️ تصدير Excel (CSV)</button>
+        </div>
+      </div>
+      <div id="crmState" class="note" style="margin-top:10px">جارٍ التحميل…</div>
+      <div class="tblwrap"><table id="crmTable" class="hidden">
+        <thead><tr><th>الاسم</th><th>الرقم</th><th>المناسبة</th><th>التاريخ</th><th>الإجمالي</th><th>الحالة</th><th>الدعوة</th><th>ملحوظات</th></tr></thead>
+        <tbody id="crmBody"></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h2>إضافة عميل يدويًا</h2>
+      <div class="row2">
+        <div><label class="f" for="m-name">الاسم</label><input type="text" id="m-name"></div>
+        <div><label class="f" for="m-phone">الرقم</label><input type="tel" id="m-phone" class="ltr"></div>
+        <div><label class="f" for="m-occasion">المناسبة</label>
+          <select id="m-occasion"><option value="wedding">زفاف</option><option value="engagement">خطوبة</option><option value="graduation">تخرج</option><option value="ijazah">إجازة قرآن</option><option value="sebo3">سبوع</option><option value="birthday">عيد ميلاد</option></select></div>
+        <div><label class="f" for="m-date">التاريخ</label><input type="date" id="m-date"></div>
+        <div><label class="f" for="m-total">الإجمالي (جنيه)</label><input type="number" id="m-total" min="0"></div>
+        <div><label class="f" for="m-link">لينك الدعوة</label><input type="text" id="m-link" class="ltr"></div>
+      </div>
+      <label class="f" for="m-items">البنود</label><input type="text" id="m-items">
+      <label class="f" for="m-notes">ملحوظات</label><input type="text" id="m-notes">
+      <div class="center"><button class="btn btn-teal" id="crmAddBtn" type="button">➕ إضافة العميل</button></div>
+      <div class="err" id="crmErr"></div>
+    </div>
+  </section>
+
+  <!-- ========== تبويب الدعوات والإحصائيات ========== -->
+  <section id="tab-list" class="hidden">
+    <div class="card">
+      <h2>📋 الدعوات المنشورة</h2>
+      <button class="btn btn-ghost btn-sm" id="listReloadBtn" type="button">🔄 تحديث القائمة</button>
+      <div id="statsBox" class="stat-grid"></div>
+      <div id="listState" class="note" style="margin-top:10px">جارٍ التحميل…</div>
+      <div id="invList"></div>
+    </div>
+  </section>
+</div>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* === AFRAHNA_CORE_BEGIN === */
+/* منطق نقي قابل للاختبار: نسخة طبق الأصل من generate.py + أدوات الروابط والأكواد.
+   لا يعتمد على DOM ولا على الشبكة. */
+var PUBLIC_BASE = "https://tarekhafiz25.github.io/afrahna";
+var OWNER_HASH = "9dfd60a87c2ebd4b1cc0bbf36829109d6613e52ce5bdf528116c6dd4d8f1bd5f"; /* SHA-256 لكلمة سر المدير */
+var GH_OWNER = "tarekhafiz25";
+var REPO_PUBLIC = "afrahna";
+var REPO_CRM = "afrahna-crm";
+var EGYPT_TZ = "+02:00";
+
+var VERSES = {
+  "rum21": { "text": "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ", "ref_ar": "سورة الروم — الآية ٢١", "ref_en": "Surah Ar-Rum — Verse 21", "basmala": "basmala-alafasy", "audio": "rum-21-alafasy" },
+  "rum21-minshawi": { "text": "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ", "ref_ar": "سورة الروم — الآية ٢١", "ref_en": "Surah Ar-Rum — Verse 21", "basmala": "basmala-minshawi", "audio": "rum-21-minshawi" },
+  "rum21-husary": { "text": "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ", "ref_ar": "سورة الروم — الآية ٢١", "ref_en": "Surah Ar-Rum — Verse 21", "basmala": "basmala-husary", "audio": "rum-21-husary" },
+  "taha114": { "text": "وَقُل رَّبِّ زِدْنِي عِلْمًا", "ref_ar": "سورة طه — الآية ١١٤", "ref_en": "Surah Ta-Ha — Verse 114", "basmala": "basmala-alafasy", "audio": "taha-114-alafasy" },
+  "mujadila11": { "text": "يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ ۗ وَاللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ", "ref_ar": "سورة المجادلة — الآية ١١", "ref_en": "Surah Al-Mujadila — Verse 11", "basmala": "basmala-alafasy", "audio": "mujadila-11-alafasy" },
+  "isra9": { "text": "إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ وَيُبَشِّرُ الْمُؤْمِنِينَ الَّذِينَ يَعْمَلُونَ الصَّالِحَاتِ أَنَّ لَهُمْ أَجْرًا كَبِيرًا", "ref_ar": "سورة الإسراء — الآية ٩", "ref_en": "Surah Al-Isra — Verse 9", "basmala": "basmala-alafasy", "audio": "isra-9-alafasy" },
+  "muzammil4": { "text": "وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا", "ref_ar": "سورة المزمل — الآية ٤", "ref_en": "Surah Al-Muzzammil — Verse 4", "basmala": "basmala-alafasy", "audio": "muzammil-4-alafasy" },
+  "kahf46": { "text": "الْمَالُ وَالْبَنُونَ زِينَةُ الْحَيَاةِ الدُّنْيَا ۖ وَالْبَاقِيَاتُ الصَّالِحَاتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًا وَخَيْرٌ أَمَلًا", "ref_ar": "سورة الكهف — الآية ٤٦", "ref_en": "Surah Al-Kahf — Verse 46", "basmala": "basmala-alafasy", "audio": "kahf-46-alafasy" }
+};
+var DEFAULT_VERSE = { "wedding": "rum21", "engagement": "rum21", "graduation": "taha114", "ijazah": "isra9", "sebo3": "kahf46", "birthday": "kahf46" };
+var NASHEEDS = { "baraka": "baraka-chorus", "baraka-full": "baraka-full", "omar": "omar-esa-wedding", "truelove": "maher-zain-true-love", "rest": "wedding-nasheed-2", "layla": "fi-layla", "talaa": "talaa-vocals", "none": null };
+var COLOR_KEYS = ["emerald", "ivory", "rose", "navy", "burgundy", "violet", "turquoise", "peach", "lavender", "charcoal"];
+var DEFAULT_COLOR = "emerald";
+var STYLE_KEYS = ["royal", "floral", "geometric", "minimal"];
+var DEFAULT_STYLE = "royal";
+var WEEKDAYS_EN = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+var MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+var OCCASION_LABELS = { wedding: "زفاف", engagement: "خطوبة / كتب كتاب", graduation: "تخرج", ijazah: "إجازة قرآن", sebo3: "سبوع", birthday: "عيد ميلاد" };
+var COLOR_LABELS = { ivory: "الذهبي العاجي", emerald: "الأخضر الزمردي", rose: "الوردي الرومانسي", navy: "الكحلي الملكي", burgundy: "العنابي الفاخر", violet: "البنفسجي الملكي", turquoise: "التركوازي", peach: "الخوخي", lavender: "اللافندر", charcoal: "الفحمي الليلي" };
+
+function fmtTime12h(hhmm){
+  var parts = String(hhmm).split(":");
+  var h = parseInt(parts[0], 10);
+  var m = parseInt(parts[1] || "0", 10);
+  var suffix = h < 12 ? "AM" : "PM";
+  return (h % 12 || 12) + ":" + (m < 10 ? "0" + m : "" + m) + " " + suffix;
+}
+function dateTexts(isoDate){
+  var p = String(isoDate).split("-");
+  var d = new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)));
+  var wd = (d.getUTCDay() + 6) % 7; /* Monday=0 زي بايثون */
+  return WEEKDAYS_EN[wd] + ", " + MONTHS_EN[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear();
+}
+function capEn(name){
+  return String(name == null ? "" : name).replace(/\w\S*/g, function(w){ return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); });
+}
+function publicUrl(slug){ return PUBLIC_BASE + "/" + slug + "/"; }
+
+function buildPlaylist(order, verse){
+  var names = [];
+  var audio = order.audio || {};
+  var basmala = ("basmala" in audio) ? audio.basmala : verse.basmala;
+  var verseAudio = ("verse" in audio) ? audio.verse : verse.audio;
+  var nasheedId = (order.nasheed === undefined || order.nasheed === null) ? "baraka" : order.nasheed;
+  var nasheed = audio.nasheed_file || (Object.prototype.hasOwnProperty.call(NASHEEDS, nasheedId) ? NASHEEDS[nasheedId] : NASHEEDS["baraka"]);
+  [basmala, verseAudio, nasheed].forEach(function(n){
+    if (n) names.push(String(n).endsWith(".mp3") ? String(n) : String(n) + ".mp3");
+  });
+  /* نفس تنسيق json.dumps في بايثون: فواصل ", " بين العناصر */
+  return "[" + names.map(function(n){ return JSON.stringify("../assets/audio/" + n); }).join(", ") + "]";
+}
+function monogramFor(order){
+  if (order.initials) return order.initials;
+  var occ = order.occasion || "wedding";
+  if (occ === "wedding" || occ === "engagement"){
+    var g = String(order.groom_name_en || order.groom_name || "?").trim().charAt(0).toUpperCase();
+    var b = String(order.bride_name_en || order.bride_name || "?").trim().charAt(0).toUpperCase();
+    return g + " & " + b;
+  }
+  return order.honoree_name || order.honoree_name_en || "";
+}
+function namesLines(order){
+  var occ = order.occasion || "wedding";
+  if (occ === "wedding" || occ === "engagement"){
+    return { ar: (order.groom_name || "") + " و " + (order.bride_name || ""),
+             en: capEn(order.groom_name_en || "") + " & " + capEn(order.bride_name_en || "") };
+  }
+  var ar = order.honoree_name || "";
+  return { ar: ar, en: capEn(order.honoree_name_en || "") || ar };
+}
+
+/* رموز المناسبات — نفس SYMBOLS في generate.py بالظبط */
+function _symbolSvg(inner){
+  return '<svg class="occ-symbol" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+}
+var SYMBOLS = {
+  "rings": '<circle cx="38" cy="56" r="21"/><circle cx="62" cy="56" r="21"/><path d="M50 10 L53.5 18.5 L50 27 L46.5 18.5 Z" fill="currentColor" stroke="none"/>',
+  "ring-heart": '<circle cx="50" cy="59" r="22"/><path d="M50 37 C41 30 31 25 31 18.5 C31 13.5 35 10.5 39.5 10.5 C44 10.5 48 13 50 17 C52 13 56 10.5 60.5 10.5 C65 10.5 69 13.5 69 18.5 C69 25 59 30 50 37 Z" fill="currentColor" stroke="none"/>',
+  "cap": '<path d="M50 25 L91 42 L50 59 L9 42 Z" fill="currentColor" stroke="none"/><path d="M33 51.5 L50 59 L67 51.5 V65 C67 72.5 33 72.5 33 65 Z" fill="currentColor" stroke="none" opacity=".78"/><path d="M91 42 V62"/><circle cx="91" cy="67" r="4.2" fill="currentColor" stroke="none"/><circle cx="50" cy="42" r="3.4" fill="currentColor" stroke="none"/>',
+  "mushaf": '<path d="M50 5 V14 M30.5 9.5 L35.5 16.5 M69.5 9.5 L64.5 16.5"/><path d="M50 57 C41 48 27 45 17 49 V27 C27 23 41 26 50 35 C59 26 73 23 83 27 V49 C73 45 59 48 50 57 Z"/><path d="M50 35 V57"/><path d="M24 33 C31 31 38 32.5 44 36 M24 41 C31 39 38 40.5 44 44 M56 36 C62 32.5 69 31 76 33 M56 44 C62 40.5 69 39 76 41" stroke-width="2.8"/><path d="M35 79 L65 61 M65 79 L35 61"/>',
+  "crescent": '<path d="M47 14 A36 36 0 1 0 47 86 A36 36 0 1 0 47 14 Z M61 21 A29 29 0 1 0 61 79 A29 29 0 1 0 61 21 Z" fill="currentColor" stroke="none" fill-rule="evenodd"/><path d="M64 29 L66.3 35.7 L73 38 L66.3 40.3 L64 47 L61.7 40.3 L55 38 L61.7 35.7 Z" fill="currentColor" stroke="none"/><circle cx="66" cy="63" r="8"/><circle cx="66" cy="63" r="2.4" fill="currentColor" stroke="none"/><path d="M72 69 L78 77" stroke-width="5.5"/>',
+  "balloons": '<ellipse cx="35" cy="30" rx="14" ry="17"/><path d="M35 47 L31.8 53.5 H38.2 Z" fill="currentColor" stroke="none"/><path d="M35 53.5 C34 57 35 59 36.5 61"/><ellipse cx="64" cy="26" rx="12" ry="15"/><path d="M64 41 L61 47 H67 Z" fill="currentColor" stroke="none"/><path d="M64 47 C63 50.5 62.5 52 61 54"/><path d="M44 74 V66.5 M50 74 V64.5 M56 74 V66.5"/><ellipse cx="44" cy="62.8" rx="2.4" ry="3.6" fill="currentColor" stroke="none"/><ellipse cx="50" cy="60.8" rx="2.4" ry="3.6" fill="currentColor" stroke="none"/><ellipse cx="56" cy="62.8" rx="2.4" ry="3.6" fill="currentColor" stroke="none"/><path d="M34 88 V75 H66 V88"/><path d="M34 75 C40 79 45 75.5 50 78.5 C55 75.5 60 79 66 75"/><path d="M25 88 H75"/>',
+  "laurel": '<path d="M50 90 C49 73 49 49 50 31"/><path d="M50 29 C45.5 21 45.5 13 50 6 C54.5 13 54.5 21 50 29 Z" fill="currentColor" stroke="none"/><path d="M47 61 C38 59 31.5 52 30.5 43 C39.5 45 46 51.5 47 61 Z" fill="currentColor" stroke="none"/><path d="M53 61 C62 59 68.5 52 69.5 43 C60.5 45 54 51.5 53 61 Z" fill="currentColor" stroke="none"/><path d="M47 76 C39 74.5 33 68.5 32 60 C40.5 61.5 46 67.5 47 76 Z" fill="currentColor" stroke="none"/><path d="M53 76 C61 74.5 67 68.5 68 60 C59.5 61.5 54 67.5 53 76 Z" fill="currentColor" stroke="none"/>'
+};
+var OCCASION_SYMBOLS = { wedding: "rings", engagement: "ring-heart", graduation: "cap", ijazah: "mushaf", sebo3: "crescent", birthday: "balloons" };
+function symbolSvg(occasion){
+  return _symbolSvg(SYMBOLS[OCCASION_SYMBOLS[occasion] || "laurel"]);
+}
+function couplePhotoSection(order){
+  var photo = order.photo || order.couple_photo;
+  if (!photo || order.demo) return "";
+  return '<section id="photoSec">\n    <div class="couple-frame"><img src="couple.jpg" alt="" loading="lazy"></div>\n  </section>';
+}
+
+var QR_TEMPLATE = "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>QR — %%NAMES%%</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;800&display=swap\" rel=\"stylesheet\">\n<style>\n  body { font-family:'Cairo',sans-serif; background:#fdfaf2; color:#3d2c10; text-align:center; padding:34px 16px; }\n  .card { max-width:520px; margin:0 auto; background:#fff; border:2px solid #d4af37; border-radius:20px; padding:30px 22px 26px; }\n  h1 { font-family:'Amiri',serif; font-size:30px; color:#8a6d1f; margin:0 0 4px; }\n  .date { color:#8a764f; margin-bottom:18px; }\n  .sym { width:54px; margin:0 auto 12px; color:#b8912f; }\n  .sym svg { width:100%; height:auto; display:block; }\n  #qr svg { width:min(76vw,380px); height:auto; }\n  .url { direction:ltr; font-size:13.5px; color:#6b5a33; word-break:break-all; margin-top:16px; }\n  .hint { margin-top:8px; font-size:15px; }\n  button { font-family:inherit; margin-top:20px; background:linear-gradient(160deg,#e9cd6d,#b8912f); border:none; color:#241a02; font-weight:800; font-size:16px; padding:12px 34px; border-radius:999px; cursor:pointer; }\n  @media print { button { display:none; } body { background:#fff; } }\n</style>\n</head>\n<body>\n  <div class=\"card\">\n    <h1>%%NAMES%%</h1>\n    <div class=\"date\">%%DATE_TEXT%%</div>\n    <div class=\"sym\">%%SYMBOL%%</div>\n    <div id=\"qr\"></div>\n    <div class=\"hint\">امسح الكود بكاميرا الموبايل لفتح الدعوة</div>\n    <div class=\"url\">%%URL%%</div>\n    <button onclick=\"window.print()\">طباعة</button>\n  </div>\n  <script src=\"../assets/qrcode.js\"><\/script>\n  <script>\n    var qr = qrcode(0, 'M');\n    qr.addData('%%URL%%');\n    qr.make();\n    document.getElementById('qr').innerHTML = qr.createSvgTag(6, 14);\n  <\/script>\n</body>\n</html>\n";
+
+function renderInvitation(order, templateHtml, slug, recipient, archiveOrder){
+  var occ = order.occasion || "wedding";
+  var verse = VERSES[order.verse || DEFAULT_VERSE[occ] || "rum21"] || VERSES["rum21"];
+  var color = order.color || DEFAULT_COLOR;
+  if (COLOR_KEYS.indexOf(color) < 0) color = DEFAULT_COLOR;
+  var style = order.style || DEFAULT_STYLE;
+  if (STYLE_KEYS.indexOf(style) < 0) style = DEFAULT_STYLE;
+  var nl = namesLines(order);
+  var dateText = dateTexts(order.date);
+  var timeFrom = order.time_from || "19:30";
+  var timeTo = order.time_to || "23:00";
+  var values = [
+    ["OCCASION", occ],
+    ["SLUG", slug],
+    ["GROOM_NAME", order.groom_name || ""],
+    ["BRIDE_NAME", order.bride_name || ""],
+    ["HONOREE_NAME", order.honoree_name || ""],
+    ["NAMES_LINE_AR", nl.ar],
+    ["NAMES_LINE_EN", nl.en],
+    ["DATE_ISO", order.date + "T" + timeFrom + ":00" + EGYPT_TZ],
+    ["DATE_TEXT_AR", dateText],
+    ["DATE_TEXT_EN", dateText],
+    ["TIME_FROM", fmtTime12h(timeFrom)],
+    ["TIME_TO", fmtTime12h(timeTo)],
+    ["TIME_FROM_24", timeFrom],
+    ["TIME_TO_24", timeTo],
+    ["CAKE_TIME", fmtTime12h(order.cake_time || "21:00")],
+    ["DINNER_TIME", fmtTime12h(order.dinner_time || "22:00")],
+    ["HALL_NAME", order.hall_name || ""],
+    ["HALL_ADDRESS", order.hall_address || ""],
+    ["MAPS_URL", order.maps_url || ""],
+    ["WHATSAPP_NUMBER", order.demo ? "" : recipient],
+    ["WHATSAPP_NUMBER_2", ""],
+    ["DEMO", order.demo ? "1" : "0"],
+    ["COLOR", color],
+    ["STYLE", style],
+    ["OCCASION_SYMBOL", symbolSvg(occ)],
+    ["COUPLE_PHOTO_SECTION", couplePhotoSection(order)],
+    ["MONOGRAM", monogramFor(order)],
+    ["VERSE_TEXT", order.verse_text || verse.text],
+    ["VERSE_REF_AR", verse.ref_ar],
+    ["VERSE_REF_EN", verse.ref_en],
+    ["AUDIO_PLAYLIST", buildPlaylist(order, verse)],
+    ["HALL_PHOTO", order.hall_photo ? "1" : "0"],
+    ["PLATFORM_URL", PUBLIC_BASE]
+  ];
+  var html = String(templateHtml);
+  values.forEach(function(pair){ html = html.split("%%" + pair[0] + "%%").join(String(pair[1])); });
+  var leftovers = Array.from(new Set(html.match(/%%[A-Z_0-9]+%%/g) || [])).sort();
+  var qr = QR_TEMPLATE.split("%%NAMES%%").join(nl.ar).split("%%DATE_TEXT%%").join(dateText).split("%%SYMBOL%%").join(symbolSvg(occ)).split("%%URL%%").join(publicUrl(slug));
+  return {
+    slug: slug, html: html, qr: qr,
+    orderJson: JSON.stringify(archiveOrder, null, 2),
+    namesAr: nl.ar, namesEn: nl.en, dateText: dateText, leftovers: leftovers,
+    url: publicUrl(slug), qrUrl: publicUrl(slug) + "qr.html"
+  };
+}
+
+function generateOrder(order, templateHtml){
+  var slug = order.slug;
+  var demo = !!order.demo;
+  var wa1 = demo ? "" : String(order.whatsapp || "").trim();
+  var wa2 = demo ? "" : String(order.whatsapp2 || "").trim();
+  var groomArchive = Object.assign({}, order);
+  if (wa2) groomArchive.whatsapp2 = "";
+  var first = renderInvitation(order, templateHtml, slug, wa1, groomArchive);
+  first.label = "";
+  var results = [first];
+  if (wa2){
+    var brideArchive = Object.assign({}, order);
+    brideArchive.slug = slug + "-bride";
+    brideArchive.whatsapp = wa2;
+    brideArchive.whatsapp2 = "";
+    var second = renderInvitation(order, templateHtml, slug + "-bride", wa2, brideArchive);
+    second.label = "نسخة العروسة";
+    results.push(second);
+  }
+  return results;
+}
+
+/* ---------- أدوات الترميز (روابط الإدارة) ---------- */
+function utf8Bytes(str){
+  if (typeof TextEncoder !== "undefined") return new TextEncoder().encode(str);
+  return new Uint8Array(Buffer.from(str, "utf8"));
+}
+function bytesToB64(bytes){
+  if (typeof Buffer !== "undefined") return Buffer.from(bytes).toString("base64");
+  var bin = "", CH = 0x8000;
+  for (var i = 0; i < bytes.length; i += CH) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  return btoa(bin);
+}
+function b64ToBytes(b64){
+  if (typeof Buffer !== "undefined") return new Uint8Array(Buffer.from(b64, "base64"));
+  var bin = atob(b64), out = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function b64urlEncodeJson(obj){
+  return bytesToB64(utf8Bytes(JSON.stringify(obj))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function b64urlDecodeJson(s){
+  var b64 = String(s).replace(/-/g, "+").replace(/_/g, "/");
+  while (b64.length % 4) b64 += "=";
+  var bytes = b64ToBytes(b64);
+  var str = (typeof TextDecoder !== "undefined") ? new TextDecoder("utf-8").decode(bytes) : Buffer.from(bytes).toString("utf8");
+  return JSON.parse(str);
+}
+function sha256Hex(text){
+  return crypto.subtle.digest("SHA-256", utf8Bytes(text)).then(function(buf){
+    return Array.from(new Uint8Array(buf)).map(function(b){ return (b < 16 ? "0" : "") + b.toString(16); }).join("");
+  });
+}
+function slugifyEn(s){
+  return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+/* ---------- أكواد الخصم: التطبيع والمطابقة ---------- */
+function normalizeIntlPhone(raw){
+  var d = String(raw || "").replace(/\D/g, "");
+  if (!d) return "";
+  if (d.indexOf("0020") === 0) d = d.slice(2);
+  if (d.charAt(0) === "0") d = "20" + d.slice(1);
+  return d;
+}
+function findValidCode(codes, entered, phoneRaw){
+  var code = String(entered || "").trim().toUpperCase();
+  if (!code) return null;
+  var phone = normalizeIntlPhone(phoneRaw);
+  if (!phone) return null;
+  var list = codes || [];
+  for (var i = 0; i < list.length; i++){
+    var c = list[i];
+    if (c && !c.used && String(c.code || "").trim().toUpperCase() === code && normalizeIntlPhone(c.phone) === phone) return c;
+  }
+  return null;
+}
+function applyDiscount(total, percent){
+  var t = Number(total) || 0;
+  var discount = Math.round(t * (Number(percent) || 0) / 100);
+  return { discount: discount, totalAfter: t - discount };
+}
+function generateCodeString(){
+  var abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  var s = "";
+  for (var i = 0; i < 6; i++) s += abc.charAt(Math.floor(Math.random() * abc.length));
+  return "AFR-" + s;
+}
+/* === AFRAHNA_CORE_END === */
+</script>
+
+<script>
+"use strict";
+/* ================= أدوات عامة ================= */
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+var toastTimer = null;
+function toast(msg){
+  var t = el("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2800);
+}
+function showErr(boxId, msg){ var b = el(boxId); if (!b) return; b.textContent = msg || ""; b.style.display = msg ? "block" : "none"; }
+
+/* ================= طبقة GitHub API ================= */
+function ghToken(){ return localStorage.getItem("afrahna_token") || ""; }
+function ghHeaders(token){
+  return { "Authorization": "Bearer " + (token || ghToken()), "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+}
+function ghUrl(repo, path){
+  var base = "https://api.github.com/repos/" + GH_OWNER + "/" + repo + "/contents";
+  if (!path) return base;
+  return base + "/" + path.split("/").map(encodeURIComponent).join("/");
+}
+async function ghFetch(url, opts, token){
+  opts = opts || {}; opts.headers = ghHeaders(token);
+  return fetch(url, opts);
+}
+function ghErrMsg(status, repo, path){
+  if (status === 401) return "المفتاح غير صحيح أو انتهت صلاحيته — راجع إعداد المفتاح.";
+  if (status === 403) return "صلاحيات المفتاح غير كافية (محتاج Contents: Read and write) أو تم تجاوز حد الاستخدام.";
+  if (status === 404) return "غير موجود: " + repo + "/" + (path || "") + " — لو ده المستودع الخاص، اتأكد إنه مُنشأ وبالاسم الصح.";
+  return "خطأ من GitHub (كود " + status + ") أثناء الوصول إلى " + repo + "/" + (path || "");
+}
+async function apiGetFile(repo, path){
+  var res = await ghFetch(ghUrl(repo, path), { method: "GET" });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(ghErrMsg(res.status, repo, path));
+  var j = await res.json();
+  if (Array.isArray(j)) return { isDir: true, entries: j, sha: null };
+  var bytes = b64ToBytes(String(j.content || "").replace(/\s/g, ""));
+  return { isDir: false, sha: j.sha, bytes: bytes, text: new TextDecoder("utf-8").decode(bytes) };
+}
+async function apiGetJson(repo, path){
+  var f = await apiGetFile(repo, path);
+  if (!f || f.isDir) return { exists: false, data: null };
+  try { return { exists: true, data: JSON.parse(f.text) }; }
+  catch (e) { throw new Error("ملف " + path + " في " + repo + " مش JSON صالح."); }
+}
+async function apiPutFile(repo, path, content, message){
+  var bytes = (typeof content === "string") ? utf8Bytes(content) : content;
+  var body = { message: message, content: bytesToB64(bytes), branch: "main" };
+  var existing = await apiGetFile(repo, path).catch(function(){ return null; });
+  if (existing && existing.sha) body.sha = existing.sha;
+  var res = await ghFetch(ghUrl(repo, path), { method: "PUT", body: JSON.stringify(body) });
+  if (res.status === 409 || res.status === 422){
+    var again = await apiGetFile(repo, path).catch(function(){ return null; });
+    if (again && again.sha) body.sha = again.sha; else delete body.sha;
+    res = await ghFetch(ghUrl(repo, path), { method: "PUT", body: JSON.stringify(body) });
+  }
+  if (!res.ok) throw new Error(ghErrMsg(res.status, repo, path));
+  return res.json();
+}
+async function apiListDir(repo, path){
+  var f = await apiGetFile(repo, path || "");
+  if (!f) return null;
+  return f.isDir ? f.entries : null;
+}
+
+/* ================= الحالة ================= */
+var state = {
+  inited: false, templateHtml: null,
+  matchedCode: null, slugDirty: false,
+  codes: null, codesLoaded: false,
+  customers: null, customersLoaded: false, crmFileExists: false,
+  lastResults: [], lastOrder: null
+};
+
+/* ================= البوابة والمفتاح ================= */
+function showView(name){
+  el("gateView").classList.toggle("hidden", name !== "gate");
+  el("tokenView").classList.toggle("hidden", name !== "token");
+  el("appView").classList.toggle("hidden", name !== "app");
+}
+el("gateForm").addEventListener("submit", async function(ev){
+  ev.preventDefault();
+  showErr("gateErr", "");
+  try {
+    var h = await sha256Hex(el("gatePass").value);
+    if (h === OWNER_HASH){ sessionStorage.setItem("afrahna_unlocked", "1"); enterApp(); }
+    else showErr("gateErr", "كلمة السر غير صحيحة — حاول مرة أخرى.");
+  } catch (e) { showErr("gateErr", "تعذّر التحقق من كلمة السر في هذا المتصفح."); }
+});
+function enterApp(){
+  if (!ghToken()){ showView("token"); return; }
+  showView("app"); initApp();
+}
+el("tokenSaveBtn").addEventListener("click", async function(){
+  var token = el("tokenInput").value.trim();
+  showErr("tokenErr", "");
+  if (!token){ showErr("tokenErr", "الصق المفتاح الأول."); return; }
+  var btn = el("tokenSaveBtn"); btn.disabled = true; btn.textContent = "جارٍ التحقق…";
+  try {
+    var res = await ghFetch(ghUrl(REPO_PUBLIC, ""), { method: "GET" }, token);
+    if (!res.ok) throw new Error(ghErrMsg(res.status, REPO_PUBLIC, ""));
+    localStorage.setItem("afrahna_token", token);
+    el("tokenInput").value = "";
+    showView("app"); initApp();
+    toast("تم حفظ المفتاح بنجاح ✓");
+  } catch (e) { showErr("tokenErr", e.message || "تعذّر التحقق من المفتاح."); }
+  btn.disabled = false; btn.textContent = "حفظ المفتاح والدخول";
+});
+el("changeTokenBtn").addEventListener("click", function(){
+  localStorage.removeItem("afrahna_token");
+  showView("token");
+});
+el("lockBtn").addEventListener("click", function(){
+  sessionStorage.removeItem("afrahna_unlocked");
+  location.hash = ""; location.reload();
+});
+
+/* ================= التبويبات ================= */
+var tabLoaded = {};
+el("tabsBar").addEventListener("click", function(ev){
+  var btn = ev.target.closest("button[data-tab]"); if (!btn) return;
+  var name = btn.getAttribute("data-tab");
+  Array.prototype.forEach.call(el("tabsBar").querySelectorAll("button"), function(b){ b.classList.toggle("on", b === btn); });
+  ["generate", "codes", "crm", "list"].forEach(function(t){ el("tab-" + t).classList.toggle("hidden", t !== name); });
+  if (name === "codes" && !tabLoaded.codes){ tabLoaded.codes = true; codesLoad().then(renderCodes).catch(codesLoadError); }
+  if (name === "crm" && !tabLoaded.crm){ tabLoaded.crm = true; crmLoad().then(renderCrm).catch(crmLoadError); }
+  if (name === "list" && !tabLoaded.list){ tabLoaded.list = true; listLoad().catch(listLoadError); }
+});
+
+/* ================= نموذج الإنشاء ================= */
+function syncOccasionFields(){
+  var couple = (el("f-occasion").value === "wedding" || el("f-occasion").value === "engagement");
+  el("coupleFields").classList.toggle("hidden", !couple);
+  el("singleFields").classList.toggle("hidden", couple);
+}
+el("f-occasion").addEventListener("change", syncOccasionFields);
+["f-groom-en", "f-bride-en", "f-honoree-en"].forEach(function(id){
+  el(id).addEventListener("input", function(){
+    if (state.slugDirty) return;
+    var couple = (el("f-occasion").value === "wedding" || el("f-occasion").value === "engagement");
+    var s = couple ? slugifyEn((el("f-groom-en").value || "") + " " + (el("f-bride-en").value || ""))
+                   : slugifyEn(el("f-honoree-en").value || "");
+    el("f-slug").value = s;
+  });
+});
+el("f-slug").addEventListener("input", function(){ state.slugDirty = true; });
+
+function setField(id, v){ if (v !== undefined && v !== null) el(id).value = v; }
+function fillForm(o){
+  setField("f-occasion", o.occasion || "wedding");
+  setField("f-color", o.color || "emerald");
+  setField("f-style", o.style || "royal");
+  setField("f-groom", o.groom_name || ""); setField("f-bride", o.bride_name || "");
+  setField("f-groom-en", o.groom_name_en || ""); setField("f-bride-en", o.bride_name_en || "");
+  setField("f-honoree", o.honoree_name || ""); setField("f-honoree-en", o.honoree_name_en || "");
+  setField("f-initials", o.initials || "");
+  setField("f-slug", o.slug || ""); if (o.slug) state.slugDirty = true;
+  setField("f-date", o.date || "");
+  setField("f-from", o.time_from || "19:30"); setField("f-to", o.time_to || "23:00");
+  setField("f-cake", o.cake_time || "21:00"); setField("f-dinner", o.dinner_time || "22:00");
+  setField("f-hall", o.hall_name || ""); setField("f-address", o.hall_address || "");
+  setField("f-maps", o.maps_url || "");
+  setField("f-wa", o.whatsapp || ""); setField("f-wa2", o.whatsapp2 || "");
+  setField("f-verse", o.verse || "rum21"); setField("f-nasheed", o.nasheed || "baraka");
+  el("f-hallphoto-check").checked = !!o.hall_photo;
+  el("f-total").value = (o.subtotal !== undefined && o.subtotal !== null) ? o.subtotal : (o.total !== undefined && o.total !== null ? o.total : "");
+  el("f-promo").value = o.promo_code_entered || "";
+  if (Array.isArray(o.items)) el("f-items").value = o.items.map(function(i){ return i.label + ": " + i.amount + " جنيه"; }).join("\n");
+  var notes = [];
+  if (o.audio_note) notes.push("الصوتيات: " + o.audio_note);
+  if (o.org_name) notes.push("الجهة/الشيخ: " + o.org_name);
+  if (o.notes) notes.push(o.notes);
+  el("f-notes").value = notes.join("\n");
+  var hints = [];
+  if (o.photo_addon) hints.push("العميل اختار إضافة صورة (العروسين/المحتفى به) — هتوصل في محادثة الواتساب، ارفعها من هنا.");
+  if (o.hall_photo) hints.push("العميل قال إنه هيبعت صورة القاعة في المحادثة — ارفعها من هنا عشان تظهر في الدعوة.");
+  el("photoHint").textContent = hints.join(" ");
+  syncOccasionFields();
+  el("prefillBanner").classList.remove("hidden");
+  checkPromo();
+}
+function parseFragment(){
+  if (location.hash.indexOf("#o=") !== 0) return;
+  try {
+    var o = b64urlDecodeJson(location.hash.slice(3));
+    if (o && typeof o === "object") fillForm(o);
+  } catch (e) { toast("تعذّر قراءة بيانات الطلب من الرابط — عبّي النموذج يدويًا."); }
+}
+
+function collectOrder(){
+  return {
+    slug: el("f-slug").value.trim(),
+    occasion: el("f-occasion").value,
+    groom_name: el("f-groom").value.trim(),
+    bride_name: el("f-bride").value.trim(),
+    groom_name_en: el("f-groom-en").value.trim(),
+    bride_name_en: el("f-bride-en").value.trim(),
+    honoree_name: el("f-honoree").value.trim(),
+    honoree_name_en: el("f-honoree-en").value.trim(),
+    date: el("f-date").value,
+    time_from: el("f-from").value || "19:30",
+    time_to: el("f-to").value || "23:00",
+    cake_time: el("f-cake").value || "21:00",
+    dinner_time: el("f-dinner").value || "22:00",
+    hall_name: el("f-hall").value.trim(),
+    hall_address: el("f-address").value.trim(),
+    maps_url: el("f-maps").value.trim(),
+    whatsapp: normalizeIntlPhone(el("f-wa").value),
+    whatsapp2: normalizeIntlPhone(el("f-wa2").value),
+    color: el("f-color").value,
+    style: el("f-style").value,
+    initials: el("f-initials").value.trim(),
+    verse: el("f-verse").value,
+    nasheed: el("f-nasheed").value,
+    hall_photo: false,
+    platform_url: ""
+  };
+}
+
+/* ---------- التحقق من كود الخصم ---------- */
+async function codesLoad(){
+  if (state.codesLoaded) return state.codes;
+  var r = await apiGetJson(REPO_CRM, "discount-codes.json");
+  state.codes = (r.exists && Array.isArray(r.data)) ? r.data : [];
+  state.codesLoaded = true;
+  return state.codes;
+}
+async function codesSave(){
+  await apiPutFile(REPO_CRM, "discount-codes.json", JSON.stringify(state.codes || [], null, 2), "Admin: update discount codes");
+}
+async function checkPromo(){
+  var entered = el("f-promo").value.trim();
+  var box = el("promoStatus");
+  state.matchedCode = null;
+  if (!entered){ box.innerHTML = ""; return; }
+  try {
+    await codesLoad();
+    var m = findValidCode(state.codes, entered, el("f-wa").value);
+    if (m){
+      state.matchedCode = m;
+      var base = parseFloat(el("f-total").value) || 0;
+      var ad = applyDiscount(base, m.percent);
+      box.innerHTML = '<span class="ok-badge">✓ كود صالح — خصم ' + esc(m.percent) + "%</span>" +
+        (base ? ' <span class="note">الإجمالي بعد الخصم: <b>' + ad.totalAfter + " جنيه</b> (خصم " + ad.discount + " جنيه)</span>" : "");
+    } else {
+      box.innerHTML = '<span class="bad-badge">الكود غير مفعّل</span> <span class="note">هيتم الإنشاء بالسعر الكامل.</span>';
+    }
+  } catch (e) {
+    box.innerHTML = '<span class="bad-badge">تعذّر التحقق من الكود</span> <span class="note">' + esc(e.message) + "</span>";
+  }
+}
+el("f-promo").addEventListener("change", checkPromo);
+el("f-wa").addEventListener("change", checkPromo);
+el("f-total").addEventListener("change", checkPromo);
+
+/* ---------- جلب القالب ---------- */
+async function getTemplate(){
+  if (state.templateHtml) return state.templateHtml;
+  var res = await fetch("template/invitation.html");
+  if (!res.ok) throw new Error("تعذّر تحميل قالب الدعوة من الموقع.");
+  state.templateHtml = await res.text();
+  return state.templateHtml;
+}
+function fileBytes(file){
+  return file.arrayBuffer().then(function(buf){ return new Uint8Array(buf); });
+}
+function addStep(text){
+  var li = document.createElement("li");
+  li.textContent = text; li.className = "run";
+  el("progressList").appendChild(li);
+  return {
+    done: function(){ li.className = "done"; li.textContent = "✓ " + text; },
+    fail: function(){ li.className = "fail"; li.textContent = "✗ " + text; }
+  };
+}
+
+/* ---------- إنشاء الدعوة ---------- */
+el("genForm").addEventListener("submit", async function(ev){
+  ev.preventDefault();
+  showErr("genErr", "");
+  el("resultPanel").classList.add("hidden");
+  el("progressList").innerHTML = "";
+  var order = collectOrder();
+  var couple = (order.occasion === "wedding" || order.occasion === "engagement");
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(order.slug)){ showErr("genErr", "اسم اللينك (slug) لازم يكون حروف إنجليزية صغيرة وأرقام وشرطات بس — مثال: mohamed-asmaa"); return; }
+  if (!order.date){ showErr("genErr", "اختار تاريخ المناسبة."); return; }
+  if (couple && (!order.groom_name || !order.bride_name)){ showErr("genErr", "اكتب اسم العريس والعروسة."); return; }
+  if (!couple && !order.honoree_name){ showErr("genErr", "اكتب اسم المحتفى به."); return; }
+  if (!order.whatsapp){ showErr("genErr", "اكتب رقم واتساب العميل (بالصيغة الدولية 20xxxxxxxxxx)."); return; }
+
+  var btn = el("generateBtn"); btn.disabled = true; btn.textContent = "جارٍ الإنشاء…";
+  try {
+    await checkPromo();
+    var baseTotal = parseFloat(el("f-total").value) || 0;
+    var finalTotal = baseTotal, appliedCode = state.matchedCode;
+    if (appliedCode) finalTotal = applyDiscount(baseTotal, appliedCode.percent).totalAfter;
+
+    var s = addStep("تحميل قالب الدعوة");
+    var tpl = await getTemplate(); s.done();
+
+    var hallFile = el("f-hallphoto-file").files && el("f-hallphoto-file").files[0];
+    var coupleFile = el("f-couplephoto-file").files && el("f-couplephoto-file").files[0];
+    order.hall_photo = !!(hallFile || el("f-hallphoto-check").checked);
+    order.photo = !!coupleFile;
+
+    s = addStep("توليد صفحات الدعوة");
+    var results = generateOrder(order, tpl);
+    var leftoverAll = [];
+    results.forEach(function(r){ (r.leftovers || []).forEach(function(x){ leftoverAll.push(r.slug + ": " + x); }); });
+    s.done();
+    if (leftoverAll.length) toast("تنبيه: عناصر لم تُستبدل في القالب: " + leftoverAll.join("، "));
+
+    var hallBytes = hallFile ? await fileBytes(hallFile) : null;
+    var coupleBytes = coupleFile ? await fileBytes(coupleFile) : null;
+
+    for (var i = 0; i < results.length; i++){
+      var r = results[i];
+      if (hallBytes){
+        s = addStep("رفع صورة القاعة (" + r.slug + ")");
+        await apiPutFile(REPO_PUBLIC, "assets/hall-" + r.slug + ".jpg", hallBytes, "Admin: hall photo " + r.slug);
+        s.done();
+      }
+      s = addStep("نشر الدعوة: " + r.slug);
+      await apiPutFile(REPO_PUBLIC, r.slug + "/order.json", r.orderJson, "Admin: order " + r.slug);
+      await apiPutFile(REPO_PUBLIC, r.slug + "/index.html", r.html, "Admin: invitation " + r.slug);
+      await apiPutFile(REPO_PUBLIC, r.slug + "/qr.html", r.qr, "Admin: QR " + r.slug);
+      s.done();
+      if (coupleBytes){
+        s = addStep("حفظ صورة العروسين مع ملفات " + r.slug);
+        await apiPutFile(REPO_PUBLIC, r.slug + "/couple.jpg", coupleBytes, "Admin: couple photo " + r.slug);
+        s.done();
+      }
+    }
+
+    /* نسخة الكتالوج (عرض — demo من غير أرقام) */
+    var showcase = null;
+    if (el("f-catalog").checked){
+      s = addStep("إنشاء نسخة العرض للكتالوج");
+      var scOrder = Object.assign({}, order, { slug: "showcase-" + order.slug, demo: true, whatsapp: "", whatsapp2: "" });
+      showcase = generateOrder(scOrder, tpl)[0];
+      await apiPutFile(REPO_PUBLIC, showcase.slug + "/order.json", showcase.orderJson, "Admin: showcase order " + showcase.slug);
+      await apiPutFile(REPO_PUBLIC, showcase.slug + "/index.html", showcase.html, "Admin: showcase " + showcase.slug);
+      await apiPutFile(REPO_PUBLIC, showcase.slug + "/qr.html", showcase.qr, "Admin: showcase QR " + showcase.slug);
+      s.done();
+      s = addStep("إضافة النسخة إلى كتالوج الأعمال");
+      var w = await apiGetJson(REPO_PUBLIC, "works.json");
+      var works = (w.exists && Array.isArray(w.data)) ? w.data : [];
+      works = works.filter(function(x){ return x.url !== showcase.url; });
+      works.push({
+        names_ar: showcase.namesAr.replace(/ و /g, "و"),
+        occasion: OCCASION_LABELS[order.occasion] || order.occasion,
+        color: COLOR_LABELS[order.color] || order.color,
+        date_text: showcase.dateText,
+        hall: order.hall_name,
+        url: showcase.url,
+        qr_url: showcase.qrUrl,
+        image: "assets/envelope-" + order.color + ".webp",
+        demo: true
+      });
+      await apiPutFile(REPO_PUBLIC, "works.json", JSON.stringify(works), "Admin: catalog + " + showcase.slug);
+      s.done();
+    }
+
+    /* تعليم كود الخصم كمستخدم */
+    if (appliedCode){
+      s = addStep("تعليم كود الخصم كمستخدم");
+      var rec = (state.codes || []).filter(function(c){ return c.code === appliedCode.code && normalizeIntlPhone(c.phone) === normalizeIntlPhone(appliedCode.phone); })[0];
+      if (rec){ rec.used = true; rec.used_at = new Date().toISOString(); rec.slug = order.slug; await codesSave(); }
+      s.done();
+    }
+
+    /* تسجيل العميل في CRM */
+    s = addStep("تسجيل العميل في سجل العملاء");
+    try {
+      await crmLoad();
+      var nl = namesLines(order);
+      var record = {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+        name: nl.ar,
+        phone: order.whatsapp,
+        occasion: order.occasion,
+        date: order.date,
+        items: el("f-items").value.trim(),
+        total: finalTotal,
+        status: "تم التسليم",
+        link: results[0].url,
+        notes: el("f-notes").value.trim(),
+        created_at: new Date().toISOString()
+      };
+      if (appliedCode){ record.promo_code = appliedCode.code; record.total_after_discount = finalTotal; }
+      state.customers.push(record);
+      await crmSave();
+      s.done();
+    } catch (crmErr) { s.fail(); toast("الدعوة اتنشرت، لكن تسجيل العميل في CRM فشل: " + crmErr.message); }
+
+    /* لوحة النتيجة */
+    state.lastResults = results; state.lastOrder = order;
+    var html = "";
+    results.forEach(function(r){
+      html += '<div class="linkbox"><b>' + (r.label ? esc(r.label) + " — " : "الدعوة — ") + '</b><a href="' + r.url + '" target="_blank" rel="noopener">' + r.url + "</a><br>" +
+              'QR: <a href="' + r.qrUrl + '" target="_blank" rel="noopener">' + r.qrUrl + "</a></div>";
+    });
+    if (showcase) html += '<div class="linkbox"><b>نسخة الكتالوج (عرض) — </b><a href="' + showcase.url + '" target="_blank" rel="noopener">' + showcase.url + "</a></div>";
+    el("resultLinks").innerHTML = html;
+    var names = namesLines(order).ar;
+    var msg = "🎉 دعوتك جاهزة يا " + names + "!\nلينك الدعوة: " + results[0].url;
+    if (results[1]) msg += "\nلينك نسخة العروسة: " + results[1].url;
+    msg += "\nصفحة الـ QR للطباعة: " + results[0].qrUrl + "\nشكرًا لثقتك في أفراحنا 🌸";
+    el("sendClientBtn").href = "https://wa.me/" + order.whatsapp + "?text=" + encodeURIComponent(msg);
+    el("resultPanel").classList.remove("hidden");
+    el("resultPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+    toast("تم إنشاء الدعوة ونشرها بنجاح 🎉");
+  } catch (e) {
+    showErr("genErr", "حصلت مشكلة أثناء الإنشاء: " + (e.message || e) + " — راجع خطوات التقدم فوق عشان تعرف إيه اللي اتنشر وإيه اللي لأ.");
+  }
+  btn.disabled = false; btn.textContent = "✨ إنشاء الدعوة";
+});
+</script>
+
+<script>
+"use strict";
+/* ================= تبويب أكواد الخصم ================= */
+function codesLoadError(e){ el("codesState").textContent = "تعذّر تحميل الأكواد: " + (e.message || e); }
+function renderCodes(){
+  var list = state.codes || [];
+  var st = el("codesState");
+  el("codesTable").classList.toggle("hidden", list.length === 0);
+  st.textContent = list.length ? "" : "لا توجد أكواد خصم بعد — أنشئ أول كود من النموذج فوق. (سيتم إنشاء ملف discount-codes.json في المستودع الخاص مع أول كود.)";
+  var body = el("codesBody"); body.innerHTML = "";
+  list.slice().reverse().forEach(function(c){
+    var tr = document.createElement("tr");
+    var usedInfo = c.used ? ("استُخدم" + (c.used_at ? " — " + esc(String(c.used_at).slice(0, 10)) : "") + (c.slug ? " — " + esc(c.slug) : "")) : "—";
+    tr.innerHTML = "<td class=\"ltr\"><b>" + esc(c.code) + "</b></td><td class=\"ltr\">" + esc(c.phone) + "</td><td>" + esc(c.percent) + "%</td>" +
+      "<td>" + (c.used ? '<span class="bad-badge">مستخدم</span>' : '<span class="ok-badge">غير مستخدم</span>') + "</td>" +
+      "<td>" + esc(String(c.created_at || "").slice(0, 10)) + "</td><td>" + usedInfo + "</td>";
+    var td = document.createElement("td");
+    if (!c.used){
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "btn btn-danger"; del.textContent = "حذف";
+      del.addEventListener("click", async function(){
+        if (!confirm("حذف الكود " + c.code + "؟")) return;
+        state.codes = (state.codes || []).filter(function(x){ return !(x.code === c.code && x.phone === c.phone && !x.used); });
+        try { await codesSave(); renderCodes(); toast("تم حذف الكود."); }
+        catch (e) { toast("فشل الحذف: " + e.message); }
+      });
+      td.appendChild(del);
+    }
+    tr.appendChild(td);
+    body.appendChild(tr);
+  });
+}
+el("codeCreateBtn").addEventListener("click", async function(){
+  showErr("codeErr", "");
+  var phone = normalizeIntlPhone(el("c-phone").value);
+  var percent = parseInt(el("c-percent").value, 10);
+  var code = el("c-code").value.trim().toUpperCase() || generateCodeString();
+  if (!phone){ showErr("codeErr", "اكتب رقم موبايل العميل."); return; }
+  if (!percent || percent < 1 || percent > 90){ showErr("codeErr", "نسبة الخصم لازم تكون بين 1 و90."); return; }
+  var btn = el("codeCreateBtn"); btn.disabled = true;
+  try {
+    await codesLoad();
+    var dup = (state.codes || []).some(function(c){ return String(c.code).toUpperCase() === code; });
+    if (dup){ showErr("codeErr", "الكود ده موجود قبل كده — اختر كودًا آخر أو سيبه فاضي للتوليد التلقائي."); btn.disabled = false; return; }
+    state.codes.push({ code: code, phone: phone, percent: percent, used: false, created_at: new Date().toISOString(), used_at: null, slug: null });
+    await codesSave();
+    el("c-code").value = ""; el("c-phone").value = "";
+    tabLoaded.codes = true;
+    renderCodes();
+    toast("تم إنشاء الكود " + code + " للعميل ✓ ابعته للعميل واتساب.");
+  } catch (e) { showErr("codeErr", "فشل إنشاء الكود: " + (e.message || e)); }
+  btn.disabled = false;
+});
+
+/* ================= تبويب العملاء CRM ================= */
+function crmLoadError(e){ el("crmState").textContent = "تعذّر تحميل سجل العملاء: " + (e.message || e) + " — لو المستودع الخاص afrahna-crm مش موجود لسه، أنشئه من GitHub (Private) وهيشتغل كل حاجة."; }
+async function crmLoad(){
+  if (state.customersLoaded) return state.customers;
+  var r = await apiGetJson(REPO_CRM, "customers.json");
+  state.customers = (r.exists && Array.isArray(r.data)) ? r.data : [];
+  state.crmFileExists = r.exists;
+  state.customersLoaded = true;
+  return state.customers;
+}
+async function crmSave(){
+  await apiPutFile(REPO_CRM, "customers.json", JSON.stringify(state.customers || [], null, 2), "Admin: update customers");
+  state.crmFileExists = true;
+}
+var CRM_STATUSES = ["جديد", "تم التأكيد", "تم الدفع", "تم التسليم"];
+function renderCrm(){
+  var list = state.customers || [];
+  var q = (el("crmSearch").value || "").trim();
+  var shown = list.filter(function(c){
+    if (!q) return true;
+    return (String(c.name || "").indexOf(q) >= 0) || (String(c.phone || "").indexOf(q) >= 0);
+  });
+  el("crmTable").classList.toggle("hidden", shown.length === 0);
+  el("crmState").textContent = list.length === 0
+    ? "لا يوجد عملاء مسجلين بعد — سيتم إنشاء سجل العملاء (customers.json) في المستودع الخاص مع أول عميل."
+    : (shown.length === 0 ? "لا نتائج مطابقة للبحث." : "");
+  var body = el("crmBody"); body.innerHTML = "";
+  shown.slice().reverse().forEach(function(c){
+    var tr = document.createElement("tr");
+    var tdName = document.createElement("td"); tdName.textContent = c.name || ""; tr.appendChild(tdName);
+    var tdPhone = document.createElement("td"); tdPhone.className = "ltr"; tdPhone.textContent = c.phone || ""; tr.appendChild(tdPhone);
+    var tdOcc = document.createElement("td"); tdOcc.textContent = OCCASION_LABELS[c.occasion] || c.occasion || ""; tr.appendChild(tdOcc);
+    var tdDate = document.createElement("td"); tdDate.textContent = c.date || ""; tr.appendChild(tdDate);
+    var tdTotal = document.createElement("td");
+    tdTotal.textContent = (c.total !== undefined && c.total !== null ? c.total + " جنيه" : "") + (c.promo_code ? " (كود: " + c.promo_code + ")" : "");
+    tr.appendChild(tdTotal);
+    var tdStatus = document.createElement("td");
+    var sel = document.createElement("select");
+    CRM_STATUSES.forEach(function(s){ var o = document.createElement("option"); o.value = s; o.textContent = s; sel.appendChild(o); });
+    sel.value = CRM_STATUSES.indexOf(c.status) >= 0 ? c.status : "جديد";
+    sel.addEventListener("change", async function(){
+      c.status = sel.value;
+      try { await crmSave(); toast("تم حفظ حالة العميل ✓"); }
+      catch (e) { toast("فشل حفظ الحالة: " + e.message); }
+    });
+    tdStatus.appendChild(sel); tr.appendChild(tdStatus);
+    var tdLink = document.createElement("td");
+    if (c.link){ var a = document.createElement("a"); a.href = c.link; a.target = "_blank"; a.rel = "noopener"; a.textContent = "فتح الدعوة"; tdLink.appendChild(a); }
+    tr.appendChild(tdLink);
+    var tdNotes = document.createElement("td");
+    var ni = document.createElement("input"); ni.type = "text"; ni.value = c.notes || "";
+    ni.addEventListener("change", async function(){
+      c.notes = ni.value;
+      try { await crmSave(); toast("تم حفظ الملحوظة ✓"); }
+      catch (e) { toast("فشل حفظ الملحوظة: " + e.message); }
+    });
+    tdNotes.appendChild(ni); tr.appendChild(tdNotes);
+    body.appendChild(tr);
+  });
+}
+el("crmSearch").addEventListener("input", function(){ if (state.customersLoaded) renderCrm(); });
+el("crmReloadBtn").addEventListener("click", async function(){
+  state.customersLoaded = false;
+  try { await crmLoad(); renderCrm(); toast("تم تحديث سجل العملاء."); } catch (e) { crmLoadError(e); }
+});
+el("crmExportBtn").addEventListener("click", function(){
+  var list = state.customers || [];
+  if (!list.length){ toast("لا يوجد عملاء للتصدير."); return; }
+  function q(v){ return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
+  var rows = [["id", "name", "phone", "occasion", "date", "items", "total", "status", "link", "notes", "created_at"].join(",")];
+  list.forEach(function(c){ rows.push([c.id, c.name, c.phone, c.occasion, c.date, c.items, c.total, c.status, c.link, c.notes, c.created_at].map(q).join(",")); });
+  var blob = new Blob(["\ufeff" + rows.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "afrahna-customers.csv"; a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+});
+el("crmAddBtn").addEventListener("click", async function(){
+  showErr("crmErr", "");
+  var name = el("m-name").value.trim(), phone = normalizeIntlPhone(el("m-phone").value);
+  if (!name || !phone){ showErr("crmErr", "اكتب اسم العميل ورقمه على الأقل."); return; }
+  var btn = el("crmAddBtn"); btn.disabled = true;
+  try {
+    await crmLoad();
+    state.customers.push({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      name: name, phone: phone, occasion: el("m-occasion").value, date: el("m-date").value,
+      items: el("m-items").value.trim(), total: parseFloat(el("m-total").value) || 0,
+      status: "جديد", link: el("m-link").value.trim(), notes: el("m-notes").value.trim(),
+      created_at: new Date().toISOString()
+    });
+    await crmSave();
+    ["m-name", "m-phone", "m-date", "m-total", "m-link", "m-items", "m-notes"].forEach(function(id){ el(id).value = ""; });
+    tabLoaded.crm = true; renderCrm();
+    toast("تمت إضافة العميل ✓");
+  } catch (e) { showErr("crmErr", "فشل الإضافة: " + (e.message || e)); }
+  btn.disabled = false;
+});
+
+/* ================= تبويب الدعوات والإحصائيات ================= */
+function listLoadError(e){ el("listState").textContent = "تعذّر تحميل قائمة الدعوات: " + (e.message || e); }
+async function listLoad(){
+  el("listState").textContent = "جارٍ التحميل…";
+  el("invList").innerHTML = ""; el("statsBox").innerHTML = "";
+  var entries = await apiListDir(REPO_PUBLIC, "");
+  if (!entries){ el("listState").textContent = "تعذّر قراءة المستودع."; return; }
+  var skip = { "assets": 1, "template": 1, "orders": 1, ".github": 1 };
+  var dirs = entries.filter(function(e){ return e.type === "dir" && !skip[e.name]; });
+  var invs = [];
+  for (var i = 0; i < dirs.length; i++){
+    try {
+      var r = await apiGetJson(REPO_PUBLIC, dirs[i].name + "/order.json");
+      if (r.exists && r.data) invs.push({ slug: dirs[i].name, order: r.data });
+    } catch (e) { /* مجلد من غير order.json — تجاهل */ }
+  }
+  /* إحصائيات */
+  var byOcc = {}, byColor = {};
+  invs.forEach(function(x){
+    byOcc[x.order.occasion || "wedding"] = (byOcc[x.order.occasion || "wedding"] || 0) + 1;
+    byColor[x.order.color || "emerald"] = (byColor[x.order.color || "emerald"] || 0) + 1;
+  });
+  function statBox(n, label){ return '<div class="stat"><div class="n">' + n + '</div><div>' + label + "</div></div>"; }
+  var statsHtml = statBox(invs.length, "إجمالي الدعوات");
+  Object.keys(byOcc).forEach(function(k){ statsHtml += statBox(byOcc[k], OCCASION_LABELS[k] || k); });
+  Object.keys(byColor).forEach(function(k){ statsHtml += statBox(byColor[k], COLOR_LABELS[k] || k); });
+  el("statsBox").innerHTML = statsHtml;
+  el("listState").textContent = invs.length ? "" : "لا توجد دعوات منشورة بعد.";
+  var box = el("invList");
+  invs.forEach(function(x){
+    var o = x.order, nl = namesLines(o);
+    var url = publicUrl(x.slug);
+    var div = document.createElement("div"); div.className = "inv-card";
+    div.innerHTML = '<span class="t">' + esc(nl.ar) + "</span> — " + esc(OCCASION_LABELS[o.occasion] || o.occasion || "") + " · " + esc(COLOR_LABELS[o.color] || o.color || "") + " · " + esc(dateTexts(o.date || "2026-01-01")) +
+      '<br><a href="' + url + '" target="_blank" rel="noopener">' + url + "</a>";
+    var acts = document.createElement("div");
+    var bCopy = document.createElement("button"); bCopy.type = "button"; bCopy.className = "btn btn-ghost btn-sm"; bCopy.textContent = "نسخ اللينك";
+    bCopy.addEventListener("click", function(){
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(function(){ toast("تم نسخ اللينك ✓"); });
+    });
+    acts.appendChild(bCopy);
+    if (o.whatsapp){
+      var bWa = document.createElement("a"); bWa.className = "btn btn-wa btn-sm"; bWa.target = "_blank"; bWa.rel = "noopener";
+      bWa.href = "https://wa.me/" + o.whatsapp + "?text=" + encodeURIComponent("🎉 دعوتك جاهزة يا " + nl.ar + "!\nلينك الدعوة: " + url + "\nشكرًا لثقتك في أفراحنا 🌸");
+      bWa.textContent = "إرسال للعميل واتساب";
+      acts.appendChild(bWa);
+    }
+    div.appendChild(acts);
+    box.appendChild(div);
+  });
+}
+el("listReloadBtn").addEventListener("click", function(){ listLoad().catch(listLoadError); });
+
+/* ================= التهيئة ================= */
+var appInited = false;
+function initApp(){
+  if (appInited) return; appInited = true;
+  syncOccasionFields();
+  parseFragment();
+}
+if (sessionStorage.getItem("afrahna_unlocked") === "1") enterApp();
+</script>
+</body>
+</html>
