@@ -15,6 +15,10 @@
   body.c-navy    { --bg:#0b1a33; --bg2:#0e2242; --surface:#132a4f; --ink:#eef1f8; --muted:#a9b8d4; --gold:#d4af37; --gold2:#f0d47a; --line:#2b4a7d; --shadow:rgba(0,0,0,.45); }
   body.c-burgundy{ --bg:#2b0f16; --bg2:#38141e; --surface:#421a28; --ink:#f7ead9; --muted:#d3ae9f; --gold:#d9a441; --gold2:#f0cd7e; --line:#63303f; --shadow:rgba(0,0,0,.45); }
   body.c-violet  { --bg:#1e1033; --bg2:#271644; --surface:#301d54; --ink:#f1eaf9; --muted:#bfb0dd; --gold:#cfa93f; --gold2:#ecd27e; --line:#4c3580; --shadow:rgba(0,0,0,.45); }
+  body.c-turquoise{ --bg:#ecf8f5; --bg2:#d8efe8; --surface:#fcfefd; --ink:#0e3f39; --muted:#5d8a81; --gold:#b08a2e; --gold2:#d4af37; --line:#c2e0d6; --shadow:rgba(16,105,90,.16); }
+  body.c-peach   { --bg:#fdf1e6; --bg2:#f9e2cd; --surface:#fffaf3; --ink:#57331d; --muted:#a87c5c; --gold:#b07d2b; --gold2:#d9a441; --line:#efd5ba; --shadow:rgba(170,100,40,.16); }
+  body.c-lavender{ --bg:#f3effc; --bg2:#e5dcf8; --surface:#fcfaff; --ink:#3c2a5e; --muted:#8d7bb5; --gold:#b08a2e; --gold2:#d4af37; --line:#dccff1; --shadow:rgba(110,80,180,.16); }
+  body.c-charcoal{ --bg:#121212; --bg2:#1a1a1a; --surface:#202020; --ink:#f4ecd8; --muted:#b3a78d; --gold:#d4af37; --gold2:#f0d47a; --line:#3b3b3b; --shadow:rgba(0,0,0,.5); }
 
   * { box-sizing:border-box; margin:0; padding:0; }
   html { scroll-behavior:auto; }
@@ -34,6 +38,28 @@
     filter:drop-shadow(0 1px 0 rgba(60,40,0,.65)) drop-shadow(0 -1px 1px rgba(255,246,200,.5)); }
   #tapHint { position:absolute; left:0; right:0; bottom:6.5%; text-align:center; color:#f5d76e; font-family:'Amiri',serif; font-size:clamp(15px,4.4vw,20px); letter-spacing:.14em; text-shadow:0 1px 8px rgba(0,0,0,.8); animation:pulse 2.2s ease-in-out infinite; pointer-events:none; }
   @keyframes pulse { 0%,100%{opacity:.55} 50%{opacity:1} }
+
+  /* ---------- Occasion symbol: envelope seal medallion + emblems ---------- */
+  /* الميدالية تغطي ختم الغار المحفور في صور الظرف (مقاسه المقاس من الصور: x ‏42–63% ‏، y ‏43–61% من الصورة؛
+     مع object-fit:cover على الموبايلات النسب الرأسية تنتقل كما هي، والميدالية Ø43vw في المنتصف تغطيه بهامش مريح) */
+  #sealMedallion { position:absolute; left:50%; top:51.6%; transform:translate(-50%,-50%); width:min(43vw,215px); aspect-ratio:1/1; border-radius:50%; z-index:6; pointer-events:none;
+    --disc:var(--bg2);
+    background:radial-gradient(circle at 34% 28%, rgba(255,255,255,.16), rgba(255,255,255,0) 55%), var(--disc);
+    border:2px solid var(--gold2);
+    box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 0 0 5px var(--disc), inset 0 0 0 7px var(--gold);
+    display:flex; align-items:center; justify-content:center; }
+  /* الثيمات الفاتحة: لون الختم الغامق هو لون الحبر العميق بتاع الثيم */
+  body.c-ivory #sealMedallion, body.c-rose #sealMedallion, body.c-turquoise #sealMedallion,
+  body.c-peach #sealMedallion, body.c-lavender #sealMedallion { --disc:var(--ink); }
+  #sealMedallion svg { width:56%; height:auto; display:block; color:var(--gold2); filter:drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+  .occ-emblem { width:64px; margin:16px auto 0; color:var(--gold); }
+  .occ-emblem svg { width:100%; height:auto; display:block; }
+  .occ-inline { display:inline-block; width:17px; margin-inline-end:5px; vertical-align:-3px; color:var(--gold); }
+  .occ-inline svg { width:100%; height:auto; display:block; }
+
+  /* ---------- Couple photo (اختياري — يظهر بس لو الطلب فيه صورة) ---------- */
+  .couple-frame { max-width:430px; margin:0 auto; padding:10px; background:var(--bg2); border:2px solid var(--gold); border-radius:16px; box-shadow:0 10px 30px var(--shadow); }
+  .couple-frame img { width:100%; display:block; border-radius:10px; border:1px solid var(--gold2); }
 
   /* ---------- Chrome bars ---------- */
   #tourBar { position:fixed; top:0; left:0; right:0; z-index:50; display:none; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px; background:color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); font-size:13px; }
@@ -100,9 +126,27 @@
   .demo-badge { display:inline-block; background:#c0392b; color:#fff; font-weight:800; font-size:13.5px; padding:7px 18px; border-radius:999px; box-shadow:0 2px 10px rgba(0,0,0,.28); }
   .demo-badge-env { position:absolute; top:16px; left:50%; transform:translateX(-50%); z-index:5; white-space:nowrap; }
   .demo-note { color:var(--muted); font-size:13px; margin-top:6px; line-height:1.9; }
+
+  /* ---------- Ornament styles (زخارف) — data-style on <body>; royal = الشكل الافتراضي بدون أي قواعد ---------- */
+  /* floral: غصن ورد ناعم في زوايا كل قسم */
+  body[data-style="floral"] section { position:relative; }
+  body[data-style="floral"] section::before,
+  body[data-style="floral"] section::after { content:""; position:absolute; width:84px; height:84px; background-repeat:no-repeat; background-size:contain; opacity:.42; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23caa22f' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M10 90 C28 64 46 40 80 18'/%3E%3C/g%3E%3Cg fill='%23caa22f'%3E%3Cellipse cx='30' cy='66' rx='11' ry='5' transform='rotate(-38 30 66)'/%3E%3Cellipse cx='48' cy='47' rx='11' ry='5' transform='rotate(-38 48 47)'/%3E%3Cellipse cx='38' cy='56' rx='9' ry='4' transform='rotate(28 38 56)'/%3E%3Cellipse cx='56' cy='36' rx='9' ry='4' transform='rotate(28 56 36)'/%3E%3Ccircle cx='84' cy='14' r='6.5'/%3E%3Ccircle cx='72' cy='22' r='4.6'/%3E%3Ccircle cx='88' cy='27' r='4'/%3E%3Ccircle cx='63' cy='31' r='3.2'/%3E%3C/g%3E%3C/svg%3E"); }
+  body[data-style="floral"] section::before { top:6px; inset-inline-start:8px; }
+  body[data-style="floral"] section::after { bottom:6px; inset-inline-end:8px; transform:rotate(180deg); }
+  /* geometric: شريط نجوم هندسية إسلامية أعلى كل قسم */
+  body[data-style="geometric"] section { position:relative; overflow:hidden; }
+  body[data-style="geometric"] section::before { content:""; position:absolute; top:0; left:0; right:0; height:20px; opacity:.5; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='none' stroke='%23caa22f' stroke-width='1.3'%3E%3Cpath d='M18 3 L23 13 L33 18 L23 23 L18 33 L13 23 L3 18 L13 13 Z'/%3E%3Ccircle cx='18' cy='18' r='3.4'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat:repeat-x; background-size:auto 20px; background-position:center top; }
+  /* minimal: بدون زخارف — أقسام مسطّحة وفواصل رفيعة ومساحات أوسع */
+  body[data-style="minimal"] section { background:transparent; border:none; border-bottom:1px solid var(--line); border-radius:0; box-shadow:none; padding:40px 10px; margin:8px 0; }
+  body[data-style="minimal"] h2.sec-title { color:var(--ink); }
+  body[data-style="minimal"] .cd .cell { background:transparent; }
 </style>
 </head>
-<body class="c-%%COLOR%%">
+<body class="c-%%COLOR%%" data-style="%%STYLE%%">
 
 <!-- ================= Envelope ================= -->
 <div id="envelopeScreen" role="button" aria-label="Open the invitation">
@@ -111,6 +155,7 @@
     <svg id="wreath" viewBox="0 0 200 200"></svg>
     <div class="mono-text">%%MONOGRAM%%</div>
   </div>
+  <div id="sealMedallion" aria-hidden="true">%%OCCASION_SYMBOL%%</div>
   <div id="demoBadgeEnv" class="demo-badge demo-badge-env hidden" data-ar="🎭 نسخة تجريبية للعرض" data-en="🎭 Demo preview">🎭 نسخة تجريبية للعرض</div>
   <div id="tapHint">المس لفتح الدعوة<br>TAP TO OPEN</div>
 </div>
@@ -133,14 +178,15 @@
     <div class="basmala serif">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
     <p class="verse serif">%%VERSE_TEXT%%</p>
     <div class="verse-ref" data-ar="%%VERSE_REF_AR%%" data-en="%%VERSE_REF_EN%%">%%VERSE_REF_AR%%</div>
-    <p class="invite-line" data-ar="يتشرف بدعوتكم لحضور حفلنا ومشاركتنا فرحتنا" data-en="Together with their families, they joyfully invite you to celebrate with them">يتشرف بدعوتكم لحضور حفلنا ومشاركتنا فرحتنا</p>
+    <p class="invite-line"><span class="occ-inline" aria-hidden="true">%%OCCASION_SYMBOL%%</span><span data-ar="يتشرف بدعوتكم لحضور حفلنا ومشاركتنا فرحتنا" data-en="Together with their families, they joyfully invite you to celebrate with them">يتشرف بدعوتكم لحضور حفلنا ومشاركتنا فرحتنا</span></p>
+    <div class="occ-emblem" aria-hidden="true">%%OCCASION_SYMBOL%%</div>
     <div class="names serif gold-text" id="namesAr">%%NAMES_LINE_AR%%</div>
     <div class="names serif gold-text hidden" id="namesEn" dir="ltr">%%NAMES_LINE_EN%%</div>
     <div class="date-line" id="dateAr">%%DATE_TEXT_AR%%</div>
     <div class="date-line hidden" id="dateEn" dir="ltr">%%DATE_TEXT_EN%%</div>
     <div class="time-line"><span data-ar="الحضور من" data-en="From">الحضور من</span> %%TIME_FROM%% <span data-ar="حتى" data-en="to">حتى</span> %%TIME_TO%%</div>
   </section>
-
+%%COUPLE_PHOTO_SECTION%%
   <section id="cdSec">
     <h2 class="sec-title" data-ar="العد التنازلي للفرح" data-en="Countdown">العد التنازلي للفرح</h2>
     <div class="cd">
