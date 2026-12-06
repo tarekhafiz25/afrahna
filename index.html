@@ -422,6 +422,10 @@
     display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:1.15rem;
   }
   .bill .total .amount{color:var(--gold);font-size:1.5rem}
+  .bill .line.discount,.pay-bill .line.discount{color:var(--emerald);font-weight:800}
+  .promo-field{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+  .promo-field .field{margin-bottom:0}
+  .promo-note{color:var(--danger);font-size:.9rem;font-weight:700;margin:2px 0 0}
   .create-btn{width:100%;font-size:1.2rem;padding:16px}
   .form-error-global{
     display:none;background:#FDECEA;color:#7A1B15;border:1px solid #F0B8B2;border-radius:12px;
@@ -1466,6 +1470,13 @@
           <dt>نقش الختم</dt><dd id="sumSeal">—</dd>
           <dt>الصوتيات</dt><dd id="sumAudio">تلاوة العفاسي + نشيد «بارك الله لكما»</dd>
         </dl>
+        <div class="promo-field">
+          <div class="field">
+            <label for="promoCode">كود الخصم (اختياري)</label>
+            <input type="text" id="promoCode" name="promoCode" class="ltr" placeholder="لو عندك كود خصم اكتبه هنا" autocomplete="off" />
+            <p class="promo-note" id="promoNote" hidden>الكود غير صحيح</p>
+          </div>
+        </div>
         <div class="bill" id="sumBill"></div>
       </div>
 
@@ -1788,13 +1799,22 @@
       lines.push({ label: label, amount: a.price, addon:true });
       total += a.price;
     });
-    return { lines: lines, total: total, occ: occ };
+    var promoRaw = val("promoCode").toUpperCase();
+    var promoValid = promoRaw === "AFRAHNA10";
+    var discount = 0;
+    if(promoValid){
+      discount = Math.round(total * 0.10);
+      lines.push({ label: "خصم 10% (كود AFRAHNA10)", amount: -discount, addon: false, discount: true });
+      total -= discount;
+    }
+    return { lines: lines, total: total, discount: discount, promoValid: promoValid, promoInvalid: promoRaw !== "" && !promoValid, occ: occ };
   }
   function renderBill(container, bill){
     if(!container) return;
     var html = "";
     bill.lines.forEach(function(l){
-      html += '<div class="line' + (l.addon ? " addon" : "") + '"><span>' + (l.addon ? "+ " : "") + escapeHtml(l.label) + '</span><span class="amt">' + l.amount + ' جنيه</span></div>';
+      var amt = l.amount < 0 ? "−" + Math.abs(l.amount) + " جنيه" : l.amount + " جنيه";
+      html += '<div class="line' + (l.addon ? " addon" : "") + (l.discount ? " discount" : "") + '"><span>' + (l.addon ? "+ " : "") + escapeHtml(l.label) + '</span><span class="amt">' + amt + '</span></div>';
     });
     html += '<div class="line total"><span>الإجمالي</span><span class="amt amount">' + bill.total + ' جنيه</span></div>';
     container.innerHTML = html;
@@ -1954,6 +1974,7 @@
     var bill = computeBill();
     renderBill(el("sumBill"), bill);
     renderBill(el("payBill"), bill);
+    el("promoNote").hidden = !bill.promoInvalid;
     el("createBtn").textContent = "إنشاء الدعوة والدفع — " + bill.total + " جنيه";
     el("vfTotal").textContent = bill.total + " جنيه";
     var stepNotes = "";
@@ -2053,7 +2074,8 @@
     }
     lines.push("ــــــــــــــــــــــــــــــ");
     lines.push("تفاصيل الحساب:");
-    bill.lines.forEach(function(l){ lines.push("• " + l.label + ": " + l.amount + " جنيه"); });
+    bill.lines.forEach(function(l){ if(!l.discount) lines.push("• " + l.label + ": " + l.amount + " جنيه"); });
+    if(bill.discount > 0) lines.push("كود خصم: AFRAHNA10 (خصم 10%: −" + bill.discount + " جنيه)");
     if(couple && effChecked("addonSecond")) lines.push("رقم واتساب تهاني العروسة (للنسخة الثانية): " + normalizePhone(val("brideWhatsapp")));
     if(effChecked("addonPhoto") && !isNewSingle()) lines.push(couple ? "سأرسل صورة العروسين في نفس هذه المحادثة لإضافتها داخل الدعوة." : "سأرسل صورة المحتفى به في نفس هذه المحادثة لإضافتها داخل الدعوة.");
     lines.push("الإجمالي: " + bill.total + " جنيه");
