@@ -1,7 +1,7 @@
 {
   "slug": "marwan-eman",
   "occasion": "wedding",
-  "groom_name": "مروان فايد",
+  "groom_name": "مروان",
   "bride_name": "إيمان",
   "groom_name_en": "Marwan",
   "bride_name_en": "Eman",
@@ -14,15 +14,15 @@
   "dinner_time": "22:00",
   "hall_name": "رويال لامور",
   "hall_address": "محرم بك طريق المحموديه",
-  "maps_url": "https://share.google/0XvOtnnDQgx5xhokn",
+  "maps_url": "https://maps.app.goo.gl/PVRCTVDjsA1ARZdT9",
   "whatsapp": "201114477738",
   "whatsapp2": "",
-  "color": "navy",
-  "style": "royal",
+  "color": "lavender",
+  "style": "floral",
   "initials": "M & E",
   "verse": "rum21",
   "nasheed": "rest",
-  "hall_photo": false,
+  "hall_photo": true,
   "platform_url": "",
   "photo": false
 }
