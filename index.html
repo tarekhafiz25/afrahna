@@ -596,6 +596,19 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
   .copy-actions .copy-both{grid-column:1/-1;background:var(--emerald);color:#fff}
   @media (max-width:480px){ .copy-actions{grid-template-columns:1fr} }
   .pay-instruct{font-weight:800;margin:14px 0 0;line-height:1.8}
+  /* two payment methods: Vodafone Cash + InstaPay */
+  .pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+  @media (max-width:700px){ .pay-methods{grid-template-columns:1fr} }
+  .pay-option{border:1.5px solid var(--line);border-radius:16px;padding:20px;text-align:center;background:var(--bg);display:flex;flex-direction:column}
+  .pay-option.selected{border-color:var(--gold-bright);box-shadow:0 0 0 2px var(--gold-bright),var(--shadow)}
+  .pay-option-head{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;cursor:pointer;font-weight:900}
+  .pay-option-head input[type="radio"]{width:22px;height:22px;flex:0 0 auto;accent-color:var(--gold);cursor:pointer}
+  .instapay-brand{font-weight:900;color:#6C2BD9;font-size:1.15rem;letter-spacing:.01em}
+  .instapay-handle{font-size:clamp(1.35rem,5.5vw,1.9rem);font-weight:900;letter-spacing:.02em;margin:6px 0 4px;color:var(--ink);overflow-wrap:anywhere}
+  .pay-option .copy-actions{margin-top:auto;padding-top:12px}
+  .pay-option .btn-instapay{width:100%;background:linear-gradient(135deg,#7B2FF7,#5B21B6);color:#fff;box-shadow:0 10px 24px rgba(108,43,217,.35)}
+  .pay-option .btn-instapay:hover{background:linear-gradient(135deg,#6C2BD9,#4C1D95)}
+  .pay-chosen-note{text-align:center;font-weight:800;color:var(--muted);margin:16px 0 0;line-height:1.8}
   /* client edit banner */
   .edit-banner{display:none;background:var(--emerald-soft);border:1.5px solid var(--teal);border-radius:14px;padding:14px 18px;font-weight:800;margin-bottom:22px;line-height:1.8}
   .edit-banner.show{display:block}
@@ -956,7 +969,7 @@ img,video,iframe{max-width:100%}
   <span><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/><path d="M3 3l18 18"/></svg>بدون موسيقى — أصوات بشرية فقط</span>
   <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>التسليم خلال ٢٤ ساعة أو أقل من تأكيد الدفع</span>
   <span><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>تعديل بعد التسليم</span>
-  <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>دفع فودافون كاش</span>
+  <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>دفع فودافون كاش أو إنستاباي</span>
   <span><svg viewBox="0 0 24 24"><path d="M12 3l7 2.5V11c0 5-3 8.5-7 10-4-1.5-7-5-7-10V5.5z"/><path d="M9 12l2 2 4-4"/></svg>معاينة قبل الدفع</span>
 </div></div>
 
@@ -991,8 +1004,8 @@ img,video,iframe{max-width:100%}
       </div>
       <div class="step reveal">
         <div class="lux-step-ico" aria-hidden="true"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="15" y="4" width="18" height="40" rx="4"/><path d="M21 39h6"/><path d="M20.5 21l3 3 6-7"/><path d="M20 10h8"/></svg></div><div class="num">2</div>
-        <h3>ادفع فودافون كاش</h3>
-        <p>حوّل الإجمالي فودافون كاش، وابعت صورة التحويل واتساب.</p><details class="more"><summary>اعرف أكتر</summary><p>الرقم والمبلغ بيظهروا لك جاهزين للنسخ، وملخص طلبك بيتبعت مع صورة التحويل بضغطة واحدة.</p></details>
+        <h3>ادفع فودافون كاش أو إنستاباي</h3>
+        <p>حوّل الإجمالي فودافون كاش أو إنستاباي، وابعت صورة التحويل واتساب.</p><details class="more"><summary>اعرف أكتر</summary><p>رقم فودافون كاش ولينك إنستاباي والمبلغ بيظهروا لك جاهزين، وملخص طلبك بيتبعت مع صورة التحويل بضغطة واحدة.</p></details>
       </div>
       <div class="step reveal">
         <div class="lux-step-ico" aria-hidden="true"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 28a7 7 0 0 0 10 0l6-6a7 7 0 0 0-10-10l-3 3"/><path d="M28 20a7 7 0 0 0-10 0l-6 6a7 7 0 0 0 10 10l3-3"/><path d="M38 6l.9 2.4L41.5 9l-2.6.9L38 12.5l-.9-2.6L34.5 9l2.6-.6z"/></svg></div><div class="num">3</div>
@@ -2198,30 +2211,50 @@ img,video,iframe{max-width:100%}
       </div>
 
       <button type="submit" class="btn btn-gold create-btn" id="createBtn">إنشاء الدعوة والدفع — 299 جنيه</button>
-      <p style="text-align:center;color:var(--muted);margin:14px 0 0;font-size:.95rem">بالضغط على الزر هيظهر لك رقم فودافون كاش وخطوات تأكيد الدفع على واتساب. لا يتم خصم أي مبلغ تلقائيًا — التحويل بيتم من محفظتك بنفسك.<br><b>⏱ التسليم خلال ٢٤ ساعة أو أقل من تأكيد الدفع</b></p>
+      <p style="text-align:center;color:var(--muted);margin:14px 0 0;font-size:.95rem">بالضغط على الزر هتظهر لك طرق الدفع (فودافون كاش أو إنستاباي) وخطوات تأكيد الدفع على واتساب. لا يتم خصم أي مبلغ تلقائيًا — التحويل بيتم من محفظتك أو حسابك بنفسك.<br><b>⏱ التسليم خلال ٢٤ ساعة أو أقل من تأكيد الدفع</b></p>
     </form>
 
     <!-- ============ PAYMENT PANEL ============ -->
     <div class="payment" id="paymentPanel" hidden>
       <div class="payment-head">
-        <h3>خطوة أخيرة: الدفع على فودافون كاش</h3>
-        <p>طلبك جاهز ومتسجل في الملخص تحت. كمّل التحويل وابعت الإثبات واتساب.<br><b>⏱ التسليم خلال ٢٤ ساعة أو أقل من تأكيد الدفع</b></p>
+        <h3>خطوة أخيرة: ادفع فودافون كاش أو إنستاباي</h3>
+        <p>طلبك جاهز ومتسجل في الملخص تحت. اختار طريقة الدفع اللي تناسبك، كمّل التحويل، وابعت صورة التحويل واتساب.<br><b>⏱ التسليم خلال ٢٤ ساعة أو أقل من تأكيد الدفع</b></p>
       </div>
       <div class="payment-body">
-        <div class="vf-box">
-          <div class="vf-brand">Vodafone Cash — فودافون كاش</div>
-          <div class="vf-number ltr" id="vfNumber">0100 078 3581</div>
-          <div class="vf-amount">المبلغ المستحق الآن: <b id="vfTotal">299 جنيه</b></div>
-          <div class="copy-actions">
-            <button type="button" class="copy-btn" id="copyNumberBtn">نسخ رقم فودافون كاش 01000783581</button>
-            <button type="button" class="copy-btn" id="copyAmountBtn">نسخ المبلغ</button>
-            <button type="button" class="copy-btn copy-both" id="copyBothBtn">نسخ الرقم والمبلغ معًا</button>
+        <div class="pay-methods" role="radiogroup" aria-label="اختيار طريقة الدفع">
+          <div class="pay-option selected" id="payOptionVodafone">
+            <label class="pay-option-head" for="payMethodVodafone">
+              <input type="radio" name="payMethod" id="payMethodVodafone" value="vodafone" checked />
+              <span class="vf-brand">Vodafone Cash — فودافون كاش</span>
+            </label>
+            <div class="vf-number ltr" id="vfNumber">0100 078 3581</div>
+            <div class="vf-amount">المبلغ المستحق الآن: <b id="vfTotal">299 جنيه</b></div>
+            <p class="pay-instruct">حوّل المبلغ بالظبط على الرقم ده من محفظة فودافون كاش.</p>
+            <div class="copy-actions">
+              <button type="button" class="copy-btn" id="copyNumberBtn">نسخ رقم فودافون كاش 01000783581</button>
+              <button type="button" class="copy-btn" id="copyAmountBtn">نسخ المبلغ</button>
+              <button type="button" class="copy-btn copy-both" id="copyBothBtn">نسخ الرقم والمبلغ معًا</button>
+            </div>
           </div>
-          <p class="pay-instruct">حوّل المبلغ بالظبط على الرقم ده من محفظة فودافون كاش، وبعدين خد سكرين شوت للتحويل وابعتها على واتساب مع طلبك بالزرار الأخضر تحت — كده طلبك بيتم تأكيده.</p>
+          <div class="pay-option" id="payOptionInstapay">
+            <label class="pay-option-head" for="payMethodInstapay">
+              <input type="radio" name="payMethod" id="payMethodInstapay" value="instapay" />
+              <span class="instapay-brand">InstaPay — إنستاباي</span>
+            </label>
+            <div class="instapay-handle ltr" id="instapayHandle">tarekneb@instapay</div>
+            <div class="vf-amount">المبلغ المستحق الآن: <b id="instapayTotal">299 جنيه</b></div>
+            <p class="pay-instruct">ادفع المبلغ بالظبط من تطبيق إنستاباي بالضغط على الزرار تحت، أو انسخ العنوان وحوّل عليه من التطبيق.</p>
+            <div class="copy-actions">
+              <a class="btn btn-instapay copy-both" id="instapayPayBtn" href="https://ipn.eg/S/tarekneb/instapay/2kFF41" target="_blank" rel="noopener">الدفع عبر إنستاباي</a>
+              <button type="button" class="copy-btn" id="copyInstapayBtn">نسخ عنوان إنستاباي</button>
+              <button type="button" class="copy-btn" id="copyInstapayAmountBtn">نسخ المبلغ</button>
+            </div>
+          </div>
         </div>
+        <p class="pay-chosen-note" id="payChosenNote">طريقة الدفع المختارة: <b>فودافون كاش</b> — بعد التحويل خد سكرين شوت وابعتها على واتساب مع طلبك بالزرار الأخضر تحت، كده طلبك بيتم تأكيده.</p>
         <div class="pay-bill" id="payBill"></div>
         <ol class="pay-steps">
-          <li><span class="n">1</span><span>افتح محفظة فودافون كاش على موبايلك وحوّل <b>&nbsp;المبلغ المستحق الآن اللي فوق&nbsp;</b> للرقم اللي فوق.</span></li>
+          <li><span class="n">1</span><span>اختار طريقة الدفع فوق (فودافون كاش أو إنستاباي) وحوّل <b>&nbsp;المبلغ المستحق الآن اللي فوق&nbsp;</b> بالطريقة اللي اخترتها.</span></li>
           <li><span class="n">2</span><span>خد سكرين شوت (صورة) لعملية التحويل الناجحة.</span></li>
           <li><span class="n">3</span><span>دوس الزرار الأخضر تحت — هيفتح واتساب وفيه ملخص طلبك كله جاهز، ارفق صورة التحويل وابعت.<span id="photoStepNote"></span></span></li>
           <li><span class="n">4</span><span>التسليم خلال ٢٤ ساعة أو أقل من تأكيد الدفع — هتستلم لينك دعوتك على نفس الواتساب.</span></li>
@@ -2289,7 +2322,7 @@ img,video,iframe{max-width:100%}
       </details>
       <details class="reveal">
         <summary>طرق الدفع المتاحة إيه؟</summary>
-        <p>فودافون كاش فقط: <span class="ltr" style="display:inline-block">01000783581</span> — بدون أي رسوم فوق إجمالي طلبك.</p>
+        <p>فودافون كاش أو إنستاباي — اختار اللي يناسبك: فودافون كاش على <span class="ltr" style="display:inline-block">01000783581</span>، أو إنستاباي على <span class="ltr" style="display:inline-block">tarekneb@instapay</span> (<a href="https://ipn.eg/S/tarekneb/instapay/2kFF41" target="_blank" rel="noopener">لينك الدفع</a>) — بدون أي رسوم فوق إجمالي طلبك، وبعد التحويل ابعت صورة التحويل واتساب.</p>
       </details>
     </div>
   </div>
@@ -2298,7 +2331,7 @@ img,video,iframe{max-width:100%}
 <footer>
   <div class="wrap">
     <p class="f-title">ليلة العمر تستاهل دعوة تليق بيها</p>
-    <p>دعوة زفاف بـ <b>299 جنيه</b> <span class="strike">350 جنيه</span> (سعر الإطلاق) — خطوبة / تخرج / إجازة قرآن / سبوع / عيد ميلاد بـ <b>149 جنيه</b> <span class="strike">249 جنيه</span> (سعر الإطلاق) — الدفع فودافون كاش فقط: <a class="ltr" style="display:inline-block" href="tel:01000783581">01000783581</a></p>
+    <p>دعوة زفاف بـ <b>299 جنيه</b> <span class="strike">350 جنيه</span> (سعر الإطلاق) — خطوبة / تخرج / إجازة قرآن / سبوع / عيد ميلاد بـ <b>149 جنيه</b> <span class="strike">249 جنيه</span> (سعر الإطلاق) — الدفع فودافون كاش أو إنستاباي: فودافون كاش <a class="ltr" style="display:inline-block" href="tel:01000783581">01000783581</a> — إنستاباي <a class="ltr" style="display:inline-block" href="https://ipn.eg/S/tarekneb/instapay/2kFF41" target="_blank" rel="noopener">tarekneb@instapay</a></p>
     <p>للاستفسار قبل الطلب: <a target="_blank" rel="noopener" href="https://wa.me/201000783581?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AF%D8%B9%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B2%D9%81%D8%A7%D9%81">كلمنا واتساب</a></p>
     <p>عايز دعوة مخصصة بفكرة مختلفة أو عندك اقتراح يطوّر الخدمة؟ <a href="#custom">اطلب دعوة مخصصة أو ابعت اقتراحك</a></p>
     <p style="margin-top:14px;font-size:.9rem">بارك الله لكما وبارك عليكما وجمع بينكما في خير</p>
@@ -2313,6 +2346,8 @@ img,video,iframe{max-width:100%}
   "use strict";
   var OWNER_WA = "201000783581";
   var VF_NUMBER = "01000783581";
+  var INSTAPAY_HANDLE = "tarekneb@instapay";
+  var INSTAPAY_URL = "https://ipn.eg/S/tarekneb/instapay/2kFF41";
 
   var OCCASIONS = {
     wedding:   { name:"دعوة زفاف", price:299, oldPrice:350, couple:true },
@@ -2792,7 +2827,9 @@ img,video,iframe{max-width:100%}
     renderBill(el("payBill"), bill);
     el("createBtn").textContent = "إنشاء الدعوة والدفع — " + bill.total + " جنيه";
     el("vfTotal").textContent = bill.total + " جنيه";
+    el("instapayTotal").textContent = bill.total + " جنيه";
     el("copyAmountBtn").textContent = "نسخ المبلغ " + bill.total + " جنيه";
+    el("copyInstapayAmountBtn").textContent = "نسخ المبلغ " + bill.total + " جنيه";
     var stepNotes = "";
     if(effChecked("addonPhoto")) stepNotes += isCouple() ? " وابعت كمان صورة العروسين في نفس المحادثة (اخترت إضافة الصورة)." : " وابعت كمان صورة المحتفى به في نفس المحادثة (اخترت إضافة الصورة).";
     if(checked("hallPhoto")) stepNotes += isCouple() ? " وابعت كمان صورة القاعة في نفس المحادثة (اخترت إظهارها في قسم القاعة بالدعوة)." : " وابعت كمان صورة مكان الحفل في نفس المحادثة (اخترت إظهارها في الدعوة).";
@@ -2936,6 +2973,24 @@ img,video,iframe{max-width:100%}
   }
 
   /* ---------- order text ---------- */
+  /* ---------- payment method (Vodafone Cash / InstaPay) ---------- */
+  function selectedPayMethod(){
+    var r = document.querySelector('input[name="payMethod"]:checked');
+    return r && r.value === "instapay" ? "instapay" : "vodafone";
+  }
+  function payMethodLabel(){
+    return selectedPayMethod() === "instapay" ? "إنستاباي" : "فودافون كاش";
+  }
+  function syncPayMethodUI(){
+    var m = selectedPayMethod();
+    el("payOptionVodafone").classList.toggle("selected", m === "vodafone");
+    el("payOptionInstapay").classList.toggle("selected", m === "instapay");
+    el("payChosenNote").innerHTML = "طريقة الدفع المختارة: <b>" + payMethodLabel() + "</b> — بعد التحويل خد سكرين شوت وابعتها على واتساب مع طلبك بالزرار الأخضر تحت، كده طلبك بيتم تأكيده.";
+    if(!paymentPanel.hidden){
+      waBtn.href = "https://wa.me/" + OWNER_WA + "?text=" + encodeURIComponent(buildOrderText());
+    }
+  }
+
   function buildOrderText(){
     var bill = computeBill();
     var key = occKey(), couple = isCouple();
@@ -2987,10 +3042,14 @@ img,video,iframe{max-width:100%}
     if(checked("addonVip")) lines.push("اخترت قالب VIP الفاخر لدعوتي.");
     if(checked("addonStory")) lines.push("اخترت فيديو قصير للستوري — ولو احتجتوا صورًا مني هبعتها في نفس هذه المحادثة.");
     lines.push("الإجمالي: " + bill.total + " جنيه");
-    lines.push("طريقة الدفع: دفع كامل");
+    lines.push("طريقة الدفع: " + payMethodLabel() + " (دفع كامل)");
     if(val("notes")) lines.push("ملحوظات: " + val("notes"));
     lines.push("ــــــــــــــــــــــــــــــ");
-    lines.push("دفعت " + bill.total + " جنيه فودافون كاش على رقم " + VF_NUMBER + " — صورة التحويل مرفقة مع الرسالة.");
+    if(selectedPayMethod() === "instapay"){
+      lines.push("دفعت " + bill.total + " جنيه إنستاباي على " + INSTAPAY_HANDLE + " — صورة التحويل مرفقة مع الرسالة.");
+    } else {
+      lines.push("دفعت " + bill.total + " جنيه فودافون كاش على رقم " + VF_NUMBER + " — صورة التحويل مرفقة مع الرسالة.");
+    }
     lines.push("في انتظار تأكيد الدفع واستلام لينك الدعوة. شكرًا لكم.");
     lines.push("ــــــــــــــــــــــــــــــ");
     lines.push("🔐 رابط الإدارة (للمدير فقط):");
@@ -3044,6 +3103,24 @@ img,video,iframe{max-width:100%}
   });
   el("copyBothBtn").addEventListener("click", function(){
     copyText("رقم فودافون كاش: " + VF_NUMBER + "\nالمبلغ: " + computeBill().total + " جنيه", "تم نسخ الرقم والمبلغ معًا");
+  });
+  el("instapayPayBtn").href = INSTAPAY_URL;
+  el("copyInstapayBtn").addEventListener("click", function(){
+    copyText(INSTAPAY_HANDLE, "تم نسخ عنوان إنستاباي");
+  });
+  el("copyInstapayAmountBtn").addEventListener("click", function(){
+    copyText(String(computeBill().total), "تم نسخ المبلغ — الصقه في تطبيق إنستاباي");
+  });
+  /* اختيار طريقة الدفع يحدّث شكل الكارتين ورسالة الواتساب فورًا (من غير أي تغيير في بيانات الطلب/الإدارة) */
+  ["payMethodVodafone","payMethodInstapay"].forEach(function(id){
+    el(id).addEventListener("change", syncPayMethodUI);
+  });
+  /* الضغط على أي زرار دفع/نسخ جوه كارت يختار طريقته تلقائيًا */
+  el("payOptionVodafone").addEventListener("click", function(){
+    if(!el("payMethodVodafone").checked){ el("payMethodVodafone").checked = true; syncPayMethodUI(); }
+  });
+  el("payOptionInstapay").addEventListener("click", function(){
+    if(!el("payMethodInstapay").checked){ el("payMethodInstapay").checked = true; syncPayMethodUI(); }
   });
   el("copySummaryBtn").addEventListener("click", function(){
     var res = validate();
