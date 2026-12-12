@@ -844,6 +844,30 @@ img,video,iframe{max-width:100%}
     .marquee-track,.nomusic-seal .seal-disc,.phone-hand,.reveal.in .illu{animation:none !important}
     .marquee{overflow-x:auto}
   }
+
+  /* ===== MOBILE CARD + STICKY FIX (owner screenshot) ===== */
+  @media(max-width:820px){
+    .audio-grid,.audio-grid.three{grid-template-columns:1fr}
+    .audio-card{padding:18px}
+    .audio-card h3{font-size:1.15rem;line-height:1.5}
+    .audio-card .play-row{flex-wrap:nowrap}
+    .audio-card .play-btn,.audio-card .pick-btn{flex:1 1 0;justify-content:center;white-space:nowrap;padding:10px 8px;font-size:.95rem;min-height:48px}
+  }
+  @media(max-width:640px){
+    .templates{grid-template-columns:1fr}
+    .features{grid-template-columns:1fr}
+    .feature{padding:18px}
+    .lux-works-grid{grid-template-columns:1fr 1fr}
+    .numbers-grid{gap:8px}
+    .num-item p{font-size:.9rem}
+  }
+  @media(max-width:760px){
+    body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+    .sticky-cta{height:52px;min-height:52px;padding:0 16px;font-size:1rem;white-space:nowrap;bottom:calc(10px + env(safe-area-inset-bottom));left:12px;right:12px}
+    .lux-wa{bottom:calc(72px + env(safe-area-inset-bottom));width:50px;height:50px}
+    .bill .total{bottom:calc(68px + env(safe-area-inset-bottom))}
+    .toast{bottom:calc(72px + env(safe-area-inset-bottom))}
+  }
 </style>
 </head>
 <body>
@@ -900,7 +924,7 @@ img,video,iframe{max-width:100%}
         <a class="btn btn-gold" href="#order">اعمل دعوتك</a>
         <a class="btn btn-ghost" href="#templates">شاهد الألوان</a>
         <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/?text=%D8%B4%D9%88%D9%81%D9%8A%20%D8%AF%D8%B9%D9%88%D8%A7%D8%AA%20%D8%A3%D9%81%D8%B1%D8%A7%D8%AD%D9%86%D8%A7%20%D8%AF%D9%8A%20%F0%9F%92%8C%20%D8%B8%D8%B1%D9%81%20%D8%A8%D9%8A%D9%81%D8%AA%D8%AD%20%D9%88%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D9%88%D9%86%D8%B4%D9%8A%D8%AF%20%D8%A8%D8%AF%D9%88%D9%86%20%D9%85%D9%88%D8%B3%D9%8A%D9%82%D9%89%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%86%D8%B9%D9%85%D9%84%20%D8%AF%D8%B9%D9%88%D8%AA%D9%86%D8%A7%20%D9%85%D9%86%D9%87%D8%A7%3A%20https%3A//tarekhafiz25.github.io/afrahna/">شارك مع خطيبتك 💌</a>
-        <span class="price-note">زفاف <span class="strike">350</span> <b>299 جنيه</b><span class="launch-tag">سعر الإطلاق</span><br />خطوبة / تخرج / إجازة / سبوع / عيد ميلاد <span class="strike">249</span> <b>149 جنيه</b><span class="launch-tag">سعر الإطلاق</span></span>
+        <span class="price-note">زفاف <span class="strike">350</span> <b>299 جنيه</b><span class="launch-tag">سعر الإطلاق</span><br />خطوبة / تخرج / إجازة / سبوع / عيد ميلاد <span class="strike">249</span> <b>149 جنيه</b><span class="launch-tag">سعر الإطلاق</span><br />⏱ التسليم خلال ٢٤ ساعة أو أقل من تأكيد الدفع</span>
       </div>
     </div>
     <div class="hero-visual">
@@ -930,7 +954,7 @@ img,video,iframe{max-width:100%}
 <!-- LUXURY trust bar -->
 <div class="lux-trust"><div class="wrap">
   <span><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/><path d="M3 3l18 18"/></svg>بدون موسيقى — أصوات بشرية فقط</span>
-  <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>تسليم سريع</span>
+  <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>التسليم خلال ٢٤ ساعة أو أقل من تأكيد الدفع</span>
   <span><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>تعديل بعد التسليم</span>
   <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>دفع فودافون كاش</span>
   <span><svg viewBox="0 0 24 24"><path d="M12 3l7 2.5V11c0 5-3 8.5-7 10-4-1.5-7-5-7-10V5.5z"/><path d="M9 12l2 2 4-4"/></svg>معاينة قبل الدفع</span>
@@ -973,7 +997,7 @@ img,video,iframe{max-width:100%}
       <div class="step reveal">
         <div class="lux-step-ico" aria-hidden="true"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 28a7 7 0 0 0 10 0l6-6a7 7 0 0 0-10-10l-3 3"/><path d="M28 20a7 7 0 0 0-10 0l-6 6a7 7 0 0 0 10 10l3-3"/><path d="M38 6l.9 2.4L41.5 9l-2.6.9L38 12.5l-.9-2.6L34.5 9l2.6-.6z"/></svg></div><div class="num">3</div>
         <h3>استلم لينك دعوتك</h3>
-        <p>لينك باسمكم، جاهز لكل ضيوفك.</p><details class="more"><summary>اعرف أكتر</summary><p>بعد تأكيد الدفع هتستلم لينك دعوتك باسم العريس والعروسة على واتساب، وتبعته لضيوفك على واتساب وفيسبوك.</p></details>
+        <p>لينك باسمكم، جاهز لكل ضيوفك.<br><b>⏱ التسليم خلال ٢٤ ساعة أو أقل من تأكيد الدفع</b></p><details class="more"><summary>اعرف أكتر</summary><p>التسليم خلال ٢٤ ساعة أو أقل من تأكيد الدفع — هتستلم لينك دعوتك باسم العريس والعروسة على واتساب، وتبعته لضيوفك على واتساب وفيسبوك.</p></details>
       </div>
     </div>
   </div>
@@ -1594,7 +1618,7 @@ img,video,iframe{max-width:100%}
         <tr><td>قالب VIP فاخر</td><td class="no">—</td><td class="no col-bundle">—</td><td class="yes">✓</td></tr>
         <tr><td>الإجمالي لدعوة زفاف</td><td><b>299 جنيه</b></td><td class="col-bundle"><b>498 جنيه</b> بدل 595</td><td><b>448 جنيه</b> (أو 647 مع الباقة)</td></tr>
       </tbody></table></div>
-    <p style="text-align:center;color:var(--muted);font-weight:700;margin:14px 0 0">باقي المناسبات 149 جنيه — وكل الأسعار بند بند في النموذج.</p><details class="more"><summary>اعرف أكتر</summary><p>باقة التخرج والإجازة +149 بدل 197، وقالب VIP إضافة +149 فوق الأساسي أو الباقة.</p></details>
+    <p style="text-align:center;color:var(--muted);font-weight:700;margin:14px 0 0">باقي المناسبات 149 جنيه — وكل الأسعار بند بند في النموذج.<br><b style="color:var(--gold)">⏱ التسليم خلال ٢٤ ساعة أو أقل من تأكيد الدفع</b></p><details class="more"><summary>اعرف أكتر</summary><p>باقة التخرج والإجازة +149 بدل 197، وقالب VIP إضافة +149 فوق الأساسي أو الباقة.</p></details>
   </div>
 </section>
 
@@ -2174,14 +2198,14 @@ img,video,iframe{max-width:100%}
       </div>
 
       <button type="submit" class="btn btn-gold create-btn" id="createBtn">إنشاء الدعوة والدفع — 299 جنيه</button>
-      <p style="text-align:center;color:var(--muted);margin:14px 0 0;font-size:.95rem">بالضغط على الزر هيظهر لك رقم فودافون كاش وخطوات تأكيد الدفع على واتساب. لا يتم خصم أي مبلغ تلقائيًا — التحويل بيتم من محفظتك بنفسك.</p>
+      <p style="text-align:center;color:var(--muted);margin:14px 0 0;font-size:.95rem">بالضغط على الزر هيظهر لك رقم فودافون كاش وخطوات تأكيد الدفع على واتساب. لا يتم خصم أي مبلغ تلقائيًا — التحويل بيتم من محفظتك بنفسك.<br><b>⏱ التسليم خلال ٢٤ ساعة أو أقل من تأكيد الدفع</b></p>
     </form>
 
     <!-- ============ PAYMENT PANEL ============ -->
     <div class="payment" id="paymentPanel" hidden>
       <div class="payment-head">
         <h3>خطوة أخيرة: الدفع على فودافون كاش</h3>
-        <p>طلبك جاهز ومتسجل في الملخص تحت. كمّل التحويل وابعت الإثبات واتساب عشان دعوتك تتعمل فورًا بعد التأكيد.</p>
+        <p>طلبك جاهز ومتسجل في الملخص تحت. كمّل التحويل وابعت الإثبات واتساب.<br><b>⏱ التسليم خلال ٢٤ ساعة أو أقل من تأكيد الدفع</b></p>
       </div>
       <div class="payment-body">
         <div class="vf-box">
@@ -2200,7 +2224,7 @@ img,video,iframe{max-width:100%}
           <li><span class="n">1</span><span>افتح محفظة فودافون كاش على موبايلك وحوّل <b>&nbsp;المبلغ المستحق الآن اللي فوق&nbsp;</b> للرقم اللي فوق.</span></li>
           <li><span class="n">2</span><span>خد سكرين شوت (صورة) لعملية التحويل الناجحة.</span></li>
           <li><span class="n">3</span><span>دوس الزرار الأخضر تحت — هيفتح واتساب وفيه ملخص طلبك كله جاهز، ارفق صورة التحويل وابعت.<span id="photoStepNote"></span></span></li>
-          <li><span class="n">4</span><span>بعد ما نتأكد من وصول الدفع، هتستلم لينك دعوتك على نفس الواتساب.</span></li>
+          <li><span class="n">4</span><span>التسليم خلال ٢٤ ساعة أو أقل من تأكيد الدفع — هتستلم لينك دعوتك على نفس الواتساب.</span></li>
         </ol>
         <div class="link-example">
           لينك دعوتك هيكون باسم أصحاب المناسبة، زي كده:
@@ -2228,8 +2252,8 @@ img,video,iframe{max-width:100%}
         <p>زفاف <b>299 بدل 350</b>، وباقي المناسبات <b>149 بدل 249</b> (سعر الإطلاق) — ونقش الختم مجانًا. إضافات اختيارية: نسخة ثانية +99، صورة +49، تعديل بعد التسليم +49، لينك مخصص +99، تذكير الضيوف +49، قالب VIP ‏+149، فيديو ستوري +99. الأوفر <b>باقة الكل في واحد</b>: 199 بدل 296 (تخرج وإجازة 149 بدل 197). الإجمالي بند بند قبل الدفع، وكود الخصم بيتفعّل من الإدارة عند تأكيد الطلب.</p>
       </details>
       <details class="reveal">
-        <summary>دعوتي هتجهز إمتى بعد الدفع؟</summary>
-        <p>بعد تأكيد الدفع، اللينك بيوصلك واتساب في نفس اليوم غالبًا — وبحد أقصى 24 ساعة.</p>
+        <summary>هستلم دعوتي إمتى؟</summary>
+        <p><b>التسليم خلال ٢٤ ساعة أو أقل من تأكيد الدفع</b> — اللينك بيوصلك على واتساب جاهز تبعته لضيوفك.</p>
       </details>
       <details class="reveal">
         <summary>إزاي أبعت صورة العروسين لو اخترت إضافتها؟</summary>
@@ -2281,7 +2305,7 @@ img,video,iframe{max-width:100%}
   </div>
 </footer>
 
-<a class="sticky-cta" id="stickyCta" href="#order">اطلب دعوتك دلوقتي — دعوة زفاف بـ 299 جنيه</a>
+<a class="sticky-cta" id="stickyCta" href="#order">اطلب دعوتك — 299 جنيه</a>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
