@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>مروان فايد و إيمان — Thursday, December 17, 2026</title>
+<title>مروان و إيمان — Thursday, December 17, 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
@@ -146,11 +146,11 @@
   body[data-style="minimal"] .cd .cell { background:transparent; }
 </style>
 </head>
-<body class="c-navy" data-style="royal">
+<body class="c-lavender" data-style="floral">
 
 <!-- ================= Envelope ================= -->
 <div id="envelopeScreen" role="button" aria-label="Open the invitation">
-  <img class="env-img" src="../assets/envelope-navy.webp" alt="">
+  <img class="env-img" src="../assets/envelope-lavender.webp" alt="">
   <div id="monogram" aria-hidden="true">
     <svg id="wreath" viewBox="0 0 200 200"></svg>
     <div class="mono-text">M & E</div>
@@ -180,7 +180,7 @@
     <div class="verse-ref" data-ar="سورة الروم — الآية ٢١" data-en="Surah Ar-Rum — Verse 21">سورة الروم — الآية ٢١</div>
     <p class="invite-line"><span class="occ-inline" aria-hidden="true"><svg class="occ-symbol" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="38" cy="56" r="21"/><circle cx="62" cy="56" r="21"/><path d="M50 10 L53.5 18.5 L50 27 L46.5 18.5 Z" fill="currentColor" stroke="none"/></svg></span><span data-ar="يتشرف بدعوتكم لحضور حفلنا ومشاركتنا فرحتنا" data-en="Together with their families, they joyfully invite you to celebrate with them">يتشرف بدعوتكم لحضور حفلنا ومشاركتنا فرحتنا</span></p>
     <div class="occ-emblem" aria-hidden="true"><svg class="occ-symbol" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="35" cy="57" r="20"/><circle cx="65" cy="57" r="20"/><path d="M50 10 L53.5 18.5 L50 27 L46.5 18.5 Z" fill="currentColor" stroke="none"/><text x="35" y="58" font-size="15.5" font-family="'Playfair Display','Amiri',serif" font-style="italic" font-weight="600" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">M</text><text x="65" y="58" font-size="15.5" font-family="'Playfair Display','Amiri',serif" font-style="italic" font-weight="600" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central">E</text></svg></div>
-    <div class="names serif gold-text" id="namesAr">مروان فايد و إيمان</div>
+    <div class="names serif gold-text" id="namesAr">مروان و إيمان</div>
     <div class="names serif gold-text hidden" id="namesEn" dir="ltr">Marwan & Eman</div>
     <div class="date-line" id="dateAr">Thursday, December 17, 2026</div>
     <div class="date-line hidden" id="dateEn" dir="ltr">Thursday, December 17, 2026</div>
@@ -208,8 +208,8 @@
     <div class="hall-addr">محرم بك طريق المحموديه</div>
     <img id="hallPhoto" src="../assets/hall-marwan-eman.jpg" alt="" onerror="this.remove()">
     <div>
-      <a class="btn btn-gold" href="https://share.google/0XvOtnnDQgx5xhokn" target="_blank" rel="noopener" data-ar="الاتجاهات" data-en="Directions">الاتجاهات</a>
-      <a class="btn btn-ghost" href="https://share.google/0XvOtnnDQgx5xhokn" target="_blank" rel="noopener" data-ar="فتح الموقع" data-en="Open Location">فتح الموقع</a>
+      <a class="btn btn-gold" href="https://maps.app.goo.gl/PVRCTVDjsA1ARZdT9" target="_blank" rel="noopener" data-ar="الاتجاهات" data-en="Directions">الاتجاهات</a>
+      <a class="btn btn-ghost" href="https://maps.app.goo.gl/PVRCTVDjsA1ARZdT9" target="_blank" rel="noopener" data-ar="فتح الموقع" data-en="Open Location">فتح الموقع</a>
       <button class="btn btn-ghost" id="addCalBtn" type="button" data-ar="إضافة إلى التقويم" data-en="Add to Calendar">إضافة إلى التقويم</button>
     </div>
   </section>
@@ -290,8 +290,8 @@ const TIME_FROM_24 = "20:00", TIME_TO_24 = "23:00";
 const CAKE_TIME = "9:00 PM", DINNER_TIME = "10:00 PM";
 const WA1 = "201114477738", WA2 = "";
 const DEMO = "0";
-const HALL_PHOTO = "0";
-const NAMES_AR = "مروان فايد و إيمان", NAMES_EN = "Marwan & Eman";
+const HALL_PHOTO = "1";
+const NAMES_AR = "مروان و إيمان", NAMES_EN = "Marwan & Eman";
 const PLAYLIST = ["../assets/audio/basmala-alafasy.mp3", "../assets/audio/rum-21-alafasy.mp3", "../assets/audio/wedding-nasheed-2.mp3"];
 
 /* ===== Laurel wreath monogram (inline SVG, leaves generated) ===== */
@@ -398,7 +398,7 @@ document.getElementById('addCalBtn').addEventListener('click', function(){
   if (end <= start) end.setHours(start.getHours()+4);
   const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dawtna//Invitations//EN','BEGIN:VEVENT',
     'UID:'+SLUG+'@dawtna','DTSTAMP:'+z(new Date()),'DTSTART:'+z(start),'DTEND:'+z(end),
-    'SUMMARY:'+(lang==='ar' ? NAMES_AR : NAMES_EN),'LOCATION:رويال لامور — https://share.google/0XvOtnnDQgx5xhokn','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    'SUMMARY:'+(lang==='ar' ? NAMES_AR : NAMES_EN),'LOCATION:رويال لامور — https://maps.app.goo.gl/PVRCTVDjsA1ARZdT9','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'}));
   a.download = SLUG + '.ics'; a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
