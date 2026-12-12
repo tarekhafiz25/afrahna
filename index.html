@@ -3,13 +3,20 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
-<meta name="description" content="دعوات تفاعلية فاخرة بعشرة ألوان لست مناسبات: زفاف وخطوبة وتخرج وإجازة قرآن وسبوع وعيد ميلاد، مع معاينة فورية باسمك قبل الدفع. دعوة الزفاف 249 جنيه بدل 350، وباقي المناسبات 149 جنيه بدل 249." />
-<link rel="icon" href="data:," />
-<title>أفراحنا — زفاف وخطوبة وتخرج وإجازة وسبوع وعيد ميلاد بـ 249 جنيه بدل 350</title>
+<meta name="color-scheme" content="light dark" />
+<script>/* LUXURY: restore dark before paint */try{if(localStorage.getItem("afrahna_store_dark")==="1")document.documentElement.dataset.luxDark="1";}catch(e){}</script>
+<meta name="description" content="دعوات تفاعلية فاخرة بعشرة ألوان لست مناسبات: زفاف وخطوبة وتخرج وإجازة قرآن وسبوع وعيد ميلاد، مع معاينة فورية باسمك قبل الدفع. دعوة الزفاف 299 جنيه بدل 350، وباقي المناسبات 149 جنيه بدل 249." />
+<link rel="icon" href="assets/icon-192.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#083F4A" />
+<script>/* ===== AFRAHNA OFFER CONFIG (owner) — العرض مخفي افتراضيًا؛ فعّله بنفسك فقط =====
+   enabled:false = لا يظهر أي عدّاد. للتفعيل: enabled:true و endsAt بتاريخ انتهاء حقيقي بصيغة ISO. */
+window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفترة محدودة" };
+</script>
+<title>أفراحنا — زفاف وخطوبة وتخرج وإجازة وسبوع وعيد ميلاد بـ 299 جنيه بدل 350</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#FFFBF2;
@@ -593,6 +600,125 @@
   .edit-banner{display:none;background:var(--emerald-soft);border:1.5px solid var(--teal);border-radius:14px;padding:14px 18px;font-weight:800;margin-bottom:22px;line-height:1.8}
   .edit-banner.show{display:block}
   .edit-banner.error{background:#FDECEA;border-color:#F0B8B2;color:#7A1B15}
+
+  /* ================= LUXURY REDESIGN (presentation only) ================= */
+  .lux-brand{font-family:"Aref Ruqaa","Amiri",serif;font-size:clamp(2.6rem,7vw,4.2rem);line-height:1.25;font-weight:700;
+    background:linear-gradient(100deg,#8a4d00 20%,#FFB300 40%,#fff2c4 50%,#FFB300 60%,#8a4d00 80%);background-size:200% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:luxShimmer 4s linear infinite}
+  @keyframes luxShimmer{to{background-position:-200% 0}}
+  .lux-dark-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;min-height:44px;padding:6px 16px;font-family:inherit;font-weight:800;cursor:pointer}
+  .lux-env{position:relative;width:min(370px,86vw);aspect-ratio:3/3.7;margin:0 auto;perspective:900px;cursor:pointer;filter:drop-shadow(0 28px 42px rgba(120,70,0,.30))}
+  .lux-env-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;border:1px solid var(--gold-bright);z-index:2}
+  .lux-env-card{position:absolute;left:7%;right:7%;top:4%;height:72%;z-index:1;background:linear-gradient(180deg,#FFFDF6,#FFF3D6);border:1.5px solid var(--gold-bright);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:16%;gap:2px;color:#7a4a00;text-align:center;animation:luxCard 6s ease-in-out infinite}
+  .lux-env-card b{font-family:"Aref Ruqaa","Amiri",serif;font-size:2.1rem;line-height:1.3}
+  .lux-env-card span{font-weight:700;font-size:.95rem}
+  .lux-env-flap{position:absolute;left:0;right:0;top:0;height:44%;z-index:3;background:linear-gradient(180deg,rgba(255,243,214,.96),rgba(233,217,174,.92));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;animation:luxFlap 6s ease-in-out infinite;border-radius:18px 18px 0 0}
+  .lux-env-seal{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:4;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#0E5563,#083F4A);border:2.5px solid var(--gold-bright);color:var(--gold-bright);font-size:1.3rem;animation:luxSeal 6s ease-in-out infinite}
+  @keyframes luxFlap{0%,18%{transform:rotateX(0)}38%,78%{transform:rotateX(168deg)}96%,100%{transform:rotateX(0)}}
+  @keyframes luxCard{0%,30%{transform:translateY(26%)}55%,78%{transform:translateY(-13%)}96%,100%{transform:translateY(26%)}}
+  @keyframes luxSeal{0%,20%{opacity:1}36%,80%{opacity:0}96%,100%{opacity:1}}
+  .hero-visual{min-height:auto;padding:34px 0 54px}
+  .hero-badge{bottom:0}
+  .lux-trust{background:linear-gradient(90deg,#083F4A,#0B7A74,#083F4A);color:#F7EFDB;border-bottom:1px solid var(--gold-bright)}
+  .lux-trust .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;padding-top:14px;padding-bottom:14px;font-weight:800}
+  .lux-trust span{display:inline-flex;gap:8px;align-items:center}
+  .lux-trust svg{width:20px;height:20px;stroke:var(--gold-bright);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .lux-step-ico{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);border:1.5px solid var(--gold-bright);margin-bottom:12px;animation:luxFloat 3.2s ease-in-out infinite}
+  .step:nth-child(2) .lux-step-ico{animation-delay:.5s}.step:nth-child(3) .lux-step-ico{animation-delay:1s}
+  .lux-step-ico svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  @keyframes luxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .lux-phone{max-width:400px;margin:0 auto;background:#111;border:3px solid #333;border-radius:44px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+  .lux-phone iframe{width:100%;height:640px;border:0;border-radius:34px;background:#fff;display:block}
+  @media(max-width:480px){.lux-phone iframe{height:560px}}
+  .lux-demo-note{text-align:center;font-weight:800;color:var(--gold);margin:16px 0 0}
+  /* showcase: lift + flap illusion + selected */
+  .tpl-card{transition:transform .35s ease,box-shadow .35s ease,outline-color .2s;outline:3px solid transparent;cursor:pointer}
+  .tpl-card:hover,.tpl-card:focus-within{transform:translateY(-10px);box-shadow:0 24px 44px rgba(160,95,0,.28)}
+  .tpl-card .imgbox{overflow:hidden}
+  .tpl-card .imgbox img{transition:transform .5s ease}
+  .tpl-card:hover .imgbox img{transform:scale(1.07) translateY(-4px)}
+  .tpl-card .imgbox::after{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,rgba(255,248,225,.55),rgba(255,248,225,0));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s ease;pointer-events:none}
+  .tpl-card:hover .imgbox::after{transform:rotateX(72deg)}
+  .tpl-card.lux-selected{outline-color:var(--gold-bright);box-shadow:0 0 0 2px var(--gold-bright),0 22px 40px rgba(160,95,0,.30)}
+  .tpl-card.lux-selected .tpl-tag{background:var(--gold-bright);color:#3A2200}
+  .swatch.lux-selected{box-shadow:0 0 0 3px var(--gold-bright);transform:scale(1.18)}
+  .lux-occ-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.lux-occ-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.lux-occ-grid{grid-template-columns:1fr}}
+  .lux-occ{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:24px 18px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink);transition:transform .25s,box-shadow .25s,border-color .2s;width:100%}
+  .lux-occ:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--gold-bright)}
+  .lux-occ.lux-selected{border-color:var(--gold-bright);background:var(--gold-soft);box-shadow:0 0 0 2px var(--gold-bright)}
+  .lux-occ svg{width:64px;height:64px;margin:0 auto 8px;display:block}
+  .lux-occ h3{margin:0 0 4px;font-family:"Amiri",serif;font-size:1.4rem}
+  .lux-occ .lux-price{font-weight:900;color:var(--gold);font-size:1.25rem}
+  .lux-occ p{margin:4px 0 0;color:var(--muted);font-size:.97rem}
+  .lux-price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+  @media(max-width:860px){.lux-price-grid{grid-template-columns:1fr}}
+  .lux-price-card{position:relative;background:linear-gradient(180deg,var(--surface),var(--gold-soft));border:1.5px solid var(--gold-bright);border-radius:22px;padding:28px 22px;text-align:center;display:flex;flex-direction:column;gap:8px}
+  .lux-price-card h3{margin:0;font-family:"Amiri",serif;font-size:1.5rem}
+  .lux-price-card .amount{font-size:2.3rem;font-weight:900;color:var(--gold);line-height:1.2}
+  .lux-price-card p{margin:0;color:var(--muted)}
+  .lux-price-card .btn{margin-top:auto}
+  .lux-price-card.featured{background:linear-gradient(165deg,#083F4A,#0B7A74);color:#F7EFDB;transform:scale(1.03);box-shadow:0 26px 50px rgba(8,63,74,.35)}
+  .lux-price-card.featured p{color:#E9DFC2}.lux-price-card.featured .amount{color:var(--gold-bright)}
+  .lux-pop{position:absolute;top:-14px;inset-inline-start:50%;transform:translateX(50%);background:linear-gradient(90deg,#FFC21C,#FF9500);color:#3A2200;font-weight:900;border-radius:999px;padding:3px 18px;white-space:nowrap}
+  .lux-petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40}
+  .lux-petal{position:absolute;top:-4vh;width:11px;height:15px;border-radius:80% 0 80% 0;background:radial-gradient(circle at 30% 30%,#FFE9A8,#FFB300);opacity:.55;animation:luxFall linear infinite}
+  @keyframes luxFall{to{transform:translate3d(-6vw,112vh,0) rotate(560deg)}}
+  .lux-wa{position:fixed;bottom:22px;inset-inline-end:18px;z-index:65;width:58px;height:58px;border-radius:50%;background:#1DA851;display:grid;place-items:center;box-shadow:0 14px 30px rgba(18,140,75,.45);transition:transform .2s}
+  .lux-wa:hover{transform:scale(1.08)}
+  .lux-wa svg{width:30px;height:30px;fill:#fff}
+  @media(max-width:760px){.lux-wa{bottom:calc(82px + env(safe-area-inset-bottom));inset-inline-end:14px;width:52px;height:52px}}
+  /* dark luxury palette */
+  html[data-lux-dark="1"]{--bg:#14100B;--bg-soft:#1E1710;--surface:#241B12;--ink:#F6EBD3;--muted:#CDBD9C;--gold:#FFB300;--gold-soft:#3A2B12;--coral:#FF8A5C;--coral-deep:#E06A35;--coral-soft:#3A2115;--emerald:#2EC4B6;--emerald-soft:#123B36;--line:#54401F;--shadow:0 18px 40px rgba(0,0,0,.5);color-scheme:dark}
+  html[data-lux-dark="1"] .hero{background:radial-gradient(700px 340px at 85% -60px,rgba(255,179,0,.22),transparent 65%),linear-gradient(160deg,#1B140C,#241A0E 55%,#0C2B28)}
+  html[data-lux-dark="1"] .form-error-global,html[data-lux-dark="1"] .edit-banner.error{background:#3A1712;color:#FFD9D2}
+  html[data-lux-dark="1"] .field input,html[data-lux-dark="1"] .field textarea,html[data-lux-dark="1"] .field select{background:#1A140D;color:var(--ink)}
+  html[data-lux-dark="1"] .copy-btn{background:var(--gold-bright);color:#241A02}
+  html[data-lux-dark="1"] .toast{background:var(--gold-bright);color:#241A02}
+  @media (prefers-reduced-motion: reduce){.lux-petals{display:none}.lux-brand,.lux-env-card,.lux-env-flap,.lux-env-seal,.lux-step-ico{animation:none}}
+
+  /* ===== LUXURY phase 2 ===== */
+  .hero-visual{display:flex;gap:18px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+  .lux-env{width:min(300px,80vw)}
+  .lux-hero-video{width:min(215px,58vw);aspect-ratio:9/16;object-fit:cover;border-radius:26px;border:3px solid #2b2118;box-shadow:0 26px 48px rgba(0,0,0,.35);background:#111}
+  .lux-video-wrap{position:relative;width:min(215px,58vw)}
+  .lux-video-wrap .lux-hero-video{width:100%;display:block}
+  .lux-video-play{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(20,14,4,.08),rgba(20,14,4,.45));border:none;border-radius:26px;cursor:pointer;color:#fff;font-family:inherit;font-weight:800;font-size:15px}
+  .lux-video-play .lux-play-circle{width:64px;height:64px;border-radius:50%;background:linear-gradient(160deg,#f6e27a,#b08a2e);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+  .lux-video-play .lux-play-circle svg{width:26px;height:26px;fill:#241a02;margin-inline-start:4px}
+  .lux-video-wrap.playing .lux-video-play{display:none}
+  .lux-offer{display:none;background:linear-gradient(90deg,#5E1224,#A63E14,#5E1224);color:#FFF3E0;text-align:center;font-weight:900;padding:12px 16px}
+  .lux-offer.show{display:block}
+  .lux-offer .lux-count{direction:ltr;display:inline-block;background:rgba(0,0,0,.3);border:1px solid var(--gold-bright);border-radius:999px;padding:1px 16px;margin-inline-start:10px;font-variant-numeric:tabular-nums}
+  .lux-recent{display:none;text-align:center;font-weight:800;color:var(--gold);padding:10px 16px;background:var(--gold-soft);border-bottom:1px dashed var(--gold-bright)}
+  .lux-recent.show{display:block}
+  .lux-compare-wrap{overflow-x:auto;margin-top:34px;border:1.5px solid var(--gold-bright);border-radius:20px;background:var(--surface)}
+  .lux-compare{width:100%;border-collapse:collapse;min-width:560px;text-align:center}
+  .lux-compare th,.lux-compare td{padding:13px 12px;border-bottom:1px solid var(--line)}
+  .lux-compare thead th{background:linear-gradient(180deg,var(--gold-soft),var(--surface));font-family:"Amiri",serif;font-size:1.2rem}
+  .lux-compare td:first-child,.lux-compare th:first-child{text-align:right;font-weight:800}
+  .lux-compare .yes{color:var(--emerald);font-weight:900}.lux-compare .no{color:var(--muted)}
+  .lux-compare .col-bundle{background:rgba(255,179,0,.10)}
+  .faq details{transition:box-shadow .3s,border-color .3s}
+  .faq details[open]{border-color:var(--gold-bright);box-shadow:0 14px 30px rgba(160,95,0,.16)}
+  .faq summary::after{transition:transform .3s ease}
+  .faq details[open] summary::after{content:"+";transform:rotate(45deg)}
+  .faq details[open] p{animation:luxFade .45s ease}
+  @keyframes luxFade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .lux-works-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:860px){.lux-works-grid{grid-template-columns:1fr 1fr}}
+  .lux-work{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface);text-decoration:none;color:var(--ink);transition:transform .3s,box-shadow .3s}
+  .lux-work:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .lux-work img{width:100%;aspect-ratio:3/3.4;object-fit:cover}
+  .lux-work span{display:block;padding:10px 14px;font-weight:800;text-align:center}
+  .lux-share-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+  .lux-share-links a{border:1px dashed var(--gold-bright);border-radius:999px;padding:5px 16px;font-weight:800;text-decoration:none;color:var(--gold);background:var(--surface)}
+  .lux-share-links a:hover{background:var(--gold-soft)}
+  .bill.lux-pulse{animation:luxPulse .55s ease}
+  @keyframes luxPulse{0%{transform:scale(1)}35%{transform:scale(1.025);box-shadow:0 0 0 3px var(--gold-bright)}100%{transform:scale(1)}}
+  #luxInstallBtn{display:none}
+  #luxInstallBtn.show{display:inline-block}
 </style>
 </head>
 <body>
@@ -608,14 +734,19 @@
       <a href="#faq">الأسئلة الشائعة</a>
     </nav>
     <div class="spacer"></div>
-    <span class="price-chip">دعوة الزفاف <s>350</s> 249 جنيه — سعر الإطلاق</span>
+    <button type="button" class="lux-dark-btn" id="luxInstallBtn">⬇ ثبّت أفراحنا</button>
+    <button type="button" class="lux-dark-btn" id="luxDarkToggle" aria-pressed="false" aria-label="الوضع الليلي الفاخر">🌙 ليلي</button>
+    <span class="price-chip">دعوة الزفاف <s>350</s> 299 جنيه — سعر الإطلاق</span>
   </div>
 </header>
 
+<div class="lux-offer" id="luxOffer" role="status"></div>
+<div class="lux-recent" id="luxRecent" role="status"></div>
 <!-- ================= HERO ================= -->
 <div class="hero">
   <div class="wrap hero-grid">
     <div>
+      <div class="lux-brand" aria-label="أفراحنا">أفراحنا</div>
       <h1>دعوتك <span class="goldword">تفتح زي الظرف</span>… وتوصل لكل ضيوفك بلينك واحد</h1>
       <p class="lead">دعوات تفاعلية فاخرة بعشرة ألوان لست مناسبات — زفاف وخطوبة وتخرج وإجازة قرآن وسبوع وعيد ميلاد: ظرف أنيق بنقوش ناعمة بيفتح بلمسة، وختمه يحمل رمز المناسبة منسوجًا بداخله أول حرف من أسماء العروسين بالإنجليزية بخط انسيابي — أو أول حرف من اسم المحتفى به في باقي المناسبات — مع تلاوة وأناشيد بأصوات بشرية فقط بدون أي موسيقى. شوف معاينة فورية باسمك قبل ما تدفع.</p>
       <ul class="hero-points">
@@ -638,27 +769,41 @@
         <button type="button" class="swatch" style="background:#26262B" data-select-template="charcoal" aria-label="الفحمي الليلي" title="الفحمي الليلي"></button>
       </div>
       <div class="hero-cta">
-        <a class="btn btn-gold" href="#order">اصمم دعوتك دلوقتي</a>
+        <a class="btn btn-gold" href="#order">اعمل دعوتك</a>
         <a class="btn btn-ghost" href="#templates">شاهد الألوان</a>
-        <span class="price-note">زفاف <span class="strike">350</span> <b>249 جنيه</b><span class="launch-tag">سعر الإطلاق</span><br />خطوبة / تخرج / إجازة / سبوع / عيد ميلاد <span class="strike">249</span> <b>149 جنيه</b><span class="launch-tag">سعر الإطلاق</span></span>
+        <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/?text=%D8%B4%D9%88%D9%81%D9%8A%20%D8%AF%D8%B9%D9%88%D8%A7%D8%AA%20%D8%A3%D9%81%D8%B1%D8%A7%D8%AD%D9%86%D8%A7%20%D8%AF%D9%8A%20%F0%9F%92%8C%20%D8%B8%D8%B1%D9%81%20%D8%A8%D9%8A%D9%81%D8%AA%D8%AD%20%D9%88%D8%AA%D9%84%D8%A7%D9%88%D8%A9%20%D9%88%D9%86%D8%B4%D9%8A%D8%AF%20%D8%A8%D8%AF%D9%88%D9%86%20%D9%85%D9%88%D8%B3%D9%8A%D9%82%D9%89%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%86%D8%B9%D9%85%D9%84%20%D8%AF%D8%B9%D9%88%D8%AA%D9%86%D8%A7%20%D9%85%D9%86%D9%87%D8%A7%3A%20https%3A//tarekhafiz25.github.io/afrahna/">شارك مع خطيبتك 💌</a>
+        <span class="price-note">زفاف <span class="strike">350</span> <b>299 جنيه</b><span class="launch-tag">سعر الإطلاق</span><br />خطوبة / تخرج / إجازة / سبوع / عيد ميلاد <span class="strike">249</span> <b>149 جنيه</b><span class="launch-tag">سعر الإطلاق</span></span>
       </div>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-      <figure class="hv-gold">
-        <img src="assets/envelope-ivory.webp" alt="" />
-        <figcaption>الذهبي العاجي</figcaption>
-      </figure>
-      <figure class="hv-emerald">
-        <img src="assets/envelope-emerald.webp" alt="" />
-        <figcaption>الأخضر الزمردي</figcaption>
-      </figure>
+    <div class="hero-visual">
+      <div class="lux-env" id="luxHeroEnv" role="img" aria-label="ظرف دعوة ذهبي عاجي بيفتح ويطلع منه كارت أفراحنا" title="دوس على الظرف">
+        <div class="lux-env-card"><b>أفراحنا</b><span>دعوتك تفتح زي الظرف ✦</span></div>
+        <img class="lux-env-img" src="assets/envelope-ivory.webp" alt="" />
+        <div class="lux-env-flap"></div>
+        <div class="lux-env-seal">✦</div>
+      </div>
+      <div class="lux-video-wrap" id="luxVideoWrap">
+        <video class="lux-hero-video" id="luxHeroVideo" src="assets/story-demo.mp4" poster="assets/envelope-ivory.webp" muted loop playsinline preload="none" aria-label="فيديو قصير: دعوة أفراحنا وهي بتفتح"></video>
+        <button type="button" class="lux-video-play" id="luxVideoPlay" aria-label="شغّل الفيديو التعريفي">
+          <span class="lux-play-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          <span>شوف الدعوة وهي بتفتح</span>
+        </button>
+      </div>
       <div class="hero-badge">
         <small>دعوة كاملة جاهزة للمشاركة</small>
-        <span class="amount">249 جنيه</span> بدل <span class="strike">350</span>
+        <span class="amount">299 جنيه</span> بدل <span class="strike">350</span>
       </div>
     </div>
   </div>
 </div>
+
+<!-- LUXURY trust bar -->
+<div class="lux-trust"><div class="wrap">
+  <span><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/><path d="M3 3l18 18"/></svg>بدون موسيقى — أصوات بشرية فقط</span>
+  <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>تسليم سريع</span>
+  <span><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>تعديل بعد التسليم</span>
+  <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>دفع فودافون كاش</span>
+</div></div>
 
 <!-- ================= STEPS ================= -->
 <section id="how">
@@ -670,21 +815,31 @@
     </div>
     <div class="steps">
       <div class="step reveal">
-        <div class="num">1</div>
+        <div class="lux-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div><div class="num">1</div>
         <h3>اختار وعبّي بياناتك</h3>
         <p>اختار لون الدعوة من عشرة ألوان، والقارئ والنشيد اللي يعجبوك، واكتب أسماء العروسين والتاريخ والقاعة ورقم الواتساب اللي هتوصله التهاني — وأضف أي إضافات تحبها زي صورة العروسين أو نسخة ثانية لضيوف العروسة.</p>
       </div>
       <div class="step reveal">
-        <div class="num">2</div>
+        <div class="lux-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4M9.5 8l2 2 3.5-4"/></svg></div><div class="num">2</div>
         <h3>ادفع فودافون كاش</h3>
         <p>حوّل إجمالي طلبك فودافون كاش على الرقم اللي هيظهر لك، وابعت صورة التحويل واتساب مع ملخص طلبك بضغطة واحدة.</p>
       </div>
       <div class="step reveal">
-        <div class="num">3</div>
+        <div class="lux-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div><div class="num">3</div>
         <h3>استلم لينك دعوتك</h3>
         <p>بعد تأكيد الدفع هتستلم لينك دعوتك باسم العريس والعروسة، جاهز تبعته لكل ضيوفك على واتساب وفيسبوك.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- LUXURY live demo -->
+<section id="lux-demo">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="ornament"><span>✦</span></div>
+      <h2>شوف بنفسك</h2><p>جرّب دعوة حقيقية من موبايلك قبل ما تطلب — نفس التجربة اللي هتوصل لضيوفك.</p></div>
+    <div class="lux-phone reveal"><iframe src="mahmoud-dina/" title="دعوة تجريبية — محمود ودينا" loading="lazy"></iframe></div>
+    <p class="lux-demo-note">دي دعوة تجريبية — جرّب تفتح الظرف ✦</p>
   </div>
 </section>
 
@@ -906,6 +1061,26 @@
           <button type="button" class="btn btn-emerald tpl-select" data-select-template="charcoal">اختيار هذا اللون</button>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- LUXURY occasions -->
+<section id="lux-occasions">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="ornament"><span>✦</span></div>
+      <h2>مناسبتك إيه؟</h2><p>ست مناسبات بنفس التجربة الفاخرة — دوس على مناسبتك وهنظبط لك نموذج الطلب عليها.</p></div>
+    <div class="lux-occ-grid">
+      <button type="button" class="lux-occ reveal" data-lux-occasion="wedding"><svg viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="28" r="9.5"/><circle cx="30.5" cy="28" r="9.5"/><path d="M24 6l-3.2 4.2L24 13.5l3.2-3.3z" fill="#FFB300" stroke="none"/></svg><h3>زفاف</h3><span class="lux-price">299 جنيه</span><p>خاتمان منسوج جواهم أول حرف من أسمائكم</p></button>
+      <button type="button" class="lux-occ reveal" data-lux-occasion="engagement"><svg viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="30" r="10.5"/><path d="M24 8.5c1.2-1.9 4.4-1.9 5.3.2.7 1.7-.3 3.4-1.8 4.7L24 16.6l-3.5-3.2C19 12.1 18 10.4 18.7 8.7c.9-2.1 4.1-2.1 5.3-.2z" fill="#FFB300" stroke="none"/></svg><h3>خطوبة / كتب كتاب</h3><span class="lux-price">149 جنيه</span><p>خاتم وقلب ذهبي لليلة الخطوبة</p></button>
+      <button type="button" class="lux-occ reveal" data-lux-occasion="graduation"><svg viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 13l19 8-19 8L5 21z"/><path d="M14.5 26.5V34c0 2.2 4.3 4 9.5 4s9.5-1.8 9.5-4v-7.5"/><path d="M43 21v10"/></svg><h3>تخرج</h3><span class="lux-price">149 جنيه</span><p>قبعة تخرج ذهبية ليوم النجاح</p></button>
+      <button type="button" class="lux-occ reveal" data-lux-occasion="ijazah"><svg viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 15c-3-2.5-7.2-3.6-12-3.6v20c4.8 0 9 1.1 12 3.6 3-2.5 7.2-3.6 12-3.6v-20c-4.8 0-9 1.1-12 3.6z"/><path d="M24 15v20"/><path d="M13 41.5L24 37l11 4.5"/></svg><h3>إجازة قرآن</h3><span class="lux-price">149 جنيه</span><p>مصحف مفتوح لحفل توقيع الإجازة</p></button>
+      <button type="button" class="lux-occ reveal" data-lux-occasion="sabou"><svg viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M31 5a15.5 15.5 0 1 0 10 25.5A12.5 12.5 0 0 1 31 5z"/><path d="M37 8l.9 2.1L40 11l-2.1.9L37 14l-.9-2.1L34 11l2.1-.9z" fill="#FFB300" stroke="none"/></svg><h3>سبوع</h3><span class="lux-price">149 جنيه</span><p>هلال ونجمة لاستقبال المولود</p></button>
+      <button type="button" class="lux-occ reveal" data-lux-occasion="birthday"><svg viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="17" cy="14.5" rx="6.5" ry="8.5"/><ellipse cx="31.5" cy="12" rx="5.5" ry="7.5"/><path d="M18.2 25.4C20 30 21.5 32 24 35M32.5 21.5C30.5 27 27.5 31 24 35"/><path d="M15 41h18M16.5 41v-3.5h15V41"/></svg><h3>عيد ميلاد</h3><span class="lux-price">149 جنيه</span><p>بالونات ذهبية ليوم ميلاد سعيد</p></button>
+    </div>
+    <p style="text-align:center;font-weight:800;color:var(--muted);margin:26px 0 0">روابط مباشرة لكل مناسبة — ابعتها أو احفظها:</p>
+    <div class="lux-share-links">
+      <a href="?occ=wedding#lux-occasions">💍 زفاف</a><a href="?occ=engagement#lux-occasions">خطوبة</a><a href="?occ=graduation#lux-occasions">تخرج</a><a href="?occ=ijazah#lux-occasions">إجازة قرآن</a><a href="?occ=sebo3#lux-occasions">سبوع</a><a href="?occ=birthday#lux-occasions">عيد ميلاد</a>
     </div>
   </div>
 </section>
@@ -1195,6 +1370,21 @@
   </div>
 </section>
 
+<!-- LUXURY works -->
+<section id="lux-works">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="ornament"><span>✦</span></div>
+      <h2>أعمالنا</h2><p>أظرف حقيقية من دعواتنا بعشرة ألوان — تصفح الكتالوج الكامل وشوف كل دعوة بتفتح إزاي.</p></div>
+    <div class="lux-works-grid">
+      <a class="lux-work reveal" href="works.html"><img src="assets/envelope-emerald.webp" alt="ظرف الأخضر الزمردي من أعمال أفراحنا" loading="lazy" /><span>الأخضر الزمردي</span></a>
+      <a class="lux-work reveal" href="works.html"><img src="assets/envelope-navy.webp" alt="ظرف الكحلي الملكي من أعمال أفراحنا" loading="lazy" /><span>الكحلي الملكي</span></a>
+      <a class="lux-work reveal" href="works.html"><img src="assets/envelope-rose.webp" alt="ظرف الوردي الرومانسي من أعمال أفراحنا" loading="lazy" /><span>الوردي الرومانسي</span></a>
+      <a class="lux-work reveal" href="works.html"><img src="assets/envelope-burgundy.webp" alt="ظرف العنابي الفاخر من أعمال أفراحنا" loading="lazy" /><span>العنابي الفاخر</span></a>
+    </div>
+    <p style="text-align:center;margin:24px 0 0"><a class="btn btn-gold" href="works.html">تصفح كتالوج أعمالنا كامل</a></p>
+  </div>
+</section>
+
 <!-- ================= REVIEWS ================= -->
 <section id="reviews">
   <div class="wrap">
@@ -1208,6 +1398,31 @@
       <h3>قريبًا آراء عملائنا</h3>
       <p>لسه بنجمع آراء عملائنا اللي استلموا دعواتهم — هتظهر هنا قريبًا بإذن الله. لحد ما تجهز، شوف الأمثلة الحقيقية فوق وجرّب التجربة بنفسك.</p>
     </div>
+  </div>
+</section>
+
+<!-- LUXURY pricing -->
+<section id="lux-pricing">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="ornament"><span>✦</span></div>
+      <h2>أسعار واضحة من أول لحظة</h2><p>الإجمالي بيظهر لك بند بند في نموذج الطلب قبل الدفع — وهو نفس المبلغ اللي بيتبعت في رسالة الطلب بالظبط.</p></div>
+    <div class="lux-price-grid">
+      <div class="lux-price-card reveal"><h3>دعوة زفاف</h3><div class="amount">299 جنيه</div><p><span class="strike">350 جنيه</span> — سعر الإطلاق<br>ظرف تفاعلي + تلاوة ونشيد + عدّاد + تهاني واتساب</p><a class="btn btn-gold" href="#order">اعمل دعوتك</a></div>
+      <div class="lux-price-card featured reveal"><span class="lux-pop">الأكثر طلبًا ✦</span><h3>باقة الكل في واحد</h3><div class="amount">199 جنيه</div><p>بدل 296 جنيه للزفاف والخطوبة — نسخة ثانية + صورة + تعديل بعد التسليم + لينك مخصص.<br>وللتخرج والإجازة: 149 جنيه بدل 197. فعّلها من نموذج الطلب تحت.</p><a class="btn btn-gold" href="#order">اختار الباقة من الطلب</a></div>
+      <div class="lux-price-card reveal"><h3>باقي المناسبات</h3><div class="amount">149 جنيه</div><p><span class="strike">249 جنيه</span> — سعر الإطلاق<br>خطوبة / تخرج / إجازة قرآن / سبوع / عيد ميلاد</p><a class="btn btn-gold" href="#order">اعمل دعوتك</a></div>
+    </div>
+    <div class="lux-compare-wrap reveal"><table class="lux-compare">
+      <thead><tr><th>المقارنة</th><th>الأساسي<br><span class="lux-price">299 جنيه زفاف</span></th><th class="col-bundle">+ باقة الكل في واحد<br><span class="lux-price">+199 جنيه</span></th><th>+ قالب VIP<br><span class="lux-price">+149 جنيه</span></th></tr></thead>
+      <tbody>
+        <tr><td>ظرف تفاعلي + تلاوة ونشيد (أصوات فقط) + عدّاد + تهاني واتساب</td><td class="yes">✓</td><td class="yes col-bundle">✓</td><td class="yes">✓</td></tr>
+        <tr><td>نسخة ثانية مستقلة لضيوف العروسة (+99 لوحدها)</td><td class="no">—</td><td class="yes col-bundle">✓ مشمولة</td><td class="no">—</td></tr>
+        <tr><td>صورة العروسين داخل الدعوة (+49 لوحدها)</td><td class="no">—</td><td class="yes col-bundle">✓ مشمولة</td><td class="no">—</td></tr>
+        <tr><td>تعديل بعد التسليم (+49 لوحده)</td><td class="no">—</td><td class="yes col-bundle">✓ مشمول</td><td class="no">—</td></tr>
+        <tr><td>لينك قصير مخصص (+99 لوحده)</td><td class="no">—</td><td class="yes col-bundle">✓ مشمول</td><td class="no">—</td></tr>
+        <tr><td>قالب VIP فاخر</td><td class="no">—</td><td class="no col-bundle">—</td><td class="yes">✓</td></tr>
+        <tr><td>الإجمالي لدعوة زفاف</td><td><b>299 جنيه</b></td><td class="col-bundle"><b>498 جنيه</b> بدل 595</td><td><b>448 جنيه</b> (أو 647 مع الباقة)</td></tr>
+      </tbody></table></div>
+    <p style="text-align:center;color:var(--muted);font-weight:700;margin:14px 0 0">باقي المناسبات الأساسي 149 جنيه، وباقة التخرج والإجازة +149 بدل 197 — وقالب VIP إضافة +149 فوق الأساسي أو الباقة. كل الأسعار بتتحسب بند بند في نموذج الطلب.</p>
   </div>
 </section>
 
@@ -1234,7 +1449,7 @@
             <span>
               <span class="o-name">دعوة زفاف</span>
               <span class="o-desc">دعوة الفرح الكاملة: ظرف، تلاوة ونشيد، عدّاد، برنامج الحفلة، وقاعة وموقع وتهاني.</span>
-              <span class="o-price">249 جنيه <s>350 جنيه</s> — سعر الإطلاق</span>
+              <span class="o-price">299 جنيه <s>350 جنيه</s> — سعر الإطلاق</span>
             </span>
           </label>
           <label class="occ-option">
@@ -1769,7 +1984,7 @@
         <div class="bill" id="sumBill"></div>
       </div>
 
-      <button type="submit" class="btn btn-gold create-btn" id="createBtn">إنشاء الدعوة والدفع — 249 جنيه</button>
+      <button type="submit" class="btn btn-gold create-btn" id="createBtn">إنشاء الدعوة والدفع — 299 جنيه</button>
       <p style="text-align:center;color:var(--muted);margin:14px 0 0;font-size:.95rem">بالضغط على الزر هيظهر لك رقم فودافون كاش وخطوات تأكيد الدفع على واتساب. لا يتم خصم أي مبلغ تلقائيًا — التحويل بيتم من محفظتك بنفسك.</p>
     </form>
 
@@ -1783,7 +1998,7 @@
         <div class="vf-box">
           <div class="vf-brand">Vodafone Cash — فودافون كاش</div>
           <div class="vf-number ltr" id="vfNumber">0100 078 3581</div>
-          <div class="vf-amount">المبلغ المستحق الآن: <b id="vfTotal">249 جنيه</b></div>
+          <div class="vf-amount">المبلغ المستحق الآن: <b id="vfTotal">299 جنيه</b></div>
           <div class="copy-actions">
             <button type="button" class="copy-btn" id="copyNumberBtn">نسخ رقم فودافون كاش 01000783581</button>
             <button type="button" class="copy-btn" id="copyAmountBtn">نسخ المبلغ</button>
@@ -1821,7 +2036,7 @@
     <div class="faq">
       <details class="reveal">
         <summary>الأسعار إيه بالظبط؟</summary>
-        <p>دعوة الزفاف بـ <b>249 جنيه بدل 350</b> لفترة الإطلاق، ودعوات الخطوبة أو كتب الكتاب والتخرج وحفل توقيع إجازة القرآن والسبوع وعيد الميلاد بـ <b>149 جنيه بدل 249</b> لكل واحدة — بنفس التجربة والألوان. ونقش ختم الظرف مشمول مجانًا في كل المناسبات. والإضافات الاختيارية: نسخة ثانية لضيوف العروسة +99 جنيه، صورة أصحاب المناسبة داخل الدعوة +49 جنيه، تعديل إضافي بعد التسليم +49 جنيه، لينك قصير مخصص +99 جنيه، وخدمة تذكير الضيوف قبل المناسبة بيومين +49 جنيه، وقالب VIP فاخر +149 جنيه، وفيديو قصير للستوري +99 جنيه. والأوفر: <b>باقة الكل في واحد</b> — كل الإضافات الأساسية معًا بـ 199 جنيه بدل 296 للزفاف والخطوبة (وللتخرج والإجازة 149 بدل 197). الإجمالي بيظهر لك بند بند قبل الدفع، وهو نفس المبلغ اللي بيتبعت في رسالة الطلب بالظبط.</p>
+        <p>دعوة الزفاف بـ <b>299 جنيه بدل 350</b> لفترة الإطلاق، ودعوات الخطوبة أو كتب الكتاب والتخرج وحفل توقيع إجازة القرآن والسبوع وعيد الميلاد بـ <b>149 جنيه بدل 249</b> لكل واحدة — بنفس التجربة والألوان. ونقش ختم الظرف مشمول مجانًا في كل المناسبات. والإضافات الاختيارية: نسخة ثانية لضيوف العروسة +99 جنيه، صورة أصحاب المناسبة داخل الدعوة +49 جنيه، تعديل إضافي بعد التسليم +49 جنيه، لينك قصير مخصص +99 جنيه، وخدمة تذكير الضيوف قبل المناسبة بيومين +49 جنيه، وقالب VIP فاخر +149 جنيه، وفيديو قصير للستوري +99 جنيه. والأوفر: <b>باقة الكل في واحد</b> — كل الإضافات الأساسية معًا بـ 199 جنيه بدل 296 للزفاف والخطوبة (وللتخرج والإجازة 149 بدل 197). الإجمالي بيظهر لك بند بند قبل الدفع، وهو نفس المبلغ اللي بيتبعت في رسالة الطلب بالظبط.</p>
       </details>
       <details class="reveal">
         <summary>دعوتي هتجهز إمتى بعد الدفع؟</summary>
@@ -1870,14 +2085,14 @@
 <footer>
   <div class="wrap">
     <p class="f-title">ليلة العمر تستاهل دعوة تليق بيها</p>
-    <p>دعوة زفاف بـ <b>249 جنيه</b> <span class="strike">350 جنيه</span> (سعر الإطلاق) — خطوبة / تخرج / إجازة قرآن / سبوع / عيد ميلاد بـ <b>149 جنيه</b> <span class="strike">249 جنيه</span> (سعر الإطلاق) — الدفع فودافون كاش فقط: <a class="ltr" style="display:inline-block" href="tel:01000783581">01000783581</a></p>
+    <p>دعوة زفاف بـ <b>299 جنيه</b> <span class="strike">350 جنيه</span> (سعر الإطلاق) — خطوبة / تخرج / إجازة قرآن / سبوع / عيد ميلاد بـ <b>149 جنيه</b> <span class="strike">249 جنيه</span> (سعر الإطلاق) — الدفع فودافون كاش فقط: <a class="ltr" style="display:inline-block" href="tel:01000783581">01000783581</a></p>
     <p>للاستفسار قبل الطلب: <a target="_blank" rel="noopener" href="https://wa.me/201000783581?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AF%D8%B9%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B2%D9%81%D8%A7%D9%81">كلمنا واتساب</a></p>
     <p>عايز دعوة مخصصة بفكرة مختلفة أو عندك اقتراح يطوّر الخدمة؟ <a href="#custom">اطلب دعوة مخصصة أو ابعت اقتراحك</a></p>
     <p style="margin-top:14px;font-size:.9rem">بارك الله لكما وبارك عليكما وجمع بينكما في خير</p>
   </div>
 </footer>
 
-<a class="sticky-cta" id="stickyCta" href="#order">اطلب دعوتك دلوقتي — دعوة زفاف بـ 249 جنيه</a>
+<a class="sticky-cta" id="stickyCta" href="#order">اطلب دعوتك دلوقتي — دعوة زفاف بـ 299 جنيه</a>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1887,7 +2102,7 @@
   var VF_NUMBER = "01000783581";
 
   var OCCASIONS = {
-    wedding:   { name:"دعوة زفاف", price:249, oldPrice:350, couple:true },
+    wedding:   { name:"دعوة زفاف", price:299, oldPrice:350, couple:true },
     engagement:{ name:"دعوة خطوبة / كتب كتاب", price:149, oldPrice:null, couple:true },
     graduation:{ name:"دعوة تخرج", price:149, oldPrice:null, couple:false },
     ijazah:    { name:"حفل توقيع إجازة قرآن", price:149, oldPrice:null, couple:false },
@@ -2730,6 +2945,199 @@
   if(editApplied){
     el("order").scrollIntoView({behavior:"smooth"});
     showToast("بياناتك جاهزة للتعديل — صحّح وابعت تاني");
+  }
+})();
+</script>
+<a class="lux-wa" href="https://wa.me/201000783581" target="_blank" rel="noopener" aria-label="كلمنا واتساب"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.9 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3a9.7 9.7 0 0 1-1.5-5.1C7.5 10.4 11.3 6.6 16 6.6s8.5 3.8 8.5 8.5-3.8 9.6-8.5 9.6zm4.7-7.1c-.3-.1-1.5-.8-1.8-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a13.6 13.6 0 0 1-6.6-5.8c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 4.1a15.8 15.8 0 0 0 7.6 6.9c1.4.6 2 .7 2.7.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg></a>
+<script>
+/* ================= LUXURY REDESIGN interactions (presentation only) ================= */
+(function(){
+  "use strict";
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* dark toggle */
+  var btn=document.getElementById("luxDarkToggle");
+  function syncDark(){
+    var on=document.documentElement.dataset.luxDark==="1";
+    if(btn){btn.setAttribute("aria-pressed",on?"true":"false");btn.textContent=on?"☀️ نهاري":"🌙 ليلي";}
+  }
+  syncDark();
+  if(btn)btn.addEventListener("click",function(){
+    var on=document.documentElement.dataset.luxDark==="1";
+    if(on){delete document.documentElement.dataset.luxDark;}else{document.documentElement.dataset.luxDark="1";}
+    try{localStorage.setItem("afrahna_store_dark",on?"0":"1");}catch(e){}
+    syncDark();
+  });
+  /* gold petals */
+  if(!reduced){
+    var box=document.createElement("div");box.className="lux-petals";box.setAttribute("aria-hidden","true");
+    for(var i=0;i<14;i++){
+      var s=document.createElement("span");s.className="lux-petal";
+      s.style.left=(Math.random()*100)+"vw";
+      s.style.animationDuration=(9+Math.random()*9)+"s";
+      s.style.animationDelay=(-Math.random()*14)+"s";
+      var sc=.6+Math.random()*.9;s.style.width=(11*sc)+"px";s.style.height=(15*sc)+"px";
+      box.appendChild(s);
+    }
+    document.body.appendChild(box);
+  }
+  /* reveal for luxury-added blocks (original script handles its own) */
+  var els=document.querySelectorAll("#lux-demo .reveal,#lux-occasions .reveal,#lux-pricing .reveal");
+  if("IntersectionObserver" in window && !reduced){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:0,rootMargin:"0px 0px -5% 0px"});
+    els.forEach(function(el){io.observe(el);});
+  }else{els.forEach(function(el){el.classList.add("in");});}
+  setTimeout(function(){els.forEach(function(el){if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add("in");});},2600);
+  /* hero envelope replay on tap */
+  var env=document.getElementById("luxHeroEnv");
+  if(env)env.addEventListener("click",function(){
+    env.querySelectorAll(".lux-env-card,.lux-env-flap,.lux-env-seal").forEach(function(el){
+      el.style.animation="none";void el.offsetWidth;el.style.animation="";
+    });
+  });
+  function setRadio(name,value){
+    var e=document.querySelector('#orderForm input[name="'+name+'"][value="'+value+'"]');
+    if(e){e.checked=true;e.dispatchEvent(new Event("change",{bubbles:true}));}
+    return e;
+  }
+  function luxToast(msg){
+    var toast=document.getElementById("toast");if(!toast)return;
+    toast.textContent=msg;toast.classList.add("show");
+    setTimeout(function(){toast.classList.remove("show");},2600);
+  }
+  /* showcase selected sync + whole-card select (button keeps original scroll behaviour) */
+  function syncTemplate(){
+    var cur=document.querySelector('#orderForm input[name="template"]:checked');
+    var key=cur?cur.value:"";
+    document.querySelectorAll(".tpl-card").forEach(function(card){
+      var b=card.querySelector("[data-select-template]");
+      card.classList.toggle("lux-selected",!!b&&b.getAttribute("data-select-template")===key);
+    });
+    document.querySelectorAll(".swatch[data-select-template]").forEach(function(sw){
+      sw.classList.toggle("lux-selected",sw.getAttribute("data-select-template")===key);
+    });
+  }
+  document.querySelectorAll('#orderForm input[name="template"]').forEach(function(r){r.addEventListener("change",syncTemplate);});
+  document.querySelectorAll(".tpl-card").forEach(function(card){
+    card.addEventListener("click",function(ev){
+      if(ev.target.closest("button,a"))return;
+      var b=card.querySelector("[data-select-template]");if(!b)return;
+      setRadio("template",b.getAttribute("data-select-template"));syncTemplate();
+      luxToast("تم اختيار اللون — دوس «اختيار هذا اللون» أو كمّل من نموذج الطلب تحت");
+    });
+  });
+  syncTemplate();
+  /* occasions select */
+  function syncOccasion(){
+    var cur=document.querySelector('#orderForm input[name="occasion"]:checked');
+    var key=cur?cur.value:"";
+    document.querySelectorAll("[data-lux-occasion]").forEach(function(c){
+      c.classList.toggle("lux-selected",c.getAttribute("data-lux-occasion")===key);
+    });
+  }
+  document.querySelectorAll('#orderForm input[name="occasion"]').forEach(function(r){r.addEventListener("change",syncOccasion);});
+  document.querySelectorAll("[data-lux-occasion]").forEach(function(card){
+    card.addEventListener("click",function(){
+      setRadio("occasion",card.getAttribute("data-lux-occasion"));syncOccasion();
+      var order=document.getElementById("order");
+      if(order)order.scrollIntoView({behavior:reduced?"auto":"smooth"});
+    });
+  });
+  syncOccasion();
+})();
+</script>
+<script>
+/* ===== LUXURY phase 2 interactions (presentation only) ===== */
+(function(){
+  "use strict";
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* intro video: click-to-play only (no autoplay, no preload) — light envelope animation is the hero */
+  var vid=document.getElementById("luxHeroVideo");
+  var vidWrap=document.getElementById("luxVideoWrap");
+  var vidBtn=document.getElementById("luxVideoPlay");
+  if(vid&&vidWrap&&vidBtn){
+    vidBtn.addEventListener("click",function(){
+      vidWrap.classList.add("playing");
+      vid.setAttribute("controls","");
+      var pr=vid.play(); if(pr&&pr.catch)pr.catch(function(){vidWrap.classList.remove("playing");});
+    });
+    vid.addEventListener("pause",function(){ if(vid.ended)vidWrap.classList.remove("playing"); });
+  }
+  /* offer countdown — hidden unless owner enables with a real future date */
+  var offer=window.AFRAHNA_OFFER||{}, offerEl=document.getElementById("luxOffer");
+  if(offerEl&&offer.enabled===true&&offer.endsAt){
+    var end=new Date(offer.endsAt).getTime();
+    if(!isNaN(end)&&end>Date.now()){
+      offerEl.classList.add("show");
+      var tick=function(){
+        var ms=end-Date.now();
+        if(ms<=0){offerEl.classList.remove("show");clearInterval(timer);return;}
+        var d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+        offerEl.innerHTML="";
+        offerEl.appendChild(document.createTextNode(offer.text||"عرض خاص"));
+        var c=document.createElement("span");c.className="lux-count";
+        c.textContent=(d>0?d+"d ":"")+String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+        offerEl.appendChild(c);
+      };
+      tick();var timer=setInterval(tick,1000);
+    }
+  }
+  /* recent orders: count ONLY from statuses.json if it has entries; no names, hidden when empty */
+  var recent=document.getElementById("luxRecent");
+  if(recent&&window.fetch){
+    fetch("statuses.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(data){
+      if(Array.isArray(data)&&data.length>0){
+        recent.textContent="✦ عندنا "+data.length+" طلب دعوة مسجل في متابعة الحالات — دعوتك الجاية ممكن تكون منهم";
+        recent.classList.add("show");
+      }
+    }).catch(function(){});
+  }
+  /* ?occ= preselect (sebo3 alias for sabou) */
+  try{
+    var occ=new URLSearchParams(window.location.search).get("occ");
+    var map={wedding:"wedding",engagement:"engagement",graduation:"graduation",ijazah:"ijazah",sebo3:"sabou",sabou:"sabou",birthday:"birthday"};
+    if(occ&&map[occ]){
+      var radio=document.querySelector('#orderForm input[name="occasion"][value="'+map[occ]+'"]');
+      if(radio){radio.checked=true;radio.dispatchEvent(new Event("change",{bubbles:true}));}
+    }
+  }catch(e){}
+  /* animated bill total (math untouched — final text is computeBill's) */
+  var bill=document.getElementById("sumBill"),lastTotal=null,animating=false;
+  function parseTotal(){
+    var el=bill&&bill.querySelector(".total .amount");if(!el)return null;
+    var n=parseInt(el.textContent.replace(/[^\d]/g,""),10);return isNaN(n)?null:{el:el,n:n};
+  }
+  if(bill&&"MutationObserver" in window){
+    var init=parseTotal();if(init)lastTotal=init.n;
+    new MutationObserver(function(){
+      if(animating)return;
+      var cur=parseTotal();if(!cur)return;
+      if(lastTotal===null||cur.n===lastTotal){lastTotal=cur.n;return;}
+      var from=lastTotal,to=cur.n;lastTotal=to;
+      bill.classList.remove("lux-pulse");void bill.offsetWidth;bill.classList.add("lux-pulse");
+      if(reduced)return;
+      animating=true;var start=null;
+      var step=function(ts){
+        if(!start)start=ts;var k=Math.min(1,(ts-start)/550);
+        var v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));
+        cur.el.textContent=v+" جنيه";
+        if(k<1)requestAnimationFrame(step);
+        else{cur.el.textContent=to+" جنيه";animating=false;}
+      };
+      requestAnimationFrame(step);
+    }).observe(bill,{childList:true,subtree:true});
+  }
+  /* PWA install + service worker (scope = this folder, /afrahna/ on GitHub Pages) */
+  var deferred=null,installBtn=document.getElementById("luxInstallBtn");
+  window.addEventListener("beforeinstallprompt",function(e){
+    e.preventDefault();deferred=e;
+    if(installBtn)installBtn.classList.add("show");
+  });
+  if(installBtn)installBtn.addEventListener("click",function(){
+    if(!deferred)return;deferred.prompt();
+    deferred.userChoice.then(function(){deferred=null;installBtn.classList.remove("show");});
+  });
+  if("serviceWorker" in navigator&&/^https?:$/.test(window.location.protocol)){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
   }
 })();
 </script>

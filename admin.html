@@ -368,7 +368,7 @@
 
       <h3>الحساب والخصم</h3>
       <div class="row2">
-        <div><label class="f" for="f-total">إجمالي الطلب قبل أي خصم (جنيه)</label><input type="number" id="f-total" min="0" step="1" placeholder="249"></div>
+        <div><label class="f" for="f-total">إجمالي الطلب قبل أي خصم (جنيه)</label><input type="number" id="f-total" min="0" step="1" placeholder="299"></div>
         <div><label class="f" for="f-promo">كود الخصم اللي العميل كتبه (لو كتب)</label><input type="text" id="f-promo" class="ltr" placeholder="AFR-XXXXXX"></div>
       </div>
       <div id="promoStatus" style="margin-top:10px"></div>
@@ -921,7 +921,8 @@ function renderInvitation(order, templateHtml, slug, recipient, archiveOrder, to
     ["HALL_PHOTO", order.hall_photo ? "1" : "0"],
     ["PLATFORM_URL", PUBLIC_BASE],
     ["OG_TITLE", og.title],
-    ["OG_DESCRIPTION", og.description]
+    ["OG_DESCRIPTION", og.description],
+    ["SHARE_IMAGE_URL", PUBLIC_BASE + "/" + slug + "/share.png"]
   ];
   var html = String(templateHtml);
   values.forEach(function(pair){ html = html.split("%%" + pair[0] + "%%").join(String(pair[1])); });
@@ -931,7 +932,7 @@ function renderInvitation(order, templateHtml, slug, recipient, archiveOrder, to
     slug: slug, html: html, qr: qr, shareSvg: shareSvg(order, nl.ar, dateText, todayIso),
     orderJson: JSON.stringify(archiveOrder, null, 2),
     namesAr: nl.ar, namesEn: nl.en, dateText: dateText, leftovers: leftovers,
-    url: publicUrl(slug), qrUrl: publicUrl(slug) + "qr.html", shareUrl: publicUrl(slug) + "share.svg"
+    url: publicUrl(slug), qrUrl: publicUrl(slug) + "qr.html", shareUrl: publicUrl(slug) + "share.png"
   };
 }
 
@@ -1566,6 +1567,70 @@ function addStep(text){
   };
 }
 
+
+/* بطاقة مشاركة PNG بالكانفس (بره AFRAHNA_CORE — رسم متصفح فقط).
+   نفس تصميم ومحتوى share_png في generate.py (1200×630 عاجي وذهبي) لكن
+   البكسلات مش متطابقة حرفيًا مع Pillow — الخطوط من جهاز المدير (Cairo/Amiri
+   المحملة في الصفحة). من غير أي أرقام واتساب. بترجع Uint8Array أو null. */
+async function renderSharePng(order, result){
+  try{
+    var W = 1200, H = 630;
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var x = cv.getContext("2d");
+    var bg = x.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#fffdf6"); bg.addColorStop(1, "#f3ead3");
+    x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    x.strokeStyle = "#b08a2e"; x.lineWidth = 3; x.strokeRect(24, 24, W - 48, H - 48);
+    x.strokeStyle = "#d4af37"; x.lineWidth = 1; x.strokeRect(40, 40, W - 80, H - 80);
+    x.fillStyle = "#b08a2e";
+    [[40,40],[W-40,40],[40,H-40],[W-40,H-40]].forEach(function(c){
+      x.beginPath(); x.moveTo(c[0], c[1] - 14); x.lineTo(c[0] + 14, c[1]);
+      x.lineTo(c[0], c[1] + 14); x.lineTo(c[0] - 14, c[1]); x.closePath(); x.fill();
+    });
+    x.lineWidth = 5; x.strokeStyle = "#b08a2e";
+    x.beginPath(); x.arc(585, 95, 40, 0, Math.PI * 2); x.stroke();
+    x.strokeStyle = "#d4af37";
+    x.beginPath(); x.arc(615, 95, 40, 0, Math.PI * 2); x.stroke();
+    x.textAlign = "center"; x.textBaseline = "middle";
+    var occ = order.occasion || "wedding";
+    var ep = String(order.date).split("-");
+    var event = Date.UTC(+ep[0], +ep[1] - 1, +ep[2]);
+    var now = new Date();
+    var days = Math.round((event - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+    var hall = String(order.hall_name || "").trim();
+    try{ await document.fonts.ready; }catch(e){}
+    x.fillStyle = "#b08a2e"; x.font = "700 32px Cairo, sans-serif";
+    x.fillText("دعوة إلكترونية", 600, 175);
+    var nameLen = Array.from(result.namesAr).length;
+    var nameSize = nameLen <= 18 ? 76 : (nameLen <= 24 ? 64 : 54);
+    x.fillStyle = "#46351f"; x.font = "700 " + nameSize + "px Amiri, serif";
+    x.fillText(result.namesAr, 600, 252);
+    x.strokeStyle = "#d4af37"; x.lineWidth = 2;
+    x.beginPath(); x.moveTo(430, 300); x.lineTo(570, 300);
+    x.moveTo(630, 300); x.lineTo(770, 300); x.stroke();
+    x.fillStyle = "#b08a2e";
+    x.beginPath(); x.moveTo(600, 288); x.lineTo(612, 300); x.lineTo(600, 312);
+    x.lineTo(588, 300); x.closePath(); x.fill();
+    x.fillStyle = "#8a6d1f"; x.font = "700 36px Cairo, sans-serif";
+    x.fillText(result.dateText, 600, 345);
+    if (hall){ x.fillStyle = "#6b5a33"; x.font = "32px Cairo, sans-serif"; x.fillText(hall, 600, 395); }
+    x.fillStyle = "#d4af37";
+    x.beginPath();
+    if (x.roundRect) x.roundRect(380, 428, 440, 60, 30); else x.rect(380, 428, 440, 60);
+    x.fill();
+    x.fillStyle = "#241a02"; x.font = "800 32px Cairo, sans-serif";
+    x.fillText(_countdownText(occ, days), 600, 459);
+    if (order.vip){ x.fillStyle = "#b08a2e"; x.font = "800 26px Cairo, sans-serif"; x.fillText("✦ VIP ✦", 600, 522); }
+    x.fillStyle = "#8a6d1f"; x.font = "700 30px Amiri, serif";
+    x.fillText("أفراحنا", 600, 542);
+    x.fillStyle = "#8a764f"; x.font = "18px Cairo, sans-serif";
+    x.fillText("tarekhafiz25.github.io/afrahna", 600, 574);
+    var blob = await new Promise(function(res){ cv.toBlob(res, "image/png"); });
+    if (!blob) return null;
+    return new Uint8Array(await blob.arrayBuffer());
+  }catch(e){ return null; }
+}
+
 /* ---------- إنشاء الدعوة ---------- */
 el("genForm").addEventListener("submit", async function(ev){
   ev.preventDefault();
@@ -1621,6 +1686,8 @@ el("genForm").addEventListener("submit", async function(ev){
       await apiPutFile(REPO_PUBLIC, r.slug + "/index.html", r.html, "Admin: invitation " + r.slug);
       await apiPutFile(REPO_PUBLIC, r.slug + "/qr.html", r.qr, "Admin: QR " + r.slug);
       await apiPutFile(REPO_PUBLIC, r.slug + "/share.svg", r.shareSvg, "Admin: share card " + r.slug);
+      var sharePng = await renderSharePng(order, r);
+      if (sharePng) await apiPutFile(REPO_PUBLIC, r.slug + "/share.png", sharePng, "Admin: share PNG " + r.slug);
       s.done();
       if (coupleBytes){
         s = addStep("حفظ صورة العروسين مع ملفات " + r.slug);
@@ -1644,6 +1711,8 @@ el("genForm").addEventListener("submit", async function(ev){
       await apiPutFile(REPO_PUBLIC, showcase.slug + "/index.html", showcase.html, "Admin: showcase " + showcase.slug);
       await apiPutFile(REPO_PUBLIC, showcase.slug + "/qr.html", showcase.qr, "Admin: showcase QR " + showcase.slug);
       await apiPutFile(REPO_PUBLIC, showcase.slug + "/share.svg", showcase.shareSvg, "Admin: showcase share card " + showcase.slug);
+      var scPng = await renderSharePng(scOrder, showcase);
+      if (scPng) await apiPutFile(REPO_PUBLIC, showcase.slug + "/share.png", scPng, "Admin: showcase share PNG " + showcase.slug);
       s.done();
       s = addStep("إضافة النسخة إلى كتالوج الأعمال");
       var w = await apiGetJson(REPO_PUBLIC, "works.json");

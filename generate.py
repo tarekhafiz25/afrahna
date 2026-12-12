@@ -4,7 +4,7 @@
 مولّد الدعوات — يقرأ كل ملفات الطلبات في orders/*.json ويولّد:
   <slug>/index.html   صفحة الدعوة الجاهزة (في جذر المستودع)
   <slug>/qr.html      صفحة QR قابلة للطباعة
-  <slug>/share.svg    بطاقة مشاركة (أسماء + تاريخ + عد تنازلي يوم التوليد) — og:image للدعوة
+  <slug>/share.png    بطاقة مشاركة PNG (og:image) + share.svg بنفس التصميم — بطاقة مشاركة (أسماء + تاريخ + عد تنازلي يوم التوليد) — og:image للدعوة
   <slug>/order.json   نسخة من الطلب للأرشيف
   <slug>-bride/       لو الطلب فيه رقم واتساب ثانٍ (whatsapp2): دعوة مستقلة للعروسة
                       بنفس الشكل (index.html + qr.html + order.json) وبرقمها هي بس —
@@ -450,6 +450,88 @@ def share_svg(order, names_ar, date_text, today=None):
     return "\n".join(lines) + "\n"
 
 
+def share_png(order, names_ar, date_text, today=None):
+    """بطاقة مشاركة PNG (1200×630) جنب الدعوة كـ share.png — og:image اللي
+    واتساب وفيسبوك بيعرضوه فعلًا (SVG غالبًا بيتم تجاهله). نفس تصميم share.svg:
+    عاجي وذهبي، أسماء وتاريخ وقاعة وعد تنازلي يوم التوليد، من غير أرقام واتساب.
+    بيستخدم Pillow لو متاحة (اختيارية — المولّد الأساسي مكتبة قياسية)؛ لو مش
+    متاحة أو الخط العربي مش موجود بيرجع None و share.svg يفضل موجود.
+    تشكيل العربي سليم عبر libraqm (direction='rtl')."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except Exception:
+        return None
+    import io as _io
+    font_candidates = [
+        ("/usr/share/fonts/truetype/noto/NotoNaskhArabic-Bold.ttf",
+         "/usr/share/fonts/truetype/noto/NotoKufiArabic-Bold.ttf"),
+        ("/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf",
+         "/usr/share/fonts/truetype/noto/NotoKufiArabic-Regular.ttf"),
+    ]
+    serif_path = sans_path = None
+    for a, b in font_candidates:
+        if Path(a).exists() and Path(b).exists():
+            serif_path, sans_path = a, b
+            break
+    if not serif_path:
+        return None
+    occ = order.get("occasion") or "wedding"
+    event = date.fromisoformat(order["date"])
+    if today is None:
+        today_d = date.today()
+    elif isinstance(today, str):
+        today_d = date.fromisoformat(today)
+    else:
+        today_d = today
+    days = (event - today_d).days
+    hall = str(order.get("hall_name") or "").strip()
+    W, H = 1200, 630
+    img = Image.new("RGB", (W, H), (255, 253, 246))
+    d = ImageDraw.Draw(img)
+    for y in range(H):  # تدرج عاجي زي SVG
+        t = y / H
+        d.line([(0, y), (W, y)], fill=(int(255 + (243 - 255) * t),
+                                       int(253 + (234 - 253) * t),
+                                       int(246 + (211 - 246) * t)))
+    gold, gold2, ink, muted = (176, 138, 46), (212, 175, 55), (70, 53, 31), (138, 118, 79)
+    d.rectangle([24, 24, W - 25, H - 25], outline=gold, width=3)
+    d.rectangle([40, 40, W - 41, H - 41], outline=gold2, width=1)
+    for cx, cy in [(40, 40), (W - 40, 40), (40, H - 40), (W - 40, H - 40)]:
+        d.polygon([(cx, cy - 14), (cx + 14, cy), (cx, cy + 14), (cx - 14, cy)], fill=gold)
+    # خاتمان متداخلان (رمز الزفاف/عام) — رسم بسيط بالذهبي
+    d.ellipse([545, 55, 625, 135], outline=gold, width=5)
+    d.ellipse([575, 55, 655, 135], outline=gold2, width=5)
+
+    def font(path, size):
+        return ImageFont.truetype(path, size)
+    latin_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    if not Path(latin_path).exists():
+        latin_path = sans_path
+
+    def center(text, y, fnt, fill, rtl=True):
+        d.text((W / 2, y), text, font=fnt, fill=fill, anchor="mm",
+               direction="rtl" if rtl else "ltr")
+
+    center("دعوة إلكترونية", 175, font(sans_path, 32), gold)
+    name_size = 76 if len(names_ar) <= 18 else (64 if len(names_ar) <= 24 else 54)
+    center(names_ar, 252, font(serif_path, name_size), ink)
+    d.line([(430, 300), (570, 300)], fill=gold2, width=2)
+    d.line([(630, 300), (770, 300)], fill=gold2, width=2)
+    d.polygon([(600, 288), (612, 300), (600, 312), (588, 300)], fill=gold)
+    center(date_text, 345, font(latin_path, 36), (138, 109, 31), rtl=False)
+    if hall:
+        center(hall, 395, font(sans_path, 32), (107, 90, 51))
+    d.rounded_rectangle([380, 428, 820, 488], radius=30, fill=gold2)
+    center(_countdown_text(occ, days), 459, font(sans_path, 32), (36, 26, 2))
+    if order.get("vip"):
+        center("VIP", 522, font(latin_path, 26), gold, rtl=False)
+    center("أفراحنا", 542, font(serif_path, 30), (138, 109, 31))
+    center("tarekhafiz25.github.io/afrahna", 574, font(latin_path, 18), muted, rtl=False)
+    buf = _io.BytesIO()
+    img.save(buf, format="PNG", optimize=True)
+    return buf.getvalue()
+
+
 def og_texts(order, names_ar, date_text):
     """عنوان ووصف og:/twitter: (مهربان لسمات HTML) — نفس ogTexts في admin.html."""
     hall = str(order.get("hall_name") or "").strip()
@@ -645,6 +727,7 @@ def render_invitation(order, template_html, slug, recipient, archive_order, toda
         "PLATFORM_URL": PUBLIC_BASE,
         "OG_TITLE": og_title,
         "OG_DESCRIPTION": og_description,
+        "SHARE_IMAGE_URL": f"{PUBLIC_BASE}/{slug}/share.png",
     }
     html = template_html
     for k, v in values.items():
@@ -655,6 +738,9 @@ def render_invitation(order, template_html, slug, recipient, archive_order, toda
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(html, encoding="utf-8")
     (out / "share.svg").write_text(share_svg(order, names_ar, date_ar, today), encoding="utf-8")
+    png = share_png(order, names_ar, date_ar, today)
+    if png:
+        (out / "share.png").write_bytes(png)
     (out / "order.json").write_text(json.dumps(archive_order, ensure_ascii=False, indent=2), encoding="utf-8")
     qr = (QR_TEMPLATE
           .replace("%%NAMES%%", names_ar)
@@ -731,7 +817,7 @@ def main():
         for slug, names, d, leftovers, label in generate_order(order, template_html):
             generated.append((slug, names, d, label))
             tag = f" ({label})" if label else ""
-            print(f"✓ {slug}: {names} — {d}{tag} → {slug}/index.html + qr.html + share.svg")
+            print(f"✓ {slug}: {names} — {d}{tag} → {slug}/index.html + qr.html + share.png")
             if leftovers:
                 problems.append((slug, leftovers))
                 print(f"  ⚠ عناصر لم تُستبدل في {slug}: {leftovers}")
