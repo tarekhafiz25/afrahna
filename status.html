@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>متابعة حالة طلبك — أفراحنا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFBF2; --bg-soft:#FFEFDA; --surface:#FFFFFF; --ink:#3A2317; --muted:#5A4A3A;
+    --gold:#B25F00; --gold-soft:#FFE9BD; --emerald:#0B7A74; --emerald-deep:#083F4A;
+    --emerald-soft:#D9F4EF; --line:#F0D5A8; --danger:#B3261E;
+    --shadow:0 18px 40px rgba(194,109,0,.15); --radius:18px; color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,sans-serif;font-size:16px;line-height:1.8}
+  .wrap{max-width:560px;margin:0 auto;padding:26px 14px 60px}
+  h1.brand{font-family:"Amiri",serif;font-size:32px;margin:6px 0 2px;text-align:center}
+  h1.brand b{color:var(--gold)}
+  .sub{text-align:center;color:var(--muted);margin:0 0 18px;font-size:15px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 20px;margin:16px 0;text-align:center}
+  .names{font-family:"Amiri",serif;font-size:26px;margin:0 0 4px;color:var(--emerald-deep)}
+  .note{color:var(--muted);font-size:13.5px;line-height:1.9}
+  .steps{list-style:none;margin:22px 0 8px;padding:0;text-align:right}
+  .steps li{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;margin:10px 0;color:var(--muted);font-weight:700;background:#FFFDF7}
+  .steps li .dot{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg-soft);border:1.5px solid var(--line);font-size:17px}
+  .steps li.done{color:var(--emerald-deep);border-style:solid;border-color:var(--emerald);background:var(--emerald-soft)}
+  .steps li.done .dot{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+  .steps li.current{color:var(--ink);border-style:solid;border-color:var(--gold);background:var(--gold-soft)}
+  .steps li.current .dot{background:#FFC21C;border-color:var(--gold)}
+  .btn{display:inline-block;font-family:inherit;cursor:pointer;text-decoration:none;border:none;border-radius:999px;padding:13px 30px;font-size:16px;font-weight:800;margin:10px 4px 0}
+  .btn-gold{background:linear-gradient(135deg,#FFC21C,#FF9500);color:#3A2200;box-shadow:0 10px 24px rgba(255,149,0,.35)}
+  .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);font-size:14.5px;padding:9px 22px}
+  .err{color:var(--danger);font-weight:700}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="brand">متابعة طلبك في <b>أفراحنا</b> 🌸</h1>
+  <p class="sub">شوف دعوتك وصلت لفين — خطوة بخطوة</p>
+
+  <div class="card">
+    <p class="names" id="names">جارٍ تحميل حالة طلبك…</p>
+    <p class="note" id="updatedAt"></p>
+    <ol class="steps" id="steps"></ol>
+    <div id="readyBox" class="hidden">
+      <p style="font-weight:800">🎉 دعوتك جاهزة! شاركها مع ضيوفك وبحضورهم تكتمل فرحتك 🌹</p>
+      <a class="btn btn-gold" id="invitationBtn" href="#" target="_blank" rel="noopener">💌 افتح دعوتك</a>
+    </div>
+    <p class="err hidden" id="errBox"></p>
+    <div><button class="btn btn-ghost" id="refreshBtn" type="button">🔄 تحديث الحالة</button></div>
+    <p class="note">الحالة دي بيحدّثها فريق «أفراحنا» بنفسه أول ما طلبك يتنقل لخطوة جديدة — هي مش تحديث لحظي تلقائي، فلو لسه ما اتغيّرتش دوس «تحديث الحالة» بعد شوية. شكرًا لثقتك في أفراحنا 🌸</p>
+  </div>
+</div>
+
+<script>
+"use strict";
+var STEPS = [
+  { key: "received", icon: "📥", label: "استلمنا طلبك" },
+  { key: "preparing", icon: "🛠️", label: "بنجهز دعوتك" },
+  { key: "ready", icon: "🎉", label: "دعوتك جاهزة" }
+];
+var RANK = { received: 1, preparing: 2, ready: 3 };
+function el(id){ return document.getElementById(id); }
+function showError(msg){
+  el("names").textContent = "تعذّر عرض حالة الطلب";
+  el("steps").innerHTML = "";
+  el("readyBox").classList.add("hidden");
+  var e = el("errBox"); e.textContent = msg; e.classList.remove("hidden");
+}
+function render(entry){
+  el("errBox").classList.add("hidden");
+  el("names").textContent = entry.names_ar ? ("طلب " + entry.names_ar) : "حالة طلبك";
+  var when = "";
+  if (entry.updated_at){
+    var d = new Date(entry.updated_at);
+    if (!isNaN(d.getTime()))
+      when = "آخر تحديث: " + d.toLocaleString("ar-EG", { dateStyle: "medium", timeStyle: "short" });
+  }
+  el("updatedAt").textContent = when;
+  var rank = RANK[entry.status] || 1;
+  var list = el("steps");
+  list.innerHTML = "";
+  STEPS.forEach(function(step, i){
+    var li = document.createElement("li");
+    var n = i + 1;
+    li.className = n < rank ? "done" : (n === rank ? (entry.status === "ready" ? "done" : "current") : "");
+    var dot = document.createElement("span"); dot.className = "dot";
+    dot.textContent = n < rank || entry.status === "ready" && n === rank ? "✓" : step.icon;
+    var label = document.createElement("span");
+    label.textContent = step.label + (n === rank && entry.status !== "ready" ? " — إحنا هنا دلوقتي" : "");
+    li.appendChild(dot); li.appendChild(label);
+    list.appendChild(li);
+  });
+  var url = String(entry.invitation_url || "");
+  var safe = url.indexOf("https://tarekhafiz25.github.io/afrahna/") === 0;
+  if (entry.status === "ready" && safe){
+    el("invitationBtn").href = url;
+    el("readyBox").classList.remove("hidden");
+  } else {
+    el("readyBox").classList.add("hidden");
+  }
+}
+async function load(){
+  var id = new URLSearchParams(location.search).get("o") || "";
+  if (!id){
+    showError("الرابط ده ناقص رقم الطلب — افتح رابط المتابعة اللي بعتهولك فريق أفراحنا زي ما هو بالظبط.");
+    return;
+  }
+  el("names").textContent = "جارٍ تحميل حالة طلبك…";
+  try {
+    var res = await fetch("statuses.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    var data = await res.json();
+    var list = Array.isArray(data) ? data : [];
+    var entry = null;
+    list.forEach(function(e){ if (e && String(e.id) === id) entry = e; });
+    if (!entry){
+      showError("مش لاقيين طلب بالرقم ده — اتأكد إنك فتحت رابط المتابعة الصح، أو كلّم فريق أفراحنا على واتساب.");
+      return;
+    }
+    render(entry);
+  } catch (e) {
+    showError("حصلت مشكلة في تحميل الحالة — اتأكد من اتصالك بالإنترنت ودوس «تحديث الحالة».");
+  }
+}
+el("refreshBtn").addEventListener("click", load);
+load();
+</script>
+</body>
+</html>

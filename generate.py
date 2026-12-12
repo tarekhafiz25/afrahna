@@ -4,6 +4,7 @@
 مولّد الدعوات — يقرأ كل ملفات الطلبات في orders/*.json ويولّد:
   <slug>/index.html   صفحة الدعوة الجاهزة (في جذر المستودع)
   <slug>/qr.html      صفحة QR قابلة للطباعة
+  <slug>/share.svg    بطاقة مشاركة (أسماء + تاريخ + عد تنازلي يوم التوليد) — og:image للدعوة
   <slug>/order.json   نسخة من الطلب للأرشيف
   <slug>-bride/       لو الطلب فيه رقم واتساب ثانٍ (whatsapp2): دعوة مستقلة للعروسة
                       بنفس الشكل (index.html + qr.html + order.json) وبرقمها هي بس —
@@ -191,21 +192,38 @@ def initials_for(order):
     return (h or None), None
 
 
-# سمات نص الحروف داخل الشعار: خط سيريف مائل انسيابي بلون الشعار نفسه
-_TEXT_ATTRS = ('font-family="\'Playfair Display\',\'Amiri\',serif" font-style="italic" font-weight="600" '
-               'fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central"')
+# سمات نص الحروف داخل الشعار: خط يد انسيابي (Great Vibes) بتدرّج ذهبي وظل محفور
+# ناعم، عشان الحروف تبان منسجمة مع ختم الظرف مش جامدة
+_TEXT_ATTRS = ('font-family="\'Great Vibes\',\'Amiri\',cursive" '
+               'fill="url(#afGold)" stroke="none" text-anchor="middle" dominant-baseline="central" '
+               'style="filter:drop-shadow(0 1px 0 rgba(0,0,0,.35)) drop-shadow(0 -.5px 0 rgba(255,246,200,.55))"')
+
+# تدرّج الذهب للحروف + زخرفة انسيابية رقيقة تحت الخاتمين (غصن/انحناءة بسيطة
+# بنقطتين ومعيّن صغير) تنسجم مع الظرف من غير زحمة
+_MEDALLION_DEFS = ('<defs><linearGradient id="afGold" x1="0" y1="0" x2="1" y2="1">'
+                   '<stop offset="0" stop-color="#f9ecb8"/><stop offset=".45" stop-color="#d4af37"/>'
+                   '<stop offset=".75" stop-color="#aa771c"/><stop offset="1" stop-color="#f6e27a"/>'
+                   '</linearGradient></defs>')
+_FLOURISH = ('<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55">'
+             '<path d="M24 86 C36 94 64 94 76 86"/>'
+             '<path d="M24 86 c-4.2.2-6.2-2.8-4.6-5.4 1.4-2.3 4.8-1.7 4.4.8"/>'
+             '<path d="M76 86 c4.2.2 6.2-2.8 4.6-5.4-1.4-2.3-4.8-1.7-4.4.8"/></g>'
+             '<path d="M50 89.5 L52.2 92.5 L50 95.5 L47.8 92.5 Z" fill="currentColor" stroke="none" opacity=".65"/>'
+             '<circle cx="33" cy="90.8" r="1.1" fill="currentColor" stroke="none" opacity=".6"/>'
+             '<circle cx="67" cy="90.8" r="1.1" fill="currentColor" stroke="none" opacity=".6"/>')
 
 
-def _initial_text(x, y, size, label):
-    return f'<text x="{x}" y="{y}" font-size="{size}" {_TEXT_ATTRS}>{_esc_text(label)}</text>'
+def _initial_text(x, y, size, label, rot="0"):
+    transform = f' transform="rotate({rot} {x} {y})"' if rot != "0" else ""
+    return f'<text x="{x}" y="{y}" font-size="{size}"{transform} {_TEXT_ATTRS}>{_esc_text(label)}</text>'
 
 
 # مناسبات بيتحط الحرف فيها تحت الرمز: key -> (تحويل اختياري لمجموعة الرمز عشان يفضى مكان، y النص، حجم الخط)
 _BENEATH = {
-    "cap": ("", "90", "15"),
-    "mushaf": (' transform="translate(0 -4)"', "92", "13.5"),
-    "balloons": (' transform="translate(50 48) scale(0.84) translate(-50 -48)"', "94", "13.5"),
-    "laurel": (' transform="translate(50 48) scale(0.82) translate(-50 -48)"', "94", "13.5"),
+    "cap": ("", "90", "22"),
+    "mushaf": (' transform="translate(0 -4)"', "92", "20"),
+    "balloons": (' transform="translate(50 48) scale(0.84) translate(-50 -48)"', "94", "20"),
+    "laurel": (' transform="translate(50 48) scale(0.82) translate(-50 -48)"', "94", "20"),
 }
 
 
@@ -226,23 +244,26 @@ def medallion_svg(order):
         return symbol_svg(occ)
     inner = SYMBOLS[key]
     if key == "rings":
-        inner = MEDALLION_RINGS
+        inner = _MEDALLION_DEFS + MEDALLION_RINGS + _FLOURISH
         if second:
-            inner += _initial_text("35", "58", "15.5", first) + _initial_text("65", "58", "15.5", second)
+            inner += _initial_text("35", "59", "24", first, "-5") + _initial_text("65", "59", "24", second, "5")
         else:
-            inner += _initial_text("35", "58", "15.5", first)
+            inner += _initial_text("35", "59", "24", first, "-5")
     elif key == "ring-heart":
         label = f"{first} & {second}" if second else first
-        inner += _initial_text("50", "60", "13", label)
+        inner = _MEDALLION_DEFS + inner + _FLOURISH
+        inner += _initial_text("50", "61", "19", label)
     elif key == "crescent":
-        inner += _initial_text("45", "52", "17", first)
+        inner = _MEDALLION_DEFS + inner + _FLOURISH
+        inner += _initial_text("45", "53", "26", first, "-4")
     else:
         transform, y, size = _BENEATH[key]
         if second and key == "cap":
-            size = "13"
+            size = "18"
         label = f"{first} & {second}" if second else first
         if transform:
             inner = f"<g{transform}>" + inner + "</g>"
+        inner = _MEDALLION_DEFS + inner
         inner += _initial_text("50", y, size, label)
     return _symbol_svg(inner)
 
@@ -256,6 +277,189 @@ def couple_photo_section(order):
     return ('<section id="photoSec">\n'
             '    <div class="couple-frame"><img src="couple.jpg" alt="" loading="lazy"></div>\n'
             '  </section>')
+
+
+def _esc_html(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace('"', "&quot;"))
+
+
+def story_section(order):
+    """قسم حكاية العروسين (خط زمني) — يظهر بس لو الطلب فيه story: [{title_ar/title, text_ar/text,
+    title_en, text_en, date}]؛ من غيرها القسم غائب تمامًا."""
+    story = order.get("story")
+    if not isinstance(story, list) or not story:
+        return ""
+    events = []
+    for ev in story:
+        if not isinstance(ev, dict):
+            continue
+        title_ar = ev.get("title_ar") or ev.get("title") or ""
+        text_ar = ev.get("text_ar") or ev.get("text") or ""
+        title_en = ev.get("title_en") or title_ar
+        text_en = ev.get("text_en") or text_ar
+        if not title_ar and not text_ar:
+            continue
+        date_html = ""
+        if ev.get("date"):
+            date_html = f'<div class="ev-date">{_esc_html(ev["date"])}</div>'
+        events.append(
+            '      <div class="ev"><span class="dot"></span>' + date_html
+            + f'<div class="ev-title" data-ar="{_esc_html(title_ar)}" data-en="{_esc_html(title_en)}">{_esc_html(title_ar)}</div>'
+            + f'<p class="ev-text" data-ar="{_esc_html(text_ar)}" data-en="{_esc_html(text_en)}">{_esc_html(text_ar)}</p></div>')
+    if not events:
+        return ""
+    return ('<section id="storySec">\n'
+            '    <h2 class="sec-title" data-ar="حكايتنا" data-en="Our Story">حكايتنا</h2>\n'
+            '    <div class="story">\n' + "\n".join(events) + '\n    </div>\n  </section>')
+
+
+def gallery_section(order):
+    """معرض صور منزلق — يظهر بس لو الطلب فيه gallery: [\"gallery-1.jpg\", ...]
+    أو [{src, caption_ar/caption, caption_en}]؛ من غيرها القسم غائب تمامًا."""
+    gallery = order.get("gallery")
+    if not isinstance(gallery, list) or not gallery:
+        return ""
+    slides = []
+    for item in gallery:
+        if isinstance(item, dict):
+            src = item.get("src") or ""
+            cap = item.get("caption_ar") or item.get("caption") or ""
+        else:
+            src, cap = str(item), ""
+        if not src:
+            continue
+        slides.append(f'<div class="gal-slide" data-cap="{_esc_html(cap)}"><img src="{_esc_html(src)}" alt="" loading="lazy"></div>')
+    if not slides:
+        return ""
+    return ('<section id="gallerySec">\n'
+            '    <h2 class="sec-title" data-ar="صورنا" data-en="Our Photos">صورنا</h2>\n'
+            '    <div class="gal"><button class="gal-nav gal-prev" id="galPrev" type="button" aria-label="Previous">‹</button>'
+            '<div class="gal-track" id="galTrack">' + "".join(slides) + '</div>'
+            '<button class="gal-nav gal-next" id="galNext" type="button" aria-label="Next">›</button>'
+            '<div class="gal-cap" id="galCap"></div><div class="gal-dots" id="galDots"></div></div>\n  </section>')
+
+
+def _quote_plus(s):
+    """ترميز استعلام URL (مسافة = +) — نفس _quotePlus في admin.html بالظبط:
+    الحروف والأرقام و -_.~ كما هي، والباقي %XX من بايتات UTF-8."""
+    out = []
+    for b in str(s).encode("utf-8"):
+        c = chr(b)
+        if c.isalnum() and b < 128 or c in "-_.~":
+            out.append(c)
+        elif c == " ":
+            out.append("+")
+        else:
+            out.append("%%%02X" % b)
+    return "".join(out)
+
+
+def map_embed_section(order):
+    """خريطة تفاعلية مضمّنة (Google Maps embed) من اسم القاعة + العنوان — iframe
+    كسول التحميل، ونص احتياطي وراه يظهر لو جوجل محجوبة أو مفيش نت (الدعوة
+    التجريبية/الأوفلاين ما تتكسرش، وأزرار الاتجاهات موجودة تحتها زي ما هي).
+    من غير اسم ولا عنوان مفيش خريطة أصلًا (رابط maps_url المختصر ما ينفعش embed)."""
+    query = " ".join(x for x in (str(order.get("hall_name") or "").strip(),
+                                 str(order.get("hall_address") or "").strip()) if x)
+    if not query:
+        return ""
+    src = "https://maps.google.com/maps?q=" + _quote_plus(query) + "&amp;output=embed&amp;hl=ar"
+    return ('    <div class="map-embed">'
+            '<span class="map-fallback" data-ar="الخريطة التفاعلية محتاجة اتصال بالإنترنت — استخدم زرار الاتجاهات تحت" '
+            'data-en="The interactive map needs an internet connection — use the Directions button below">'
+            'الخريطة التفاعلية محتاجة اتصال بالإنترنت — استخدم زرار الاتجاهات تحت</span>'
+            f'<iframe src="{src}" title="خريطة مكان الحفل" loading="lazy" allowfullscreen '
+            'referrerpolicy="no-referrer-when-downgrade"></iframe></div>')
+
+
+# اسم المناسبة في نص العد التنازلي لبطاقة المشاركة
+OCCASION_COUNTDOWN_LABELS = {"wedding": "الفرح", "engagement": "الخطوبة", "graduation": "التخرج",
+                             "ijazah": "الإجازة", "sebo3": "السبوع", "birthday": "عيد الميلاد"}
+
+
+def _countdown_text(occasion, days):
+    """نص «باقي كام يوم» لبطاقة المشاركة — محسوب يوم التوليد (مش حيّ)."""
+    label = OCCASION_COUNTDOWN_LABELS.get(occasion, "المناسبة")
+    if days == 0:
+        return f"اليوم يوم {label}"
+    if days < 0:
+        return "تمّت المناسبة بحمد الله"
+    if days == 1:
+        return f"باقي يوم واحد على {label}"
+    if days == 2:
+        return f"باقي يومان على {label}"
+    if days <= 10:
+        return f"باقي {days} أيام على {label}"
+    return f"باقي {days} يومًا على {label}"
+
+
+def share_svg(order, names_ar, date_text, today=None):
+    """بطاقة مشاركة SVG (1200×630، عاجي وذهبي) بتتولّد جنب الدعوة كـ share.svg
+    وبتتشاور عليها og:image. فيها الأسماء والتاريخ والقاعة والعد التنازلي
+    محسوبًا يوم التوليد — من غير أي أرقام واتساب (خصوصية النسختين سليمة).
+    today اختياري (date أو 'YYYY-MM-DD') للاختبار الحتمي؛ الافتراضي النهاردة."""
+    occ = order.get("occasion") or "wedding"
+    event = date.fromisoformat(order["date"])
+    if today is None:
+        today_d = date.today()
+    elif isinstance(today, str):
+        today_d = date.fromisoformat(today)
+    else:
+        today_d = today
+    days = (event - today_d).days
+    hall = str(order.get("hall_name") or "").strip()
+    symbol = symbol_svg(occ).replace(
+        "<svg ", '<svg x="545" y="40" width="110" height="110" color="#b08a2e" ', 1)
+    name_size = 76 if len(names_ar) <= 18 else (64 if len(names_ar) <= 24 else 54)
+    lines = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">',
+        '<defs>'
+        '<linearGradient id="shareBg" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#f3ead3"/></linearGradient>'
+        '<linearGradient id="shareGold" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0" stop-color="#f9ecb8"/><stop offset=".45" stop-color="#d4af37"/>'
+        '<stop offset=".75" stop-color="#aa771c"/><stop offset="1" stop-color="#f6e27a"/></linearGradient>'
+        '</defs>',
+        '<rect width="1200" height="630" fill="url(#shareBg)"/>',
+        '<rect x="24" y="24" width="1152" height="582" fill="none" stroke="#b08a2e" stroke-width="3"/>',
+        '<rect x="40" y="40" width="1120" height="550" fill="none" stroke="#d4af37" stroke-width="1"/>',
+        '<g fill="#b08a2e">'
+        '<path d="M40 26 L54 40 L40 54 L26 40 Z"/><path d="M1160 26 L1174 40 L1160 54 L1146 40 Z"/>'
+        '<path d="M40 576 L54 590 L40 604 L26 590 Z"/><path d="M1160 576 L1174 590 L1160 604 L1146 590 Z"/></g>',
+        symbol,
+        '<text x="600" y="188" text-anchor="middle" font-family="\'Cairo\',sans-serif" font-size="30" font-weight="700" fill="#b08a2e">دعوة إلكترونية</text>',
+        f'<text x="600" y="268" text-anchor="middle" font-family="\'Amiri\',serif" font-size="{name_size}" font-weight="700" fill="#46351f">{_esc_text(names_ar)}</text>',
+        '<g stroke="#d4af37" stroke-width="2"><path d="M430 300 H570"/><path d="M630 300 H770"/></g>',
+        '<path d="M600 288 L612 300 L600 312 L588 300 Z" fill="#b08a2e"/>',
+        f'<text x="600" y="350" text-anchor="middle" direction="ltr" font-family="\'Cairo\',sans-serif" font-size="34" font-weight="700" fill="#8a6d1f">{_esc_text(date_text)}</text>',
+    ]
+    if hall:
+        lines.append(f'<text x="600" y="398" text-anchor="middle" font-family="\'Cairo\',sans-serif" font-size="30" fill="#6b5a33">{_esc_text(hall)}</text>')
+    lines += [
+        '<rect x="380" y="428" width="440" height="60" rx="30" fill="url(#shareGold)"/>',
+        f'<text x="600" y="460" text-anchor="middle" dominant-baseline="central" font-family="\'Cairo\',sans-serif" font-size="30" font-weight="800" fill="#241a02">{_esc_text(_countdown_text(occ, days))}</text>',
+    ]
+    if order.get("vip"):
+        lines.append('<text x="600" y="528" text-anchor="middle" font-family="\'Cairo\',sans-serif" font-size="24" font-weight="800" letter-spacing="6" fill="#b08a2e">✦ VIP ✦</text>')
+    lines += [
+        '<text x="600" y="556" text-anchor="middle" font-family="\'Amiri\',serif" font-size="26" font-weight="700" fill="#8a6d1f">أفراحنا</text>',
+        '<text x="600" y="584" text-anchor="middle" direction="ltr" font-family="\'Cairo\',sans-serif" font-size="18" fill="#8a764f">tarekhafiz25.github.io/afrahna</text>',
+        '</svg>',
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def og_texts(order, names_ar, date_text):
+    """عنوان ووصف og:/twitter: (مهربان لسمات HTML) — نفس ogTexts في admin.html."""
+    hall = str(order.get("hall_name") or "").strip()
+    title = f"{names_ar} — {date_text}"
+    desc = f"يسعدنا دعوتكم لحضور حفل {names_ar} يوم {date_text}"
+    if hall:
+        desc += f" في {hall}"
+    desc += " — افتح الدعوة للتفاصيل والعد التنازلي وموقع القاعة."
+    return _esc_html(title), _esc_html(desc)
+
 
 WEEKDAYS_AR = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]
 MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
@@ -376,7 +580,7 @@ QR_TEMPLATE = """<!DOCTYPE html>
 """
 
 
-def render_invitation(order, template_html, slug, recipient, archive_order):
+def render_invitation(order, template_html, slug, recipient, archive_order, today=None):
     """يبني دعوة واحدة برقم مستلم واحد فقط: index.html + qr.html + order.json تحت <slug>/.
     رقم المستلم الثاني لا يصل إلى هذه الدعوة أبدًا (لا في الصفحة ولا في نسخة الطلب المؤرشفة)."""
     occ = order.get("occasion", "wedding")
@@ -391,6 +595,7 @@ def render_invitation(order, template_html, slug, recipient, archive_order):
         style = DEFAULT_STYLE
     names_ar, names_en = names_lines(order)
     date_ar, date_en = date_texts(order["date"])
+    og_title, og_description = og_texts(order, names_ar, date_ar)
     time_from, time_to = order.get("time_from", "19:30"), order.get("time_to", "23:00")
 
     values = {
@@ -421,9 +626,15 @@ def render_invitation(order, template_html, slug, recipient, archive_order):
         "DEMO": "1" if order.get("demo") else "0",
         "COLOR": color,
         "STYLE": style,
+        # نسخة VIP (order.vip): كلاس إضافي على <body> بيشغّل زخارف ذهبية أغنى في القالب
+        "VIP_CLASS": " vip" if order.get("vip") else "",
         "OCCASION_SYMBOL": symbol_svg(occ),
         "OCCASION_MEDALLION": medallion_svg(order),
         "COUPLE_PHOTO_SECTION": couple_photo_section(order),
+        "STORY_SECTION": story_section(order),
+        "GALLERY_SECTION": gallery_section(order),
+        "MAP_EMBED_SECTION": map_embed_section(order),
+        "PROGRAM_JSON": json.dumps(order.get("program") or [], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
         "MONOGRAM": monogram_for(order),
         "VERSE_TEXT": order.get("verse_text") or verse["text"],
         "VERSE_REF_AR": verse["ref_ar"],
@@ -432,6 +643,8 @@ def render_invitation(order, template_html, slug, recipient, archive_order):
         "HALL_PHOTO": "1" if order.get("hall_photo") else "0",
         # توقيع المنصة أسفل الدعوة موحّد في كل الأوضاع (عادي وتجريبي): رابط موقع المنصة العام
         "PLATFORM_URL": PUBLIC_BASE,
+        "OG_TITLE": og_title,
+        "OG_DESCRIPTION": og_description,
     }
     html = template_html
     for k, v in values.items():
@@ -441,6 +654,7 @@ def render_invitation(order, template_html, slug, recipient, archive_order):
     out = ROOT / slug
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(html, encoding="utf-8")
+    (out / "share.svg").write_text(share_svg(order, names_ar, date_ar, today), encoding="utf-8")
     (out / "order.json").write_text(json.dumps(archive_order, ensure_ascii=False, indent=2), encoding="utf-8")
     qr = (QR_TEMPLATE
           .replace("%%NAMES%%", names_ar)
@@ -451,7 +665,7 @@ def render_invitation(order, template_html, slug, recipient, archive_order):
     return slug, names_ar, date_ar, leftovers
 
 
-def generate_order(order, template_html):
+def generate_order(order, template_html, today=None):
     """يولّد دعوة الطلب — ودعوة ثانية مستقلة للعروسة لو فيه رقم واتساب ثانٍ (whatsapp2).
 
     نموذج الخصوصية: نسخة العريس <slug>/ فيها رقمه بس، ونسخة العروسة <slug>-bride/
@@ -468,7 +682,7 @@ def generate_order(order, template_html):
     groom_archive = dict(order)
     if wa2:
         groom_archive["whatsapp2"] = ""
-    results = [(*render_invitation(order, template_html, slug, wa1, groom_archive), "")]
+    results = [(*render_invitation(order, template_html, slug, wa1, groom_archive, today), "")]
 
     if wa2:
         bride_slug = f"{slug}-bride"
@@ -477,7 +691,7 @@ def generate_order(order, template_html):
         bride_archive["slug"] = bride_slug
         bride_archive["whatsapp"] = wa2
         bride_archive["whatsapp2"] = ""
-        results.append((*render_invitation(order, template_html, bride_slug, wa2, bride_archive), "نسخة العروسة"))
+        results.append((*render_invitation(order, template_html, bride_slug, wa2, bride_archive, today), "نسخة العروسة"))
     return results
 
 
@@ -517,7 +731,7 @@ def main():
         for slug, names, d, leftovers, label in generate_order(order, template_html):
             generated.append((slug, names, d, label))
             tag = f" ({label})" if label else ""
-            print(f"✓ {slug}: {names} — {d}{tag} → {slug}/index.html + qr.html")
+            print(f"✓ {slug}: {names} — {d}{tag} → {slug}/index.html + qr.html + share.svg")
             if leftovers:
                 problems.append((slug, leftovers))
                 print(f"  ⚠ عناصر لم تُستبدل في {slug}: {leftovers}")

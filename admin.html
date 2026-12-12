@@ -81,6 +81,21 @@
   #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--emerald-deep);color:#fff;padding:11px 22px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;text-align:center}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .hidden{display:none !important}
+  /* gallery/story/rsvp/reviews (admin UI) */
+  .story-row{border:1px dashed var(--line);border-radius:12px;padding:6px 14px 14px;margin:10px 0;background:#FFFDF7}
+  textarea.reminder{min-height:168px;line-height:1.9}
+  .stars{color:var(--gold);letter-spacing:2px;font-size:17px}
+  .rsvp-counts{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+  /* owner/status ease: order summary, status, templates, dashboard */
+  .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+  .summary-grid .stat{text-align:right}
+  .summary-grid .stat .n{font-size:19px}
+  .addon-chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .addon-chips span{background:var(--gold-soft);border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-weight:700;font-size:14px}
+  .status-btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .status-btns button.on{background:var(--emerald);border-color:var(--emerald);color:#fff}
+  textarea.reply{min-height:118px;line-height:1.9}
+  .warn-badge{display:inline-block;background:var(--coral-soft);color:var(--coral-deep);border:1px solid var(--coral);border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px}
 </style>
 </head>
 <body>
@@ -221,14 +236,43 @@
 
   <nav class="tabs" id="tabsBar">
     <button type="button" data-tab="generate" class="on">✨ إنشاء دعوة</button>
+    <button type="button" data-tab="dashboard">📊 نظرة عامة</button>
     <button type="button" data-tab="codes">🏷️ أكواد الخصم</button>
     <button type="button" data-tab="crm">👥 العملاء</button>
     <button type="button" data-tab="list">📋 الدعوات والإحصائيات</button>
+    <button type="button" data-tab="rsvp">✅ تأكيدات الحضور</button>
+    <button type="button" data-tab="reviews">⭐ آراء العملاء</button>
   </nav>
 
   <!-- ========== تبويب إنشاء دعوة ========== -->
   <section id="tab-generate">
     <div id="prefillBanner" class="banner hidden">📩 تم تعبئة بيانات الطلب تلقائيًا من رابط الإدارة — راجعها، أضف الصور لو مطلوبة، ثم دوس «إنشاء الدعوة».</div>
+
+    <div id="orderSummaryCard" class="card hidden">
+      <h2>📩 ملخص الطلب الجديد</h2>
+      <div id="orderSummaryBody"></div>
+      <p class="note">تنبيه صريح: مفيش إشعار خادم (server push) في موقع ثابت — <b>رسالة طلب الواتساب نفسها هي التنبيه</b>، والملخص ده بيتعبّى لما تفتح «رابط الإدارة» اللي في آخر الرسالة.</p>
+    </div>
+
+    <div id="statusCard" class="card">
+      <h2>🔗 متابعة حالة الطلب للعميل</h2>
+      <p class="note">رابط حالة خاص بالطلب ده تبعته للعميل فيتابع: استلمنا ← بنجهز ← جاهز. الحالة بتتخزن في <span class="ltr">statuses.json</span> في المستودع العام <b>من غير أي رقم تليفون أبدًا</b> (الاسم واللينك والحالة بس)، وانت اللي بتحدّثها من هنا يدويًا.</p>
+      <div id="statusState" class="note">لسه مفيش حالة منشورة للطلب الحالي.</div>
+      <div id="statusLinkBox"></div>
+      <div class="status-btns">
+        <button type="button" class="btn btn-ghost btn-sm" data-owner-status="received">📥 استلمنا</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-owner-status="preparing">🛠️ بنجهز</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-owner-status="ready">🎉 جاهز</button>
+        <button type="button" class="btn btn-teal btn-sm" id="statusCopyBtn">📋 نسخ رابط المتابعة</button>
+      </div>
+    </div>
+
+    <div id="templatesCard" class="card">
+      <h2>💬 ردود جاهزة للعميل</h2>
+      <p class="note">رسائل جاهزة متخصصة باسم العميل والمبلغ واللينكات من الطلب الحالي — انسخها أو ابعتها واتساب على طول. لو عدّلت بيانات النموذج، دوس «تحديث الردود».</p>
+      <button type="button" class="btn btn-ghost btn-sm" id="templatesRefreshBtn">🔄 تحديث الردود من بيانات النموذج</button>
+      <div id="templatesBox"></div>
+    </div>
     <form id="genForm" class="card">
       <h2>بيانات الدعوة</h2>
       <div class="row2">
@@ -309,6 +353,18 @@
         <div><label class="f" for="f-couplephoto-file">صورة العروسين/المحتفى به (اختياري — تُحفظ مع ملفات الدعوة)</label><input type="file" id="f-couplephoto-file" accept="image/*"></div>
       </div>
       <label class="checkline"><input type="checkbox" id="f-hallphoto-check"><span>توجد صورة قاعة مرفوعة مسبقًا لهذه الدعوة (إظهارها في الدعوة من غير رفع جديد)</span></label>
+      <label class="f" for="f-gallery-files">صور المعرض «صورنا» (اختياري — اختر أكثر من صورة مرة واحدة)</label>
+      <input type="file" id="f-gallery-files" accept="image/*" multiple>
+      <p class="note" id="galleryHint">الصور المختارة هتترفع مع الدعوة بأسماء <span class="ltr">gallery-1.jpg</span>، <span class="ltr">gallery-2.jpg</span>… وهيظهر قسم المعرض المنزلق في الدعوة تلقائيًا — ونسخة العروسة (لو موجودة) بتاخد نفس الصور. الحد الأقصى ١٢ صورة، ويفضّل صور مضغوطة عشان الرفع يبقى سريع.</p>
+      <div class="row2">
+        <div><label class="checkline"><input type="checkbox" id="f-gallery-check"><span>توجد صور معرض مرفوعة مسبقًا لهذه الدعوة (إظهارها من غير رفع جديد)</span></label></div>
+        <div><label class="f" for="f-gallery-count">عدد الصور المرفوعة مسبقًا</label><input type="number" id="f-gallery-count" min="1" max="12" value="1"></div>
+      </div>
+
+      <h3>حكايتنا — الخط الزمني (اختياري)</h3>
+      <p class="note">محطات حكاية العروسين/المحتفى به (أول لقاء، الخطوبة، كتب الكتاب…). سيبها فاضية خالص والقسم مش هيظهر في الدعوة. التاريخ نص حر (مثال: «صيف ٢٠٢٣» أو «١٤ فبراير ٢٠٢٥»)، والنص الإنجليزي اختياري — لو فاضي بيظهر العربي في النسخة الإنجليزية.</p>
+      <div id="storyRows"></div>
+      <button class="btn btn-ghost btn-sm" id="storyAddBtn" type="button">➕ إضافة محطة في الحكاية</button>
 
       <h3>الحساب والخصم</h3>
       <div class="row2">
@@ -320,6 +376,7 @@
       <textarea id="f-items"></textarea>
       <label class="f" for="f-notes">ملحوظات (من العميل + ملحوظة الصوتيات)</label>
       <textarea id="f-notes"></textarea>
+      <label class="checkline"><input type="checkbox" id="f-vip"><span>✦ نسخة VIP — زخارف ذهبية أغنى وإطار مزدوج وشارة VIP في الدعوة وبطاقة المشاركة</span></label>
       <label class="checkline"><input type="checkbox" id="f-catalog"><span>عرض نسخة في كتالوج الأعمال (نسخة عرض من غير أرقام — demo)</span></label>
 
       <div class="center" style="margin-top:16px">
@@ -336,6 +393,9 @@
         <a class="btn btn-wa" id="sendClientBtn" href="#" target="_blank" rel="noopener">📲 إرسال الدعوة للعميل واتساب</a>
       </div>
       <p class="note">ملحوظة: GitHub Pages بياخد دقيقة أو اتنين عشان اللينك يشتغل بعد النشر.</p>
+      <h3>⏰ رسالة تذكير للضيوف — جاهزة للإرسال قبل المناسبة بيومين</h3>
+      <p class="note">انسخ الرسالة أو شاركها واتساب على طول — صياغتها مكتوبة على إنها بتتبعت <b>قبل المناسبة بيومين</b>. لو في نسخة عروسة، كل نسخة ليها رسالة تذكير بلينكها هي بس (خصوصية النسختين محفوظة).</p>
+      <div id="reminderBox"></div>
     </div>
   </section>
 
@@ -389,6 +449,19 @@
           <select id="m-occasion"><option value="wedding">زفاف</option><option value="engagement">خطوبة</option><option value="graduation">تخرج</option><option value="ijazah">إجازة قرآن</option><option value="sebo3">سبوع</option><option value="birthday">عيد ميلاد</option></select></div>
         <div><label class="f" for="m-date">التاريخ</label><input type="date" id="m-date"></div>
         <div><label class="f" for="m-total">الإجمالي (جنيه)</label><input type="number" id="m-total" min="0"></div>
+        <div><label class="f" for="m-color">لون التصميم</label>
+          <select id="m-color">
+            <option value="emerald">الأخضر الزمردي</option><option value="ivory">الذهبي العاجي</option>
+            <option value="rose">الوردي الرومانسي</option><option value="navy">الكحلي الملكي</option>
+            <option value="burgundy">العنابي الفاخر</option><option value="violet">البنفسجي الملكي</option>
+            <option value="turquoise">التركوازي</option><option value="peach">الخوخي</option>
+            <option value="lavender">اللافندر</option><option value="charcoal">الفحمي الليلي</option>
+          </select></div>
+        <div><label class="f" for="m-style">الزخرفة (الستايل)</label>
+          <select id="m-style">
+            <option value="royal">ملكي</option><option value="floral">ورود</option>
+            <option value="geometric">هندسي إسلامي</option><option value="minimal">مينيمال عصري</option>
+          </select></div>
         <div><label class="f" for="m-link">لينك الدعوة</label><input type="text" id="m-link" class="ltr"></div>
       </div>
       <label class="f" for="m-items">البنود</label><input type="text" id="m-items">
@@ -408,6 +481,83 @@
       <div id="invList"></div>
     </div>
   </section>
+
+  <!-- ========== تبويب تأكيدات الحضور RSVP ========== -->
+  <section id="tab-rsvp" class="hidden">
+    <div class="card">
+      <h2>✅ تأكيدات الحضور (RSVP)</h2>
+      <p class="note">الضيوف بيبعتوا تهنئتهم وتأكيد حضورهم على واتساب العريس/العروسة من داخل الدعوة — <b>مفيش تتبع مباشر ولا تلقائي</b>: انت بتلزق رسالة الضيف هنا، وهنستخرج منها الاسم والحضور وعدد المرافقين، وبعد ما تراجعها بتتحفظ في ملف <span class="ltr">rsvp.json</span> جنب الدعوة وبتظهر في صفحة <span class="ltr">rsvp.html</span> الخاصة بالدعوة (أعداد وقائمة أسماء بس — <b>من غير أي أرقام تليفون، ونص الرسالة نفسه مش بيتحفظ</b>). لو لزقت رسالة ضيف مسجل قبل كده بنفس الاسم، بيتم تحديث تأكيده بدل ما يتكرر.</p>
+      <div class="row2">
+        <div><label class="f" for="r-slug">اسم لينك الدعوة (slug)</label><input type="text" id="r-slug" class="ltr" placeholder="mahmoud-dina"></div>
+        <div style="display:flex;align-items:flex-end"><button class="btn btn-ghost btn-sm" id="rsvpLoadBtn" type="button">📋 عرض التأكيدات الحالية</button></div>
+      </div>
+      <label class="f" for="r-paste">الصق رسالة التهنئة اللي وصلتك واتساب من الضيف</label>
+      <textarea id="r-paste" style="min-height:130px" placeholder="🎉💍 تهنئة زفاف لـ… 💍🎉&#10;💌 من: اسم الضيف&#10;🎊 سأحضر بإذن الله&#10;👥 عدد المرافقين: 2"></textarea>
+      <div class="center"><button class="btn btn-teal" id="rsvpParseBtn" type="button">🔍 تحليل الرسالة</button></div>
+      <h3>بيانات الضيف (راجعها وعدّلها قبل الحفظ)</h3>
+      <div class="row2">
+        <div><label class="f" for="r-name">اسم الضيف</label><input type="text" id="r-name"></div>
+        <div><label class="f" for="r-attend">الحضور</label>
+          <select id="r-attend"><option value="">— اختر —</option><option value="attending">حاضر بإذن الله</option><option value="declined">معتذر عن الحضور</option></select></div>
+        <div><label class="f" for="r-comp">عدد المرافقين (غير الضيف نفسه)</label><input type="number" id="r-comp" min="0" max="20" value="0"></div>
+      </div>
+      <div class="center"><button class="btn btn-gold" id="rsvpSaveBtn" type="button">💾 حفظ التأكيد ونشر صفحة RSVP</button></div>
+      <div class="err" id="rsvpErr"></div>
+      <div id="rsvpState" class="note" style="margin-top:10px"></div>
+      <div id="rsvpList"></div>
+    </div>
+  </section>
+
+  <!-- ========== تبويب آراء العملاء ========== -->
+  <section id="tab-reviews" class="hidden">
+    <div class="card">
+      <h2>⭐ إضافة رأي عميل</h2>
+      <p class="note">الرأي بيتحفظ في ملف <span class="ltr">reviews.json</span> في جذر المستودع العام (بيتنشئ تلقائيًا مع أول رأي) عشان يظهر في قسم آراء العملاء بالموقع. اكتب رأيًا حقيقيًا من عميل فعلي وبموافقته على النشر باسمه.</p>
+      <div class="row2">
+        <div><label class="f" for="rv-name">اسم العميل</label><input type="text" id="rv-name" placeholder="محمود ودينا"></div>
+        <div><label class="f" for="rv-occasion">المناسبة</label>
+          <select id="rv-occasion"><option value="wedding">زفاف</option><option value="engagement">خطوبة / كتب كتاب</option><option value="graduation">تخرج</option><option value="ijazah">إجازة قرآن</option><option value="sebo3">سبوع</option><option value="birthday">عيد ميلاد</option></select></div>
+        <div><label class="f" for="rv-stars">التقييم</label>
+          <select id="rv-stars"><option value="5">★★★★★ (٥)</option><option value="4">★★★★☆ (٤)</option><option value="3">★★★☆☆ (٣)</option><option value="2">★★☆☆☆ (٢)</option><option value="1">★☆☆☆☆ (١)</option></select></div>
+      </div>
+      <label class="f" for="rv-text">نص الرأي</label>
+      <textarea id="rv-text" placeholder="الدعوة طلعت تحفة والضيوف انبهروا بيها…"></textarea>
+      <div class="center"><button class="btn btn-gold" id="reviewAddBtn" type="button">➕ نشر الرأي</button></div>
+      <div class="err" id="reviewErr"></div>
+    </div>
+    <div class="card">
+      <h2>الآراء المنشورة</h2>
+      <button class="btn btn-ghost btn-sm" id="reviewsReloadBtn" type="button">🔄 تحديث</button>
+      <div id="reviewsState" class="note" style="margin-top:10px">جارٍ التحميل…</div>
+      <div id="reviewsList"></div>
+    </div>
+  </section>
+  <!-- ========== تبويب نظرة عامة / تقرير أسبوعي / نسخة احتياطية ========== -->
+  <section id="tab-dashboard" class="hidden">
+    <div class="card">
+      <h2>📊 نظرة عامة</h2>
+      <p class="note">الأرقام دي محسوبة من سجل العملاء (CRM) المحمّل من المستودع الخاص — من غير أي طلبات إضافية. «الإيرادات» = مجموع طلبات حالتها «تم الدفع» أو «تم التسليم»، و«المبالغ المعلقة» = طلبات «جديد» و«تم التأكيد» لسه ما اتدفعش.</p>
+      <button class="btn btn-ghost btn-sm" id="dashReloadBtn" type="button">🔄 تحديث من سجل العملاء</button>
+      <div id="dashState" class="note" style="margin-top:10px">سجل العملاء لسه ما اتحمّلش.</div>
+      <div id="dashStats" class="stat-grid"></div>
+      <h3>أحدث الطلبات</h3>
+      <div id="dashRecent"></div>
+    </div>
+    <div class="card">
+      <h2>🗓️ تقرير آخر ٧ أيام</h2>
+      <p class="note">محسوب من سجلات CRM اللي أنشأتها بنفسك (بتاريخ إنشاء السجل) — طلبات بره السجل مش هتظهر هنا. اللون والزخرفة بيتسجلوا تلقائيًا مع كل دعوة جديدة من دلوقتي؛ السجلات القديمة ممكن تظهر «غير مسجلة».</p>
+      <div id="weeklyStats" class="stat-grid"></div>
+      <div class="center"><button class="btn btn-teal" id="weeklyCopyBtn" type="button">📋 نسخ التقرير كنص (جاهز للواتساب)</button></div>
+    </div>
+    <div class="card">
+      <h2>💾 نسخة احتياطية</h2>
+      <p class="note">زرار واحد بينزّل ملف JSON فيه: العملاء + أكواد الخصم (من المستودع الخاص) + آراء العملاء + حالات الطلبات (من المستودع العام). ⚠️ الملف فيه بيانات عملاء خاصة — احفظه في مكان آمن وما تبعتهوش لحد. الموقع ثابت فمفيش نسخ احتياطي مجدول تلقائيًا؛ النسخة بتتعمل لما تدوس الزرار بس.</p>
+      <div id="backupState" class="note"></div>
+      <div class="center"><button class="btn btn-gold" id="backupBtn" type="button">⬇️ تنزيل نسخة احتياطية الآن</button></div>
+      <div class="err" id="backupErr"></div>
+    </div>
+  </section>
+
 </div>
 
 <div id="toast"></div>
@@ -533,15 +683,18 @@ function initialsFor(order){
   var h = String(order.honoree_name_en || order.honoree_name || "").trim().charAt(0).toUpperCase();
   return [h || null, null];
 }
-var _TEXT_ATTRS = 'font-family="\'Playfair Display\',\'Amiri\',serif" font-style="italic" font-weight="600" fill="currentColor" stroke="none" text-anchor="middle" dominant-baseline="central"';
-function _initialText(x, y, size, label){
-  return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" ' + _TEXT_ATTRS + '>' + _escText(label) + '</text>';
+var _TEXT_ATTRS = 'font-family="\'Great Vibes\',\'Amiri\',cursive" fill="url(#afGold)" stroke="none" text-anchor="middle" dominant-baseline="central" style="filter:drop-shadow(0 1px 0 rgba(0,0,0,.35)) drop-shadow(0 -.5px 0 rgba(255,246,200,.55))"';
+var _MEDALLION_DEFS = '<defs><linearGradient id="afGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9ecb8"/><stop offset=".45" stop-color="#d4af37"/><stop offset=".75" stop-color="#aa771c"/><stop offset="1" stop-color="#f6e27a"/></linearGradient></defs>';
+var _FLOURISH = '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"><path d="M24 86 C36 94 64 94 76 86"/><path d="M24 86 c-4.2.2-6.2-2.8-4.6-5.4 1.4-2.3 4.8-1.7 4.4.8"/><path d="M76 86 c4.2.2 6.2-2.8 4.6-5.4-1.4-2.3-4.8-1.7-4.4.8"/></g><path d="M50 89.5 L52.2 92.5 L50 95.5 L47.8 92.5 Z" fill="currentColor" stroke="none" opacity=".65"/><circle cx="33" cy="90.8" r="1.1" fill="currentColor" stroke="none" opacity=".6"/><circle cx="67" cy="90.8" r="1.1" fill="currentColor" stroke="none" opacity=".6"/>';
+function _initialText(x, y, size, label, rot){
+  var transform = (rot && rot !== "0") ? ' transform="rotate(' + rot + ' ' + x + ' ' + y + ')"' : '';
+  return '<text x="' + x + '" y="' + y + '" font-size="' + size + '"' + transform + ' ' + _TEXT_ATTRS + '>' + _escText(label) + '</text>';
 }
 var _BENEATH = {
-  "cap": ["", "90", "15"],
-  "mushaf": [' transform="translate(0 -4)"', "92", "13.5"],
-  "balloons": [' transform="translate(50 48) scale(0.84) translate(-50 -48)"', "94", "13.5"],
-  "laurel": [' transform="translate(50 48) scale(0.82) translate(-50 -48)"', "94", "13.5"]
+  "cap": ["", "90", "22"],
+  "mushaf": [' transform="translate(0 -4)"', "92", "20"],
+  "balloons": [' transform="translate(50 48) scale(0.84) translate(-50 -48)"', "94", "20"],
+  "laurel": [' transform="translate(50 48) scale(0.82) translate(-50 -48)"', "94", "20"]
 };
 var MEDALLION_RINGS = '<circle cx="35" cy="57" r="20"/><circle cx="65" cy="57" r="20"/><path d="M50 10 L53.5 18.5 L50 27 L46.5 18.5 Z" fill="currentColor" stroke="none"/>';
 function medallionSvg(order){
@@ -552,19 +705,22 @@ function medallionSvg(order){
   if (!first) return symbolSvg(occ);
   var inner = SYMBOLS[key];
   if (key === "rings"){
-    inner = MEDALLION_RINGS;
-    if (second) inner += _initialText("35", "58", "15.5", first) + _initialText("65", "58", "15.5", second);
-    else inner += _initialText("35", "58", "15.5", first);
+    inner = _MEDALLION_DEFS + MEDALLION_RINGS + _FLOURISH;
+    if (second) inner += _initialText("35", "59", "24", first, "-5") + _initialText("65", "59", "24", second, "5");
+    else inner += _initialText("35", "59", "24", first, "-5");
   } else if (key === "ring-heart"){
-    inner += _initialText("50", "60", "13", second ? (first + " & " + second) : first);
+    inner = _MEDALLION_DEFS + inner + _FLOURISH;
+    inner += _initialText("50", "61", "19", second ? (first + " & " + second) : first);
   } else if (key === "crescent"){
-    inner += _initialText("45", "52", "17", first);
+    inner = _MEDALLION_DEFS + inner + _FLOURISH;
+    inner += _initialText("45", "53", "26", first, "-4");
   } else {
     var b = _BENEATH[key];
     var transform = b[0], y = b[1], size = b[2];
-    if (second && key === "cap") size = "13";
+    if (second && key === "cap") size = "18";
     var label = second ? (first + " & " + second) : first;
     if (transform) inner = "<g" + transform + ">" + inner + "</g>";
+    inner = _MEDALLION_DEFS + inner;
     inner += _initialText("50", y, size, label);
   }
   return _symbolSvg(inner);
@@ -575,9 +731,144 @@ function couplePhotoSection(order){
   return '<section id="photoSec">\n    <div class="couple-frame"><img src="couple.jpg" alt="" loading="lazy"></div>\n  </section>';
 }
 
+
+function _escHtml(s){
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function storySection(order){
+  var story = order.story;
+  if (!Array.isArray(story) || !story.length) return "";
+  var events = [];
+  story.forEach(function(ev){
+    if (!ev || typeof ev !== "object" || Array.isArray(ev)) return;
+    var titleAr = ev.title_ar || ev.title || "";
+    var textAr = ev.text_ar || ev.text || "";
+    var titleEn = ev.title_en || titleAr;
+    var textEn = ev.text_en || textAr;
+    if (!titleAr && !textAr) return;
+    var dateHtml = ev.date ? '<div class="ev-date">' + _escHtml(ev.date) + '</div>' : "";
+    events.push('      <div class="ev"><span class="dot"></span>' + dateHtml
+      + '<div class="ev-title" data-ar="' + _escHtml(titleAr) + '" data-en="' + _escHtml(titleEn) + '">' + _escHtml(titleAr) + '</div>'
+      + '<p class="ev-text" data-ar="' + _escHtml(textAr) + '" data-en="' + _escHtml(textEn) + '">' + _escHtml(textAr) + '</p></div>');
+  });
+  if (!events.length) return "";
+  return '<section id="storySec">\n'
+    + '    <h2 class="sec-title" data-ar="حكايتنا" data-en="Our Story">حكايتنا</h2>\n'
+    + '    <div class="story">\n' + events.join("\n") + '\n    </div>\n  </section>';
+}
+function gallerySection(order){
+  var gallery = order.gallery;
+  if (!Array.isArray(gallery) || !gallery.length) return "";
+  var slides = [];
+  gallery.forEach(function(item){
+    var src, cap;
+    if (item && typeof item === "object" && !Array.isArray(item)){
+      src = item.src || "";
+      cap = item.caption_ar || item.caption || "";
+    } else { src = String(item); cap = ""; }
+    if (!src) return;
+    slides.push('<div class="gal-slide" data-cap="' + _escHtml(cap) + '"><img src="' + _escHtml(src) + '" alt="" loading="lazy"></div>');
+  });
+  if (!slides.length) return "";
+  return '<section id="gallerySec">\n'
+    + '    <h2 class="sec-title" data-ar="صورنا" data-en="Our Photos">صورنا</h2>\n'
+    + '    <div class="gal"><button class="gal-nav gal-prev" id="galPrev" type="button" aria-label="Previous">‹</button>'
+    + '<div class="gal-track" id="galTrack">' + slides.join("") + '</div>'
+    + '<button class="gal-nav gal-next" id="galNext" type="button" aria-label="Next">›</button>'
+    + '<div class="gal-cap" id="galCap"></div><div class="gal-dots" id="galDots"></div></div>\n  </section>';
+}
+
+function _quotePlus(s){
+  /* نفس _quote_plus في generate.py: مسافة = +، و !'()* مرمّزة كمان (encodeURIComponent بيسيبها) */
+  return encodeURIComponent(String(s)).replace(/%20/g, "+").replace(/!/g, "%21").replace(/'/g, "%27")
+    .replace(/\(/g, "%28").replace(/\)/g, "%29").replace(/\*/g, "%2A");
+}
+function mapEmbedSection(order){
+  /* نفس map_embed_section في generate.py بالظبط */
+  var query = [String(order.hall_name || "").trim(), String(order.hall_address || "").trim()]
+    .filter(function(x){ return x; }).join(" ");
+  if (!query) return "";
+  var src = "https://maps.google.com/maps?q=" + _quotePlus(query) + "&amp;output=embed&amp;hl=ar";
+  return '    <div class="map-embed">'
+    + '<span class="map-fallback" data-ar="الخريطة التفاعلية محتاجة اتصال بالإنترنت — استخدم زرار الاتجاهات تحت" '
+    + 'data-en="The interactive map needs an internet connection — use the Directions button below">'
+    + 'الخريطة التفاعلية محتاجة اتصال بالإنترنت — استخدم زرار الاتجاهات تحت</span>'
+    + '<iframe src="' + src + '" title="خريطة مكان الحفل" loading="lazy" allowfullscreen '
+    + 'referrerpolicy="no-referrer-when-downgrade"></iframe></div>';
+}
+var OCCASION_COUNTDOWN_LABELS = { wedding: "الفرح", engagement: "الخطوبة", graduation: "التخرج", ijazah: "الإجازة", sebo3: "السبوع", birthday: "عيد الميلاد" };
+function _countdownText(occasion, days){
+  var label = OCCASION_COUNTDOWN_LABELS[occasion] || "المناسبة";
+  if (days === 0) return "اليوم يوم " + label;
+  if (days < 0) return "تمّت المناسبة بحمد الله";
+  if (days === 1) return "باقي يوم واحد على " + label;
+  if (days === 2) return "باقي يومان على " + label;
+  if (days <= 10) return "باقي " + days + " أيام على " + label;
+  return "باقي " + days + " يومًا على " + label;
+}
+function shareSvg(order, namesAr, dateText, todayIso){
+  /* نفس share_svg في generate.py بالظبط — بطاقة مشاركة SVG والعد التنازلي يوم التوليد.
+     todayIso اختياري ('YYYY-MM-DD') للاختبار الحتمي؛ الافتراضي النهاردة بتوقيت الجهاز. */
+  var occ = order.occasion || "wedding";
+  var ep = String(order.date).split("-");
+  var event = Date.UTC(parseInt(ep[0], 10), parseInt(ep[1], 10) - 1, parseInt(ep[2], 10));
+  var today;
+  if (todayIso){
+    var tp = String(todayIso).split("-");
+    today = Date.UTC(parseInt(tp[0], 10), parseInt(tp[1], 10) - 1, parseInt(tp[2], 10));
+  } else {
+    var now = new Date();
+    today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+  var days = Math.round((event - today) / 86400000);
+  var hall = String(order.hall_name || "").trim();
+  var symbol = symbolSvg(occ).replace("<svg ", '<svg x="545" y="40" width="110" height="110" color="#b08a2e" ');
+  var nameLen = Array.from(namesAr).length;
+  var nameSize = nameLen <= 18 ? 76 : (nameLen <= 24 ? 64 : 54);
+  var lines = [
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">',
+    '<defs>'
+      + '<linearGradient id="shareBg" x1="0" y1="0" x2="0" y2="1">'
+      + '<stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#f3ead3"/></linearGradient>'
+      + '<linearGradient id="shareGold" x1="0" y1="0" x2="1" y2="1">'
+      + '<stop offset="0" stop-color="#f9ecb8"/><stop offset=".45" stop-color="#d4af37"/>'
+      + '<stop offset=".75" stop-color="#aa771c"/><stop offset="1" stop-color="#f6e27a"/></linearGradient>'
+      + '</defs>',
+    '<rect width="1200" height="630" fill="url(#shareBg)"/>',
+    '<rect x="24" y="24" width="1152" height="582" fill="none" stroke="#b08a2e" stroke-width="3"/>',
+    '<rect x="40" y="40" width="1120" height="550" fill="none" stroke="#d4af37" stroke-width="1"/>',
+    '<g fill="#b08a2e">'
+      + '<path d="M40 26 L54 40 L40 54 L26 40 Z"/><path d="M1160 26 L1174 40 L1160 54 L1146 40 Z"/>'
+      + '<path d="M40 576 L54 590 L40 604 L26 590 Z"/><path d="M1160 576 L1174 590 L1160 604 L1146 590 Z"/></g>',
+    symbol,
+    '<text x="600" y="188" text-anchor="middle" font-family="\'Cairo\',sans-serif" font-size="30" font-weight="700" fill="#b08a2e">دعوة إلكترونية</text>',
+    '<text x="600" y="268" text-anchor="middle" font-family="\'Amiri\',serif" font-size="' + nameSize + '" font-weight="700" fill="#46351f">' + _escText(namesAr) + '</text>',
+    '<g stroke="#d4af37" stroke-width="2"><path d="M430 300 H570"/><path d="M630 300 H770"/></g>',
+    '<path d="M600 288 L612 300 L600 312 L588 300 Z" fill="#b08a2e"/>',
+    '<text x="600" y="350" text-anchor="middle" direction="ltr" font-family="\'Cairo\',sans-serif" font-size="34" font-weight="700" fill="#8a6d1f">' + _escText(dateText) + '</text>'
+  ];
+  if (hall) lines.push('<text x="600" y="398" text-anchor="middle" font-family="\'Cairo\',sans-serif" font-size="30" fill="#6b5a33">' + _escText(hall) + '</text>');
+  lines.push('<rect x="380" y="428" width="440" height="60" rx="30" fill="url(#shareGold)"/>');
+  lines.push('<text x="600" y="460" text-anchor="middle" dominant-baseline="central" font-family="\'Cairo\',sans-serif" font-size="30" font-weight="800" fill="#241a02">' + _escText(_countdownText(occ, days)) + '</text>');
+  if (order.vip) lines.push('<text x="600" y="528" text-anchor="middle" font-family="\'Cairo\',sans-serif" font-size="24" font-weight="800" letter-spacing="6" fill="#b08a2e">✦ VIP ✦</text>');
+  lines.push('<text x="600" y="556" text-anchor="middle" font-family="\'Amiri\',serif" font-size="26" font-weight="700" fill="#8a6d1f">أفراحنا</text>');
+  lines.push('<text x="600" y="584" text-anchor="middle" direction="ltr" font-family="\'Cairo\',sans-serif" font-size="18" fill="#8a764f">tarekhafiz25.github.io/afrahna</text>');
+  lines.push('</svg>');
+  return lines.join("\n") + "\n";
+}
+function ogTexts(order, namesAr, dateText){
+  /* نفس og_texts في generate.py بالظبط (مهربان لسمات HTML) */
+  var hall = String(order.hall_name || "").trim();
+  var title = namesAr + " — " + dateText;
+  var desc = "يسعدنا دعوتكم لحضور حفل " + namesAr + " يوم " + dateText;
+  if (hall) desc += " في " + hall;
+  desc += " — افتح الدعوة للتفاصيل والعد التنازلي وموقع القاعة.";
+  return { title: _escHtml(title), description: _escHtml(desc) };
+}
+
 var QR_TEMPLATE = "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>QR — %%NAMES%%</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;800&display=swap\" rel=\"stylesheet\">\n<style>\n  body { font-family:'Cairo',sans-serif; background:#fdfaf2; color:#3d2c10; text-align:center; padding:34px 16px; }\n  .card { max-width:520px; margin:0 auto; background:#fff; border:2px solid #d4af37; border-radius:20px; padding:30px 22px 26px; }\n  h1 { font-family:'Amiri',serif; font-size:30px; color:#8a6d1f; margin:0 0 4px; }\n  .date { color:#8a764f; margin-bottom:18px; }\n  .sym { width:54px; margin:0 auto 12px; color:#b8912f; }\n  .sym svg { width:100%; height:auto; display:block; }\n  #qr svg { width:min(76vw,380px); height:auto; }\n  .url { direction:ltr; font-size:13.5px; color:#6b5a33; word-break:break-all; margin-top:16px; }\n  .hint { margin-top:8px; font-size:15px; }\n  button { font-family:inherit; margin-top:20px; background:linear-gradient(160deg,#e9cd6d,#b8912f); border:none; color:#241a02; font-weight:800; font-size:16px; padding:12px 34px; border-radius:999px; cursor:pointer; }\n  @media print { button { display:none; } body { background:#fff; } }\n</style>\n</head>\n<body>\n  <div class=\"card\">\n    <h1>%%NAMES%%</h1>\n    <div class=\"date\">%%DATE_TEXT%%</div>\n    <div class=\"sym\">%%SYMBOL%%</div>\n    <div id=\"qr\"></div>\n    <div class=\"hint\">امسح الكود بكاميرا الموبايل لفتح الدعوة</div>\n    <div class=\"url\">%%URL%%</div>\n    <button onclick=\"window.print()\">طباعة</button>\n  </div>\n  <script src=\"../assets/qrcode.js\"><\/script>\n  <script>\n    var qr = qrcode(0, 'M');\n    qr.addData('%%URL%%');\n    qr.make();\n    document.getElementById('qr').innerHTML = qr.createSvgTag(6, 14);\n  <\/script>\n</body>\n</html>\n";
 
-function renderInvitation(order, templateHtml, slug, recipient, archiveOrder){
+function renderInvitation(order, templateHtml, slug, recipient, archiveOrder, todayIso){
   var occ = order.occasion || "wedding";
   var verse = VERSES[order.verse || DEFAULT_VERSE[occ] || "rum21"] || VERSES["rum21"];
   var color = order.color || DEFAULT_COLOR;
@@ -586,6 +877,7 @@ function renderInvitation(order, templateHtml, slug, recipient, archiveOrder){
   if (STYLE_KEYS.indexOf(style) < 0) style = DEFAULT_STYLE;
   var nl = namesLines(order);
   var dateText = dateTexts(order.date);
+  var og = ogTexts(order, nl.ar, dateText);
   var timeFrom = order.time_from || "19:30";
   var timeTo = order.time_to || "23:00";
   var values = [
@@ -613,37 +905,44 @@ function renderInvitation(order, templateHtml, slug, recipient, archiveOrder){
     ["DEMO", order.demo ? "1" : "0"],
     ["COLOR", color],
     ["STYLE", style],
+    ["VIP_CLASS", order.vip ? " vip" : ""],
     ["OCCASION_SYMBOL", symbolSvg(occ)],
     ["OCCASION_MEDALLION", medallionSvg(order)],
     ["COUPLE_PHOTO_SECTION", couplePhotoSection(order)],
+    ["STORY_SECTION", storySection(order)],
+    ["GALLERY_SECTION", gallerySection(order)],
+    ["MAP_EMBED_SECTION", mapEmbedSection(order)],
+    ["PROGRAM_JSON", JSON.stringify(order.program || []).replace(/<\//g, "<\\/")],
     ["MONOGRAM", monogramFor(order)],
     ["VERSE_TEXT", order.verse_text || verse.text],
     ["VERSE_REF_AR", verse.ref_ar],
     ["VERSE_REF_EN", verse.ref_en],
     ["AUDIO_PLAYLIST", buildPlaylist(order, verse)],
     ["HALL_PHOTO", order.hall_photo ? "1" : "0"],
-    ["PLATFORM_URL", PUBLIC_BASE]
+    ["PLATFORM_URL", PUBLIC_BASE],
+    ["OG_TITLE", og.title],
+    ["OG_DESCRIPTION", og.description]
   ];
   var html = String(templateHtml);
   values.forEach(function(pair){ html = html.split("%%" + pair[0] + "%%").join(String(pair[1])); });
   var leftovers = Array.from(new Set(html.match(/%%[A-Z_0-9]+%%/g) || [])).sort();
   var qr = QR_TEMPLATE.split("%%NAMES%%").join(nl.ar).split("%%DATE_TEXT%%").join(dateText).split("%%SYMBOL%%").join(symbolSvg(occ)).split("%%URL%%").join(publicUrl(slug));
   return {
-    slug: slug, html: html, qr: qr,
+    slug: slug, html: html, qr: qr, shareSvg: shareSvg(order, nl.ar, dateText, todayIso),
     orderJson: JSON.stringify(archiveOrder, null, 2),
     namesAr: nl.ar, namesEn: nl.en, dateText: dateText, leftovers: leftovers,
-    url: publicUrl(slug), qrUrl: publicUrl(slug) + "qr.html"
+    url: publicUrl(slug), qrUrl: publicUrl(slug) + "qr.html", shareUrl: publicUrl(slug) + "share.svg"
   };
 }
 
-function generateOrder(order, templateHtml){
+function generateOrder(order, templateHtml, todayIso){
   var slug = order.slug;
   var demo = !!order.demo;
   var wa1 = demo ? "" : String(order.whatsapp || "").trim();
   var wa2 = demo ? "" : String(order.whatsapp2 || "").trim();
   var groomArchive = Object.assign({}, order);
   if (wa2) groomArchive.whatsapp2 = "";
-  var first = renderInvitation(order, templateHtml, slug, wa1, groomArchive);
+  var first = renderInvitation(order, templateHtml, slug, wa1, groomArchive, todayIso);
   first.label = "";
   var results = [first];
   if (wa2){
@@ -651,7 +950,7 @@ function generateOrder(order, templateHtml){
     brideArchive.slug = slug + "-bride";
     brideArchive.whatsapp = wa2;
     brideArchive.whatsapp2 = "";
-    var second = renderInvitation(order, templateHtml, slug + "-bride", wa2, brideArchive);
+    var second = renderInvitation(order, templateHtml, slug + "-bride", wa2, brideArchive, todayIso);
     second.label = "نسخة العروسة";
     results.push(second);
   }
@@ -773,6 +1072,11 @@ function vaultDecryptRecovery(code, vault){
 }
 function slugifyEn(s){
   return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+/* تحويل أسماء عربية لحروف لاتينية لاقتراح اسم لينك نظيف تلقائيًا */
+var AR_TRANSLIT = {"ا":"a","أ":"a","إ":"e","آ":"a","ب":"b","ت":"t","ث":"th","ج":"g","ح":"h","خ":"kh","د":"d","ذ":"z","ر":"r","ز":"z","س":"s","ش":"sh","ص":"s","ض":"d","ط":"t","ظ":"z","ع":"a","غ":"gh","ف":"f","ق":"q","ك":"k","ل":"l","م":"m","ن":"n","ه":"h","ة":"a","و":"o","ي":"y","ى":"a","ؤ":"o","ئ":"e","ء":"","َ":"","ِ":"","ُ":"","ْ":"","ّ":""};
+function translitAr(s){
+  return slugifyEn(String(s || "").split("").map(function(c){ return AR_TRANSLIT[c] !== undefined ? AR_TRANSLIT[c] : c; }).join(""));
 }
 
 /* ---------- أكواد الخصم: التطبيع والمطابقة ---------- */
@@ -1096,7 +1400,8 @@ el("tabsBar").addEventListener("click", function(ev){
   var btn = ev.target.closest("button[data-tab]"); if (!btn) return;
   var name = btn.getAttribute("data-tab");
   Array.prototype.forEach.call(el("tabsBar").querySelectorAll("button"), function(b){ b.classList.toggle("on", b === btn); });
-  ["generate", "codes", "crm", "list"].forEach(function(t){ el("tab-" + t).classList.toggle("hidden", t !== name); });
+  ["generate", "dashboard", "codes", "crm", "list", "rsvp", "reviews"].forEach(function(t){ el("tab-" + t).classList.toggle("hidden", t !== name); });
+  if (name === "dashboard" && window.ownerDashboardOpen) ownerDashboardOpen();
   if (name === "codes" && !tabLoaded.codes){ tabLoaded.codes = true; codesLoad().then(renderCodes).catch(codesLoadError); }
   if (name === "crm" && !tabLoaded.crm){ tabLoaded.crm = true; crmLoad().then(renderCrm).catch(crmLoadError); }
   if (name === "list" && !tabLoaded.list){ tabLoaded.list = true; listLoad().catch(listLoadError); }
@@ -1109,12 +1414,14 @@ function syncOccasionFields(){
   el("singleFields").classList.toggle("hidden", couple);
 }
 el("f-occasion").addEventListener("change", syncOccasionFields);
-["f-groom-en", "f-bride-en", "f-honoree-en"].forEach(function(id){
+["f-groom-en", "f-bride-en", "f-honoree-en", "f-groom", "f-bride", "f-honoree"].forEach(function(id){
   el(id).addEventListener("input", function(){
     if (state.slugDirty) return;
     var couple = (el("f-occasion").value === "wedding" || el("f-occasion").value === "engagement");
     var s = couple ? slugifyEn((el("f-groom-en").value || "") + " " + (el("f-bride-en").value || ""))
                    : slugifyEn(el("f-honoree-en").value || "");
+    if (!s) s = couple ? translitAr((el("f-groom").value || "") + " " + (el("f-bride").value || ""))
+                       : translitAr(el("f-honoree").value || "");
     el("f-slug").value = s;
   });
 });
@@ -1138,6 +1445,9 @@ function fillForm(o){
   setField("f-wa", o.whatsapp || ""); setField("f-wa2", o.whatsapp2 || "");
   setField("f-verse", o.verse || "rum21"); setField("f-nasheed", o.nasheed || "baraka");
   el("f-hallphoto-check").checked = !!o.hall_photo;
+  el("f-vip").checked = !!o.vip;
+  fillStoryRows(o.story);
+  fillGalleryUi(o.gallery);
   el("f-total").value = (o.subtotal !== undefined && o.subtotal !== null) ? o.subtotal : (o.total !== undefined && o.total !== null ? o.total : "");
   el("f-promo").value = o.promo_code_entered || "";
   if (Array.isArray(o.items)) el("f-items").value = o.items.map(function(i){ return i.label + ": " + i.amount + " جنيه"; }).join("\n");
@@ -1152,6 +1462,7 @@ function fillForm(o){
   el("photoHint").textContent = hints.join(" ");
   syncOccasionFields();
   el("prefillBanner").classList.remove("hidden");
+  if (window.ownerOnPrefill) ownerOnPrefill(o);
   checkPromo();
 }
 function parseFragment(){
@@ -1163,7 +1474,7 @@ function parseFragment(){
 }
 
 function collectOrder(){
-  return {
+  var order = {
     slug: el("f-slug").value.trim(),
     occasion: el("f-occasion").value,
     groom_name: el("f-groom").value.trim(),
@@ -1190,6 +1501,12 @@ function collectOrder(){
     hall_photo: false,
     platform_url: ""
   };
+  var story = collectStoryRows();
+  if (story.length) order.story = story;
+  var gallery = galleryNamesFromUi();
+  if (gallery.length) order.gallery = gallery;
+  if (el("f-vip").checked) order.vip = true;
+  return order;
 }
 
 /* ---------- التحقق من كود الخصم ---------- */
@@ -1262,6 +1579,8 @@ el("genForm").addEventListener("submit", async function(ev){
   if (couple && (!order.groom_name || !order.bride_name)){ showErr("genErr", "اكتب اسم العريس والعروسة."); return; }
   if (!couple && !order.honoree_name){ showErr("genErr", "اكتب اسم المحتفى به."); return; }
   if (!order.whatsapp){ showErr("genErr", "اكتب رقم واتساب العميل (بالصيغة الدولية 20xxxxxxxxxx)."); return; }
+  var galleryFiles = Array.prototype.slice.call(el("f-gallery-files").files || []);
+  if (galleryFiles.length > 12){ showErr("genErr", "صور المعرض حدها الأقصى ١٢ صورة — اختر أهم ١٢ بس."); return; }
 
   var btn = el("generateBtn"); btn.disabled = true; btn.textContent = "جارٍ الإنشاء…";
   try {
@@ -1287,6 +1606,8 @@ el("genForm").addEventListener("submit", async function(ev){
 
     var hallBytes = hallFile ? await fileBytes(hallFile) : null;
     var coupleBytes = coupleFile ? await fileBytes(coupleFile) : null;
+    var galleryBytes = [];
+    for (var gf = 0; gf < galleryFiles.length; gf++) galleryBytes.push(await fileBytes(galleryFiles[gf]));
 
     for (var i = 0; i < results.length; i++){
       var r = results[i];
@@ -1299,10 +1620,16 @@ el("genForm").addEventListener("submit", async function(ev){
       await apiPutFile(REPO_PUBLIC, r.slug + "/order.json", r.orderJson, "Admin: order " + r.slug);
       await apiPutFile(REPO_PUBLIC, r.slug + "/index.html", r.html, "Admin: invitation " + r.slug);
       await apiPutFile(REPO_PUBLIC, r.slug + "/qr.html", r.qr, "Admin: QR " + r.slug);
+      await apiPutFile(REPO_PUBLIC, r.slug + "/share.svg", r.shareSvg, "Admin: share card " + r.slug);
       s.done();
       if (coupleBytes){
         s = addStep("حفظ صورة العروسين مع ملفات " + r.slug);
         await apiPutFile(REPO_PUBLIC, r.slug + "/couple.jpg", coupleBytes, "Admin: couple photo " + r.slug);
+        s.done();
+      }
+      for (var g = 0; g < galleryBytes.length; g++){
+        s = addStep("رفع صورة المعرض " + (g + 1) + "/" + galleryBytes.length + " (" + r.slug + ")");
+        await apiPutFile(REPO_PUBLIC, r.slug + "/gallery-" + (g + 1) + ".jpg", galleryBytes[g], "Admin: gallery photo " + r.slug + " " + (g + 1));
         s.done();
       }
     }
@@ -1311,11 +1638,12 @@ el("genForm").addEventListener("submit", async function(ev){
     var showcase = null;
     if (el("f-catalog").checked){
       s = addStep("إنشاء نسخة العرض للكتالوج");
-      var scOrder = Object.assign({}, order, { slug: "showcase-" + order.slug, demo: true, whatsapp: "", whatsapp2: "" });
+      var scOrder = Object.assign({}, order, { slug: "showcase-" + order.slug, demo: true, whatsapp: "", whatsapp2: "", gallery: [] });
       showcase = generateOrder(scOrder, tpl)[0];
       await apiPutFile(REPO_PUBLIC, showcase.slug + "/order.json", showcase.orderJson, "Admin: showcase order " + showcase.slug);
       await apiPutFile(REPO_PUBLIC, showcase.slug + "/index.html", showcase.html, "Admin: showcase " + showcase.slug);
       await apiPutFile(REPO_PUBLIC, showcase.slug + "/qr.html", showcase.qr, "Admin: showcase QR " + showcase.slug);
+      await apiPutFile(REPO_PUBLIC, showcase.slug + "/share.svg", showcase.shareSvg, "Admin: showcase share card " + showcase.slug);
       s.done();
       s = addStep("إضافة النسخة إلى كتالوج الأعمال");
       var w = await apiGetJson(REPO_PUBLIC, "works.json");
@@ -1354,6 +1682,8 @@ el("genForm").addEventListener("submit", async function(ev){
         name: nl.ar,
         phone: order.whatsapp,
         occasion: order.occasion,
+        color: order.color,
+        style: order.style,
         date: order.date,
         items: el("f-items").value.trim(),
         total: finalTotal,
@@ -1368,20 +1698,34 @@ el("genForm").addEventListener("submit", async function(ev){
       s.done();
     } catch (crmErr) { s.fail(); toast("الدعوة اتنشرت، لكن تسجيل العميل في CRM فشل: " + crmErr.message); }
 
+    /* حالة الطلب العامة (statuses.json في المستودع العام — من غير أي أرقام) */
+    s = addStep("تحديث حالة الطلب للعميل (جاهز)");
+    try {
+      if (window.ownerStatusUpsert) await ownerStatusUpsert({ slug: order.slug, names_ar: namesLines(order).ar }, "ready", results[0].url);
+      s.done();
+    } catch (stErr) { s.fail(); toast("الدعوة اتنشرت، لكن تحديث حالة الطلب فشل: " + stErr.message); }
+    if (window.ownerOnGenerated) ownerOnGenerated(order, results, finalTotal);
+
     /* لوحة النتيجة */
     state.lastResults = results; state.lastOrder = order;
     var html = "";
     results.forEach(function(r){
       html += '<div class="linkbox"><b>' + (r.label ? esc(r.label) + " — " : "الدعوة — ") + '</b><a href="' + r.url + '" target="_blank" rel="noopener">' + r.url + "</a><br>" +
-              'QR: <a href="' + r.qrUrl + '" target="_blank" rel="noopener">' + r.qrUrl + "</a></div>";
+              'QR: <a href="' + r.qrUrl + '" target="_blank" rel="noopener">' + r.qrUrl + "</a><br>" +
+              'بطاقة المشاركة: <a href="' + r.shareUrl + '" target="_blank" rel="noopener">' + r.shareUrl + "</a></div>";
     });
     if (showcase) html += '<div class="linkbox"><b>نسخة الكتالوج (عرض) — </b><a href="' + showcase.url + '" target="_blank" rel="noopener">' + showcase.url + "</a></div>";
     el("resultLinks").innerHTML = html;
+    if (window.ownerCurrentStatus && ownerCurrentStatus.id){
+      var stUrl = PUBLIC_BASE + "/status.html?o=" + encodeURIComponent(ownerCurrentStatus.id);
+      el("resultLinks").innerHTML += '<div class="linkbox"><b>رابط متابعة الحالة للعميل — </b><a href="' + stUrl + '" target="_blank" rel="noopener">' + stUrl + "</a></div>";
+    }
     var names = namesLines(order).ar;
     var msg = "🎉 دعوتك جاهزة يا " + names + "!\nلينك الدعوة: " + results[0].url;
     if (results[1]) msg += "\nلينك نسخة العروسة: " + results[1].url;
     msg += "\nصفحة الـ QR للطباعة: " + results[0].qrUrl + "\nشكرًا لثقتك في أفراحنا 🌸";
     el("sendClientBtn").href = "https://wa.me/" + order.whatsapp + "?text=" + encodeURIComponent(msg);
+    renderReminders(order, results);
     el("resultPanel").classList.remove("hidden");
     el("resultPanel").scrollIntoView({ behavior: "smooth", block: "start" });
     toast("تم إنشاء الدعوة ونشرها بنجاح 🎉");
@@ -1531,7 +1875,8 @@ el("crmAddBtn").addEventListener("click", async function(){
     await crmLoad();
     state.customers.push({
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-      name: name, phone: phone, occasion: el("m-occasion").value, date: el("m-date").value,
+      name: name, phone: phone, occasion: el("m-occasion").value,
+      color: el("m-color").value, style: el("m-style").value, date: el("m-date").value,
       items: el("m-items").value.trim(), total: parseFloat(el("m-total").value) || 0,
       status: "جديد", link: el("m-link").value.trim(), notes: el("m-notes").value.trim(),
       created_at: new Date().toISOString()
@@ -1605,6 +1950,803 @@ function initApp(){
   parseFragment();
 }
 if (sessionStorage.getItem("afrahna_unlocked") === "1") enterApp();
+</script>
+<script>
+"use strict";
+/* ================= معرض الصور + حكايتنا + تذكير الضيوف + RSVP + آراء العملاء =================
+   كل اللي هنا بره AFRAHNA_CORE: واجهة إدارة بس، بيستخدم apiGetJson/apiPutFile
+   وnamesLines/dateTexts/publicUrl من الكور من غير ما يعدّل فيه. */
+
+/* ---------- حكايتنا: صفوف قابلة للتكرار ---------- */
+function addStoryRow(ev){
+  ev = ev || {};
+  var row = document.createElement("div");
+  row.className = "story-row";
+  row.innerHTML =
+    '<div class="row2">' +
+    '<div><label class="f">التاريخ (نص حر)</label><input type="text" class="st-date" placeholder="صيف ٢٠٢٣"></div>' +
+    '<div><label class="f">عنوان المحطة</label><input type="text" class="st-title-ar" placeholder="أول لقاء"></div>' +
+    '<div><label class="f">العنوان بالإنجليزية (اختياري)</label><input type="text" class="st-title-en ltr" placeholder="First Meeting"></div>' +
+    '</div>' +
+    '<label class="f">نص المحطة</label><textarea class="st-text-ar" placeholder="حكاية قصيرة عن المحطة دي…"></textarea>' +
+    '<label class="f">النص بالإنجليزية (اختياري)</label><textarea class="st-text-en ltr"></textarea>' +
+    '<button class="btn btn-danger" type="button">🗑️ حذف المحطة</button>';
+  row.querySelector(".st-date").value = ev.date || "";
+  row.querySelector(".st-title-ar").value = ev.title_ar || ev.title || "";
+  row.querySelector(".st-title-en").value = ev.title_en || "";
+  row.querySelector(".st-text-ar").value = ev.text_ar || ev.text || "";
+  row.querySelector(".st-text-en").value = ev.text_en || "";
+  row.querySelector(".btn-danger").addEventListener("click", function(){ row.remove(); });
+  el("storyRows").appendChild(row);
+  return row;
+}
+function fillStoryRows(story){
+  el("storyRows").innerHTML = "";
+  if (Array.isArray(story)) story.forEach(function(ev){ if (ev && typeof ev === "object") addStoryRow(ev); });
+  if (!el("storyRows").children.length) addStoryRow({});
+}
+function collectStoryRows(){
+  var out = [];
+  Array.prototype.forEach.call(el("storyRows").querySelectorAll(".story-row"), function(row){
+    var titleAr = row.querySelector(".st-title-ar").value.trim();
+    var textAr = row.querySelector(".st-text-ar").value.trim();
+    if (!titleAr && !textAr) return; /* صف فاضي = يتلغي، والقسم كله بيتلغي لو مفيش محطات */
+    var ev = { title_ar: titleAr, text_ar: textAr };
+    var date = row.querySelector(".st-date").value.trim();
+    var titleEn = row.querySelector(".st-title-en").value.trim();
+    var textEn = row.querySelector(".st-text-en").value.trim();
+    if (date) ev.date = date;
+    if (titleEn) ev.title_en = titleEn;
+    if (textEn) ev.text_en = textEn;
+    out.push(ev);
+  });
+  return out;
+}
+el("storyAddBtn").addEventListener("click", function(){ addStoryRow({}); });
+addStoryRow({});
+
+/* ---------- معرض الصور ---------- */
+function fillGalleryUi(gallery){
+  var n = Array.isArray(gallery) ? gallery.length : 0;
+  el("f-gallery-check").checked = n > 0;
+  if (n > 0) el("f-gallery-count").value = Math.min(n, 12);
+}
+function galleryNamesFromUi(){
+  var files = el("f-gallery-files").files;
+  var n = files ? files.length : 0;
+  if (!n && el("f-gallery-check").checked)
+    n = Math.max(1, Math.min(12, parseInt(el("f-gallery-count").value, 10) || 1));
+  var names = [];
+  for (var i = 1; i <= n; i++) names.push("gallery-" + i + ".jpg");
+  return names;
+}
+el("f-gallery-files").addEventListener("change", function(){
+  var n = el("f-gallery-files").files ? el("f-gallery-files").files.length : 0;
+  el("galleryHint").textContent = n
+    ? ("اخترت " + n + " صورة — هتترفع بأسماء gallery-1.jpg … gallery-" + n + ".jpg مع الدعوة (ونسخة العروسة لو موجودة) وهيظهر قسم «صورنا» تلقائيًا." + (n > 12 ? " ⚠️ أكتر من ١٢ — قلّلهم قبل الإنشاء." : ""))
+    : "الصور المختارة هتترفع مع الدعوة بأسماء gallery-1.jpg، gallery-2.jpg… وهيظهر قسم المعرض المنزلق في الدعوة تلقائيًا — ونسخة العروسة (لو موجودة) بتاخد نفس الصور. الحد الأقصى ١٢ صورة.";
+});
+
+/* ---------- رسالة تذكير الضيوف (قبل المناسبة بيومين) ---------- */
+/* === PURE_HELPERS_BEGIN (قابلة للاختبار في Node: parser + reminder) === */
+var AR_WEEKDAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+var AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+function arabicDateText(isoDate){
+  var p = String(isoDate || "").split("-");
+  if (p.length !== 3) return String(isoDate || "");
+  var d = new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)));
+  if (isNaN(d.getTime())) return String(isoDate);
+  return AR_WEEKDAYS[d.getUTCDay()] + " " + d.getUTCDate() + " " + AR_MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear();
+}
+function reminderMessage(order, result){
+  var names = namesLines(order).ar;
+  var occWord = { wedding: "زفاف", engagement: "خطوبة", graduation: "حفل تخرج", ijazah: "حفل إجازة قرآن", sebo3: "سبوع", birthday: "عيد ميلاد" }[order.occasion || "wedding"] || "مناسبة";
+  var lines = [
+    "⏰ تذكير بموعدنا بعد يومين 🌸",
+    "أهلًا وسهلًا بكم،",
+    "نذكّركم بموعد " + occWord + " " + names + " — منتظرينكم تشاركونا الفرحة 🎉",
+    "📅 التاريخ: " + arabicDateText(order.date),
+    "🕢 الحضور من الساعة " + fmtTime12h(order.time_from || "19:30")
+  ];
+  var venue = [order.hall_name, order.hall_address].filter(Boolean).join(" — ");
+  if (venue) lines.push("📍 المكان: " + venue);
+  lines.push("💌 رابط الدعوة: " + result.url);
+  if (order.maps_url) lines.push("🗺️ الموقع على خرائط جوجل: " + order.maps_url);
+  lines.push("بحضوركم تكتمل فرحتنا 🌹");
+  return lines.join("\n");
+}
+
+/* ---------- RSVP: تحليل رسالة تهنئة الضيف ----------
+   الصيغة الأساسية هي رسالة الدعوة نفسها:
+     💌 من: الاسم / 🎊 سأحضر بإذن الله / 👥 عدد المرافقين: 2
+     أو 🤲 لن أستطيع الحضور… (والمقابل الإنجليزي From / I'll attend / Companions)
+   وكمان صيغ حرة شائعة: حاضر، هحضر، معتذر، مش هقدر، معايا اتنين، عددنا ٤.
+   النص الأصلي وأي أرقام تليفون مش بيتحفظوا أبدًا — الاسم/الحضور/المرافقين بس. */
+function normalizeDigits(s){
+  return String(s || "").replace(/[٠-٩]/g, function(c){ return String(c.charCodeAt(0) - 0x660); })
+                        .replace(/[۰-۹]/g, function(c){ return String(c.charCodeAt(0) - 0x6F0); });
+}
+var AR_NUMBER_WORDS = { "واحد": 1, "واحدة": 1, "اتنين": 2, "اثنين": 2, "اثنان": 2, "ثلاثة": 3, "تلاتة": 3,
+  "أربعة": 4, "اربعة": 4, "خمسة": 5, "ستة": 6, "سبعة": 7, "ثمانية": 8, "تمانية": 8, "تسعة": 9, "عشرة": 10 };
+function parseRsvpMessage(raw){
+  var text = normalizeDigits(raw);
+  var out = { name: "", attendance: "", companions: 0, found: { name: false, attendance: false, companions: false } };
+  var m = text.match(/(?:^|\n)\s*(?:💌\s*)?(?:من|الاسم|اسمي|From|Name)\s*[:：]\s*([^\n]+)/i);
+  if (!m) m = text.match(/(?:^|\n)\s*أنا\s+([^\n،.!؟]{2,40})/);
+  if (m){
+    out.name = m[1].replace(/(\+?\d[\d\s\-]{7,}\d)/g, "")          /* شيل أي رقم تليفون */
+                   .replace(/[🎉💍✨🌸💌🎊🤲👥🌹📸🎵]/g, "")
+                   .replace(/\s+/g, " ").replace(/^[\s:：\-–—،.]+|[\s:：\-–—،.!؟]+$/g, "").trim();
+    out.found.name = !!out.name;
+  }
+  if (/(لن أستطيع الحضور|لا أستطيع الحضور|لن أحضر|مش هحضر|مش هقدر|مش قادر|أعتذر|اعتذر|معتذر|can'?t attend|cannot attend|won'?t attend|unable to attend)/i.test(text)){
+    out.attendance = "declined"; out.found.attendance = true;
+  } else if (/(سأحضر|هحضر|سوف أحضر|جاي بإذن الله|قادم بإذن الله|سأكون موجود|موجود بإذن الله|I'?ll attend|will attend|attending)/i.test(text)
+             || /(^|[\s🎊])حاضر(?=$|[\s،.!؟])/m.test(text)){
+    out.attendance = "attending"; out.found.attendance = true;
+  }
+  var comp = null;
+  m = text.match(/(?:عدد المرافقين|المرافقين|مرافقين|Companions)\s*[:：]?\s*(\d{1,2})/i);
+  if (m) comp = parseInt(m[1], 10);
+  if (comp === null){
+    m = text.match(/(?:معايا|معي|جاي معايا|هييجي معايا|مرافقيني)\s*[:：]?\s*(\d{1,2}|واحد|واحدة|اتنين|اثنين|اثنان|ثلاثة|تلاتة|أربعة|اربعة|خمسة|ستة|سبعة|ثمانية|تمانية|تسعة|عشرة)/);
+    if (m) comp = /^\d+$/.test(m[1]) ? parseInt(m[1], 10) : AR_NUMBER_WORDS[m[1]];
+  }
+  if (comp === null){
+    m = text.match(/عددنا\s*[:：]?\s*(\d{1,2})/);
+    if (m) comp = Math.max(0, parseInt(m[1], 10) - 1); /* عددنا شامل الضيف نفسه */
+  }
+  if (comp !== null && !isNaN(comp)){
+    out.companions = Math.max(0, Math.min(20, comp));
+    out.found.companions = true;
+  }
+  if (out.attendance === "declined") out.companions = 0;
+  return out;
+}
+/* === PURE_HELPERS_END === */
+
+function renderReminders(order, results){
+  var box = el("reminderBox");
+  box.innerHTML = "";
+  results.forEach(function(r, idx){
+    var msg = reminderMessage(order, r);
+    var wrap = document.createElement("div");
+    var label = results.length > 1 ? (r.label ? "رسالة تذكير ضيوف العروسة (بلينك نسختها بس)" : "رسالة تذكير ضيوف العريس (بلينك نسخته بس)") : "رسالة التذكير";
+    var lab = document.createElement("label"); lab.className = "f"; lab.textContent = label;
+    var ta = document.createElement("textarea"); ta.className = "reminder"; ta.readOnly = true; ta.value = msg;
+    var row = document.createElement("div"); row.className = "center";
+    var copy = document.createElement("button"); copy.type = "button"; copy.className = "btn btn-teal btn-sm"; copy.textContent = "📋 نسخ رسالة التذكير";
+    copy.addEventListener("click", async function(){
+      try { await navigator.clipboard.writeText(ta.value); toast("اتنسخت رسالة التذكير ✓ ابعتها قبل المناسبة بيومين"); }
+      catch (e) { ta.select(); toast("الرسالة متحدّدة — انسخها يدويًا"); }
+    });
+    var share = document.createElement("a"); share.className = "btn btn-wa btn-sm"; share.target = "_blank"; share.rel = "noopener";
+    share.href = "https://wa.me/?text=" + encodeURIComponent(msg);
+    share.textContent = "📲 مشاركة واتساب";
+    row.appendChild(copy); row.appendChild(share);
+    wrap.appendChild(lab); wrap.appendChild(ta); wrap.appendChild(row);
+    box.appendChild(wrap);
+  });
+}
+
+/* ---------- RSVP: حفظ ونشر ---------- */
+function rsvpSlug(){
+  var slug = el("r-slug").value.trim();
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return "";
+  return slug;
+}
+function normalizeRsvpData(data, slug){
+  var guests = [];
+  if (Array.isArray(data)) guests = data;
+  else if (data && Array.isArray(data.guests)) guests = data.guests;
+  return { slug: slug, guests: guests.filter(function(g){ return g && g.name; }) };
+}
+function rsvpCounts(guests){
+  var attending = guests.filter(function(g){ return g.attendance === "attending"; });
+  var declined = guests.filter(function(g){ return g.attendance === "declined"; });
+  var persons = attending.reduce(function(sum, g){ return sum + 1 + (parseInt(g.companions, 10) || 0); }, 0);
+  return { attending: attending.length, declined: declined.length, persons: persons, total: guests.length };
+}
+function renderRsvpAdmin(slug, guests){
+  var c = rsvpCounts(guests);
+  var url = publicUrl(slug) + "rsvp.html";
+  el("rsvpState").innerHTML = guests.length
+    ? "صفحة التأكيدات: <a href=\"" + url + "\" target=\"_blank\" rel=\"noopener\" class=\"ltr\">" + esc(url) + "</a> — البيانات دي من رسائل واتساب لزقتها بنفسك هنا، مش تتبع مباشر."
+    : "لا توجد تأكيدات مسجلة لهذه الدعوة بعد.";
+  var box = el("rsvpList"); box.innerHTML = "";
+  if (!guests.length) return;
+  var counts = document.createElement("div"); counts.className = "rsvp-counts";
+  counts.innerHTML = '<span class="ok-badge">حاضر: ' + c.attending + " ضيف</span>" +
+    '<span class="ok-badge">إجمالي الأفراد مع المرافقين: ' + c.persons + "</span>" +
+    '<span class="bad-badge">معتذر: ' + c.declined + "</span>";
+  box.appendChild(counts);
+  var tblWrap = document.createElement("div"); tblWrap.className = "tblwrap";
+  var table = document.createElement("table");
+  table.innerHTML = "<thead><tr><th>الضيف</th><th>الحضور</th><th>المرافقون</th><th>إجمالي الأفراد</th></tr></thead>";
+  var tbody = document.createElement("tbody");
+  guests.forEach(function(g){
+    var tr = document.createElement("tr");
+    [g.name, g.attendance === "attending" ? "حاضر ✅" : "معتذر 🤲",
+     g.attendance === "attending" ? String(parseInt(g.companions, 10) || 0) : "—",
+     g.attendance === "attending" ? String(1 + (parseInt(g.companions, 10) || 0)) : "—"]
+      .forEach(function(v){ var td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody); tblWrap.appendChild(table); box.appendChild(tblWrap);
+}
+async function publishRsvpPage(slug){
+  var res = await fetch("template/rsvp.html");
+  if (!res.ok) throw new Error("تعذّر تحميل قالب صفحة RSVP (template/rsvp.html) — اتأكد إنه مرفوع مع باقي ملفات المنصة.");
+  var tpl = await res.text();
+  var names = slug, dateText = "";
+  try {
+    var o = await apiGetJson(REPO_PUBLIC, slug + "/order.json");
+    if (o.exists && o.data){ names = namesLines(o.data).ar; dateText = arabicDateText(o.data.date); }
+  } catch (e) { /* من غير order.json بنستخدم الـ slug عنوانًا */ }
+  var html = tpl.split("%%NAMES_AR%%").join(esc(names))
+                .split("%%DATE_TEXT%%").join(esc(dateText))
+                .split("%%SLUG%%").join(slug);
+  await apiPutFile(REPO_PUBLIC, slug + "/rsvp.html", html, "Admin: RSVP page " + slug);
+}
+el("rsvpParseBtn").addEventListener("click", function(){
+  showErr("rsvpErr", "");
+  var parsed = parseRsvpMessage(el("r-paste").value);
+  if (parsed.name) el("r-name").value = parsed.name;
+  if (parsed.attendance) el("r-attend").value = parsed.attendance;
+  el("r-comp").value = parsed.companions;
+  var missing = [];
+  if (!parsed.found.name) missing.push("الاسم");
+  if (!parsed.found.attendance) missing.push("الحضور");
+  toast(missing.length
+    ? "اتحللت الرسالة جزئيًا — كمّل " + missing.join(" و") + " يدويًا قبل الحفظ"
+    : "اتحللت الرسالة ✓ راجع البيانات ودوس حفظ");
+});
+el("rsvpLoadBtn").addEventListener("click", async function(){
+  showErr("rsvpErr", "");
+  var slug = rsvpSlug();
+  if (!slug){ showErr("rsvpErr", "اكتب اسم لينك الدعوة (slug) صح الأول — مثال: mahmoud-dina"); return; }
+  var btn = el("rsvpLoadBtn"); btn.disabled = true;
+  try {
+    var r = await apiGetJson(REPO_PUBLIC, slug + "/rsvp.json");
+    renderRsvpAdmin(slug, normalizeRsvpData(r.exists ? r.data : null, slug).guests);
+  } catch (e) { showErr("rsvpErr", "تعذّر تحميل التأكيدات: " + (e.message || e)); }
+  btn.disabled = false;
+});
+el("rsvpSaveBtn").addEventListener("click", async function(){
+  showErr("rsvpErr", "");
+  var slug = rsvpSlug();
+  var name = el("r-name").value.trim().replace(/\s+/g, " ");
+  var attendance = el("r-attend").value;
+  var companions = attendance === "attending" ? Math.max(0, Math.min(20, parseInt(el("r-comp").value, 10) || 0)) : 0;
+  if (!slug){ showErr("rsvpErr", "اكتب اسم لينك الدعوة (slug) صح الأول — مثال: mahmoud-dina"); return; }
+  if (!name){ showErr("rsvpErr", "اكتب اسم الضيف (أو الصق رسالته ودوس «تحليل الرسالة»)."); return; }
+  if (!attendance){ showErr("rsvpErr", "اختار: الضيف حاضر ولا معتذر؟"); return; }
+  var btn = el("rsvpSaveBtn"); btn.disabled = true; btn.textContent = "جارٍ الحفظ…";
+  try {
+    var r = await apiGetJson(REPO_PUBLIC, slug + "/rsvp.json");
+    var data = normalizeRsvpData(r.exists ? r.data : null, slug);
+    var now = new Date().toISOString();
+    var existing = null;
+    data.guests.forEach(function(g){ if (String(g.name).trim().replace(/\s+/g, " ") === name) existing = g; });
+    var entry = { name: name, attendance: attendance, companions: companions,
+                  persons: attendance === "attending" ? 1 + companions : 0,
+                  source: "whatsapp-paste",
+                  added_at: existing && existing.added_at ? existing.added_at : now,
+                  updated_at: now };
+    if (existing) data.guests[data.guests.indexOf(existing)] = entry;
+    else data.guests.push(entry);
+    data.updated_at = now;
+    await publishRsvpPage(slug);
+    await apiPutFile(REPO_PUBLIC, slug + "/rsvp.json", JSON.stringify(data, null, 2), "Admin: RSVP " + slug + " (" + name + ")");
+    renderRsvpAdmin(slug, data.guests);
+    el("r-paste").value = ""; el("r-name").value = ""; el("r-attend").value = ""; el("r-comp").value = "0";
+    toast((existing ? "اتحدّث تأكيد " : "اتسجل تأكيد ") + name + " ✓ صفحة RSVP اتنشرت");
+  } catch (e) { showErr("rsvpErr", "فشل الحفظ: " + (e.message || e)); }
+  btn.disabled = false; btn.textContent = "💾 حفظ التأكيد ونشر صفحة RSVP";
+});
+
+/* ---------- آراء العملاء (reviews.json في جذر المستودع العام) ---------- */
+var reviewsCache = null;
+async function reviewsLoad(){
+  var r = await apiGetJson(REPO_PUBLIC, "reviews.json");
+  var data = r.exists ? r.data : [];
+  reviewsCache = Array.isArray(data) ? data : (data && Array.isArray(data.reviews) ? data.reviews : []);
+  return reviewsCache;
+}
+async function reviewsSave(){
+  await apiPutFile(REPO_PUBLIC, "reviews.json", JSON.stringify(reviewsCache || [], null, 2), "Admin: update reviews");
+}
+function starsText(n){
+  n = Math.max(1, Math.min(5, parseInt(n, 10) || 5));
+  return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
+}
+function renderReviews(){
+  var list = reviewsCache || [];
+  el("reviewsState").textContent = list.length ? "" : "لا توجد آراء منشورة بعد — سيتم إنشاء ملف reviews.json مع أول رأي.";
+  var box = el("reviewsList"); box.innerHTML = "";
+  list.slice().reverse().forEach(function(rv){
+    var div = document.createElement("div"); div.className = "inv-card";
+    var head = document.createElement("div");
+    var t = document.createElement("span"); t.className = "t"; t.textContent = rv.name || "";
+    var st = document.createElement("span"); st.className = "stars"; st.textContent = " " + starsText(rv.stars);
+    var occ = document.createElement("span"); occ.className = "note";
+    occ.textContent = " — " + (rv.occasion_label || OCCASION_LABELS[rv.occasion] || rv.occasion || "");
+    head.appendChild(t); head.appendChild(st); head.appendChild(occ);
+    var body = document.createElement("div"); body.textContent = rv.text || "";
+    var del = document.createElement("button"); del.type = "button"; del.className = "btn btn-danger"; del.textContent = "🗑️ حذف الرأي";
+    del.addEventListener("click", async function(){
+      if (!confirm("حذف رأي " + (rv.name || "") + "؟")) return;
+      reviewsCache = (reviewsCache || []).filter(function(x){ return x !== rv; });
+      try { await reviewsSave(); renderReviews(); toast("اتحذف الرأي."); }
+      catch (e) { toast("فشل الحذف: " + e.message); }
+    });
+    div.appendChild(head); div.appendChild(body); div.appendChild(del);
+    box.appendChild(div);
+  });
+}
+async function reviewsRefresh(){
+  try { await reviewsLoad(); renderReviews(); }
+  catch (e) { el("reviewsState").textContent = "تعذّر تحميل الآراء: " + (e.message || e); }
+}
+el("reviewsReloadBtn").addEventListener("click", reviewsRefresh);
+el("reviewAddBtn").addEventListener("click", async function(){
+  showErr("reviewErr", "");
+  var name = el("rv-name").value.trim();
+  var text = el("rv-text").value.trim();
+  var occasion = el("rv-occasion").value;
+  var stars = Math.max(1, Math.min(5, parseInt(el("rv-stars").value, 10) || 5));
+  if (!name || !text){ showErr("reviewErr", "اكتب اسم العميل ونص الرأي على الأقل."); return; }
+  var btn = el("reviewAddBtn"); btn.disabled = true;
+  try {
+    await reviewsLoad();
+    reviewsCache.push({ name: name, occasion: occasion, occasion_label: OCCASION_LABELS[occasion] || occasion,
+                        stars: stars, text: text, created_at: new Date().toISOString() });
+    await reviewsSave();
+    el("rv-name").value = ""; el("rv-text").value = "";
+    renderReviews();
+    toast("اتنشر رأي " + name + " ✓");
+  } catch (e) { showErr("reviewErr", "فشل نشر الرأي: " + (e.message || e)); }
+  btn.disabled = false;
+});
+
+/* تبويبات RSVP/الآراء: تعبئة slug آخر دعوة + تحميل الآراء أول مرة */
+var reviewsTabLoaded = false;
+el("tabsBar").addEventListener("click", function(ev){
+  var btn = ev.target.closest("button[data-tab]"); if (!btn) return;
+  var name = btn.getAttribute("data-tab");
+  if (name === "rsvp" && !el("r-slug").value && state.lastOrder && state.lastOrder.slug)
+    el("r-slug").value = state.lastOrder.slug;
+  if (name === "reviews" && !reviewsTabLoaded){ reviewsTabLoaded = true; reviewsRefresh(); }
+});
+</script>
+<script>
+"use strict";
+/* ================= OWNER/status ease (بره AFRAHNA_CORE) =================
+   ٢) حالة الطلب statuses.json (عام — من غير أرقام أبدًا)  ٥) ملخص الطلب
+   ٦) ردود جاهزة  ٧) نظرة عامة  ٨) نسخة احتياطية  ٩) تقرير أسبوعي.
+   بيانات العملاء تفضل في المستودع الخاص بس؛ العام فيه الاسم/اللينك/الحالة بس. */
+
+var OWNER_STYLE_LABELS = { royal: "ملكي", floral: "ورود", geometric: "هندسي إسلامي", minimal: "مينيمال عصري" };
+var OWNER_STATUS_LABELS = { received: "📥 استلمنا طلبك", preparing: "🛠️ بنجهز دعوتك", ready: "🎉 دعوتك جاهزة" };
+var OWNER_STATUS_RANK = { received: 1, preparing: 2, ready: 3 };
+var ownerCtx = { prefill: null, invitationUrl: "", qrUrl: "", amount: null };
+var statusesCache = null;
+var ownerCurrentStatus = null;
+var ownerPrefillProcessedFor = "";
+
+function ownerMoney(n){
+  n = parseFloat(n);
+  if (isNaN(n)) return "";
+  return (Math.round(n * 100) / 100).toLocaleString("ar-EG");
+}
+function ownerNamesFromForm(){
+  var occ = el("f-occasion").value;
+  if (occ === "wedding" || occ === "engagement"){
+    var g = el("f-groom").value.trim(), b = el("f-bride").value.trim();
+    return (g && b) ? (g + " و " + b) : (g || b || "");
+  }
+  return el("f-honoree").value.trim();
+}
+function ownerAmount(){
+  var base = parseFloat(el("f-total").value);
+  if (isNaN(base) && ownerCtx.amount !== null) base = parseFloat(ownerCtx.amount);
+  if (isNaN(base)) return null;
+  if (state.matchedCode) return applyDiscount(base, state.matchedCode.percent).totalAfter;
+  return base;
+}
+function ownerContext(){
+  var slug = el("f-slug").value.trim();
+  var invitationUrl = ownerCtx.invitationUrl ||
+    (state.lastResults && state.lastResults[0] && state.lastOrder && state.lastOrder.slug === slug ? state.lastResults[0].url : "") ||
+    (ownerCurrentStatus && ownerCurrentStatus.slug === slug ? (ownerCurrentStatus.invitation_url || "") : "");
+  return {
+    name: ownerNamesFromForm(),
+    phone: normalizeIntlPhone(el("f-wa").value),
+    occasion: OCCASION_LABELS[el("f-occasion").value] || el("f-occasion").value,
+    amount: ownerAmount(),
+    slug: slug,
+    invitationUrl: invitationUrl,
+    qrUrl: ownerCtx.qrUrl || "",
+    statusUrl: (ownerCurrentStatus && ownerCurrentStatus.id && ownerCurrentStatus.slug === slug)
+      ? PUBLIC_BASE + "/status.html?o=" + encodeURIComponent(ownerCurrentStatus.id) : ""
+  };
+}
+
+/* ---------- ٢) حالة الطلب: statuses.json في المستودع العام ---------- */
+function sanitizeStatusEntry(e){
+  if (!e || !e.id || !e.slug) return null;
+  return {
+    id: String(e.id),
+    slug: String(e.slug),
+    names_ar: String(e.names_ar || ""),
+    status: OWNER_STATUS_RANK[e.status] ? e.status : "received",
+    invitation_url: String(e.invitation_url || ""),
+    updated_at: String(e.updated_at || new Date().toISOString())
+  };
+}
+async function statusesLoad(){
+  var r = await apiGetJson(REPO_PUBLIC, "statuses.json");
+  var data = r.exists ? r.data : [];
+  statusesCache = (Array.isArray(data) ? data : []).map(sanitizeStatusEntry).filter(Boolean);
+  return statusesCache;
+}
+async function statusesSave(){
+  var clean = (statusesCache || []).map(sanitizeStatusEntry).filter(Boolean);
+  statusesCache = clean;
+  await apiPutFile(REPO_PUBLIC, "statuses.json", JSON.stringify(clean, null, 2), "Admin: update order statuses");
+}
+function ownerNewStatusId(){
+  try {
+    var bytes = new Uint8Array(9);
+    crypto.getRandomValues(bytes);
+    return Array.prototype.map.call(bytes, function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
+  } catch (e) {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+}
+/* إنشاء/تحديث حالة طلب. opts.keepHigher: ما تنزّلش حالة متقدمة (فتح رابط الطلب تاني).
+   ممنوع تمامًا أي رقم تليفون هنا — الحقول المسموحة بس في sanitizeStatusEntry. */
+async function ownerStatusUpsert(orderLike, status, invitationUrl, opts){
+  opts = opts || {};
+  var slug = String((orderLike && orderLike.slug) || "").trim();
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw new Error("اكتب اسم اللينك (slug) صح الأول عشان نعمل رابط متابعة الحالة.");
+  if (!OWNER_STATUS_RANK[status]) status = "received";
+  await statusesLoad();
+  var entry = null;
+  statusesCache.forEach(function(e){ if (e.slug === slug) entry = e; });
+  if (!entry){
+    entry = { id: ownerNewStatusId(), slug: slug, names_ar: "", status: status, invitation_url: "", updated_at: "" };
+    statusesCache.push(entry);
+  }
+  if (!(opts.keepHigher && OWNER_STATUS_RANK[entry.status] > OWNER_STATUS_RANK[status])) entry.status = status;
+  if (orderLike.names_ar) entry.names_ar = String(orderLike.names_ar);
+  if (invitationUrl) entry.invitation_url = String(invitationUrl);
+  if (entry.status === "ready" && !entry.invitation_url) entry.invitation_url = publicUrl(slug);
+  entry.updated_at = new Date().toISOString();
+  await statusesSave();
+  ownerCurrentStatus = entry;
+  renderStatusPanel();
+  renderTemplates();
+  return entry;
+}
+function renderStatusPanel(){
+  var slug = el("f-slug").value.trim();
+  var box = el("statusLinkBox"), st = el("statusState");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-owner-status]"), function(btn){
+    btn.classList.toggle("on", !!(ownerCurrentStatus && ownerCurrentStatus.slug === slug &&
+      btn.getAttribute("data-owner-status") === ownerCurrentStatus.status));
+  });
+  if (ownerCurrentStatus && ownerCurrentStatus.slug === slug && ownerCurrentStatus.id){
+    var url = PUBLIC_BASE + "/status.html?o=" + encodeURIComponent(ownerCurrentStatus.id);
+    st.innerHTML = "الحالة الحالية: <b>" + esc(OWNER_STATUS_LABELS[ownerCurrentStatus.status] || ownerCurrentStatus.status) + "</b>" +
+      (ownerCurrentStatus.updated_at ? " — آخر تحديث: " + esc(String(ownerCurrentStatus.updated_at).slice(0, 16).replace("T", " ")) : "");
+    box.innerHTML = '<div class="linkbox"><a href="' + url + '" target="_blank" rel="noopener">' + url + "</a></div>";
+  } else {
+    st.textContent = slug
+      ? "لسه مفيش حالة منشورة للطلب ده — دوس «استلمنا» عشان تنشئ رابط المتابعة وتبعته للعميل."
+      : "اكتب اسم اللينك (slug) في النموذج الأول، وبعدين دوس «استلمنا» عشان تنشئ رابط المتابعة.";
+    box.innerHTML = "";
+  }
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-owner-status]"), function(btn){
+  btn.addEventListener("click", async function(){
+    var status = btn.getAttribute("data-owner-status");
+    var slug = el("f-slug").value.trim();
+    var ctx = ownerContext();
+    btn.disabled = true;
+    try {
+      var entry = await ownerStatusUpsert(
+        { slug: slug, names_ar: ownerNamesFromForm() }, status,
+        status === "ready" ? (ctx.invitationUrl || publicUrl(slug)) : (ctx.invitationUrl || ""));
+      toast("اتحدّثت حالة الطلب: " + (OWNER_STATUS_LABELS[entry.status] || entry.status) + " ✓ ابعت رابط المتابعة للعميل");
+    } catch (e) { toast("فشل تحديث الحالة: " + (e.message || e)); }
+    btn.disabled = false;
+  });
+});
+el("statusCopyBtn").addEventListener("click", async function(){
+  var ctx = ownerContext();
+  if (!ctx.statusUrl){ toast("لسه مفيش رابط متابعة — دوس «استلمنا» الأول."); return; }
+  try { await navigator.clipboard.writeText(ctx.statusUrl); toast("اتنسخ رابط المتابعة ✓ ابعته للعميل واتساب"); }
+  catch (e) { toast("انسخ الرابط من الصندوق اللي فوق يدويًا."); }
+});
+
+/* ---------- ٥) ملخص الطلب الجديد ---------- */
+function ownerAddonLabels(o){
+  var labels = [];
+  if (Array.isArray(o.items) && o.items.length > 1)
+    o.items.slice(1).forEach(function(i){ if (i && i.label) labels.push(String(i.label)); });
+  if (labels.length) return labels;
+  if (o.whatsapp2) labels.push("نسخة العروسة المستقلة");
+  if (o.photo_addon) labels.push("صورة العروسين/المحتفى به");
+  if (o.hall_photo) labels.push("صورة القاعة");
+  if (o.reminder) labels.push("خدمة تذكير الضيوف");
+  if (o.vip) labels.push("قالب VIP فاخر");
+  if (o.story_video) labels.push("فيديو قصير للستوري");
+  return labels;
+}
+function renderOrderSummary(o){
+  var names = ownerNamesFromForm() || [o.groom_name, o.bride_name, o.honoree_name].filter(Boolean).join(" و ");
+  var amount = (o.total !== undefined && o.total !== null) ? o.total : o.subtotal;
+  var addons = ownerAddonLabels(o);
+  function stat(n, label){ return '<div class="stat"><div class="n">' + esc(n) + "</div><div>" + esc(label) + "</div></div>"; }
+  var html = '<div class="summary-grid">' +
+    stat(names || "—", "العميل") +
+    stat(OCCASION_LABELS[o.occasion] || o.occasion || "—", "المناسبة") +
+    stat(amount !== undefined && amount !== null ? ownerMoney(amount) + " جنيه" : "—", "إجمالي الطلب") +
+    stat(o.date ? arabicDateText(o.date) : "—", "تاريخ المناسبة") +
+    stat(COLOR_LABELS[o.color] || o.color || "—", "لون التصميم") +
+    stat(OWNER_STYLE_LABELS[o.style] || o.style || "—", "الزخرفة") +
+    "</div>";
+  html += "<b>الإضافات:</b> " + (addons.length
+    ? '<span class="addon-chips">' + addons.map(function(a){ return "<span>" + esc(a) + "</span>"; }).join("") + "</span>"
+    : '<span class="note">من غير إضافات — الدعوة الأساسية بس.</span>');
+  if (o.promo_code_entered) html += '<p class="note">🏷️ العميل كتب كود خصم: <b class="ltr">' + esc(o.promo_code_entered) + "</b> — التفعيل منك انت وقت الإنشاء (مش تلقائي).</p>";
+  if (o.whatsapp2) html += '<p class="note">👰 الطلب فيه نسخة عروسة مستقلة برقمها الخاص — كل نسخة بلينكها وتهانيها بس.</p>';
+  el("orderSummaryBody").innerHTML = html;
+  el("orderSummaryCard").classList.remove("hidden");
+}
+function ownerOnPrefill(o){
+  if (!o || typeof o !== "object") return;
+  var key = location.hash + (ghToken() ? ":auth" : ":anon");
+  if (ownerPrefillProcessedFor === key) return;
+  ownerPrefillProcessedFor = key;
+  ownerCtx.prefill = o;
+  ownerCtx.amount = (o.total !== undefined && o.total !== null) ? o.total : (o.subtotal !== undefined ? o.subtotal : null);
+  ownerCtx.invitationUrl = ""; ownerCtx.qrUrl = "";
+  if (!ownerCurrentStatus || ownerCurrentStatus.slug !== (o.slug || "")) ownerCurrentStatus = null;
+  renderOrderSummary(o);
+  renderStatusPanel();
+  renderTemplates();
+  /* طلب وصل واتفتح من رابط الإدارة = «استلمنا» — بس لو الـ slug معروف ومسجل دخولك.
+     لو الـ slug فاضي (أغلب الطلبات) الحالة بتتنشئ من زرار «استلمنا» بعد كتابة الـ slug،
+     أو تلقائيًا «جاهز» بعد إنشاء الدعوة. إعادة فتح الرابط ما بتنزّلش حالة متقدمة. */
+  if (o.slug && ghToken()){
+    ownerStatusUpsert({ slug: o.slug, names_ar: ownerNamesFromForm() }, "received", "", { keepHigher: true })
+      .then(function(){ toast("اتسجلت حالة الطلب «استلمنا» ✓ رابط المتابعة جاهز تبعته للعميل"); })
+      .catch(function(e){ toast("تعذّر تسجيل حالة الطلب: " + (e.message || e)); });
+  }
+}
+function ownerOnGenerated(order, results, finalTotal){
+  ownerCtx.invitationUrl = results && results[0] ? results[0].url : "";
+  ownerCtx.qrUrl = results && results[0] ? results[0].qrUrl : "";
+  if (finalTotal !== undefined && finalTotal !== null) ownerCtx.amount = finalTotal;
+  renderStatusPanel();
+  renderTemplates();
+}
+
+/* ---------- ٦) ردود جاهزة ---------- */
+function buildReplyTemplates(ctx){
+  var name = ctx.name || "عميلنا العزيز";
+  var amountLine = ctx.amount !== null && ctx.amount !== undefined ? ownerMoney(ctx.amount) + " جنيه" : "المبلغ المتفق عليه";
+  var statusLine = ctx.statusUrl ? "\n🔗 تابع حالة طلبك من هنا: " + ctx.statusUrl : "";
+  return [
+    { key: "received", title: "📥 استلام الطلب", text:
+      "أهلًا بيك يا " + name + " 🌸\nوصلنا طلب دعوة " + ctx.occasion + " في «أفراحنا» بنجاح، والإجمالي " + amountLine + "." +
+      statusLine +
+      "\nهنبدأ تجهيز دعوتك على طول، وهنبعتلك اللينك أول ما تجهز بإذن الله 🎉\nشكرًا لثقتك في أفراحنا 🌸" },
+    { key: "paid", title: "✅ تأكيد الدفع", text:
+      "أهلًا بيك يا " + name + " 🌸\nتم تأكيد استلام دفع مبلغ " + amountLine + " بنجاح ✅" +
+      "\nدلوقتي بنجهز دعوة " + ctx.occasion + " بتاعتك بكل حب." + statusLine +
+      "\nهنبعتلك لينك الدعوة أول ما تجهز بإذن الله 🎉\nشكرًا لثقتك في أفراحنا 🌸" },
+    { key: "delivered", title: "🎉 تسليم الرابط", text:
+      "🎉 دعوتك جاهزة يا " + name + "!\n💌 لينك دعوة " + ctx.occasion + ": " + (ctx.invitationUrl || "[لينك الدعوة]") +
+      (ctx.qrUrl ? "\n📷 صفحة الـ QR للطباعة: " + ctx.qrUrl : "") +
+      "\nشارك اللينك مع ضيوفك، وبحضورهم تكتمل فرحتك 🌹\nمبروك، وشكرًا لثقتك في أفراحنا 🌸" }
+  ];
+}
+function renderTemplates(){
+  var ctx = ownerContext();
+  var box = el("templatesBox");
+  box.innerHTML = "";
+  buildReplyTemplates(ctx).forEach(function(t){
+    var wrap = document.createElement("div");
+    var lab = document.createElement("label"); lab.className = "f"; lab.textContent = t.title;
+    var ta = document.createElement("textarea"); ta.className = "reply"; ta.readOnly = true; ta.value = t.text;
+    var row = document.createElement("div"); row.className = "center";
+    var copy = document.createElement("button"); copy.type = "button"; copy.className = "btn btn-teal btn-sm"; copy.textContent = "📋 نسخ الرد";
+    copy.addEventListener("click", async function(){
+      try { await navigator.clipboard.writeText(ta.value); toast("اتنسخ الرد ✓"); }
+      catch (e) { ta.select(); toast("الرد متحدّد — انسخه يدويًا"); }
+    });
+    row.appendChild(copy);
+    if (ctx.phone){
+      var wa = document.createElement("a"); wa.className = "btn btn-wa btn-sm"; wa.target = "_blank"; wa.rel = "noopener";
+      wa.href = "https://wa.me/" + ctx.phone + "?text=" + encodeURIComponent(t.text);
+      wa.textContent = "📲 إرسال واتساب للعميل";
+      row.appendChild(wa);
+    }
+    wrap.appendChild(lab); wrap.appendChild(ta); wrap.appendChild(row);
+    box.appendChild(wrap);
+  });
+}
+el("templatesRefreshBtn").addEventListener("click", function(){ renderStatusPanel(); renderTemplates(); toast("اتحدّثت الردود من بيانات النموذج ✓"); });
+el("f-slug").addEventListener("input", function(){ renderStatusPanel(); });
+
+/* ---------- ٧) نظرة عامة + ٩) تقرير أسبوعي (من CRM المحمّل) ---------- */
+function customerAmount(c){
+  var v = (c.total_after_discount !== undefined && c.total_after_discount !== null) ? c.total_after_discount : c.total;
+  v = parseFloat(v);
+  return isNaN(v) ? 0 : v;
+}
+function customerPaid(c){ return c.status === "تم الدفع" || c.status === "تم التسليم"; }
+function customerColorLabel(c){
+  if (c.color) return COLOR_LABELS[c.color] || c.color;
+  var hay = String(c.items || "") + " " + String(c.notes || "");
+  var found = "";
+  Object.keys(COLOR_LABELS).forEach(function(k){ if (!found && hay.indexOf(COLOR_LABELS[k]) >= 0) found = COLOR_LABELS[k]; });
+  return found;
+}
+function customerStyleLabel(c){
+  if (c.style) return OWNER_STYLE_LABELS[c.style] || c.style;
+  var hay = String(c.items || "") + " " + String(c.notes || "");
+  var found = "";
+  Object.keys(OWNER_STYLE_LABELS).forEach(function(k){ if (!found && hay.indexOf(OWNER_STYLE_LABELS[k]) >= 0) found = OWNER_STYLE_LABELS[k]; });
+  return found;
+}
+function topLabel(list, fn){
+  var counts = {}, best = "", bestN = 0;
+  list.forEach(function(c){
+    var v = fn(c);
+    if (!v) return;
+    counts[v] = (counts[v] || 0) + 1;
+    if (counts[v] > bestN){ bestN = counts[v]; best = v; }
+  });
+  return best ? { label: best, count: bestN } : null;
+}
+function dashStat(n, label){ return '<div class="stat"><div class="n">' + esc(n) + "</div><div>" + esc(label) + "</div></div>"; }
+function weeklyData(list){
+  var cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
+  var recent = list.filter(function(c){
+    var t = Date.parse(c.created_at || "");
+    return !isNaN(t) && t >= cutoff;
+  });
+  return {
+    list: recent,
+    count: recent.length,
+    revenue: recent.filter(customerPaid).reduce(function(s, c){ return s + customerAmount(c); }, 0),
+    pending: recent.filter(function(c){ return !customerPaid(c); }).reduce(function(s, c){ return s + customerAmount(c); }, 0),
+    occasion: topLabel(recent, function(c){ return OCCASION_LABELS[c.occasion] || c.occasion || ""; }),
+    color: topLabel(recent, customerColorLabel),
+    style: topLabel(recent, customerStyleLabel)
+  };
+}
+function weeklyReportText(w){
+  function top(t){ return t ? t.label + " (" + t.count + ")" : "غير مسجلة في سجلات الفترة"; }
+  return "📊 تقرير أفراحنا — آخر ٧ أيام\n" +
+    "🧾 عدد الطلبات: " + w.count + "\n" +
+    "💰 الإيرادات (مدفوع/تم تسليمه): " + ownerMoney(w.revenue) + " جنيه\n" +
+    "⏳ مبالغ معلقة: " + ownerMoney(w.pending) + " جنيه\n" +
+    "🎉 أكتر مناسبة: " + top(w.occasion) + "\n" +
+    "🎨 أكتر لون: " + top(w.color) + "\n" +
+    "✨ أكتر زخرفة: " + top(w.style) + "\n" +
+    "(محسوب من سجل عملاء أفراحنا)";
+}
+function renderDashboard(){
+  var list = state.customers || [];
+  el("dashState").textContent = list.length ? "" : "لا يوجد عملاء مسجلين بعد — الأرقام هتظهر هنا أول ما تسجل أول عميل في CRM.";
+  var byStatus = {};
+  CRM_STATUSES.forEach(function(s){ byStatus[s] = 0; });
+  list.forEach(function(c){ if (byStatus[c.status] !== undefined) byStatus[c.status]++; });
+  var revenue = list.filter(customerPaid).reduce(function(s, c){ return s + customerAmount(c); }, 0);
+  var pending = list.filter(function(c){ return !customerPaid(c); }).reduce(function(s, c){ return s + customerAmount(c); }, 0);
+  var html = dashStat(list.length, "إجمالي العملاء");
+  CRM_STATUSES.forEach(function(s){ html += dashStat(byStatus[s], s); });
+  html += dashStat(ownerMoney(revenue) + " جنيه", "الإيرادات (مدفوع/تم تسليمه)");
+  html += dashStat(ownerMoney(pending) + " جنيه", "مبالغ معلقة (لسه ما اتدفعش)");
+  el("dashStats").innerHTML = html;
+  var recent = list.slice().sort(function(a, b){
+    return String(b.created_at || b.date || "").localeCompare(String(a.created_at || a.date || ""));
+  }).slice(0, 8);
+  el("dashRecent").innerHTML = recent.length ? recent.map(function(c){
+    return '<div class="inv-card"><span class="t">' + esc(c.name || "—") + "</span> — " +
+      esc(OCCASION_LABELS[c.occasion] || c.occasion || "") + " · " + esc(c.status || "جديد") + " · " +
+      esc(ownerMoney(customerAmount(c))) + " جنيه" +
+      (c.created_at ? ' · <span class="note">' + esc(String(c.created_at).slice(0, 10)) + "</span>" : "") +
+      (c.link ? '<br><a href="' + esc(c.link) + '" target="_blank" rel="noopener">' + esc(c.link) + "</a>" : "") + "</div>";
+  }).join("") : '<p class="note">لا توجد طلبات بعد.</p>';
+  var w = weeklyData(list);
+  function topStat(t, label){ return dashStat(t ? t.label + " (" + t.count + ")" : "غير مسجلة", label); }
+  el("weeklyStats").innerHTML =
+    dashStat(w.count, "طلبات آخر ٧ أيام") +
+    dashStat(ownerMoney(w.revenue) + " جنيه", "إيرادات آخر ٧ أيام") +
+    dashStat(ownerMoney(w.pending) + " جنيه", "معلق آخر ٧ أيام") +
+    topStat(w.occasion, "أكتر مناسبة") + topStat(w.color, "أكتر لون") + topStat(w.style, "أكتر زخرفة");
+  renderBackupState();
+}
+async function ownerDashboardOpen(force){
+  if (state.customersLoaded && !force){ renderDashboard(); return; }
+  el("dashState").textContent = "جارٍ تحميل سجل العملاء…";
+  try {
+    if (force) state.customersLoaded = false;
+    await crmLoad();
+    renderDashboard();
+  } catch (e) {
+    el("dashState").textContent = "تعذّر تحميل سجل العملاء: " + (e.message || e) + " — دوس «تحديث من سجل العملاء» للمحاولة تاني.";
+  }
+}
+el("dashReloadBtn").addEventListener("click", function(){ ownerDashboardOpen(true); });
+el("weeklyCopyBtn").addEventListener("click", async function(){
+  if (!state.customersLoaded){ toast("حمّل سجل العملاء الأول من تبويب النظرة العامة."); return; }
+  var text = weeklyReportText(weeklyData(state.customers || []));
+  try { await navigator.clipboard.writeText(text); toast("اتنسخ التقرير الأسبوعي ✓ الصقه في واتساب"); }
+  catch (e) { toast("تعذّر النسخ التلقائي من المتصفح."); }
+});
+
+/* ---------- ٨) نسخة احتياطية ---------- */
+var BACKUP_KEY = "afrahna_last_backup";
+function renderBackupState(){
+  var last = "";
+  try { last = localStorage.getItem(BACKUP_KEY) || ""; } catch (e) { last = ""; }
+  var box = el("backupState");
+  if (!last){
+    box.innerHTML = '<span class="warn-badge">⚠️ لسه ما عملتش أي نسخة احتياطية من الجهاز ده</span>';
+    return;
+  }
+  var days = Math.floor((Date.now() - Date.parse(last)) / (24 * 60 * 60 * 1000));
+  box.innerHTML = "آخر نسخة احتياطية: <b>" + esc(String(last).slice(0, 16).replace("T", " ")) + "</b>" +
+    (days > 7 ? ' <span class="warn-badge">⚠️ عدّى عليها أكتر من ٧ أيام — اعمل نسخة جديدة</span>' : " ✓");
+}
+el("backupBtn").addEventListener("click", async function(){
+  showErr("backupErr", "");
+  var btn = el("backupBtn"); btn.disabled = true; btn.textContent = "جارٍ تجهيز النسخة…";
+  try {
+    state.customersLoaded = false; state.codesLoaded = false;
+    var customers = await crmLoad();
+    var codes = await codesLoad();
+    var reviews = await reviewsLoad();
+    var statuses = await statusesLoad();
+    var backup = {
+      app: "afrahna-admin-backup", version: 1, exported_at: new Date().toISOString(),
+      customers: customers, discount_codes: codes, reviews: reviews, statuses: statuses
+    };
+    var blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "afrahna-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    try { localStorage.setItem(BACKUP_KEY, new Date().toISOString()); } catch (e) {}
+    renderBackupState();
+    if (state.customersLoaded) renderCrm();
+    toast("اتنزّلت النسخة الاحتياطية ✓ احفظها في مكان آمن — فيها بيانات عملاء خاصة");
+  } catch (e) {
+    showErr("backupErr", "فشلت النسخة الاحتياطية: " + (e.message || e));
+  }
+  btn.disabled = false; btn.textContent = "⬇️ تنزيل نسخة احتياطية الآن";
+});
+
+/* ---------- تهيئة قسم المالك ---------- */
+renderStatusPanel();
+renderTemplates();
+renderBackupState();
+/* لو الصفحة اتفتحت وهي مسجلة الدخول أصلًا، fillForm ممكن يكون اشتغل قبل تعريف
+   الدوال دي — فبنعالج رابط الطلب هنا مرة واحدة (من غير إعادة تعبئة النموذج). */
+if (location.hash.indexOf("#o=") === 0){
+  try {
+    var prefillObj = b64urlDecodeJson(location.hash.slice(3));
+    if (prefillObj && typeof prefillObj === "object") ownerOnPrefill(prefillObj);
+  } catch (e) { /* رسالة الخطأ الأصلية من parseFragment كفاية */ }
+}
 </script>
 </body>
 </html>

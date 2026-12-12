@@ -262,6 +262,22 @@
   .ex-actions{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;padding-top:8px}
   .ex-actions .btn{flex:1;padding:10px 12px;font-size:.98rem}
 
+  /* customer reviews (data: reviews.json) */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:980px){ .reviews{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){ .reviews{grid-template-columns:1fr} }
+  .review-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px}
+  .review-stars{color:var(--gold-bright);font-size:1.05rem;letter-spacing:2px;line-height:1;margin-bottom:10px}
+  .review-card p{margin:0 0 12px;color:var(--ink);line-height:1.8}
+  .review-who{font-weight:800;color:var(--gold)}
+  .review-meta{color:var(--muted);font-size:.92rem;font-weight:600}
+  .reviews-empty{
+    max-width:640px;margin:0 auto;text-align:center;background:var(--surface);
+    border:1px dashed var(--gold-bright);border-radius:var(--radius);padding:34px 24px;
+  }
+  .reviews-empty h3{margin:0 0 8px;font-family:"Amiri",serif;font-size:1.4rem}
+  .reviews-empty p{margin:0;color:var(--muted)}
+
   /* audio */
   .audio-band{background:linear-gradient(150deg,#07332E 0%,#0B5563 52%,#0B7A74 135%);color:#F2EDDD}
   .audio-band .sec-head h2{color:#F7EFDB}
@@ -541,6 +557,42 @@
   .pay-mode-box h4{margin:0 0 10px;font-size:1.05rem}
   .pay-due{display:flex;justify-content:space-between;gap:12px;font-weight:800;border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
   .pay-due b{color:var(--gold)}
+  /* richer instant preview (before payment) */
+  .pv-title{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.12rem;margin:0 0 6px}
+  .pv-title .stepdot{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--coral),var(--coral-deep));color:#fff;flex:0 0 auto;display:inline-grid;place-items:center;font-size:.95rem}
+  .live-preview{--pv-bg:#E9D9AE;--pv-ink:#3A2317;--pv-muted:rgba(58,35,23,.78)}
+  .live-preview .pv-card{position:relative;background:var(--pv-bg);color:var(--pv-ink);padding:22px 20px 20px;text-align:center;overflow:hidden}
+  .live-preview .pv-card::before{content:"";position:absolute;inset:10px;border:1.5px solid rgba(255,179,0,.75);border-radius:14px;pointer-events:none}
+  .live-preview .pv-card.pv-orn-floral::before{border-style:double;border-width:4px;border-radius:26px}
+  .live-preview .pv-card.pv-orn-geometric::before{border-style:dashed;border-radius:4px}
+  .live-preview .pv-card.pv-orn-minimal::before{border-color:rgba(255,179,0,.35);border-radius:8px}
+  .live-preview .pv-ornline{color:var(--gold-bright);font-size:1rem;letter-spacing:.5em;line-height:1;margin-bottom:10px}
+  .live-preview .pv-env{width:132px;height:158px;object-fit:cover;border-radius:12px;margin:0 auto 12px;border:2px solid rgba(255,179,0,.8);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .live-preview .pv-medallion-big{position:relative;left:auto;top:auto;transform:none;width:84px;height:84px;margin:-52px auto 10px;background:radial-gradient(circle at 35% 30%,#0E5563,#083F4A);border:2.5px solid var(--gold-bright)}
+  .live-preview .pv-medallion-big svg{width:62px;height:62px}
+  .live-preview .pv-names{font-size:clamp(1.7rem,6vw,2.3rem)}
+  .live-preview .pv-names-en{font-family:"Playfair Display","Amiri",serif;font-style:italic;font-weight:600;font-size:1.15rem;color:var(--pv-muted);direction:ltr}
+  .live-preview .pv-meta{color:var(--pv-muted)}
+  .live-preview .pv-date-ar{font-weight:900;font-size:1.08rem}
+  .live-preview .pv-date-en{direction:ltr;font-size:.92rem}
+  .live-preview .pv-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+  .live-preview .pv-chip{border:1px solid rgba(255,179,0,.8);border-radius:999px;padding:2px 12px;font-size:.86rem;font-weight:800}
+  .live-preview .pv-program{max-width:520px;margin:16px auto 0;text-align:right;border-top:1px dashed rgba(255,179,0,.7);padding-top:12px}
+  .live-preview .pv-program h4{margin:0 0 6px;font-size:1rem}
+  .live-preview .pv-program ul{margin:0;padding-inline-start:20px;color:var(--pv-muted);font-weight:700;font-size:.96rem;line-height:1.8;overflow-wrap:anywhere}
+  .live-preview .pv-watermark-all{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5}
+  .live-preview .pv-watermark-all span{transform:rotate(-24deg);font-weight:900;font-size:clamp(2.6rem,12vw,4.6rem);letter-spacing:.08em;color:rgba(199,80,31,.34);border:4px solid rgba(199,80,31,.30);border-radius:16px;padding:0 28px;background:rgba(255,255,255,.10)}
+  .live-preview .pv-audio{margin-top:10px;font-size:.92rem;font-weight:700;color:var(--pv-muted)}
+  /* one-tap payment copy */
+  .copy-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .copy-actions .copy-btn{margin-top:0;width:100%}
+  .copy-actions .copy-both{grid-column:1/-1;background:var(--emerald);color:#fff}
+  @media (max-width:480px){ .copy-actions{grid-template-columns:1fr} }
+  .pay-instruct{font-weight:800;margin:14px 0 0;line-height:1.8}
+  /* client edit banner */
+  .edit-banner{display:none;background:var(--emerald-soft);border:1.5px solid var(--teal);border-radius:14px;padding:14px 18px;font-weight:800;margin-bottom:22px;line-height:1.8}
+  .edit-banner.show{display:block}
+  .edit-banner.error{background:#FDECEA;border-color:#F0B8B2;color:#7A1B15}
 </style>
 </head>
 <body>
@@ -551,6 +603,7 @@
       <a href="#templates">الألوان</a>
       <a href="#audio">الصوتيات</a>
       <a href="#examples">أمثلة حقيقية</a>
+      <a href="#reviews">آراء عملائنا</a>
       <a href="#order">اطلب دعوتك</a>
       <a href="#faq">الأسئلة الشائعة</a>
     </nav>
@@ -919,6 +972,11 @@
         <p>الضيف بيحدد هييجي معاه كام مرافق، فعدد الكراسي والضيافة بيبقى محسوب من بدري ومن غير مفاجآت يوم الفرح.</p>
       </div>
       <div class="feature reveal">
+        <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></div>
+        <h3>صفحة متابعة تأكيدات الحضور</h3>
+        <p>مع دعوتك هتستلم صفحة متابعة خاصة بيك تجمع ردود ضيوفك في مكان واحد: مين أكّد الحضور، ومين اعتذر، وعدد المرافقين مع كل واحد — فترتيبات القاعة والضيافة تبقى مبنية على أرقام واضحة. الردود بتوصلك على واتساب وبتضيفها للصفحة بنفسك بسهولة، فهي مش لحظية تمامًا لكنها بتديك الصورة كاملة قبل المناسبة.</p>
+      </div>
+      <div class="feature reveal">
         <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
         <h3>طلب أغنية لليلة الفرح</h3>
         <p>كل ضيف يقدر يقترح أغنية أو نشيد يحب يسمعه في ليلة الفرح، فتتجمع لك قائمة طلبات جاهزة تديها للدي جي أو فرقة الإنشاد.</p>
@@ -1137,6 +1195,22 @@
   </div>
 </section>
 
+<!-- ================= REVIEWS ================= -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="ornament"><span>✦</span></div>
+      <h2>آراء عملائنا</h2>
+      <p>كلام حقيقي من عملاء استلموا دعواتهم وشاركوها مع ضيوفهم.</p>
+    </div>
+    <div class="reviews" id="reviewsGrid" hidden></div>
+    <div class="reviews-empty reveal" id="reviewsEmpty">
+      <h3>قريبًا آراء عملائنا</h3>
+      <p>لسه بنجمع آراء عملائنا اللي استلموا دعواتهم — هتظهر هنا قريبًا بإذن الله. لحد ما تجهز، شوف الأمثلة الحقيقية فوق وجرّب التجربة بنفسك.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ================= ORDER FORM ================= -->
 <section id="order" style="background:var(--bg-soft);border-top:1px solid var(--line)">
   <div class="wrap">
@@ -1148,6 +1222,7 @@
 
     <form id="orderForm" class="form-shell" novalidate>
       <div class="form-error-global" id="globalError" role="alert">في بيانات ناقصة أو محتاجة تصحيح — راجع الحقول المظللة بالأحمر تحت.</div>
+      <div class="edit-banner" id="editBanner" role="status"></div>
 
       <!-- occasion -->
       <fieldset>
@@ -1527,7 +1602,7 @@
           <label class="addon-head">
             <input type="checkbox" class="a-check" id="addonBundle" />
             <span>
-              <span class="a-title">باقة الكل في واحد — كل الإضافات معًا</span>
+              <span class="a-title">باقة الكل في واحد — الإضافات الأساسية معًا</span>
               <span class="a-desc" id="bundleDesc">نسخة العروسة المستقلة بلينك وQR خاص بيها (99) + صورة العروسين (49) + تعديل بعد التسليم (49) + لينك مخصص (99) = 296 جنيه — خدها كلها مرة واحدة بسعر الباقة ووفر 97 جنيه. بتفعيلها بتتعلّم الإضافات الأربعة تلقائيًا كمشمُولة.</span>
             </span>
             <span class="addon-price" id="bundlePriceLabel">199 جنيه بدل 296</span>
@@ -1600,11 +1675,38 @@
           <label class="addon-head">
             <input type="checkbox" class="a-check" id="addonReminder" />
             <span>
-              <span class="a-title">خدمة تذكير الضيوف قبل المناسبة بيوم</span>
-              <span class="a-desc">قبل مناسبتك بيوم نبعت لضيوفك رسالة واتساب تذكيرية بالموقع والميعاد — عشان محدش ينسى ولا يتأخر.</span>
+              <span class="a-title">خدمة تذكير الضيوف قبل المناسبة بيومين</span>
+              <span class="a-desc">قبل مناسبتك بيومين هيوصلك نص رسالة تذكير واتساب جاهزة للإرسال لضيوفك، فيها لينك دعوتك واسم القاعة ولينك موقعها على خرائط جوجل والميعاد — انسخها وابعتها بضغطة واحدة، عشان محدش ينسى ولا يتأخر.</span>
             </span>
             <span class="addon-price">+49 جنيه</span>
           </label>
+        </div>
+
+        <!-- سعر قالب VIP الفاخر +149 (نهائي بقرار المالك) -->
+        <div class="addon-row" id="addonVipRow">
+          <label class="addon-head">
+            <input type="checkbox" class="a-check" id="addonVip" />
+            <span>
+              <span class="a-title">قالب VIP فاخر</span>
+              <span class="a-desc">نسخة أفخم من دعوتك بلمسات ذهبية أغنى وتفاصيل ملكية مميزة في الظرف وأقسام الدعوة — للي عايز دعوته تبقى قطعة تليق بليلة العمر وتفضل في ذاكرة ضيوفه.</span>
+            </span>
+            <span class="addon-price">+149 جنيه</span>
+          </label>
+        </div>
+
+        <!-- سعر فيديو الستوري +99 (نهائي بقرار المالك) -->
+        <div class="addon-row" id="addonStoryRow">
+          <label class="addon-head">
+            <input type="checkbox" class="a-check" id="addonStory" />
+            <span>
+              <span class="a-title">فيديو قصير للستوري</span>
+              <span class="a-desc">فيديو قصير عمودي جاهز للستوري على واتساب وإنستجرام، بأسمائكم وتاريخ مناسبتكم وقاعتها ولون دعوتكم — شاركوه مع ضيوفكم تشويقًا قبل المناسبة.</span>
+            </span>
+            <span class="addon-price">+99 جنيه</span>
+          </label>
+          <div class="addon-extra" id="storyExtra" hidden>
+            <p class="photo-note" style="margin:0">لو حابب الفيديو يبقى بصوركم، ابعت الصور في نفس محادثة الواتساب بعد إرسال الطلب.</p>
+          </div>
         </div>
       </fieldset>
 
@@ -1617,23 +1719,30 @@
         </div>
       </fieldset>
 
-      <!-- live preview -->
-      <div class="live-preview" aria-live="polite">
-        <div class="pv-head">
-          <div class="pv-imgwrap" id="pvImgWrap">
-            <img id="pvImg" src="assets/envelope-ivory.webp" alt="معاينة لون الدعوة المختار" />
-            <div class="pv-watermark"><span>معاينة</span></div>
-            <div class="pv-medallion" id="pvMedallion" aria-hidden="true"></div>
-          </div>
-          <div class="pv-body">
-            <span class="pv-occ" id="pvOcc">دعوة زفاف</span>
-            <span class="pv-names" id="pvNames">أسماؤكم هتظهر هنا</span>
-            <span class="pv-meta" id="pvDate">اختار التاريخ وشوفه هنا فورًا</span>
-            <span class="pv-meta" id="pvHall">اسم القاعة هيظهر هنا</span>
-            <span class="pv-seal" id="pvSeal">M &amp; A</span>
+      <!-- live preview: fuller instant preview before payment -->
+      <p class="pv-title"><span class="stepdot">8</span> معاينة دعوتك قبل الدفع</p>
+      <p class="field-hint">دي معاينة فورية ببياناتك اللي كتبتها فوق — بتتحدث لحظة بلحظة وانت بتعدّل، قبل ما تدفع أي حاجة. الحقول الفاضية بتظهر كأماكن محفوظة لحد ما تكتبها.</p>
+      <div class="live-preview" id="livePreview" aria-live="polite">
+        <div class="pv-card pv-orn-royal" id="pvCard">
+          <div class="pv-watermark-all" aria-hidden="true"><span>معاينة</span></div>
+          <div class="pv-ornline" id="pvOrnLine" aria-hidden="true">✦ ✦ ✦</div>
+          <img class="pv-env" id="pvImg" src="assets/envelope-ivory.webp" alt="معاينة لون الدعوة المختار" />
+          <div class="pv-medallion pv-medallion-big" id="pvMedallion" aria-hidden="true"></div>
+          <div><span class="pv-occ" id="pvOcc">دعوة زفاف</span></div>
+          <div class="pv-names" id="pvNames">أسماؤكم هتظهر هنا</div>
+          <div class="pv-names-en" id="pvNamesEn">Your initials will appear here</div>
+          <div class="pv-meta pv-date-ar" id="pvDate">اختار التاريخ وشوفه هنا فورًا</div>
+          <div class="pv-meta pv-date-en" id="pvDateEn"></div>
+          <div class="pv-meta" id="pvTimes"></div>
+          <div class="pv-meta" id="pvHall">اسم القاعة هيظهر هنا</div>
+          <div class="pv-audio" id="pvAudio"></div>
+          <div class="pv-chips" id="pvChips"></div>
+          <div class="pv-program">
+            <h4>من برنامج المناسبة</h4>
+            <ul id="pvProgram"></ul>
           </div>
         </div>
-        <p class="pv-caption" style="margin:0">معاينة تقريبية — النسخة النهائية بدون العلامة وبجودة كاملة</p>
+        <p class="pv-caption" style="margin:0">معاينة تقريبية بعلامة «معاينة» — النسخة النهائية بدون العلامة وبجودة كاملة، ونقش الختم: <span class="ltr" style="display:inline-block" id="pvSeal">— &amp; —</span></p>
       </div>
 
       <!-- summary -->
@@ -1675,7 +1784,12 @@
           <div class="vf-brand">Vodafone Cash — فودافون كاش</div>
           <div class="vf-number ltr" id="vfNumber">0100 078 3581</div>
           <div class="vf-amount">المبلغ المستحق الآن: <b id="vfTotal">249 جنيه</b></div>
-          <button type="button" class="copy-btn" id="copyNumberBtn">نسخ الرقم 01000783581</button>
+          <div class="copy-actions">
+            <button type="button" class="copy-btn" id="copyNumberBtn">نسخ رقم فودافون كاش 01000783581</button>
+            <button type="button" class="copy-btn" id="copyAmountBtn">نسخ المبلغ</button>
+            <button type="button" class="copy-btn copy-both" id="copyBothBtn">نسخ الرقم والمبلغ معًا</button>
+          </div>
+          <p class="pay-instruct">حوّل المبلغ بالظبط على الرقم ده من محفظة فودافون كاش، وبعدين خد سكرين شوت للتحويل وابعتها على واتساب مع طلبك بالزرار الأخضر تحت — كده طلبك بيتم تأكيده.</p>
         </div>
         <div class="pay-bill" id="payBill"></div>
         <ol class="pay-steps">
@@ -1707,7 +1821,7 @@
     <div class="faq">
       <details class="reveal">
         <summary>الأسعار إيه بالظبط؟</summary>
-        <p>دعوة الزفاف بـ <b>249 جنيه بدل 350</b> لفترة الإطلاق، ودعوات الخطوبة أو كتب الكتاب والتخرج وحفل توقيع إجازة القرآن والسبوع وعيد الميلاد بـ <b>149 جنيه بدل 249</b> لكل واحدة — بنفس التجربة والألوان. ونقش ختم الظرف مشمول مجانًا في كل المناسبات. والإضافات الاختيارية: نسخة ثانية لضيوف العروسة +99 جنيه، صورة أصحاب المناسبة داخل الدعوة +49 جنيه، تعديل إضافي بعد التسليم +49 جنيه، لينك قصير مخصص +99 جنيه، وخدمة تذكير الضيوف قبل المناسبة بيوم +49 جنيه. والأوفر: <b>باقة الكل في واحد</b> — كل الإضافات الأساسية معًا بـ 199 جنيه بدل 296 للزفاف والخطوبة (وللتخرج والإجازة 149 بدل 197). الإجمالي بيظهر لك بند بند قبل الدفع، وهو نفس المبلغ اللي بيتبعت في رسالة الطلب بالظبط.</p>
+        <p>دعوة الزفاف بـ <b>249 جنيه بدل 350</b> لفترة الإطلاق، ودعوات الخطوبة أو كتب الكتاب والتخرج وحفل توقيع إجازة القرآن والسبوع وعيد الميلاد بـ <b>149 جنيه بدل 249</b> لكل واحدة — بنفس التجربة والألوان. ونقش ختم الظرف مشمول مجانًا في كل المناسبات. والإضافات الاختيارية: نسخة ثانية لضيوف العروسة +99 جنيه، صورة أصحاب المناسبة داخل الدعوة +49 جنيه، تعديل إضافي بعد التسليم +49 جنيه، لينك قصير مخصص +99 جنيه، وخدمة تذكير الضيوف قبل المناسبة بيومين +49 جنيه، وقالب VIP فاخر +149 جنيه، وفيديو قصير للستوري +99 جنيه. والأوفر: <b>باقة الكل في واحد</b> — كل الإضافات الأساسية معًا بـ 199 جنيه بدل 296 للزفاف والخطوبة (وللتخرج والإجازة 149 بدل 197). الإجمالي بيظهر لك بند بند قبل الدفع، وهو نفس المبلغ اللي بيتبعت في رسالة الطلب بالظبط.</p>
       </details>
       <details class="reveal">
         <summary>دعوتي هتجهز إمتى بعد الدفع؟</summary>
@@ -1740,6 +1854,10 @@
       <details class="reveal">
         <summary>إيه الـ QR كود اللي بييجي مع الدعوة؟</summary>
         <p>بيوصلك مع دعوتك QR كود بجودة عالية جاهز للطباعة، تحطه على كروت صغيرة أو ترابيزات القاعة فيفتح الضيوف الدعوة بالكاميرا فورًا.</p>
+      </details>
+      <details class="reveal">
+        <summary>إزاي أتابع مين أكّد الحضور من ضيوفي؟</summary>
+        <p>مع دعوتك هتستلم صفحة متابعة خاصة بيك: كل ضيف بيأكد حضوره أو يعتذر وبيحدد عدد مرافقيه من نموذج التهنئة جوه الدعوة، والرد بيوصلك على واتساب. بتضيف الردود لصفحة المتابعة بنفسك بسهولة، فبتشوف في مكان واحد مين أكّد ومين اعتذر وإجمالي عدد المرافقين. الصفحة مش بتتحدّث لحظيًا لوحدها — التحديث بيتم من الردود اللي بتوصلك — لكنها بتجمع لك الصورة كاملة عشان تظبط القاعة والضيافة قبل المناسبة.</p>
       </details>
       <details class="reveal">
         <summary>طرق الدفع المتاحة إيه؟</summary>
@@ -1858,12 +1976,17 @@
     rest:"نشيد «For the Rest of My Life» — ماهر زين (أصوات فقط)",
     none:"بدون نشيد — تلاوة فقط"
   };
+  /* الإضافات اللي بره الباقة (بتتحسب لوحدها دايمًا): التذكير وقالب VIP وفيديو الستوري */
   var ADDONS = [
     { id:"addonSecond", price:99, label:"نسخة ثانية لضيوف العروسة (برقم واتساب مختلف)" },
     { id:"addonPhoto",  price:49, label:"إضافة صورة العروسين داخل الدعوة" },
     { id:"addonEdit",   price:49, label:"تعديل إضافي على البيانات بعد التسليم" },
     { id:"addonLink",   price:99, label:"لينك قصير مخصص" },
-    { id:"addonReminder", price:49, label:"خدمة تذكير الضيوف قبل المناسبة بيوم (واتساب بالموقع والميعاد)" }
+    { id:"addonReminder", price:49, label:"خدمة تذكير الضيوف قبل المناسبة بيومين (رسالة واتساب جاهزة باللينك والقاعة والخريطة)" },
+    /* سعر قالب VIP الفاخر +149 (نهائي بقرار المالك) */
+    { id:"addonVip", price:149, label:"قالب VIP فاخر" },
+    /* سعر فيديو الستوري +99 (نهائي بقرار المالك) */
+    { id:"addonStory", price:99, label:"فيديو قصير للستوري" }
   ];
 
   /* ---------- reveal on scroll ---------- */
@@ -1974,6 +2097,14 @@
       return new Intl.DateTimeFormat("en-US",{weekday:"long", day:"numeric", month:"long", year:"numeric"}).format(d);
     }catch(e){ return iso; }
   }
+  function formatDateAr(iso){
+    if(!iso) return "";
+    var d = new Date(iso + "T12:00:00");
+    if(isNaN(d.getTime())) return iso;
+    try{
+      return new Intl.DateTimeFormat("ar-EG",{weekday:"long", day:"numeric", month:"long", year:"numeric"}).format(d);
+    }catch(e){ return iso; }
+  }
   function formatTimeAr(t){
     if(!t) return "";
     var parts = t.split(":"); var h = parseInt(parts[0],10), m = parts[1] || "00";
@@ -2043,6 +2174,7 @@
     el("secondExtra").hidden = !effChecked("addonSecond");
     el("photoExtra").hidden = !effChecked("addonPhoto");
     el("linkExtra").hidden = !effChecked("addonLink");
+    el("storyExtra").hidden = !checked("addonStory");
     el("hallPhotoExtra").hidden = !checked("hallPhoto");
   }
   function syncBundleUI(){
@@ -2173,34 +2305,66 @@
     el("sealPreview").textContent = ((gi2.value || "M").toUpperCase()) + " & " + ((bi2.value || "A").toUpperCase());
     el("linkNamePreview").textContent = val("customLinkName") || "ahmed-lamia";
 
-    /* live preview */
-    el("pvImg").src = TEMPLATE_IMGS[radioVal("template")] || TEMPLATE_IMGS.gold;
-    el("pvImgWrap").style.background = TEMPLATE_TINTS[radioVal("template")] || TEMPLATE_TINTS.gold;
+    /* live preview: fuller instant preview before payment (entered data only, placeholders when empty) */
+    var pvTpl = radioVal("template") || "gold";
+    var pvTint = TEMPLATE_TINTS[pvTpl] || TEMPLATE_TINTS.gold;
+    el("pvImg").src = TEMPLATE_IMGS[pvTpl] || TEMPLATE_IMGS.gold;
+    var pvCard = el("pvCard");
+    pvCard.className = "pv-card pv-orn-" + (STYLES[val("invStyle")] ? val("invStyle") : "royal");
+    var pvRgb = [1,3,5].map(function(i){ return parseInt(pvTint.substr(i,2),16); });
+    var pvDark = (0.299*pvRgb[0] + 0.587*pvRgb[1] + 0.114*pvRgb[2]) < 140;
+    pvCard.style.setProperty("--pv-bg", "linear-gradient(165deg," + pvTint + " 0%," + pvTint + " 55%,rgba(255,179,0,.28) 135%)");
+    pvCard.style.setProperty("--pv-ink", pvDark ? "#FFF7E6" : "#3A2317");
+    pvCard.style.setProperty("--pv-muted", pvDark ? "rgba(255,247,230,.85)" : "rgba(58,35,23,.78)");
+    el("pvOrnLine").textContent = {royal:"✦ ✦ ✦", floral:"❀ ❀ ❀", geometric:"◆ ◆ ◆", minimal:"— — —"}[val("invStyle")] || "✦ ✦ ✦";
     var pvFirst = "", pvSecond = "";
     if(isCouple()){
-      pvFirst = (val("groomInitial") || "M").toUpperCase();
-      pvSecond = (val("brideInitial") || "A").toUpperCase();
+      pvFirst = val("groomInitial").toUpperCase();
+      pvSecond = val("brideInitial").toUpperCase();
     } else {
       pvFirst = val("honoreeName") ? val("honoreeName").charAt(0) : "";
     }
     el("pvMedallion").innerHTML = pvSymbol(occKey(), pvFirst, pvSecond);
-    el("pvOcc").textContent = (OCCASIONS[occKey()] || {}).name + " — " + (TEMPLATES[radioVal("template")] || "");
+    el("pvOcc").textContent = (OCCASIONS[occKey()] || {}).name + " — " + (TEMPLATES[pvTpl] || "") + " — زخرفة " + (STYLES[val("invStyle")] || "كلاسيكية");
     if(isCouple()){
       var pg = val("groomName"), pb = val("brideName");
       el("pvNames").textContent = (pg || pb) ? ((pg || "…") + " و " + (pb || "…")) : "أسماؤكم هتظهر هنا";
-      el("pvSeal").textContent = ((val("groomInitial") || "M").toUpperCase()) + " & " + ((val("brideInitial") || "A").toUpperCase());
+      el("pvNamesEn").textContent = (pvFirst || pvSecond) ? ((pvFirst || "—") + " & " + (pvSecond || "—")) : "Your initials will appear here";
+      el("pvSeal").textContent = (pvFirst || "—") + " & " + (pvSecond || "—");
     } else {
       el("pvNames").textContent = val("honoreeName") || "الاسم هيظهر هنا";
+      el("pvNamesEn").textContent = val("orgName") || "Your name will appear here";
       el("pvSeal").textContent = val("honoreeName") || "الاسم الكامل على الختم";
     }
-    el("pvDate").textContent = val("weddingDate") ? formatDateEn(val("weddingDate")) : "اختار التاريخ وشوفه هنا فورًا";
-    el("pvHall").textContent = val("hallName") ? (val("hallName") + (val("hallAddress") ? " — " + val("hallAddress") : "")) : "اسم القاعة هيظهر هنا";
+    el("pvDate").textContent = val("weddingDate") ? formatDateAr(val("weddingDate")) : "اختار التاريخ وشوفه هنا فورًا";
+    el("pvDateEn").textContent = val("weddingDate") ? formatDateEn(val("weddingDate")) : "";
+    el("pvTimes").textContent = (tf || tt) ? ("الحضور من " + (tf || "…") + " حتى " + (tt || "…")) : "ميعاد الحضور هيظهر هنا";
+    el("pvHall").textContent = val("hallName") ? (val("hallName") + (val("hallAddress") ? " — " + val("hallAddress") : "")) : (isCouple() ? "اسم القاعة هيظهر هنا" : "مكان الحفل هيظهر هنا");
+    el("pvAudio").textContent = "الصوتيات: " + audioSummaryText();
+    var pvChipLabels = [];
+    if(checked("addonBundle") && bundleVisible()) pvChipLabels.push("باقة الكل في واحد");
+    [["addonSecond","نسخة ثانية"],["addonPhoto",isCouple() ? "صورة العروسين" : "صورة المحتفى به"],["addonEdit","تعديل بعد التسليم"],["addonLink","لينك مخصص"],["addonReminder","تذكير الضيوف"],["addonVip","قالب VIP"],["addonStory","فيديو ستوري"]].forEach(function(pair){
+      if(effChecked(pair[0]) && !(checked("addonBundle") && bundleVisible() && bundleIncludes(pair[0]))) pvChipLabels.push(pair[1]);
+    });
+    var pvChips = el("pvChips"); pvChips.textContent = "";
+    pvChipLabels.forEach(function(label){
+      var chip = document.createElement("span"); chip.className = "pv-chip"; chip.textContent = label; pvChips.appendChild(chip);
+    });
+    var pvProgram = el("pvProgram"); pvProgram.textContent = "";
+    var pvItems = [];
+    pvItems.push((tf || tt) ? ("الاستقبال والحضور: من " + (tf || "…") + " حتى " + (tt || "…")) : "ميعاد الاستقبال والحضور هيظهر هنا");
+    if(val("notes")) pvItems.push("من ملحوظاتك: " + (val("notes").length > 160 ? val("notes").slice(0,160) + "…" : val("notes")));
+    else pvItems.push("برنامج الحفلة هيظهر هنا — اكتبه في خانة الملحوظات فوق");
+    pvItems.forEach(function(item){
+      var li = document.createElement("li"); li.textContent = item; pvProgram.appendChild(li);
+    });
 
     var bill = computeBill();
     renderBill(el("sumBill"), bill);
     renderBill(el("payBill"), bill);
     el("createBtn").textContent = "إنشاء الدعوة والدفع — " + bill.total + " جنيه";
     el("vfTotal").textContent = bill.total + " جنيه";
+    el("copyAmountBtn").textContent = "نسخ المبلغ " + bill.total + " جنيه";
     var stepNotes = "";
     if(effChecked("addonPhoto")) stepNotes += isCouple() ? " وابعت كمان صورة العروسين في نفس المحادثة (اخترت إضافة الصورة)." : " وابعت كمان صورة المحتفى به في نفس المحادثة (اخترت إضافة الصورة).";
     if(checked("hallPhoto")) stepNotes += isCouple() ? " وابعت كمان صورة القاعة في نفس المحادثة (اخترت إظهارها في قسم القاعة بالدعوة)." : " وابعت كمان صورة مكان الحفل في نفس المحادثة (اخترت إظهارها في الدعوة).";
@@ -2298,6 +2462,9 @@
       nasheed: nasheed,
       hall_photo: checked("hallPhoto"),
       photo_addon: effChecked("addonPhoto"),
+      reminder: checked("addonReminder"),
+      vip: checked("addonVip"),
+      story_video: checked("addonStory"),
       platform_url: "",
       promo_code_entered: val("promoCode"),
       items: bill.lines.map(function(l){ return { label: l.label, amount: l.amount }; }),
@@ -2315,6 +2482,29 @@
     bytes.forEach(function(b){ bin += String.fromCharCode(b); });
     var b64 = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     return "https://tarekhafiz25.github.io/afrahna/admin.html#o=" + b64;
+  }
+
+  /* ---------- رابط تعديل العميل: بياناته في لينك يقدر يصححها ويبعت تاني ---------- */
+  var EDIT_TEXT_FIELDS = ["groomName","brideName","groomInitial","brideInitial","honoreeName","orgName","weddingDate","timeFrom","timeTo","hallName","hallAddress","mapsLink","whatsappNum","brideWhatsapp","customLinkName","promoCode","notes"];
+  var EDIT_RADIO_FIELDS = ["occasion","template","reciter","nasheed","gradVerse","gradNasheed","sabouNasheed","bdayAudio","ijazahVerse","ijazahNasheed"];
+  var EDIT_CHECK_FIELDS = ["hallPhoto","addonBundle","addonSecond","addonPhoto","addonEdit","addonLink","addonReminder","addonVip","addonStory"];
+  function b64urlEncode(obj){
+    var bytes = new TextEncoder().encode(JSON.stringify(obj));
+    var bin = "";
+    bytes.forEach(function(b){ bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function assembleEditOrder(){
+    var data = { invStyle: val("invStyle") || "royal" };
+    EDIT_TEXT_FIELDS.forEach(function(id){ data[id] = val(id); });
+    EDIT_RADIO_FIELDS.forEach(function(name){ data[name] = radioVal(name); });
+    EDIT_CHECK_FIELDS.forEach(function(id){ data[id] = checked(id); });
+    return data;
+  }
+  function editOrderLink(){
+    var base = "https://tarekhafiz25.github.io/afrahna/";
+    if(/^https?:$/.test(window.location.protocol)) base = window.location.origin + window.location.pathname;
+    return base + "#edit=" + b64urlEncode(assembleEditOrder());
   }
 
   /* ---------- order text ---------- */
@@ -2365,6 +2555,9 @@
     if(val("promoCode")) lines.push("كود خصم: " + val("promoCode"));
     if(couple && effChecked("addonSecond")) lines.push("رقم واتساب تهاني العروسة (للنسخة الثانية): " + normalizePhone(val("brideWhatsapp")));
     if(effChecked("addonPhoto") && !isNewSingle()) lines.push(couple ? "سأرسل صورة العروسين في نفس هذه المحادثة لإضافتها داخل الدعوة." : "سأرسل صورة المحتفى به في نفس هذه المحادثة لإضافتها داخل الدعوة.");
+    if(checked("addonReminder")) lines.push("اخترت خدمة تذكير الضيوف — في انتظار نص رسالة التذكير الجاهزة قبل المناسبة بيومين.");
+    if(checked("addonVip")) lines.push("اخترت قالب VIP الفاخر لدعوتي.");
+    if(checked("addonStory")) lines.push("اخترت فيديو قصير للستوري — ولو احتجتوا صورًا مني هبعتها في نفس هذه المحادثة.");
     lines.push("الإجمالي: " + bill.total + " جنيه");
     lines.push("طريقة الدفع: دفع كامل");
     if(val("notes")) lines.push("ملحوظات: " + val("notes"));
@@ -2374,6 +2567,9 @@
     lines.push("ــــــــــــــــــــــــــــــ");
     lines.push("🔐 رابط الإدارة (للمدير فقط):");
     lines.push(adminOrderLink());
+    lines.push("ــــــــــــــــــــــــــــــ");
+    lines.push("✏️ رابط تعديل بيانات العميل (ابعت اللينك ده للعميل لو طلب يصحح بياناته — هيفتح النموذج معبّى ببياناته):");
+    lines.push(editOrderLink());
     return lines.join("\n");
   }
 
@@ -2415,13 +2611,126 @@
   el("copyNumberBtn").addEventListener("click", function(){
     copyText(VF_NUMBER, "تم نسخ رقم فودافون كاش");
   });
+  el("copyAmountBtn").addEventListener("click", function(){
+    copyText(String(computeBill().total), "تم نسخ المبلغ — الصقه في محفظة فودافون كاش");
+  });
+  el("copyBothBtn").addEventListener("click", function(){
+    copyText("رقم فودافون كاش: " + VF_NUMBER + "\nالمبلغ: " + computeBill().total + " جنيه", "تم نسخ الرقم والمبلغ معًا");
+  });
   el("copySummaryBtn").addEventListener("click", function(){
     var res = validate();
     if(!res.ok){ showToast("كمّل البيانات الناقصة الأول من النموذج فوق"); return; }
     copyText(buildOrderText(), "تم نسخ ملخص الطلب");
   });
 
+  /* ---------- آراء العملاء من reviews.json (فشل التحميل أو فراغ الملف = حالة «قريبًا») ---------- */
+  (function loadReviews(){
+    var grid = el("reviewsGrid"), empty = el("reviewsEmpty");
+    if(!grid || !empty || !window.fetch) return;
+    fetch("reviews.json", {cache:"no-cache"})
+      .then(function(r){ if(!r.ok) throw new Error("reviews.json " + r.status); return r.json(); })
+      .then(function(list){
+        if(!Array.isArray(list)) return;
+        var items = list.filter(function(r){ return r && (r.text || r.review); });
+        if(!items.length) return;
+        items.forEach(function(r){
+          var card = document.createElement("article");
+          card.className = "review-card";
+          var stars = parseInt(r.stars != null ? r.stars : r.rating, 10);
+          if(stars >= 1){
+            var st = document.createElement("div");
+            st.className = "review-stars";
+            st.setAttribute("aria-label", stars + " من 5 نجوم");
+            st.textContent = "★★★★★".slice(0, Math.min(5, stars));
+            card.appendChild(st);
+          }
+          var txt = document.createElement("p");
+          txt.textContent = r.text || r.review;
+          card.appendChild(txt);
+          if(r.name){
+            var who = document.createElement("div");
+            who.className = "review-who";
+            who.textContent = r.name;
+            card.appendChild(who);
+          }
+          var meta = [r.occasion, r.date].filter(Boolean).join(" — ");
+          if(meta){
+            var m = document.createElement("div");
+            m.className = "review-meta";
+            m.textContent = meta;
+            card.appendChild(m);
+          }
+          grid.appendChild(card);
+        });
+        empty.hidden = true;
+        grid.hidden = false;
+      })
+      .catch(function(){ /* حالة «قريبًا آراء عملائنا» بتفضل ظاهرة */ });
+  })();
+
+  /* ---------- تعبئة النموذج من رابط تعديل العميل #edit= ---------- */
+  function applyEditData(){
+    var m = /(?:^#|&)edit=([A-Za-z0-9_-]+)/.exec(window.location.hash || "");
+    if(!m) return false;
+    var banner = el("editBanner");
+    function fail(){
+      banner.textContent = "رابط التعديل ده مش صالح أو ناقص — عبّي بياناتك من الأول أو اطلب رابط تعديل جديد على واتساب.";
+      banner.classList.add("show","error");
+      return false;
+    }
+    var data;
+    try{
+      var b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
+      while(b64.length % 4) b64 += "=";
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      data = JSON.parse(new TextDecoder().decode(bytes));
+    }catch(e){ return fail(); }
+    if(!data || typeof data !== "object" || Array.isArray(data)) return fail();
+    function cleanStr(v, max){ return (typeof v === "string") ? v.slice(0, max || 300) : null; }
+    /* radios: only values that actually exist in the form */
+    EDIT_RADIO_FIELDS.forEach(function(name){
+      var v = cleanStr(data[name], 40);
+      if(v === null) return;
+      var opt = form.querySelector('input[name="' + name + '"][value="' + v.replace(/[^A-Za-z0-9_-]/g, "") + '"]');
+      if(opt && opt.value === v){
+        form.querySelectorAll('input[name="' + name + '"]').forEach(function(r){ r.checked = (r === opt); });
+      }
+    });
+    var style = cleanStr(data.invStyle, 20);
+    if(style && STYLES[style]) el("invStyle").value = style;
+    EDIT_TEXT_FIELDS.forEach(function(id){
+      var v = cleanStr(data[id], id === "notes" ? 2000 : 300);
+      if(v === null) return;
+      if(id === "weddingDate" && v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+      if((id === "timeFrom" || id === "timeTo") && v && !/^\d{2}:\d{2}$/.test(v)) return;
+      if((id === "groomInitial" || id === "brideInitial") && v && !/^[A-Za-z]$/.test(v)) return;
+      if(id === "mapsLink" && v && !/^https?:\/\//i.test(v)) return;
+      if(id === "customLinkName" && v && !/^[a-z0-9]+(-[a-z0-9]+)*$/i.test(v)) return;
+      if((id === "whatsappNum" || id === "brideWhatsapp") && v && !/^[+0-9\s\-()]{7,20}$/.test(v)) return;
+      el(id).value = v;
+    });
+    if(val("groomInitial")) groomInitTouched = true;
+    if(val("brideInitial")) brideInitTouched = true;
+    EDIT_CHECK_FIELDS.forEach(function(id){
+      if(typeof data[id] === "boolean") el(id).checked = data[id];
+    });
+    banner.classList.remove("error");
+    banner.textContent = "✏️ بياناتك اتحمّلت في النموذج زي ما بعتها قبل كده — صحّح اللي عايز تغيّره، وراجع المعاينة والملخص، وبعدين دوس «إنشاء الدعوة والدفع» وابعت طلبك المعدّل على واتساب.";
+    banner.classList.add("show");
+    return true;
+  }
+  var editApplied = applyEditData();
+  window.addEventListener("hashchange", function(){
+    if(applyEditData()){ updateSummary(); el("order").scrollIntoView({behavior:"smooth"}); }
+  });
+
   updateSummary();
+  if(editApplied){
+    el("order").scrollIntoView({behavior:"smooth"});
+    showToast("بياناتك جاهزة للتعديل — صحّح وابعت تاني");
+  }
 })();
 </script>
 </body>
