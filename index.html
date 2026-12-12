@@ -719,6 +719,131 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
   @keyframes luxPulse{0%{transform:scale(1)}35%{transform:scale(1.025);box-shadow:0 0 0 3px var(--gold-bright)}100%{transform:scale(1)}}
   #luxInstallBtn{display:none}
   #luxInstallBtn.show{display:inline-block}
+
+/* MOBILE-FIRST AUDIT 360/390 */
+html,body{overflow-x:hidden}
+img,video,iframe{max-width:100%}
+@media(max-width:760px){
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ .wrap{padding:0 16px}
+ section{padding:44px 0}
+ .hero{padding:34px 0 40px}
+ .hero h1{font-size:clamp(1.9rem,8.5vw,2.6rem)}
+ .swatch{width:44px;height:44px}
+ .lux-compare{min-width:480px;font-size:.92rem}
+ .lux-compare th,.lux-compare td{padding:10px 8px}
+ input,textarea,select{font-size:16px !important}
+ .btn,.copy-btn{min-height:52px}
+ .bill .total{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));background:var(--surface);padding:10px 12px;border-radius:12px;box-shadow:var(--shadow);z-index:5}
+}
+@media(max-width:400px){
+ .wrap{padding:0 14px}
+ .lux-env{width:min(280px,82vw)}
+ .price-chip{white-space:normal;text-align:center}
+ .topnav .wrap{gap:4px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .hero{padding:22px 0}
+ .lux-env{width:min(220px,60vw)}
+}
+
+  /* ===== COPY-REDUCTION + ILLUSTRATIONS PASS ===== */
+  .more{margin-top:4px;min-width:0}
+  .more>summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--gold);font-weight:900;list-style:none;padding:4px 2px}
+  .more>summary::-webkit-details-marker{display:none}
+  .more>summary::after{content:"+";margin-inline-start:auto;font-size:1.35rem;line-height:1;transition:transform .3s ease}
+  .more[open]>summary::after{transform:rotate(45deg)}
+  .more>p{color:var(--muted);margin:0 0 10px;line-height:1.75;font-size:.97rem}
+  .sec-head .more{text-align:center}.sec-head .more>summary{justify-content:center}.sec-head .more>summary::after{margin-inline-start:0}
+  .audio-band .more>summary{color:var(--gold-bright)}.audio-band .more>p{color:#D8D0B4}
+  .illu{width:56px;height:56px;flex:0 0 auto;max-width:100%}
+  html[data-lux-dark="1"] .illu{stroke:var(--gold-bright)}
+  @keyframes illuFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .reveal.in .illu{animation:illuFloat 3.6s ease-in-out infinite}
+  .feature:nth-child(2n) .illu,.audio-card:nth-child(2n) .illu{animation-delay:.7s}
+  .feature:nth-child(3n) .illu,.audio-card:nth-child(3n) .illu{animation-delay:1.3s}
+  .hero-points li{align-items:center}
+  .hp-ico{width:44px;height:44px;border-radius:50%;background:var(--gold-soft);border:1.5px solid var(--gold-bright);display:grid;place-items:center;flex:0 0 auto}
+  .hp-ico .illu{width:27px;height:27px}
+  .step .lux-step-ico{width:66px;height:66px}
+  .step .lux-step-ico .illu{width:42px;height:42px}
+  .templates{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tpl-body{min-width:0}
+  .features{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .feature{min-width:0;padding:20px 16px}
+  .feature .f-ico{width:66px;height:66px;border-radius:20px}
+  .feature .f-ico .illu{width:44px;height:44px}
+  @media(max-width:980px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.features{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.feature{padding:16px 12px}.feature h3{font-size:.99rem}.feature p{font-size:.93rem;line-height:1.6}.feature .f-ico{width:56px;height:56px}.feature .f-ico .illu{width:38px;height:38px}}
+  .audio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .audio-card{display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:12px;align-items:start;padding:16px;min-width:0}
+  .audio-ico{grid-row:1/4;width:54px;height:54px;border-radius:16px;background:rgba(255,179,0,.12);border:1px solid rgba(255,179,0,.45);display:grid;place-items:center}
+  .audio-ico .illu{width:36px;height:36px;stroke:var(--gold-bright)}
+  .audio-card .play-row{grid-column:1/-1}
+  .audio-card .more{grid-column:2}
+  .seal-illu{display:flex;justify-content:center;margin:4px 0 10px}
+  .seal-illu .illu{width:76px;height:76px}
+  .card-ico{display:flex;justify-content:center;margin-bottom:2px}
+  .card-ico .illu{width:52px;height:52px}
+  .ex-body .card-ico{justify-content:flex-start}
+  /* no-music gold seal */
+  .nomusic-seal{display:flex;align-items:center;gap:14px;margin:0 0 22px}
+  .nomusic-seal .seal-disc{width:96px;height:96px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;text-align:center;
+    background:radial-gradient(circle at 35% 28%,#FFE9A8,#FFB300 58%,#B8860B);border:3px solid #8a5d00;box-shadow:0 14px 30px rgba(160,95,0,.35),inset 0 0 0 5px rgba(255,248,225,.65);
+    color:#3A2200;font-weight:900;line-height:1.35;padding:10px;animation:sealPulse 3.4s ease-in-out infinite}
+  .nomusic-seal .seal-disc b{font-size:1.02rem;display:block}
+  .nomusic-seal .seal-disc small{font-size:.72rem;font-weight:800}
+  .nomusic-seal p{margin:0;font-weight:800;color:var(--muted)}
+  @keyframes sealPulse{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.05) rotate(-3deg)}}
+  /* phone-in-hand hero */
+  .phone-hand{position:relative;width:min(318px,86vw);padding:14px 12px 30px;border-radius:42px;background:linear-gradient(160deg,#2b2118,#14100B);
+    border:3px solid #4a3820;box-shadow:0 30px 60px rgba(0,0,0,.38);animation:illuFloat 5s ease-in-out infinite}
+  .phone-hand::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:84px;height:7px;border-radius:99px;background:#000;z-index:5}
+  .phone-hand .lux-env{width:100%}
+  .phone-hand .hand-illu{position:absolute;bottom:-16px;inset-inline-start:-14px;width:92px;height:92px;z-index:6;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25))}
+  /* marquee strip */
+  .color-strip{overflow:hidden;padding:18px 0 8px;background:var(--bg-soft);border-bottom:1px solid var(--line)}
+  .color-strip h2{font-family:"Amiri",serif;text-align:center;margin:0 0 4px;font-size:1.45rem}
+  .color-strip .strip-note{text-align:center;color:var(--muted);font-weight:700;margin:0 0 14px;padding:0 16px}
+  .marquee{overflow:hidden;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .marquee-track{display:flex;gap:14px;width:max-content;padding:4px 7px 12px;animation:marqueeMove 36s linear infinite;will-change:transform}
+  .marquee:hover .marquee-track,.marquee:focus-within .marquee-track,.marquee:active .marquee-track{animation-play-state:paused}
+  @keyframes marqueeMove{to{transform:translateX(-50%)}}
+  .strip-item{flex:0 0 auto;width:104px;min-height:44px;border:1.5px solid var(--gold-bright);background:var(--surface);border-radius:16px;padding:6px;cursor:pointer;font-family:inherit;color:var(--ink);font-weight:800;font-size:.82rem}
+  .strip-item img{width:100%;height:104px;object-fit:cover;object-position:center 28%;border-radius:11px;display:block}
+  .strip-item span{display:block;padding:6px 2px 2px}
+  /* big numbers */
+  .numbers-band{background:linear-gradient(90deg,#083F4A,#0B7A74,#083F4A);color:#F7EFDB;padding:30px 0}
+  .numbers-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;text-align:center}
+  .num-item .big{font-size:clamp(2.1rem,8vw,3.4rem);font-weight:900;color:var(--gold-bright);line-height:1.15}
+  .num-item p{margin:2px 0 0;font-weight:800}
+  .num-item .illu{width:40px;height:40px;stroke:var(--gold-bright);margin:0 auto}
+  /* guest view + before/after + egypt */
+  .guest-seq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+  .guest-step{position:relative;text-align:center;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:22px 14px}
+  .guest-step .illu{width:72px;height:72px;margin:0 auto}
+  .guest-step h3{margin:8px 0 4px}
+  .guest-step p{margin:0;color:var(--muted)}
+  .guest-step:not(:last-child)::after{content:"←";position:absolute;top:44%;inset-inline-end:-17px;font-size:1.5rem;color:var(--gold);font-weight:900;z-index:2}
+  @media(max-width:640px){.guest-seq{grid-template-columns:1fr}.guest-step:not(:last-child)::after{content:"↓";top:auto;bottom:-22px;inset-inline-end:50%;transform:translateX(50%)}}
+  .ba-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:860px;margin:0 auto}
+  @media(max-width:640px){.ba-grid{grid-template-columns:1fr}}
+  .ba-card{text-align:center;border-radius:22px;padding:26px 18px;border:1.5px solid var(--line);background:var(--surface)}
+  .ba-card.after{border-color:var(--gold-bright);background:linear-gradient(180deg,var(--surface),var(--gold-soft));box-shadow:var(--shadow)}
+  .ba-card .illu{width:84px;height:84px;margin:0 auto}
+  .ba-card h3{margin:10px 0 6px;font-family:"Amiri",serif;font-size:1.4rem}
+  .ba-card ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;color:var(--muted);font-weight:700}
+  .egypt-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;align-items:center;max-width:860px;margin:0 auto}
+  @media(max-width:640px){.egypt-wrap{grid-template-columns:1fr;text-align:center}}
+  .egypt-map{width:min(300px,78vw);margin:0 auto;display:block}
+  .egypt-copy h2{font-family:"Amiri",serif;font-size:clamp(1.7rem,5vw,2.4rem);margin:0 0 8px}
+  .egypt-copy p{color:var(--muted);margin:0;font-size:1.05rem}
+  .lux-price-card.featured .more>summary{color:var(--gold-bright)}.lux-price-card.featured .more>p{color:#E9DFC2}
+  .num-item .illu{display:block}
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track,.nomusic-seal .seal-disc,.phone-hand,.reveal.in .illu{animation:none !important}
+    .marquee{overflow-x:auto}
+  }
 </style>
 </head>
 <body>
@@ -748,13 +873,16 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
     <div>
       <div class="lux-brand" aria-label="أفراحنا">أفراحنا</div>
       <h1>دعوتك <span class="goldword">تفتح زي الظرف</span>… وتوصل لكل ضيوفك بلينك واحد</h1>
-      <p class="lead">دعوات تفاعلية فاخرة بعشرة ألوان لست مناسبات — زفاف وخطوبة وتخرج وإجازة قرآن وسبوع وعيد ميلاد: ظرف أنيق بنقوش ناعمة بيفتح بلمسة، وختمه يحمل رمز المناسبة منسوجًا بداخله أول حرف من أسماء العروسين بالإنجليزية بخط انسيابي — أو أول حرف من اسم المحتفى به في باقي المناسبات — مع تلاوة وأناشيد بأصوات بشرية فقط بدون أي موسيقى. شوف معاينة فورية باسمك قبل ما تدفع.</p>
+      <p class="lead">دعوة تفاعلية فاخرة تفتح زي الظرف، بعشرة ألوان وست مناسبات — وشوف معاينة باسمك قبل ما تدفع.</p>
+      <details class="more"><summary>اعرف أكتر</summary><p>زفاف وخطوبة وتخرج وإجازة قرآن وسبوع وعيد ميلاد. ختم الظرف يحمل رمز المناسبة منسوجًا بداخله أول حرف من أسماء العروسين بالإنجليزية بخط انسيابي — أو أول حرف من اسم المحتفى به في باقي المناسبات — مع تلاوة وأناشيد بأصوات بشرية فقط، بدون أي موسيقى.</p></details>
       <ul class="hero-points">
-        <li><span class="tick">✓</span> ظرف تفاعلي بيفتح بلمسة مع تلاوة سورة الروم بصوت قارئ تختاره</li>
-        <li><span class="tick">✓</span> عدّاد تنازلي حي + برنامج الحفلة + إضافة للتقويم</li>
-        <li><span class="tick">✓</span> موقع القاعة على الخريطة وتهاني الضيوف توصل على واتسابك</li>
-        <li><span class="tick">✓</span> تمرير تلقائي بطيء وتبديل عربي / إنجليزي لضيوفك</li>
+        <li><span class="hp-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="14" width="34" height="23" rx="3"/><path d="M8 16l16 12 16-12"/><path d="M14 14l10-8 10 8"/></svg></span> ظرف بيفتح بلمسة + تلاوة الروم 21</li>
+        <li><span class="hp-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="27" r="15"/><path d="M24 19v8l6 4"/><path d="M18 6h12M24 6v6"/></svg></span> عدّاد تنازلي حي + إضافة للتقويم</li>
+        <li><span class="hp-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12h24M16 24h24M16 36h16"/><circle cx="9" cy="12" r="3"/><circle cx="9" cy="24" r="3"/><circle cx="9" cy="36" r="3"/></svg></span> برنامج الحفلة لحظة بلحظة</li>
+        <li><span class="hp-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 43S10 30.5 10 18.5a14 14 0 0 1 28 0C38 30.5 24 43 24 43z"/><circle cx="24" cy="18.5" r="5.5"/></svg></span> موقع القاعة + تهاني على واتسابك</li>
+        <li><span class="hp-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7h30a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H19l-9 8v-8H9a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z"/><path d="M24 28.5s-6-3.6-6-7.4c0-2 1.5-3.4 3.2-3.4 1.1 0 2.2.6 2.8 1.5.6-.9 1.7-1.5 2.8-1.5 1.7 0 3.2 1.4 3.2 3.4 0 3.8-6 7.4-6 7.4z"/></svg></span> عربي / إنجليزي + تمرير تلقائي</li>
       </ul>
+      <div class="nomusic-seal reveal"><div class="seal-disc" role="img" aria-label="ختم ذهبي: بدون موسيقى، أصوات بشرية فقط"><span><b>بدون موسيقى</b><small>أصوات بشرية فقط ✦</small></span></div><p>تلاوة وأناشيد بالأصوات البشرية فقط — بدون أي آلات موسيقية نهائيًا.</p></div>
       <div class="swatches" role="group" aria-label="ألوان الدعوات العشرة">
         <span class="sw-label">عشرة ألوان:</span>
         <button type="button" class="swatch" style="background:#E9D9AE" data-select-template="gold" aria-label="الذهبي العاجي" title="الذهبي العاجي"></button>
@@ -776,11 +904,13 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
       </div>
     </div>
     <div class="hero-visual">
+      <div class="phone-hand"><svg class="hand-illu" viewBox="0 0 96 96" fill="none" stroke="#B8860B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 88V52a8 8 0 0 1 16 0V40a8 8 0 0 1 16 0v8a8 8 0 0 1 14 5c3 12-4 28-18 35z" fill="rgba(255,233,189,.85)"/><path d="M44 52V34M60 48V34"/></svg>
       <div class="lux-env" id="luxHeroEnv" role="img" aria-label="ظرف دعوة ذهبي عاجي بيفتح ويطلع منه كارت أفراحنا" title="دوس على الظرف">
         <div class="lux-env-card"><b>أفراحنا</b><span>دعوتك تفتح زي الظرف ✦</span></div>
         <img class="lux-env-img" src="assets/envelope-ivory.webp" alt="" />
         <div class="lux-env-flap"></div>
         <div class="lux-env-seal">✦</div>
+      </div>
       </div>
       <div class="lux-video-wrap" id="luxVideoWrap">
         <video class="lux-hero-video" id="luxHeroVideo" src="assets/story-demo.mp4" poster="assets/envelope-ivory.webp" muted loop playsinline preload="none" aria-label="فيديو قصير: دعوة أفراحنا وهي بتفتح"></video>
@@ -803,7 +933,23 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
   <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>تسليم سريع</span>
   <span><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>تعديل بعد التسليم</span>
   <span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>دفع فودافون كاش</span>
+  <span><svg viewBox="0 0 24 24"><path d="M12 3l7 2.5V11c0 5-3 8.5-7 10-4-1.5-7-5-7-10V5.5z"/><path d="M9 12l2 2 4-4"/></svg>معاينة قبل الدفع</span>
 </div></div>
+
+
+<!-- color marquee strip -->
+<div class="color-strip">
+  <h2>عشرة ألوان… اختار لونك</h2>
+  <p class="strip-note">دوس على أي ظرف وهيتظبط لون دعوتك في نموذج الطلب ✦</p>
+  <div class="marquee" role="group" aria-label="شريط ألوان الدعوات العشرة"><div class="marquee-track"><button type="button" class="strip-item" data-select-template="gold" aria-label="اختيار لون الذهبي العاجي"><img src="assets/envelope-ivory.webp" alt="" loading="lazy" /><span>الذهبي العاجي</span></button><button type="button" class="strip-item" data-select-template="emerald" aria-label="اختيار لون الأخضر الزمردي"><img src="assets/envelope-emerald.webp" alt="" loading="lazy" /><span>الأخضر الزمردي</span></button><button type="button" class="strip-item" data-select-template="rose" aria-label="اختيار لون الوردي الرومانسي"><img src="assets/envelope-rose.webp" alt="" loading="lazy" /><span>الوردي الرومانسي</span></button><button type="button" class="strip-item" data-select-template="navy" aria-label="اختيار لون الكحلي الملكي"><img src="assets/envelope-navy.webp" alt="" loading="lazy" /><span>الكحلي الملكي</span></button><button type="button" class="strip-item" data-select-template="burgundy" aria-label="اختيار لون العنابي الفاخر"><img src="assets/envelope-burgundy.webp" alt="" loading="lazy" /><span>العنابي الفاخر</span></button><button type="button" class="strip-item" data-select-template="violet" aria-label="اختيار لون البنفسجي الملكي"><img src="assets/envelope-violet.webp" alt="" loading="lazy" /><span>البنفسجي الملكي</span></button><button type="button" class="strip-item" data-select-template="turquoise" aria-label="اختيار لون التركوازي الهادي"><img src="assets/envelope-turquoise.webp" alt="" loading="lazy" /><span>التركوازي الهادي</span></button><button type="button" class="strip-item" data-select-template="peach" aria-label="اختيار لون الخوخي الدافئ"><img src="assets/envelope-peach.webp" alt="" loading="lazy" /><span>الخوخي الدافئ</span></button><button type="button" class="strip-item" data-select-template="lavender" aria-label="اختيار لون اللافندر الفاتح"><img src="assets/envelope-lavender.webp" alt="" loading="lazy" /><span>اللافندر الفاتح</span></button><button type="button" class="strip-item" data-select-template="charcoal" aria-label="اختيار لون الفحمي الليلي"><img src="assets/envelope-charcoal.webp" alt="" loading="lazy" /><span>الفحمي الليلي</span></button><button type="button" class="strip-item" data-select-template="gold" aria-label="اختيار لون الذهبي العاجي" tabindex="-1" aria-hidden="true"><img src="assets/envelope-ivory.webp" alt="" loading="lazy" /><span>الذهبي العاجي</span></button><button type="button" class="strip-item" data-select-template="emerald" aria-label="اختيار لون الأخضر الزمردي" tabindex="-1" aria-hidden="true"><img src="assets/envelope-emerald.webp" alt="" loading="lazy" /><span>الأخضر الزمردي</span></button><button type="button" class="strip-item" data-select-template="rose" aria-label="اختيار لون الوردي الرومانسي" tabindex="-1" aria-hidden="true"><img src="assets/envelope-rose.webp" alt="" loading="lazy" /><span>الوردي الرومانسي</span></button><button type="button" class="strip-item" data-select-template="navy" aria-label="اختيار لون الكحلي الملكي" tabindex="-1" aria-hidden="true"><img src="assets/envelope-navy.webp" alt="" loading="lazy" /><span>الكحلي الملكي</span></button><button type="button" class="strip-item" data-select-template="burgundy" aria-label="اختيار لون العنابي الفاخر" tabindex="-1" aria-hidden="true"><img src="assets/envelope-burgundy.webp" alt="" loading="lazy" /><span>العنابي الفاخر</span></button><button type="button" class="strip-item" data-select-template="violet" aria-label="اختيار لون البنفسجي الملكي" tabindex="-1" aria-hidden="true"><img src="assets/envelope-violet.webp" alt="" loading="lazy" /><span>البنفسجي الملكي</span></button><button type="button" class="strip-item" data-select-template="turquoise" aria-label="اختيار لون التركوازي الهادي" tabindex="-1" aria-hidden="true"><img src="assets/envelope-turquoise.webp" alt="" loading="lazy" /><span>التركوازي الهادي</span></button><button type="button" class="strip-item" data-select-template="peach" aria-label="اختيار لون الخوخي الدافئ" tabindex="-1" aria-hidden="true"><img src="assets/envelope-peach.webp" alt="" loading="lazy" /><span>الخوخي الدافئ</span></button><button type="button" class="strip-item" data-select-template="lavender" aria-label="اختيار لون اللافندر الفاتح" tabindex="-1" aria-hidden="true"><img src="assets/envelope-lavender.webp" alt="" loading="lazy" /><span>اللافندر الفاتح</span></button><button type="button" class="strip-item" data-select-template="charcoal" aria-label="اختيار لون الفحمي الليلي" tabindex="-1" aria-hidden="true"><img src="assets/envelope-charcoal.webp" alt="" loading="lazy" /><span>الفحمي الليلي</span></button></div></div>
+</div>
+<!-- big numbers -->
+<div class="numbers-band"><div class="wrap"><div class="numbers-grid">
+  <div class="num-item reveal"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3"/><circle cx="16" cy="18" r="3"/><path d="M9 36l10-10 7 7 5-5 8 8"/></svg><div class="big">10</div><p>ألوان أظرف</p></div>
+  <div class="num-item reveal"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="30" r="10"/><circle cx="31" cy="30" r="10"/><path d="M24.5 7l-3.5 4.5 3.5 4 3.5-4z"/></svg><div class="big">6</div><p>مناسبات</p></div>
+  <div class="num-item reveal"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="19" y="5" width="10" height="21" rx="5"/><path d="M14 20a10 10 0 0 0 20 0M24 31v9M16 42h16"/><path d="M8 15a14 14 0 0 0 0 10M40 15a14 14 0 0 1 0 10"/></svg><div class="big">3</div><p>قرّاء تختار منهم</p></div>
+  <div class="num-item reveal"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M13 35L35 13"/><path d="M28 15v13"/><circle cx="23.5" cy="28" r="4.5"/></svg><div class="big">0</div><p>موسيقى — أصوات فقط</p></div>
+</div></div></div>
 
 <!-- ================= STEPS ================= -->
 <section id="how">
@@ -811,24 +957,52 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
     <div class="sec-head reveal">
       <div class="ornament"><span>✦</span></div>
       <h2>إزاي بتشتغل؟</h2>
-      <p>ثلاث خطوات بسيطة من اختيار اللون لحد ما اللينك يوصل لضيوفك.</p>
+      <p>ثلاث خطوات… واللينك يوصل لضيوفك.</p>
     </div>
     <div class="steps">
       <div class="step reveal">
-        <div class="lux-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div><div class="num">1</div>
+        <div class="lux-step-ico" aria-hidden="true"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="14" width="34" height="23" rx="3"/><path d="M8 16l16 12 16-12"/><path d="M14 14l10-8 10 8"/></svg></div><div class="num">1</div>
         <h3>اختار وعبّي بياناتك</h3>
-        <p>اختار لون الدعوة من عشرة ألوان، والقارئ والنشيد اللي يعجبوك، واكتب أسماء العروسين والتاريخ والقاعة ورقم الواتساب اللي هتوصله التهاني — وأضف أي إضافات تحبها زي صورة العروسين أو نسخة ثانية لضيوف العروسة.</p>
+        <p>اللون والقارئ والنشيد وبياناتكم — في دقائق.</p><details class="more"><summary>اعرف أكتر</summary><p>اكتب أسماء العروسين والتاريخ والقاعة ورقم الواتساب اللي هتوصله التهاني، وأضف أي إضافات تحبها زي صورة العروسين أو نسخة ثانية لضيوف العروسة.</p></details>
       </div>
       <div class="step reveal">
-        <div class="lux-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4M9.5 8l2 2 3.5-4"/></svg></div><div class="num">2</div>
+        <div class="lux-step-ico" aria-hidden="true"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="15" y="4" width="18" height="40" rx="4"/><path d="M21 39h6"/><path d="M20.5 21l3 3 6-7"/><path d="M20 10h8"/></svg></div><div class="num">2</div>
         <h3>ادفع فودافون كاش</h3>
-        <p>حوّل إجمالي طلبك فودافون كاش على الرقم اللي هيظهر لك، وابعت صورة التحويل واتساب مع ملخص طلبك بضغطة واحدة.</p>
+        <p>حوّل الإجمالي فودافون كاش، وابعت صورة التحويل واتساب.</p><details class="more"><summary>اعرف أكتر</summary><p>الرقم والمبلغ بيظهروا لك جاهزين للنسخ، وملخص طلبك بيتبعت مع صورة التحويل بضغطة واحدة.</p></details>
       </div>
       <div class="step reveal">
-        <div class="lux-step-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div><div class="num">3</div>
+        <div class="lux-step-ico" aria-hidden="true"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 28a7 7 0 0 0 10 0l6-6a7 7 0 0 0-10-10l-3 3"/><path d="M28 20a7 7 0 0 0-10 0l-6 6a7 7 0 0 0 10 10l3-3"/><path d="M38 6l.9 2.4L41.5 9l-2.6.9L38 12.5l-.9-2.6L34.5 9l2.6-.6z"/></svg></div><div class="num">3</div>
         <h3>استلم لينك دعوتك</h3>
-        <p>بعد تأكيد الدفع هتستلم لينك دعوتك باسم العريس والعروسة، جاهز تبعته لكل ضيوفك على واتساب وفيسبوك.</p>
+        <p>لينك باسمكم، جاهز لكل ضيوفك.</p><details class="more"><summary>اعرف أكتر</summary><p>بعد تأكيد الدفع هتستلم لينك دعوتك باسم العريس والعروسة على واتساب، وتبعته لضيوفك على واتساب وفيسبوك.</p></details>
       </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- how guests see it -->
+<section id="guest-view">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="ornament"><span>✦</span></div>
+      <h2>إزاي ضيوفك هيشوفوها؟</h2><p>من اللينك للتهنئة… في ثلاث لمسات.</p></div>
+    <div class="guest-seq">
+      <div class="guest-step reveal"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="14" width="34" height="23" rx="3"/><path d="M8 16l16 12 16-12"/><path d="M14 14l10-8 10 8"/></svg><h3>١ · ظرف أنيق</h3><p>يوصلهم لينك باسمكم</p></div>
+      <div class="guest-step reveal"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="15" y="4" width="18" height="40" rx="4"/><path d="M21 39h6"/><rect x="19" y="16" width="10" height="8" rx="1.5"/><path d="M19 17.5l5 4 5-4"/></svg><h3>٢ · بيفتح بلمسة</h3><p>تلاوة وعدّاد وبرنامج الحفلة</p></div>
+      <div class="guest-step reveal"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7h30a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H19l-9 8v-8H9a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z"/><path d="M24 28.5s-6-3.6-6-7.4c0-2 1.5-3.4 3.2-3.4 1.1 0 2.2.6 2.8 1.5.6-.9 1.7-1.5 2.8-1.5 1.7 0 3.2 1.4 3.2 3.4 0 3.8-6 7.4-6 7.4z"/></svg><h3>٣ · تهنئة واتساب</h3><p>تهنئة وتأكيد حضور على رقمك</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- paper vs interactive -->
+<section id="before-after" style="background:var(--bg-soft);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="ornament"><span>✦</span></div>
+      <h2>دعوة ورقية… ولا تفاعلية؟</h2><p>نفس الفرحة، وتجربة أغنى لضيوفك.</p></div>
+    <div class="ba-grid">
+      <div class="ba-card reveal"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5h14l6 6v32H15z"/><path d="M29 5v6h6"/><path d="M20 19h10M20 26h10M20 33h6"/></svg><h3>الدعوة الورقية</h3>
+        <ul><li>كارت مطبوع بيُسلَّم باليد</li><li>التاريخ والمكان بس</li><li>الضيف يدور على العنوان بنفسه</li></ul></div>
+      <div class="ba-card after reveal"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="15" y="4" width="18" height="40" rx="4"/><path d="M21 39h6"/><rect x="19" y="16" width="10" height="8" rx="1.5"/><path d="M19 17.5l5 4 5-4"/></svg><h3>دعوة أفراحنا ✦</h3>
+        <ul><li>ظرف بيفتح بلمسة مع تلاوة</li><li>عدّاد وبرنامج وخريطة القاعة</li><li>تهنئة وتأكيد حضور على واتسابك</li></ul></div>
     </div>
   </div>
 </section>
@@ -837,7 +1011,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
 <section id="lux-demo">
   <div class="wrap">
     <div class="sec-head reveal"><div class="ornament"><span>✦</span></div>
-      <h2>شوف بنفسك</h2><p>جرّب دعوة حقيقية من موبايلك قبل ما تطلب — نفس التجربة اللي هتوصل لضيوفك.</p></div>
+      <h2>شوف بنفسك</h2><p>جرّب دعوة حقيقية من موبايلك — نفس تجربة ضيوفك.</p></div>
     <div class="lux-phone reveal"><iframe src="mahmoud-dina/" title="دعوة تجريبية — محمود ودينا" loading="lazy"></iframe></div>
     <p class="lux-demo-note">دي دعوة تجريبية — جرّب تفتح الظرف ✦</p>
   </div>
@@ -849,7 +1023,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
     <div class="sec-head reveal">
       <div class="ornament"><span>✦</span></div>
       <h2>اختار لون دعوتك من عشرة ألوان</h2>
-      <p>كل الألوان بنفس التجربة التفاعلية الكاملة: فتح الظرف، التلاوة والنشيد، التمرير البطيء، العدّاد، والتهاني. الأظرف اللي تحت صور حقيقية لأظرف دعواتنا.</p>
+      <p>نفس التجربة الكاملة في كل لون — والصور دي أظرفنا الحقيقية.</p><details class="more"><summary>اعرف أكتر</summary><p>فتح الظرف، التلاوة والنشيد، التمرير البطيء، العدّاد، والتهاني — التجربة والحركة والصوت متطابقة في العشرة ألوان، واللون بس هو اللي بيختلف.</p></details>
     </div>
     <div class="templates">
       <article class="tpl-card reveal">
@@ -859,7 +1033,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
         </div>
         <div class="tpl-body">
           <h3><span class="tpl-dot" style="background:#E9D9AE"></span>الذهبي العاجي</h3>
-          <p>ظرف عاجي فاخر بنقوش بارزة وختم على شكل ورقة شجر ذهبية. طابع كلاسيكي هادي يناسب القاعات الفندقية والأفراح الراقية.</p>
+          <p>عاجي فاخر بختم ورقة ذهبية — كلاسيكي وراقي.</p><details class="more"><summary>اعرف أكتر</summary><p>نقوش بارزة وطابع هادي يناسب القاعات الفندقية والأفراح الراقية.</p></details>
           <div class="chips">
             <span class="chip">عاجي × ذهبي</span>
             <span class="chip">ظرف بيفتح بلمسة</span>
@@ -880,7 +1054,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
         </div>
         <div class="tpl-body">
           <h3><span class="tpl-dot" style="background:#0C3B2E"></span>الأخضر الزمردي</h3>
-          <p>ظرف أخضر زمردي غامق بنقوش ذهبية لامعة وختم ورقة ذهبية. طابع ملكي جريء بيليق جدًا مع قاعات الحدائق والإضاءات الذهبية.</p>
+          <p>زمردي ملكي بنقوش ذهبية لامعة.</p><details class="more"><summary>اعرف أكتر</summary><p>طابع جريء بيليق جدًا مع قاعات الحدائق والإضاءات الذهبية.</p></details>
           <div class="chips">
             <span class="chip">زمردي × ذهبي</span>
             <span class="chip">ظرف بيفتح بلمسة</span>
@@ -889,7 +1063,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
           <div class="tpl-actions">
             <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://tarekhafiz25.github.io/Mahmoud-Dina/mahmoud-dina-wedding-invitation.html">معاينة التجربة الحية</a>
           </div>
-          <p class="tpl-note">نفس تجربة المعاينة الحية بلونك المختار — التجربة والحركة والصوت متطابقة، واللون بس هو اللي بيختلف.</p>
+          <p class="tpl-note">نفس التجربة الحية — اللون بس بيختلف.</p>
           <button type="button" class="btn btn-emerald tpl-select" data-select-template="emerald">اختيار هذا اللون</button>
         </div>
       </article>
@@ -901,7 +1075,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
         </div>
         <div class="tpl-body">
           <h3><span class="tpl-dot" style="background:#B76E79"></span>الوردي الرومانسي</h3>
-          <p>ظرف وردي رقيق بنقوش ناعمة وخفيفة بلمسات روز جولد دافئة وختم ورقة ذهبية. اختيار العرايس الأول للأفراح النهارية وديكورات الورد الوردي والأبيض.</p>
+          <p>وردي رقيق بلمسات روز جولد دافئة.</p><details class="more"><summary>اعرف أكتر</summary><p>اختيار العرايس الأول للأفراح النهارية وديكورات الورد الوردي والأبيض.</p></details>
           <div class="chips">
             <span class="chip">وردي × روز جولد</span>
             <span class="chip">ظرف بيفتح بلمسة</span>
@@ -910,7 +1084,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
           <div class="tpl-actions">
             <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://tarekhafiz25.github.io/Mahmoud-Dina/mahmoud-dina-wedding-invitation.html">معاينة التجربة الحية</a>
           </div>
-          <p class="tpl-note">نفس تجربة المعاينة الحية بلونك المختار — التجربة والحركة والصوت متطابقة، واللون بس هو اللي بيختلف.</p>
+          <p class="tpl-note">نفس التجربة الحية — اللون بس بيختلف.</p>
           <button type="button" class="btn btn-emerald tpl-select" data-select-template="rose">اختيار هذا اللون</button>
         </div>
       </article>
@@ -922,7 +1096,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
         </div>
         <div class="tpl-body">
           <h3><span class="tpl-dot" style="background:#16294D"></span>الكحلي الملكي</h3>
-          <p>ظرف كحلي غامق وقور بنقوش وختم ذهبي فخم. هيبة وهدوء في نفس الوقت، وبيبرز جدًا مع بدلة العريس الكحلي وقاعات الأمسيات.</p>
+          <p>كحلي وقور بختم ذهبي فخم.</p><details class="more"><summary>اعرف أكتر</summary><p>هيبة وهدوء في نفس الوقت، وبيبرز مع بدلة العريس الكحلي وقاعات الأمسيات.</p></details>
           <div class="chips">
             <span class="chip">كحلي × ذهبي</span>
             <span class="chip">ظرف بيفتح بلمسة</span>
@@ -931,7 +1105,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
           <div class="tpl-actions">
             <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://tarekhafiz25.github.io/Mahmoud-Dina/mahmoud-dina-wedding-invitation.html">معاينة التجربة الحية</a>
           </div>
-          <p class="tpl-note">نفس تجربة المعاينة الحية بلونك المختار — التجربة والحركة والصوت متطابقة، واللون بس هو اللي بيختلف.</p>
+          <p class="tpl-note">نفس التجربة الحية — اللون بس بيختلف.</p>
           <button type="button" class="btn btn-emerald tpl-select" data-select-template="navy">اختيار هذا اللون</button>
         </div>
       </article>
@@ -943,7 +1117,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
         </div>
         <div class="tpl-body">
           <h3><span class="tpl-dot" style="background:#5E1224"></span>العنابي الفاخر</h3>
-          <p>ظرف عنابي عميق (نبيتي) بنقوش ذهبية ناعمة وخفيفة وختم ورقة ذهبية. لون جريء ودافئ بيخطف العين، ومثالي لأفراح الشتاء والديكورات العنابية والذهبية.</p>
+          <p>عنابي عميق جريء ودافئ.</p><details class="more"><summary>اعرف أكتر</summary><p>مثالي لأفراح الشتاء والديكورات العنابية والذهبية.</p></details>
           <div class="chips">
             <span class="chip">عنابي × ذهبي</span>
             <span class="chip">ظرف بيفتح بلمسة</span>
@@ -952,7 +1126,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
           <div class="tpl-actions">
             <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://tarekhafiz25.github.io/Mahmoud-Dina/mahmoud-dina-wedding-invitation.html">معاينة التجربة الحية</a>
           </div>
-          <p class="tpl-note">نفس تجربة المعاينة الحية بلونك المختار — التجربة والحركة والصوت متطابقة، واللون بس هو اللي بيختلف.</p>
+          <p class="tpl-note">نفس التجربة الحية — اللون بس بيختلف.</p>
           <button type="button" class="btn btn-emerald tpl-select" data-select-template="burgundy">اختيار هذا اللون</button>
         </div>
       </article>
@@ -964,7 +1138,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
         </div>
         <div class="tpl-body">
           <h3><span class="tpl-dot" style="background:#4B2E83"></span>البنفسجي الملكي</h3>
-          <p>ظرف بنفسجي ملكي غامق بنقوش ذهبية ناعمة وخفيفة وختم ورقة ذهبية لامع. لون الأمراء من زمان، وبيعمل دعوة مختلفة ومميزة عن أي دعوة تانية هتوصل لضيوفك.</p>
+          <p>بنفسجي ملكي — لون الأمراء.</p><details class="more"><summary>اعرف أكتر</summary><p>دعوة مختلفة ومميزة عن أي دعوة تانية هتوصل لضيوفك.</p></details>
           <div class="chips">
             <span class="chip">بنفسجي × ذهبي</span>
             <span class="chip">ظرف بيفتح بلمسة</span>
@@ -973,7 +1147,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
           <div class="tpl-actions">
             <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://tarekhafiz25.github.io/Mahmoud-Dina/mahmoud-dina-wedding-invitation.html">معاينة التجربة الحية</a>
           </div>
-          <p class="tpl-note">نفس تجربة المعاينة الحية بلونك المختار — التجربة والحركة والصوت متطابقة، واللون بس هو اللي بيختلف.</p>
+          <p class="tpl-note">نفس التجربة الحية — اللون بس بيختلف.</p>
           <button type="button" class="btn btn-emerald tpl-select" data-select-template="violet">اختيار هذا اللون</button>
         </div>
       </article>
@@ -985,7 +1159,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
         </div>
         <div class="tpl-body">
           <h3><span class="tpl-dot" style="background:#2E8C83"></span>التركوازي الهادي</h3>
-          <p>ظرف تركوازي هادي مستوحى من ألوان البحر بنقوش ناعمة وختم ورقة ذهبية. إحساس صيفي منعش بيليق جدًا مع أفراح النهار والقاعات المطلة على البحر والحدائق.</p>
+          <p>تركوازي هادي من ألوان البحر.</p><details class="more"><summary>اعرف أكتر</summary><p>إحساس صيفي منعش لأفراح النهار والقاعات المطلة على البحر والحدائق.</p></details>
           <div class="chips">
             <span class="chip">تركوازي × ذهبي</span>
             <span class="chip">ظرف بيفتح بلمسة</span>
@@ -994,7 +1168,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
           <div class="tpl-actions">
             <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://tarekhafiz25.github.io/Mahmoud-Dina/mahmoud-dina-wedding-invitation.html">معاينة التجربة الحية</a>
           </div>
-          <p class="tpl-note">نفس تجربة المعاينة الحية بلونك المختار — التجربة والحركة والصوت متطابقة، واللون بس هو اللي بيختلف.</p>
+          <p class="tpl-note">نفس التجربة الحية — اللون بس بيختلف.</p>
           <button type="button" class="btn btn-emerald tpl-select" data-select-template="turquoise">اختيار هذا اللون</button>
         </div>
       </article>
@@ -1006,7 +1180,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
         </div>
         <div class="tpl-body">
           <h3><span class="tpl-dot" style="background:#E0A173"></span>الخوخي الدافئ</h3>
-          <p>ظرف خوخي دافئ بدرجة ناعمة مبهجة ونقوش خفيفة وختم ورقة ذهبية. لون الشمس وقت الغروب — دافئ ورومانسي، ومثالي لديكورات الورد الخوخي والأبيض.</p>
+          <p>خوخي دافئ — لون غروب الشمس.</p><details class="more"><summary>اعرف أكتر</summary><p>رومانسي ومبهج، ومثالي لديكورات الورد الخوخي والأبيض.</p></details>
           <div class="chips">
             <span class="chip">خوخي × ذهبي</span>
             <span class="chip">ظرف بيفتح بلمسة</span>
@@ -1015,7 +1189,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
           <div class="tpl-actions">
             <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://tarekhafiz25.github.io/Mahmoud-Dina/mahmoud-dina-wedding-invitation.html">معاينة التجربة الحية</a>
           </div>
-          <p class="tpl-note">نفس تجربة المعاينة الحية بلونك المختار — التجربة والحركة والصوت متطابقة، واللون بس هو اللي بيختلف.</p>
+          <p class="tpl-note">نفس التجربة الحية — اللون بس بيختلف.</p>
           <button type="button" class="btn btn-emerald tpl-select" data-select-template="peach">اختيار هذا اللون</button>
         </div>
       </article>
@@ -1027,7 +1201,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
         </div>
         <div class="tpl-body">
           <h3><span class="tpl-dot" style="background:#A58BD0"></span>اللافندر الفاتح</h3>
-          <p>ظرف لافندر فاتح حالم بنقوش ناعمة وختم ورقة ذهبية. رقة ونعومة في لون واحد، وبيخطف العين مع ديكورات اللافندر والورد البنفسجي الفاتح.</p>
+          <p>لافندر فاتح حالم وناعم.</p><details class="more"><summary>اعرف أكتر</summary><p>بيخطف العين مع ديكورات اللافندر والورد البنفسجي الفاتح.</p></details>
           <div class="chips">
             <span class="chip">لافندر × ذهبي</span>
             <span class="chip">ظرف بيفتح بلمسة</span>
@@ -1036,7 +1210,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
           <div class="tpl-actions">
             <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://tarekhafiz25.github.io/Mahmoud-Dina/mahmoud-dina-wedding-invitation.html">معاينة التجربة الحية</a>
           </div>
-          <p class="tpl-note">نفس تجربة المعاينة الحية بلونك المختار — التجربة والحركة والصوت متطابقة، واللون بس هو اللي بيختلف.</p>
+          <p class="tpl-note">نفس التجربة الحية — اللون بس بيختلف.</p>
           <button type="button" class="btn btn-emerald tpl-select" data-select-template="lavender">اختيار هذا اللون</button>
         </div>
       </article>
@@ -1048,7 +1222,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
         </div>
         <div class="tpl-body">
           <h3><span class="tpl-dot" style="background:#26262B"></span>الفحمي الليلي</h3>
-          <p>ظرف فحمي ليلي جريء بنقوش وختم ذهبي لامع بيبرز عليه بقوة. فخامة ليلية مختلفة عن أي لون تاني، ومثالي لأفراح الأمسيات والقاعات الداكنة الفاخرة.</p>
+          <p>فحمي ليلي بختم ذهبي بيبرز بقوة.</p><details class="more"><summary>اعرف أكتر</summary><p>فخامة ليلية لأفراح الأمسيات والقاعات الداكنة الفاخرة.</p></details>
           <div class="chips">
             <span class="chip">فحمي × ذهبي</span>
             <span class="chip">ظرف بيفتح بلمسة</span>
@@ -1057,7 +1231,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
           <div class="tpl-actions">
             <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://tarekhafiz25.github.io/Mahmoud-Dina/mahmoud-dina-wedding-invitation.html">معاينة التجربة الحية</a>
           </div>
-          <p class="tpl-note">نفس تجربة المعاينة الحية بلونك المختار — التجربة والحركة والصوت متطابقة، واللون بس هو اللي بيختلف.</p>
+          <p class="tpl-note">نفس التجربة الحية — اللون بس بيختلف.</p>
           <button type="button" class="btn btn-emerald tpl-select" data-select-template="charcoal">اختيار هذا اللون</button>
         </div>
       </article>
@@ -1069,7 +1243,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
 <section id="lux-occasions">
   <div class="wrap">
     <div class="sec-head reveal"><div class="ornament"><span>✦</span></div>
-      <h2>مناسبتك إيه؟</h2><p>ست مناسبات بنفس التجربة الفاخرة — دوس على مناسبتك وهنظبط لك نموذج الطلب عليها.</p></div>
+      <h2>مناسبتك إيه؟</h2><p>دوس على مناسبتك وهنظبط لك نموذج الطلب.</p></div>
     <div class="lux-occ-grid">
       <button type="button" class="lux-occ reveal" data-lux-occasion="wedding"><svg viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="28" r="9.5"/><circle cx="30.5" cy="28" r="9.5"/><path d="M24 6l-3.2 4.2L24 13.5l3.2-3.3z" fill="#FFB300" stroke="none"/></svg><h3>زفاف</h3><span class="lux-price">299 جنيه</span><p>خاتمان منسوج جواهم أول حرف من أسمائكم</p></button>
       <button type="button" class="lux-occ reveal" data-lux-occasion="engagement"><svg viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="30" r="10.5"/><path d="M24 8.5c1.2-1.9 4.4-1.9 5.3.2.7 1.7-.3 3.4-1.8 4.7L24 16.6l-3.5-3.2C19 12.1 18 10.4 18.7 8.7c.9-2.1 4.1-2.1 5.3-.2z" fill="#FFB300" stroke="none"/></svg><h3>خطوبة / كتب كتاب</h3><span class="lux-price">149 جنيه</span><p>خاتم وقلب ذهبي لليلة الخطوبة</p></button>
@@ -1092,13 +1266,13 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
       <div class="sec-head" style="margin-bottom:0">
         <div class="ornament"><span>✦</span></div>
         <h2>مش لاقي اللي في دماغك؟</h2>
-        <p>لو عندك فكرة دعوة مختلفة — لون مش موجود، تصميم خاص، أو لمسة معينة شفتها وعجبتك — كلمنا وهنعملها لك دعوة مخصصة بالكامل. سعر الدعوات المخصصة بيتم الاتفاق عليه مع صاحب الخدمة حسب الفكرة والتنفيذ.</p>
+        <p>فكرة مختلفة؟ كلمنا وهنعملها لك دعوة مخصصة بالكامل.</p><details class="more"><summary>اعرف أكتر</summary><p>لون مش موجود، تصميم خاص، أو لمسة معينة شفتها وعجبتك — سعر الدعوات المخصصة بيتم الاتفاق عليه مع صاحب الخدمة حسب الفكرة والتنفيذ.</p></details>
       </div>
       <div class="custom-actions">
         <a class="btn btn-gold" target="_blank" rel="noopener" href="https://wa.me/201000783581?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%A3%D9%81%D8%B1%D8%A7%D8%AD%D9%86%D8%A7%20%F0%9F%8C%BF%20%D8%A3%D9%86%D8%A7%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%AF%D8%B9%D9%88%D8%A9%20%D9%85%D8%AE%D8%B5%D8%B5%D8%A9%20%D8%A8%D9%81%D9%83%D8%B1%D8%A9%20%D9%85%D8%AE%D8%AA%D9%84%D9%81%D8%A9%D8%8C%20%D9%85%D9%85%D9%83%D9%86%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%D8%9F">اطلب دعوة مخصصة</a>
         <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/201000783581?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%A3%D9%81%D8%B1%D8%A7%D8%AD%D9%86%D8%A7%20%F0%9F%8C%BF%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D9%82%D8%AA%D8%B1%D8%A7%D8%AD%20%D9%84%D8%AA%D8%AD%D8%B3%D9%8A%D9%86%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9%3A">ابعت اقتراحك</a>
       </div>
-      <p style="text-align:center;color:var(--muted);margin:16px 0 0;font-size:.95rem">أو لو عندك أي اقتراح يطوّر الخدمة ويخلي تجربة ضيوفك أحلى، هنسمعه باهتمام — اقتراحات عملائنا هي اللي بتكبّر أفراحنا.</p>
+      <p style="text-align:center;color:var(--muted);margin:16px 0 0;font-size:.95rem">اقتراحاتكم هي اللي بتكبّر أفراحنا ✦</p>
     </div>
   </div>
 </section>
@@ -1109,7 +1283,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
     <div class="sec-head reveal">
       <div class="ornament"><span>✦</span></div>
       <h2>ختم الظرف منقوش بأسمائكم</h2>
-      <p>نقوش الكارت نفسه خفيفة وناعمة، واللمسة الشخصية كلها في مكان فتح الظرف: الختم الذهبي اللي الضيف بيدوس عليه عشان يفتح الدعوة.</p>
+      <p>اللمسة الشخصية في ختم فتح الظرف الذهبي.</p>
     </div>
     <div class="seal-grid">
       <figure class="reveal">
@@ -1117,10 +1291,8 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
         <figcaption>عينة حقيقية: ختم زمردي منقوش بـ A &amp; L لأحمد ولمياء</figcaption>
       </figure>
       <div class="seal-copy reveal">
-        <h3>حرفان جوه الخاتمين… وحرف منسوج في رمز كل مناسبة</h3>
-        <p>في دعوات <b>الزفاف والخطوبة</b> بيحمل ختم فتح الظرف خاتمين ذهبيين متشابكين، وبداخل كل خاتم أول حرف من اسم صاحبه بالإنجليزية بخط انسيابي مائل بالذهبي — حرف العريس جوه خاتم وحرف العروسة جوه الخاتم التاني، زي حرفي <span class="ltr" style="display:inline-block">A &amp; L</span>.</p>
-        <p>وفي دعوات <b>التخرج وإجازة القرآن والسبوع وعيد الميلاد</b> بيتنسج أول حرف من اسم المحتفى به بالإنجليزية جوه رمز المناسبة نفسه — جوه قبعة التخرج، أو المصحف، أو الهلال، أو البالونات — فالدعوة بتبقى باسمه من أول لمسة.</p>
-        <p>النقش مشمول في سعر الدعوة من غير أي زيادة — في نموذج الطلب هتكتب الحرفين بنفسك، أو سيبهم فاضيين وهناخدهم من أول حرف في أسمائكم الإنجليزية لو كتبتوها.</p>
+        <div class="seal-illu"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="30" r="10"/><circle cx="31" cy="30" r="10"/><path d="M24.5 7l-3.5 4.5 3.5 4 3.5-4z"/></svg></div><h3>حرفان جوه الخاتمين… وحرف في رمز كل مناسبة</h3>
+<p>حرف العريس وحرف العروسة، منسوجين بالذهبي جوه الخاتمين — والنقش مشمول في السعر.</p><details class="more"><summary>اعرف أكتر</summary><p>في الزفاف والخطوبة: خاتمان ذهبيان متشابكان، وبداخل كل خاتم أول حرف من اسم صاحبه بالإنجليزية بخط انسيابي مائل، زي <span class="ltr" style="display:inline-block">A &amp; L</span>. وفي التخرج وإجازة القرآن والسبوع وعيد الميلاد بيتنسج أول حرف من اسم المحتفى به جوه رمز المناسبة نفسه — قبعة التخرج أو المصحف أو الهلال أو البالونات. اكتب الحرفين في نموذج الطلب، أو سيبهم فاضيين وهناخدهم من أسمائكم الإنجليزية.</p></details>
         <span class="mono-demo">A &amp; L</span>
       </div>
     </div>
@@ -1133,46 +1305,46 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
     <div class="sec-head reveal">
       <div class="ornament"><span>✦</span></div>
       <h2>ضيوفك مش بس هيتفرجوا… هيشاركوك الفرحة</h2>
-      <p>نموذج التهنئة جوه كل دعوة أغنى من مجرد رسالة — دي مزايا مضمّنة في سعر الدعوة من غير أي زيادة.</p>
+      <p>مزايا مضمّنة في سعر الدعوة — من غير أي زيادة.</p>
     </div>
     <div class="features">
       <div class="feature reveal">
-        <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div class="f-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 42h34"/><path d="M11 42V19l13-9 13 9v23"/><path d="M19 42V30h10v12"/><circle cx="24" cy="20" r="2.5"/></svg></div>
         <h3>تأكيد الحضور</h3>
-        <p>كل ضيف بيأكد حضوره من جوه الدعوة نفسها، فتعرف عدد الحضور الفعلي قبل الفرح وتظبط قاعتك وترتيباتك على أساسه.</p>
+        <p>ضيوفك يأكدوا من جوه الدعوة.</p><details class="more"><summary>اعرف أكتر</summary><p>تعرف عدد الحضور الفعلي قبل الفرح، وتظبط قاعتك وترتيباتك على أساسه.</p></details>
       </div>
       <div class="feature reveal">
         <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <h3>عدد المرافقين</h3>
-        <p>الضيف بيحدد هييجي معاه كام مرافق، فعدد الكراسي والضيافة بيبقى محسوب من بدري ومن غير مفاجآت يوم الفرح.</p>
+        <h3>المرافقين</h3>
+        <p>كل ضيف يحدد عدد مرافقيه.</p><details class="more"><summary>اعرف أكتر</summary><p>الكراسي والضيافة محسوبة من بدري — من غير مفاجآت يوم الفرح.</p></details>
       </div>
       <div class="feature reveal">
         <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></div>
-        <h3>صفحة متابعة تأكيدات الحضور</h3>
-        <p>مع دعوتك هتستلم صفحة متابعة خاصة بيك تجمع ردود ضيوفك في مكان واحد: مين أكّد الحضور، ومين اعتذر، وعدد المرافقين مع كل واحد — فترتيبات القاعة والضيافة تبقى مبنية على أرقام واضحة. الردود بتوصلك على واتساب وبتضيفها للصفحة بنفسك بسهولة، فهي مش لحظية تمامًا لكنها بتديك الصورة كاملة قبل المناسبة.</p>
+        <h3>متابعة الحضور</h3>
+        <p>صفحة خاصة تجمع ردود ضيوفك.</p><details class="more"><summary>اعرف أكتر</summary><p>مين أكّد، ومين اعتذر، وعدد المرافقين — في مكان واحد. بصراحة: الردود بتوصلك على واتساب وبتضيفها للصفحة بنفسك بسهولة، فهي مش لحظية تمامًا، لكنها بتديك الصورة كاملة قبل المناسبة عشان تظبط القاعة والضيافة.</p></details>
       </div>
       <div class="feature reveal">
         <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
-        <h3>طلب أغنية لليلة الفرح</h3>
-        <p>كل ضيف يقدر يقترح أغنية أو نشيد يحب يسمعه في ليلة الفرح، فتتجمع لك قائمة طلبات جاهزة تديها للدي جي أو فرقة الإنشاد.</p>
+        <h3>طلب نشيد</h3>
+        <p>ضيوفك يقترحوا نشيد ليلة الفرح.</p><details class="more"><summary>اعرف أكتر</summary><p>تتجمع لك قائمة طلبات جاهزة تديها للدي جي أو فرقة الإنشاد.</p></details>
       </div>
       <div class="feature reveal">
         <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>
         <h3>صورة مع التهنئة</h3>
-        <p>الضيف يقدر يرفق صورة مع تهنئته — صورة قديمة تجمعكم أو سيلفي من الفرح — فالتهاني بتوصل لك ذكريات مش كلام بس.</p>
+        <p>التهاني توصل ذكريات، مش كلام بس.</p><details class="more"><summary>اعرف أكتر</summary><p>الضيف يرفق صورة قديمة تجمعكم أو سيلفي من الفرح مع تهنئته.</p></details>
       </div>
       <div class="feature reveal">
         <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></div>
-        <h3>QR كود جاهز للطباعة</h3>
-        <p>كل دعوة بييجي معها QR كود بجودة عالية جاهز للطباعة: حطه على كارت صغير أو على ترابيزات القاعة، والضيف يفتح الدعوة بكاميرا موبايله في ثانية.</p>
+        <h3>QR للطباعة</h3>
+        <p>QR بجودة عالية مع كل دعوة.</p><details class="more"><summary>اعرف أكتر</summary><p>حطه على كارت صغير أو ترابيزات القاعة، والضيف يفتح الدعوة بكاميرا موبايله في ثانية.</p></details>
       </div>
       <div class="feature feature-wide reveal">
         <div class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5"/><path d="M12 8h.01"/></svg></div>
-        <h3>صورة قاعتكم في الدعوة</h3>
-        <p>قسم القاعة في دعوتك يقدر يعرض صورة قاعتكم الحقيقية جنب اسمها وعنوانها وزرار الاتجاهات — اختاروا الخيار ده مجانًا من نموذج الطلب وابعتوا صورة القاعة على واتساب.</p>
+        <h3>صورة القاعة</h3>
+        <p>صورة قاعتكم الحقيقية في الدعوة — مجانًا.</p><details class="more"><summary>اعرف أكتر</summary><p>تظهر جنب اسم القاعة وعنوانها وزرار الاتجاهات. اختاروا الخيار من نموذج الطلب وابعتوا الصورة على واتساب.</p></details>
       </div>
     </div>
-    <p class="signature-note reveal">وكل دعوة بتحمل أسفلها توقيعًا صغيرًا أنيقًا: <b>«صُنعت عبر أفراحنا»</b> — بيفتح صفحة المنصة دي، وهو الطريقة اللي ضيوفك بيكتشفوا بيها المنصة ويطلبوا دعوات أفراحهم منها.</p>
+    <p class="signature-note reveal">أسفل كل دعوة توقيع أنيق: <b>«صُنعت عبر أفراحنا»</b> ✦</p>
   </div>
 </section>
 
@@ -1182,38 +1354,38 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
     <div class="sec-head reveal">
       <div class="ornament"><span>✦</span></div>
       <h2>صوتيات بأصوات بشرية فقط</h2>
-      <p>كل صوتياتنا آيات وأناشيد بالأصوات البشرية فقط — بدون أي آلات موسيقية نهائيًا. اختار القارئ والنشيد اللي يليقوا بليلة عمرك.</p>
+      <p>آيات وأناشيد بأصوات بشرية فقط — بدون موسيقى نهائيًا.</p><details class="more"><summary>اعرف أكتر</summary><p>اختار القارئ والنشيد اللي يليقوا بليلة عمرك، أو اكتفي بالتلاوة بس. كل الاختيارات بدون آلات موسيقية 100%.</p></details>
     </div>
     <p class="verse reveal">﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ﴾</p>
     <p class="verse-src reveal">سورة الروم — الآية 21</p>
 
     <div class="audio-sub reveal">
       <h3>أولًا: اختار صوت التلاوة</h3>
-      <p>التلاوة (البسملة + سورة الروم آية 21) بتشتغل مع فتح الظرف — اختار قارئك المفضل واسمع الفرق بنفسك.</p>
+      <p>البسملة + الروم 21 مع فتح الظرف — اسمع واختار.</p>
     </div>
     <div class="audio-grid">
-      <div class="audio-card reveal">
+      <div class="audio-card reveal"><div class="audio-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="19" y="5" width="10" height="21" rx="5"/><path d="M14 20a10 10 0 0 0 20 0M24 31v9M16 42h16"/><path d="M8 15a14 14 0 0 0 0 10M40 15a14 14 0 0 1 0 10"/></svg></div>
         <span class="kind">قارئ — اختيار 1</span>
         <h3>مشاري راشد العفاسي</h3>
-        <p>صوت هادئ ومحبوب، وهو صوت التلاوة في نماذجنا الحية. لو بتحب الخشوع الهادي في أول لحظة من الدعوة، ده اختيارك.</p>
+        <p>خشوع هادئ ومحبوب.</p>
         <div class="play-row">
           <button type="button" class="play-btn" data-audio="assets/audio/rum-21-alafasy.mp3">▶ استمع للتلاوة</button>
           <button type="button" class="pick-btn" data-pick-reciter="alafasy">اختياره في الطلب</button>
         </div>
       </div>
-      <div class="audio-card reveal">
+      <div class="audio-card reveal"><div class="audio-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="19" y="5" width="10" height="21" rx="5"/><path d="M14 20a10 10 0 0 0 20 0M24 31v9M16 42h16"/><path d="M8 15a14 14 0 0 0 0 10M40 15a14 14 0 0 1 0 10"/></svg></div>
         <span class="kind">قارئ — اختيار 2</span>
         <h3>محمد صديق المنشاوي</h3>
-        <p>صوت الترتيل الخاشع الشهير بـ «الصوت الباكي». لو أهل العروسين من محبي المدرسة المصرية الأصيلة، المنشاوي هيخطف قلوبهم.</p>
+        <p>«الصوت الباكي» — مدرسة مصرية أصيلة.</p>
         <div class="play-row">
           <button type="button" class="play-btn" data-audio="assets/audio/rum-21-minshawi.mp3">▶ استمع للتلاوة</button>
           <button type="button" class="pick-btn" data-pick-reciter="minshawi">اختياره في الطلب</button>
         </div>
       </div>
-      <div class="audio-card reveal">
+      <div class="audio-card reveal"><div class="audio-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="19" y="5" width="10" height="21" rx="5"/><path d="M14 20a10 10 0 0 0 20 0M24 31v9M16 42h16"/><path d="M8 15a14 14 0 0 0 0 10M40 15a14 14 0 0 1 0 10"/></svg></div>
         <span class="kind">قارئ — اختيار 3</span>
         <h3>محمود خليل الحصري</h3>
-        <p>شيخ المقرئين وصوت التجويد المتقن المضبوط. لو بتحب التلاوة المحققة بأحكامها الكاملة وحضورها المهيب، الحصري اختيارك.</p>
+        <p>تجويد متقن وحضور مهيب.</p>
         <div class="play-row">
           <button type="button" class="play-btn" data-audio="assets/audio/rum-21-husary.mp3">▶ استمع للتلاوة</button>
           <button type="button" class="pick-btn" data-pick-reciter="husary">اختياره في الطلب</button>
@@ -1223,58 +1395,58 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
 
     <div class="audio-sub reveal">
       <h3>ثانيًا: اختار نشيد الفرح</h3>
-      <p>النشيد بيشتغل بعد التلاوة أثناء تصفح الدعوة — وكل الأناشيد عندنا نسخ أصوات فقط (Vocals Only).</p>
+      <p>بعد التلاوة أثناء التصفح — أصوات فقط (Vocals Only).</p>
     </div>
     <div class="audio-grid">
-      <div class="audio-card reveal">
+      <div class="audio-card reveal"><div class="audio-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="19" y="5" width="10" height="21" rx="5"/><path d="M14 20a10 10 0 0 0 20 0M24 31v9M16 42h16"/><path d="M8 15a14 14 0 0 0 0 10M40 15a14 14 0 0 1 0 10"/></svg></div>
         <span class="kind">نشيد — اختيار 1</span>
         <h3>«بارك الله لكما» — ماهر زين</h3>
-        <p>النشيد الأشهر لأفراحنا بنسخة الأصوات فقط بدون أي موسيقى — دعاء للعروسين بصوت ماهر زين بيكمل أجواء الدعوة.</p>
+        <p>دعاء للعروسين — أصوات فقط.</p>
         <div class="play-row">
           <button type="button" class="play-btn" data-audio="assets/audio/baraka-full.mp3">▶ استمع للنشيد</button>
           <button type="button" class="pick-btn" data-pick-nasheed="baraka">اختياره في الطلب</button>
         </div>
       </div>
-      <div class="audio-card reveal">
+      <div class="audio-card reveal"><div class="audio-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="19" y="5" width="10" height="21" rx="5"/><path d="M14 20a10 10 0 0 0 20 0M24 31v9M16 42h16"/><path d="M8 15a14 14 0 0 0 0 10M40 15a14 14 0 0 1 0 10"/></svg></div>
         <span class="kind">نشيد — اختيار 2</span>
         <h3>نشيد زفاف — عمر عيسى</h3>
-        <p>نشيد زفاف هادئ ومبهج بنسخة الأصوات فقط بدون أي موسيقى، بديل رقيق لنشيد «بارك الله لكما».</p>
+        <p>زفاف هادئ ومبهج — أصوات فقط.</p>
         <div class="play-row">
           <button type="button" class="play-btn" data-audio="assets/audio/omar-esa-wedding.mp3">▶ استمع للنشيد</button>
           <button type="button" class="pick-btn" data-pick-nasheed="omar">اختياره في الطلب</button>
         </div>
       </div>
-      <div class="audio-card reveal">
+      <div class="audio-card reveal"><div class="audio-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="19" y="5" width="10" height="21" rx="5"/><path d="M14 20a10 10 0 0 0 20 0M24 31v9M16 42h16"/><path d="M8 15a14 14 0 0 0 0 10M40 15a14 14 0 0 1 0 10"/></svg></div>
         <span class="kind">نشيد — اختيار 3</span>
         <h3>«For the Rest of My Life» — ماهر زين</h3>
-        <p>نشيد ماهر زين الرومانسي الشهير بنسخة الأصوات فقط بدون أي موسيقى — وعد حب لليلة العمر بصوت بيحبه كل العرسان.</p>
+        <p>وعد حب لليلة العمر — أصوات فقط.</p>
         <div class="play-row">
           <button type="button" class="play-btn" data-audio="assets/audio/wedding-nasheed-2.mp3">▶ استمع للنشيد</button>
           <button type="button" class="pick-btn" data-pick-nasheed="rest">اختياره في الطلب</button>
         </div>
       </div>
     </div>
-    <p class="no-music reveal">وتقدر تختار «بدون نشيد — تلاوة فقط» لو حابب دعوتك تكون بالتلاوة بس. كل الاختيارات بدون موسيقى 100%.</p>
+    <p class="no-music reveal">أو «تلاوة فقط» — كل الاختيارات بدون موسيقى 100% ✦</p>
 
     <div class="audio-sub reveal" style="margin-top:44px">
       <h3>آيات التخرج — بصوت العفاسي</h3>
-      <p>لدعوات التخرج اخترنا آيتين عن العلم ورفعة أهله، بتلاوة مشاري راشد العفاسي — اسمعهم واختار في نموذج الطلب، ومعاهم نشيد تخرج أو نجاح وتفوق (أصوات فقط) أو تلاوة فقط.</p>
+      <p>آيتا العلم بصوت العفاسي — اسمع واختار.</p><details class="more"><summary>اعرف أكتر</summary><p>في نموذج الطلب تقدر تضيف نشيد تخرج أو نجاح وتفوق (أصوات فقط)، أو تكتفي بالتلاوة.</p></details>
     </div>
     <p class="verse reveal">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</p>
     <p class="verse-src reveal">سورة طه — الآية 114</p>
     <div class="audio-grid">
-      <div class="audio-card reveal">
+      <div class="audio-card reveal"><div class="audio-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="19" y="5" width="10" height="21" rx="5"/><path d="M14 20a10 10 0 0 0 20 0M24 31v9M16 42h16"/><path d="M8 15a14 14 0 0 0 0 10M40 15a14 14 0 0 1 0 10"/></svg></div>
         <span class="kind">آية تخرج — اختيار 1</span>
         <h3>﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾ — طه 114</h3>
-        <p>دعاء طلب العلم اللي بيبدأ بيه الخريج طريقه — تلاوة العفاسي.</p>
+        <p>دعاء طلب العلم — العفاسي.</p>
         <div class="play-row">
           <button type="button" class="play-btn" data-audio="assets/audio/taha-114-alafasy.mp3">▶ استمع للآية</button>
         </div>
       </div>
-      <div class="audio-card reveal">
+      <div class="audio-card reveal"><div class="audio-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="19" y="5" width="10" height="21" rx="5"/><path d="M14 20a10 10 0 0 0 20 0M24 31v9M16 42h16"/><path d="M8 15a14 14 0 0 0 0 10M40 15a14 14 0 0 1 0 10"/></svg></div>
         <span class="kind">آية تخرج — اختيار 2</span>
         <h3>﴿يَرْفَعِ اللَّهُ الَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾ — المجادلة 11</h3>
-        <p>وعد ربنا برفع أهل العلم درجات — أنسب آية تتصدر دعوة تخرج.</p>
+        <p>رفعة أهل العلم — العفاسي.</p>
         <div class="play-row">
           <button type="button" class="play-btn" data-audio="assets/audio/mujadila-11-alafasy.mp3">▶ استمع للآية</button>
         </div>
@@ -1283,41 +1455,41 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
 
     <div class="audio-sub reveal" style="margin-top:44px">
       <h3>آية السبوع — بصوت العفاسي</h3>
-      <p>لدعوات السبوع آية الأولاد زينة الحياة، بتلاوة العفاسي — اسمعها هنا، وفي النموذج تقدر تضيف أناشيد سبوع (أصوات فقط) أو تكتفي بالتلاوة.</p>
+      <p>آية زينة الحياة بصوت العفاسي.</p><details class="more"><summary>اعرف أكتر</summary><p>في النموذج تقدر تضيف أناشيد سبوع (أصوات فقط) أو تكتفي بالتلاوة.</p></details>
     </div>
     <p class="verse reveal">﴿الْمَالُ وَالْبَنُونَ زِينَةُ الْحَيَاةِ الدُّنْيَا﴾</p>
     <p class="verse-src reveal">سورة الكهف — الآية 46</p>
     <div class="audio-grid" style="max-width:560px;margin-inline:auto">
-      <div class="audio-card reveal">
+      <div class="audio-card reveal"><div class="audio-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="19" y="5" width="10" height="21" rx="5"/><path d="M14 20a10 10 0 0 0 20 0M24 31v9M16 42h16"/><path d="M8 15a14 14 0 0 0 0 10M40 15a14 14 0 0 1 0 10"/></svg></div>
         <span class="kind">آية سبوع</span>
         <h3>﴿الْمَالُ وَالْبَنُونَ زِينَةُ الْحَيَاةِ الدُّنْيَا﴾ — الكهف 46</h3>
-        <p>الأولاد زينة الحياة الدنيا — أجمل افتتاحية لدعوة مولود جديد، تلاوة العفاسي.</p>
+        <p>افتتاحية مولود جديد — العفاسي.</p>
         <div class="play-row">
           <button type="button" class="play-btn" data-audio="assets/audio/kahf-46-alafasy.mp3">▶ استمع للآية</button>
         </div>
       </div>
     </div>
-    <p class="no-music reveal">دعوات عيد الميلاد صوتياتها اختيارية بالكامل: بدون صوتيات، أو تلاوة الروم 21، أو أناشيد مناسبات بأصوات فقط — تختارها من نموذج الطلب.</p>
+    <p class="no-music reveal">عيد الميلاد: صوتيات اختيارية بالكامل — تختارها من النموذج.</p>
 
     <div class="audio-sub reveal">
       <h3>آيات إجازة القرآن — بصوت العفاسي</h3>
-      <p>لحفلات توقيع إجازة القرآن آيتان عن هداية القرآن وترتيله، بتلاوة العفاسي — ومعاهم نشيد «يا حامل القرآن» (أصوات فقط) أو تلاوة فقط.</p>
+      <p>آيتا هداية القرآن وترتيله بصوت العفاسي.</p><details class="more"><summary>اعرف أكتر</summary><p>ومعاهم نشيد «يا حامل القرآن» (أصوات فقط) أو تلاوة فقط — من نموذج الطلب.</p></details>
     </div>
     <p class="verse reveal">﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾</p>
     <p class="verse-src reveal">سورة الإسراء — الآية 9</p>
     <div class="audio-grid">
-      <div class="audio-card reveal">
+      <div class="audio-card reveal"><div class="audio-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="19" y="5" width="10" height="21" rx="5"/><path d="M14 20a10 10 0 0 0 20 0M24 31v9M16 42h16"/><path d="M8 15a14 14 0 0 0 0 10M40 15a14 14 0 0 1 0 10"/></svg></div>
         <span class="kind">آية إجازة — اختيار 1</span>
         <h3>﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾ — الإسراء 9</h3>
-        <p>القرآن هادٍ لأقوم الطرق — افتتاحية تليق بحامل كتاب الله.</p>
+        <p>هداية لأقوم الطرق — العفاسي.</p>
         <div class="play-row">
           <button type="button" class="play-btn" data-audio="assets/audio/isra-9-alafasy.mp3">▶ استمع للآية</button>
         </div>
       </div>
-      <div class="audio-card reveal">
+      <div class="audio-card reveal"><div class="audio-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="19" y="5" width="10" height="21" rx="5"/><path d="M14 20a10 10 0 0 0 20 0M24 31v9M16 42h16"/><path d="M8 15a14 14 0 0 0 0 10M40 15a14 14 0 0 1 0 10"/></svg></div>
         <span class="kind">آية إجازة — اختيار 2</span>
         <h3>﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾ — المزمل 4</h3>
-        <p>أمر الترتيل الذي قامت عليه الإجازة نفسها — تلاوة العفاسي.</p>
+        <p>أمر الترتيل — العفاسي.</p>
         <div class="play-row">
           <button type="button" class="play-btn" data-audio="assets/audio/muzammil-4-alafasy.mp3">▶ استمع للآية</button>
         </div>
@@ -1332,7 +1504,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
     <div class="sec-head reveal">
       <div class="ornament"><span>✦</span></div>
       <h2>أمثلة حقيقية من شغلنا</h2>
-      <p>دي دعوات اتعملت واتسلمت فعلًا لأفراح حقيقية — افتحها وعيش التجربة كاملة زي ما عاشها الضيوف بالظبط.</p>
+      <p>دعوات اتسلمت لأفراح حقيقية — عيش تجربة الضيوف.</p>
     </div>
     <div class="examples">
       <article class="ex-card reveal">
@@ -1340,9 +1512,9 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
           <img src="assets/envelope-ivory.webp" alt="ظرف دعوة محمود ودينا الذهبي العاجي" loading="lazy" />
         </div>
         <div class="ex-body">
-          <h3>محمود ودينا — الذهبي العاجي</h3>
+          <div class="card-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="14" width="34" height="23" rx="3"/><path d="M8 16l16 12 16-12"/><path d="M14 14l10-8 10 8"/></svg></div><h3>محمود ودينا — الذهبي العاجي</h3>
           <p class="ex-meta">الجمعة 15 يناير 2027 — قاعة جاردينيا بالاس، الإسكندرية</p>
-          <p>أول دعوة سلمناها باللون الذهبي العاجي. جرّبها بنفسك: دي نسخة تجريبية حية من نفس الدعوة — ادخل رقم واتسابك أنت وهتوصلك التهنئة التجريبية على رقمك، عشان تعيش تجربة ضيوفك كاملة بنفسك.</p>
+          <p>أول دعوة سلمناها — جرّبها بنفسك.</p><details class="more"><summary>اعرف أكتر</summary><p>دي نسخة تجريبية حية: ادخل رقم واتسابك أنت وهتوصلك التهنئة التجريبية على رقمك، عشان تعيش تجربة ضيوفك كاملة.</p></details>
           <div class="ex-actions">
             <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://tarekhafiz25.github.io/afrahna/mahmoud-dina/">جرّب التجربة الحية بنفسك</a>
           </div>
@@ -1353,19 +1525,19 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
           <img src="assets/envelope-emerald.webp" alt="ظرف دعوة محمد وأسماء الأخضر الزمردي" loading="lazy" />
         </div>
         <div class="ex-body">
-          <h3>محمد وأسماء — الأخضر الزمردي</h3>
+          <div class="card-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3"/><circle cx="16" cy="18" r="3"/><path d="M9 36l10-10 7 7 5-5 8 8"/></svg></div><h3>محمد وأسماء — الأخضر الزمردي</h3>
           <p class="ex-meta">الخميس 10 ديسمبر 2026 — قاعة ياسمينا جاردن، العصافرة، الإسكندرية</p>
-          <p>الدعوة الثانية بلون اتصمم خصيصًا ليليق بإضاءة قاعة ياسمينا جاردن الذهبية: ظرف زمردي غامق بختم ذهبي، ونفس التجربة الكاملة من التلاوة للعدّاد للتهاني.</p>
+          <p>زمردي صُمم ليليق بإضاءة القاعة الذهبية.</p><details class="more"><summary>اعرف أكتر</summary><p>ظرف زمردي غامق بختم ذهبي، ونفس التجربة الكاملة من التلاوة للعدّاد للتهاني.</p></details>
           <div class="ex-actions">
             <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://tarekhafiz25.github.io/afrahna/mohamed-asmaa/">جرّب نفس التجربة حية</a>
           </div>
-          <p class="tpl-note">التجربة الحية دي بلون الذهبي العاجي — دعوة محمد وأسماء شغالة بنفس التجربة تمامًا بلونها الزمردي.</p>
+          <p class="tpl-note">نفس التجربة تمامًا — بلونها الزمردي.</p>
         </div>
       </article>
     </div>
     <div style="text-align:center;margin-top:30px" class="reveal">
       <a class="btn btn-gold" href="works.html">تصفح كتالوج أعمالنا كامل</a>
-      <p style="color:var(--muted);margin:10px 0 0">كل دعواتنا اللي اتسلمت في مكان واحد — شاهد الدعوة كاملة أو افتح صفحة الـ QR بتاعتها.</p>
+      <p style="color:var(--muted);margin:10px 0 0">شاهد الدعوة كاملة أو صفحة الـ QR بتاعتها.</p>
     </div>
   </div>
 </section>
@@ -1374,7 +1546,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
 <section id="lux-works">
   <div class="wrap">
     <div class="sec-head reveal"><div class="ornament"><span>✦</span></div>
-      <h2>أعمالنا</h2><p>أظرف حقيقية من دعواتنا بعشرة ألوان — تصفح الكتالوج الكامل وشوف كل دعوة بتفتح إزاي.</p></div>
+      <h2>أعمالنا</h2><p>أظرف حقيقية بعشرة ألوان — شوف كل دعوة بتفتح إزاي.</p></div>
     <div class="lux-works-grid">
       <a class="lux-work reveal" href="works.html"><img src="assets/envelope-emerald.webp" alt="ظرف الأخضر الزمردي من أعمال أفراحنا" loading="lazy" /><span>الأخضر الزمردي</span></a>
       <a class="lux-work reveal" href="works.html"><img src="assets/envelope-navy.webp" alt="ظرف الكحلي الملكي من أعمال أفراحنا" loading="lazy" /><span>الكحلي الملكي</span></a>
@@ -1391,12 +1563,12 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
     <div class="sec-head reveal">
       <div class="ornament"><span>✦</span></div>
       <h2>آراء عملائنا</h2>
-      <p>كلام حقيقي من عملاء استلموا دعواتهم وشاركوها مع ضيوفهم.</p>
+      <p>كلام حقيقي من عملاء استلموا دعواتهم.</p>
     </div>
     <div class="reviews" id="reviewsGrid" hidden></div>
     <div class="reviews-empty reveal" id="reviewsEmpty">
-      <h3>قريبًا آراء عملائنا</h3>
-      <p>لسه بنجمع آراء عملائنا اللي استلموا دعواتهم — هتظهر هنا قريبًا بإذن الله. لحد ما تجهز، شوف الأمثلة الحقيقية فوق وجرّب التجربة بنفسك.</p>
+      <div class="card-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5l15 5v12c0 10-6.5 17-15 21C15.5 39 9 32 9 22V10z"/><path d="M17 24l5 5 9-10"/></svg></div><h3>قريبًا آراء عملائنا</h3>
+      <p>لسه بنجمعها — هتظهر هنا قريبًا بإذن الله.</p><details class="more"><summary>اعرف أكتر</summary><p>لحد ما تجهز، شوف الأمثلة الحقيقية فوق وجرّب التجربة بنفسك.</p></details>
     </div>
   </div>
 </section>
@@ -1405,11 +1577,11 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
 <section id="lux-pricing">
   <div class="wrap">
     <div class="sec-head reveal"><div class="ornament"><span>✦</span></div>
-      <h2>أسعار واضحة من أول لحظة</h2><p>الإجمالي بيظهر لك بند بند في نموذج الطلب قبل الدفع — وهو نفس المبلغ اللي بيتبعت في رسالة الطلب بالظبط.</p></div>
+      <h2>أسعار واضحة من أول لحظة</h2><p>الإجمالي بند بند قبل الدفع — نفس مبلغ رسالة الطلب.</p></div>
     <div class="lux-price-grid">
-      <div class="lux-price-card reveal"><h3>دعوة زفاف</h3><div class="amount">299 جنيه</div><p><span class="strike">350 جنيه</span> — سعر الإطلاق<br>ظرف تفاعلي + تلاوة ونشيد + عدّاد + تهاني واتساب</p><a class="btn btn-gold" href="#order">اعمل دعوتك</a></div>
-      <div class="lux-price-card featured reveal"><span class="lux-pop">الأكثر طلبًا ✦</span><h3>باقة الكل في واحد</h3><div class="amount">199 جنيه</div><p>بدل 296 جنيه للزفاف والخطوبة — نسخة ثانية + صورة + تعديل بعد التسليم + لينك مخصص.<br>وللتخرج والإجازة: 149 جنيه بدل 197. فعّلها من نموذج الطلب تحت.</p><a class="btn btn-gold" href="#order">اختار الباقة من الطلب</a></div>
-      <div class="lux-price-card reveal"><h3>باقي المناسبات</h3><div class="amount">149 جنيه</div><p><span class="strike">249 جنيه</span> — سعر الإطلاق<br>خطوبة / تخرج / إجازة قرآن / سبوع / عيد ميلاد</p><a class="btn btn-gold" href="#order">اعمل دعوتك</a></div>
+      <div class="lux-price-card reveal"><div class="card-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="14" width="34" height="23" rx="3"/><path d="M8 16l16 12 16-12"/><path d="M14 14l10-8 10 8"/></svg></div><h3>دعوة زفاف</h3><div class="amount">299 جنيه</div><p><span class="strike">350 جنيه</span> — سعر الإطلاق<br>ظرف + تلاوة ونشيد + عدّاد + تهاني</p><a class="btn btn-gold" href="#order">اعمل دعوتك</a></div>
+      <div class="lux-price-card featured reveal"><span class="lux-pop">الأكثر طلبًا ✦</span><div class="card-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="13" height="13" rx="2"/><rect x="28" y="7" width="13" height="13" rx="2"/><rect x="7" y="28" width="13" height="13" rx="2"/><path d="M28 28h6v6h-6zM41 28v.1M28 41v.1M36 36h5v5h-5z"/><path d="M13.5 13.5h.1M34.5 13.5h.1M13.5 34.5h.1"/></svg></div><h3>باقة الكل في واحد</h3><div class="amount">199 جنيه</div><p>بدل 296 للزفاف والخطوبة — أربع إضافات مرة واحدة.</p><details class="more"><summary>اعرف أكتر</summary><p>نسخة ثانية + صورة + تعديل بعد التسليم + لينك مخصص. وللتخرج والإجازة: 149 جنيه بدل 197. فعّلها من نموذج الطلب تحت.</p></details><a class="btn btn-gold" href="#order">اختار الباقة من الطلب</a></div>
+      <div class="lux-price-card reveal"><div class="card-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 28a7 7 0 0 0 10 0l6-6a7 7 0 0 0-10-10l-3 3"/><path d="M28 20a7 7 0 0 0-10 0l-6 6a7 7 0 0 0 10 10l3-3"/><path d="M38 6l.9 2.4L41.5 9l-2.6.9L38 12.5l-.9-2.6L34.5 9l2.6-.6z"/></svg></div><h3>باقي المناسبات</h3><div class="amount">149 جنيه</div><p><span class="strike">249 جنيه</span> — سعر الإطلاق<br>خطوبة / تخرج / إجازة قرآن / سبوع / عيد ميلاد</p><a class="btn btn-gold" href="#order">اعمل دعوتك</a></div>
     </div>
     <div class="lux-compare-wrap reveal"><table class="lux-compare">
       <thead><tr><th>المقارنة</th><th>الأساسي<br><span class="lux-price">299 جنيه زفاف</span></th><th class="col-bundle">+ باقة الكل في واحد<br><span class="lux-price">+199 جنيه</span></th><th>+ قالب VIP<br><span class="lux-price">+149 جنيه</span></th></tr></thead>
@@ -1422,8 +1594,25 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
         <tr><td>قالب VIP فاخر</td><td class="no">—</td><td class="no col-bundle">—</td><td class="yes">✓</td></tr>
         <tr><td>الإجمالي لدعوة زفاف</td><td><b>299 جنيه</b></td><td class="col-bundle"><b>498 جنيه</b> بدل 595</td><td><b>448 جنيه</b> (أو 647 مع الباقة)</td></tr>
       </tbody></table></div>
-    <p style="text-align:center;color:var(--muted);font-weight:700;margin:14px 0 0">باقي المناسبات الأساسي 149 جنيه، وباقة التخرج والإجازة +149 بدل 197 — وقالب VIP إضافة +149 فوق الأساسي أو الباقة. كل الأسعار بتتحسب بند بند في نموذج الطلب.</p>
+    <p style="text-align:center;color:var(--muted);font-weight:700;margin:14px 0 0">باقي المناسبات 149 جنيه — وكل الأسعار بند بند في النموذج.</p><details class="more"><summary>اعرف أكتر</summary><p>باقة التخرج والإجازة +149 بدل 197، وقالب VIP إضافة +149 فوق الأساسي أو الباقة.</p></details>
   </div>
+</section>
+
+
+<!-- egypt delivery -->
+<section id="egypt">
+  <div class="wrap"><div class="egypt-wrap reveal">
+    <svg class="egypt-map" viewBox="0 0 100 100" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="رسم توضيحي لخريطة مصر">
+      <path d="M16 24 L34 19 L50 20 L58 15 L66 13 L74 20 L68 29 L76 40 L84 55 L74 58 L62 80 L60 88 L20 88 L17 40 Z" fill="rgba(255,179,0,.10)"/>
+      <path d="M50 20 C47 34 52 48 48 62 C46 72 47 80 46 88" stroke-dasharray="3 4"/>
+      <path d="M50 20 L42 13 M50 20 L56 12"/>
+      <circle cx="50" cy="24" r="2.6" fill="#FFB300" stroke="none"/><circle cx="47" cy="48" r="2.6" fill="#FFB300" stroke="none"/><circle cx="46" cy="74" r="2.6" fill="#FFB300" stroke="none"/>
+    </svg>
+    <div class="egypt-copy">
+      <h2>نوصل لكل محافظات مصر 🇪🇬</h2>
+      <p>دعوتك لينك يوصل لضيوفك في أي محافظة — من غير طباعة ولا توصيل.</p>
+    </div>
+  </div></div>
 </section>
 
 <!-- ================= ORDER FORM ================= -->
@@ -2036,47 +2225,47 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
     <div class="faq">
       <details class="reveal">
         <summary>الأسعار إيه بالظبط؟</summary>
-        <p>دعوة الزفاف بـ <b>299 جنيه بدل 350</b> لفترة الإطلاق، ودعوات الخطوبة أو كتب الكتاب والتخرج وحفل توقيع إجازة القرآن والسبوع وعيد الميلاد بـ <b>149 جنيه بدل 249</b> لكل واحدة — بنفس التجربة والألوان. ونقش ختم الظرف مشمول مجانًا في كل المناسبات. والإضافات الاختيارية: نسخة ثانية لضيوف العروسة +99 جنيه، صورة أصحاب المناسبة داخل الدعوة +49 جنيه، تعديل إضافي بعد التسليم +49 جنيه، لينك قصير مخصص +99 جنيه، وخدمة تذكير الضيوف قبل المناسبة بيومين +49 جنيه، وقالب VIP فاخر +149 جنيه، وفيديو قصير للستوري +99 جنيه. والأوفر: <b>باقة الكل في واحد</b> — كل الإضافات الأساسية معًا بـ 199 جنيه بدل 296 للزفاف والخطوبة (وللتخرج والإجازة 149 بدل 197). الإجمالي بيظهر لك بند بند قبل الدفع، وهو نفس المبلغ اللي بيتبعت في رسالة الطلب بالظبط.</p>
+        <p>زفاف <b>299 بدل 350</b>، وباقي المناسبات <b>149 بدل 249</b> (سعر الإطلاق) — ونقش الختم مجانًا. إضافات اختيارية: نسخة ثانية +99، صورة +49، تعديل بعد التسليم +49، لينك مخصص +99، تذكير الضيوف +49، قالب VIP ‏+149، فيديو ستوري +99. الأوفر <b>باقة الكل في واحد</b>: 199 بدل 296 (تخرج وإجازة 149 بدل 197). الإجمالي بند بند قبل الدفع، وكود الخصم بيتفعّل من الإدارة عند تأكيد الطلب.</p>
       </details>
       <details class="reveal">
         <summary>دعوتي هتجهز إمتى بعد الدفع؟</summary>
-        <p>بمجرد ما توصلنا صورة التحويل ونتأكد من الدفع، دعوتك بتتعمل وتتبعت لك لينكها على واتساب باسم العريس والعروسة في نفس اليوم غالبًا — وبحد أقصى 24 ساعة. كل ما تبعت بدري، كل ما ضيوفك يلحقوا يجهزوا نفسهم.</p>
+        <p>بعد تأكيد الدفع، اللينك بيوصلك واتساب في نفس اليوم غالبًا — وبحد أقصى 24 ساعة.</p>
       </details>
       <details class="reveal">
         <summary>إزاي أبعت صورة العروسين لو اخترت إضافتها؟</summary>
-        <p>بعد ما تدوس زرار إرسال الطلب على واتساب وتبعت ملخص طلبك، ابعت صورة العروسين في نفس المحادثة على طول — صورة واضحة وعالية الجودة — وإحنا بنظبطها جوه الدعوة في إطار أنيق بلون دعوتكم.</p>
+        <p>ابعتها في نفس محادثة الواتساب بعد الطلب — صورة واضحة وعالية الجودة، وهنظبطها في إطار بلون دعوتكم.</p>
       </details>
       <details class="reveal">
         <summary>ينفع أعدّل البيانات بعد ما أبعت الطلب؟</summary>
-        <p>قبل ما تستلم اللينك: أيوه، ابعت التصحيح على نفس محادثة الواتساب وهنظبطه. بعد الاستلام، التعديلات مشمولة لو اخترت إضافة «تعديل إضافي بعد التسليم» (+49 جنيه) — تغطي تعديلًا كاملًا على الأسماء والمواعيد والقاعة والمكان.</p>
+        <p>قبل الاستلام: ابعت التصحيح واتساب وهنظبطه. بعده: إضافة «تعديل بعد التسليم» (+49) تغطي تعديلًا كاملًا.</p>
       </details>
       <details class="reveal">
         <summary>الصوتيات فعلًا من غير موسيقى؟</summary>
-        <p>أيوه، 100%. للزفاف والخطوبة التلاوة بصوت القارئ اللي تختاره (العفاسي أو المنشاوي)، وللتخرج آيات العلم (طه 114 أو المجادلة 11) وللإجازة آيات القرآن (الإسراء 9 أو المزمل 4) بصوت العفاسي، والأناشيد كلها نسخ أصوات بشرية فقط (Vocals Only) بدون أي آلات موسيقية — وتقدر تختار «تلاوة فقط» من غير أي نشيد لو تفضّل.</p>
+        <p>أيوه 100%: تلاوة بقارئك (العفاسي/المنشاوي/الحصري) وأناشيد أصوات فقط — أو «تلاوة فقط». التخرج: طه 114/المجادلة 11، الإجازة: الإسراء 9/المزمل 4، بصوت العفاسي.</p>
       </details>
       <details class="reveal">
         <summary>الضيوف هيفتحوا الدعوة إزاي؟</summary>
-        <p>هتستلم لينك واحد باسم العروسين — ولو اخترت نسخة العروسة هتستلم لينكين مستقلين تمامًا، واحد للعريس وواحد للعروسة وكل واحد ليه QR خاص بيه، وتهاني كل نسخة بتروح لرقم صاحبها بس من غير ما رقم أي حد فيهم يظهر في نسخة التاني. ابعت كل لينك لمعازيم صاحبه على واتساب أو فيسبوك أو أي تطبيق. الضيف بيدوس على اللينك فتفتح الدعوة في متصفح موبايله على طول — من غير ما ينزّل أي برنامج — ويدوس على الظرف فتفتح الدعوة مع التلاوة، ويقدر يهنّيك ويأكد حضوره وعدد مرافقيه ويطلب أغنية ويرفق صورة من نموذج التهنئة جوه الدعوة نفسها.</p>
+        <p>لينك باسمكم تبعته واتساب أو فيسبوك — بيفتح في متصفح الموبايل من غير برامج. نسخة العروسة لينك مستقل بـ QR خاص، وتهاني كل نسخة لرقم صاحبها بس.</p>
       </details>
       <details class="reveal">
         <summary>إيه نقش ختم الظرف؟</summary>
-        <p>ختم فتح الظرف — المكان اللي الضيف بيدوس عليه عشان يفتح الدعوة — بيتنقش مخصصًا ليكم ومشمول في السعر: في الزفاف والخطوبة بيحمل خاتمين ذهبيين متشابكين وبداخل كل خاتم أول حرف من اسم صاحبه بالإنجليزية بخط انسيابي (زي A &amp; L)، وفي التخرج وإجازة القرآن والسبوع وعيد الميلاد بيتنسج أول حرف من اسم المحتفى به جوه رمز المناسبة نفسه. أما نقوش الكارت نفسه فخفيفة وناعمة عشان الأسماء والختم هما اللي يبرزوا.</p>
+        <p>خاتمان ذهبيان وبداخل كل واحد حرف صاحبه بالإنجليزية (زي A &amp; L) — وفي باقي المناسبات حرف المحتفى به جوه رمزها. مشمول في السعر.</p>
       </details>
       <details class="reveal">
         <summary>إيه التوقيع اللي بيظهر أسفل الدعوة؟</summary>
-        <p>كل دعوة بتحمل أسفلها توقيعًا صغيرًا وأنيقًا: «صُنعت عبر أفراحنا»، وبيدوس عليه الضيف بيفتح صفحة المنصة دي. هو توقيع صانع الدعوة زي توقيع أي مصمم على شغله، وهو كمان الطريقة اللي ضيوفك هيعرفوا بيها المنصة لو حابين يعملوا دعوات أفراحهم.</p>
+        <p>توقيع صانع الدعوة أسفلها: «صُنعت عبر أفراحنا» — بيفتح صفحة المنصة.</p>
       </details>
       <details class="reveal">
         <summary>إيه الـ QR كود اللي بييجي مع الدعوة؟</summary>
-        <p>بيوصلك مع دعوتك QR كود بجودة عالية جاهز للطباعة، تحطه على كروت صغيرة أو ترابيزات القاعة فيفتح الضيوف الدعوة بالكاميرا فورًا.</p>
+        <p>QR بجودة عالية للطباعة على كروت أو ترابيزات القاعة — الضيف يفتح بالكاميرا فورًا.</p>
       </details>
       <details class="reveal">
         <summary>إزاي أتابع مين أكّد الحضور من ضيوفي؟</summary>
-        <p>مع دعوتك هتستلم صفحة متابعة خاصة بيك: كل ضيف بيأكد حضوره أو يعتذر وبيحدد عدد مرافقيه من نموذج التهنئة جوه الدعوة، والرد بيوصلك على واتساب. بتضيف الردود لصفحة المتابعة بنفسك بسهولة، فبتشوف في مكان واحد مين أكّد ومين اعتذر وإجمالي عدد المرافقين. الصفحة مش بتتحدّث لحظيًا لوحدها — التحديث بيتم من الردود اللي بتوصلك — لكنها بتجمع لك الصورة كاملة عشان تظبط القاعة والضيافة قبل المناسبة.</p>
+        <p>صفحة متابعة خاصة: الردود توصلك واتساب وبتضيفها بنفسك — مش لحظية لوحدها، لكنها تجمع مين أكّد ومين اعتذر وعدد المرافقين.</p>
       </details>
       <details class="reveal">
         <summary>طرق الدفع المتاحة إيه؟</summary>
-        <p>الدفع بفودافون كاش فقط حاليًا، على الرقم <span class="ltr" style="display:inline-block">01000783581</span> — مفيش أي رسوم إضافية فوق إجمالي طلبك اللي شفته في الملخص.</p>
+        <p>فودافون كاش فقط: <span class="ltr" style="display:inline-block">01000783581</span> — بدون أي رسوم فوق إجمالي طلبك.</p>
       </details>
     </div>
   </div>
