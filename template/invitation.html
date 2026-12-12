@@ -259,6 +259,21 @@
     #petals { display:none !important; }
     #envelopeScreen { transition-duration:.01s !important; transition-delay:0s !important; }
   }
+
+/* MOBILE-FIRST AUDIT 360/390 */
+@media(max-width:480px){
+ .cd{gap:8px;flex-wrap:nowrap}
+ .cd .cell{width:min(19vw,76px);height:min(19vw,76px);min-width:0}
+ .cd .num{font-size:20px}
+ input[type=text],input[type=number],input[type=tel],textarea,select{font-size:16px;min-height:48px}
+ .gal-nav{width:44px;height:44px}
+ .gal-dots button{width:28px;height:28px;background:transparent;border:0;position:relative}
+ .tl-desc{font-size:14.5px}
+ section{padding-left:16px;padding-right:16px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #envelopeScreen img.env-img{object-fit:contain;background:#1a1a1a}
+}
 </style>
 </head>
 <body class="c-%%COLOR%%%%VIP_CLASS%%" data-style="%%STYLE%%">
