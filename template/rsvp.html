@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>تأكيدات الحضور — %%NAMES_AR%%</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#FFFBF2; --surface:#fff; --ink:#3A2317; --muted:#5A4A3A; --gold:#B25F00; --line:#F0D5A8;
+         --emerald:#0B7A74; --emerald-deep:#083F4A; --emerald-soft:#D9F4EF; --coral:#C7501F; --coral-soft:#FBE7DA; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,sans-serif;line-height:1.8}
+  .wrap{max-width:680px;margin:0 auto;padding:26px 14px 60px}
+  h1{font-family:"Amiri",serif;font-size:30px;text-align:center;margin:4px 0 2px}
+  h1 b{color:var(--gold)}
+  .sub{text-align:center;color:var(--muted);margin:0 0 18px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px rgba(194,109,0,.15);padding:20px 18px;margin:16px 0}
+  .card h2{margin:0 0 10px;font-size:19px;color:var(--emerald-deep)}
+  .counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .stat{background:#FFEFDA;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+  .stat .n{font-size:26px;font-weight:800;color:var(--gold)}
+  ul.guests{list-style:none;margin:0;padding:0}
+  ul.guests li{padding:8px 4px;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  ul.guests li:last-child{border-bottom:none}
+  .badge{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:800;font-size:13.5px}
+  .badge-yes{background:var(--emerald-soft);color:var(--emerald-deep);border:1px solid var(--emerald)}
+  .badge-no{background:var(--coral-soft);color:var(--coral);border:1px solid var(--coral)}
+  .note{color:var(--muted);font-size:13.5px;line-height:1.9}
+  .center{text-align:center}
+  button{font-family:inherit;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+         border-radius:999px;padding:9px 22px;font-size:15px;font-weight:800}
+  a.back{color:var(--emerald);font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>تأكيدات حضور <b>%%NAMES_AR%%</b> ✅</h1>
+  <p class="sub">%%DATE_TEXT%%</p>
+
+  <div class="card">
+    <h2>الأعداد</h2>
+    <div class="counts" id="counts"><div class="stat"><div class="n">…</div><div>جارٍ التحميل</div></div></div>
+    <p class="note" id="updatedNote"></p>
+  </div>
+
+  <div class="card">
+    <h2>الحاضرون بإذن الله 🎊</h2>
+    <ul class="guests" id="attendingList"></ul>
+    <p class="note" id="attendingEmpty">لا توجد تأكيدات حضور مسجلة بعد.</p>
+  </div>
+
+  <div class="card">
+    <h2>المعتذرون 🤲</h2>
+    <ul class="guests" id="declinedList"></ul>
+    <p class="note" id="declinedEmpty">لا توجد اعتذارات مسجلة.</p>
+  </div>
+
+  <div class="card center">
+    <p class="note">الصفحة دي بتتجمع يدويًا من رسائل التهنئة اللي الضيوف بيبعتوها واتساب من داخل الدعوة — مفيش تتبع مباشر، وأي تأكيد جديد بيظهر هنا بعد ما صاحب الدعوة يسجّله. الأسماء والأعداد بس، من غير أي أرقام تليفون.</p>
+    <button type="button" id="refreshBtn">🔄 تحديث</button>
+    <p><a class="back" href="index.html">💌 الرجوع للدعوة</a></p>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* صفحة RSVP ثابتة: بتقرأ rsvp.json اللي جنبها (بيكتبه الأدمن من رسائل واتساب ملزوقة يدويًا).
+   مفيش أي تتبع مباشر ولا أرقام تليفون في البيانات أصلًا. */
+function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function render(data){
+  var guests = [];
+  if (Array.isArray(data)) guests = data;
+  else if (data && Array.isArray(data.guests)) guests = data.guests;
+  guests = guests.filter(function(g){ return g && g.name; });
+  var attending = guests.filter(function(g){ return g.attendance === "attending"; });
+  var declined = guests.filter(function(g){ return g.attendance === "declined"; });
+  var persons = attending.reduce(function(sum, g){ return sum + 1 + (parseInt(g.companions, 10) || 0); }, 0);
+  document.getElementById("counts").innerHTML =
+    '<div class="stat"><div class="n">' + attending.length + '</div><div>ضيف حاضر</div></div>' +
+    '<div class="stat"><div class="n">' + persons + '</div><div>إجمالي الأفراد مع المرافقين</div></div>' +
+    '<div class="stat"><div class="n">' + declined.length + '</div><div>معتذر</div></div>';
+  var upd = (data && data.updated_at) ? String(data.updated_at).slice(0, 10) : "";
+  document.getElementById("updatedNote").textContent = upd ? ("آخر تحديث: " + upd) : "";
+  function fill(id, emptyId, list, badgeClass, badgeText, showCompanions){
+    var ul = document.getElementById(id);
+    ul.innerHTML = "";
+    document.getElementById(emptyId).style.display = list.length ? "none" : "";
+    list.forEach(function(g){
+      var li = document.createElement("li");
+      var comp = parseInt(g.companions, 10) || 0;
+      var extra = (showCompanions && comp > 0) ? (" + " + comp + " مرافق (الإجمالي " + (1 + comp) + ")") : "";
+      li.innerHTML = "<span>" + esc(g.name) + esc(extra) + '</span><span class="badge ' + badgeClass + '">' + badgeText + "</span>";
+      ul.appendChild(li);
+    });
+  }
+  fill("attendingList", "attendingEmpty", attending, "badge-yes", "حاضر ✅", true);
+  fill("declinedList", "declinedEmpty", declined, "badge-no", "معتذر 🤲", false);
+}
+function load(){
+  fetch("rsvp.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function(res){ if (!res.ok) throw new Error(res.status); return res.json(); })
+    .then(render)
+    .catch(function(){ render({ guests: [] }); });
+}
+document.getElementById("refreshBtn").addEventListener("click", load);
+load();
+</script>
+</body>
+</html>
