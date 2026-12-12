@@ -881,19 +881,49 @@ img,video,iframe{max-width:100%}
     .bill .total{bottom:calc(68px + env(safe-area-inset-bottom))}
     .toast{bottom:calc(72px + env(safe-area-inset-bottom))}
   }
+
+  /* ===== QUICK-LINKS NAV (sticky chips) ===== */
+  .topnav{padding-top:env(safe-area-inset-top)}
+  .topnav .wrap{flex-wrap:nowrap;padding-inline:max(20px,env(safe-area-inset-left),env(safe-area-inset-right))}
+  .topnav nav.quick-links{
+    display:flex;flex-wrap:nowrap;gap:8px;flex:1 1 auto;min-width:0;
+    overflow-x:auto;overflow-y:hidden;padding:2px;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;
+  }
+  .topnav nav.quick-links::-webkit-scrollbar{display:none}
+  .topnav nav.quick-links a{
+    flex:0 0 auto;min-height:44px;padding:8px 16px;white-space:nowrap;
+    border:1.5px solid var(--line);border-radius:999px;background:var(--surface);
+    transition:background .2s ease,border-color .2s ease,color .2s ease;
+  }
+  .topnav nav.quick-links a:hover{background:var(--gold-soft);border-color:var(--gold-bright)}
+  .topnav nav.quick-links a:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
+  .topnav nav.quick-links a.is-active{background:var(--gold-soft);border-color:var(--gold-bright);color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold-bright)}
+  .topnav nav.quick-links a.quick-cta{
+    background:linear-gradient(90deg,var(--coral),var(--coral-deep));border-color:transparent;color:#fff;
+    box-shadow:0 6px 16px rgba(199,80,31,.35);
+  }
+  .topnav nav.quick-links a.quick-cta:hover{background:linear-gradient(90deg,var(--coral-deep),var(--coral));color:#fff}
+  .topnav nav.quick-links a.quick-cta.is-active{background:linear-gradient(90deg,var(--coral-deep),var(--coral));color:#fff;box-shadow:0 0 0 2px var(--gold-bright),0 6px 16px rgba(199,80,31,.35)}
+  .topnav .lux-dark-btn,.topnav .price-chip{flex:0 0 auto}
+  section{scroll-margin-top:calc(84px + env(safe-area-inset-top))}
+  @media(max-width:760px){
+    .topnav .wrap{gap:8px;padding-top:8px;padding-bottom:8px;padding-inline:max(12px,env(safe-area-inset-left),env(safe-area-inset-right))}
+    .topnav .spacer,.topnav .price-chip{display:none}
+    .topnav .lux-dark-btn{padding:6px 12px}
+  }
 </style>
 </head>
 <body>
 
 <header class="topnav">
   <div class="wrap">
-    <nav aria-label="أقسام الصفحة">
+    <nav class="quick-links" aria-label="روابط سريعة لأقسام الصفحة">
       <a href="#templates">الألوان</a>
-      <a href="#audio">الصوتيات</a>
+      <a href="#lux-pricing">الأسعار</a>
       <a href="#examples">أمثلة حقيقية</a>
-      <a href="#reviews">آراء عملائنا</a>
-      <a href="#order">اطلب دعوتك</a>
-      <a href="#faq">الأسئلة الشائعة</a>
+      <a href="#audio">الصوتيات</a>
+      <a class="quick-cta" href="#order">اطلب دعوتك</a>
     </nav>
     <div class="spacer"></div>
     <button type="button" class="lux-dark-btn" id="luxInstallBtn">⬇ ثبّت أفراحنا</button>
@@ -3428,6 +3458,38 @@ img,video,iframe{max-width:100%}
   });
   if("serviceWorker" in navigator&&/^https?:$/.test(window.location.protocol)){
     navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+})();
+</script>
+<script>
+/* Quick-links: highlight the section currently in view (anchors use native smooth scroll). */
+(function(){
+  "use strict";
+  var links = Array.prototype.slice.call(document.querySelectorAll(".quick-links a[href^='#']"));
+  if(!links.length) return;
+  var byId = {};
+  links.forEach(function(a){
+    byId[a.getAttribute("href").slice(1)] = a;
+    a.addEventListener("click", function(){ setActive(a); });
+  });
+  function setActive(active){
+    links.forEach(function(a){
+      var on = a === active;
+      a.classList.toggle("is-active", on);
+      if(on) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting && byId[e.target.id]) setActive(byId[e.target.id]);
+      });
+    }, { rootMargin: "-30% 0px -60% 0px", threshold: 0 });
+    Object.keys(byId).forEach(function(id){
+      var sec = document.getElementById(id);
+      if(sec) io.observe(sec);
+    });
   }
 })();
 </script>
