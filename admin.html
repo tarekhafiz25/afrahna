@@ -100,6 +100,8 @@
 /* MOBILE-FIRST AUDIT */
 html,body{overflow-x:hidden}
 @media(max-width:760px){input,textarea,select{font-size:16px !important;min-height:48px}button{min-height:48px}body{padding-bottom:env(safe-area-inset-bottom)}}
+  input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
+  input[type="date"]::-webkit-datetime-edit,input[type="time"]::-webkit-datetime-edit{direction:ltr}
 </style>
 </head>
 <body>
@@ -317,11 +319,11 @@ html,body{overflow-x:hidden}
       <div class="row2">
         <div><label class="f" for="f-initials">حروف الختم الذهبي (اختياري — تُحسب تلقائيًا)</label><input type="text" id="f-initials" class="ltr" placeholder="M &amp; A"></div>
         <div><label class="f" for="f-slug">اسم اللينك (slug) — إنجليزي بحروف صغيرة وشرطات</label><input type="text" id="f-slug" class="ltr" placeholder="mohamed-asmaa"></div>
-        <div><label class="f" for="f-date">تاريخ المناسبة</label><input type="date" id="f-date"></div>
-        <div><label class="f" for="f-from">الحضور من</label><input type="time" id="f-from" value="19:30"></div>
-        <div><label class="f" for="f-to">حتى</label><input type="time" id="f-to" value="23:00"></div>
-        <div><label class="f" for="f-cake">تقطيع التورتة</label><input type="time" id="f-cake" value="21:00"></div>
-        <div><label class="f" for="f-dinner">العشاء</label><input type="time" id="f-dinner" value="22:00"></div>
+        <div><label class="f" for="f-date">تاريخ المناسبة</label><input type="date" id="f-date" dir="ltr"></div>
+        <div><label class="f" for="f-from">الحضور من</label><input type="time" id="f-from" value="19:30" dir="ltr"></div>
+        <div><label class="f" for="f-to">حتى</label><input type="time" id="f-to" value="23:00" dir="ltr"></div>
+        <div><label class="f" for="f-cake">تقطيع التورتة</label><input type="time" id="f-cake" value="21:00" dir="ltr"></div>
+        <div><label class="f" for="f-dinner">العشاء</label><input type="time" id="f-dinner" value="22:00" dir="ltr"></div>
       </div>
       <div class="row2">
         <div><label class="f" for="f-hall">اسم القاعة / المكان</label><input type="text" id="f-hall"></div>
@@ -451,7 +453,7 @@ html,body{overflow-x:hidden}
         <div><label class="f" for="m-phone">الرقم</label><input type="tel" id="m-phone" class="ltr"></div>
         <div><label class="f" for="m-occasion">المناسبة</label>
           <select id="m-occasion"><option value="wedding">زفاف</option><option value="engagement">خطوبة</option><option value="graduation">تخرج</option><option value="ijazah">إجازة قرآن</option><option value="sebo3">سبوع</option><option value="birthday">عيد ميلاد</option></select></div>
-        <div><label class="f" for="m-date">التاريخ</label><input type="date" id="m-date"></div>
+        <div><label class="f" for="m-date">التاريخ</label><input type="date" id="m-date" dir="ltr"></div>
         <div><label class="f" for="m-total">الإجمالي (جنيه)</label><input type="number" id="m-total" min="0"></div>
         <div><label class="f" for="m-color">لون التصميم</label>
           <select id="m-color">
@@ -514,6 +516,19 @@ html,body{overflow-x:hidden}
 
   <!-- ========== تبويب آراء العملاء ========== -->
   <section id="tab-reviews" class="hidden">
+    <div class="card">
+      <h2>🛡️ إشراف تقييمات العملاء (Supabase)</h2>
+      <p class="note">التقييمات اللي العملاء بيبعتوها من صفحة <span class="ltr">review.html</span> بتوصل هنا «قيد المراجعة» ومش بتظهر في الموقع غير لما تعتمدها بنفسك. رقم موبايل العميل (لو كتبه) بيظهر لك هنا بس ومش بيتنشر أبدًا.</p>
+      <label class="f" for="sb-service-key">مفتاح Supabase السري (service_role)</label>
+      <input type="password" id="sb-service-key" autocomplete="off" placeholder="الصق المفتاح السري هنا مرة واحدة" dir="ltr">
+      <p class="note">⚠️ المفتاح ده سري جدًا وبيتحفظ في متصفح الجهاز ده بس (<span class="ltr">localStorage</span>) — مش بيترفع للمستودع ولا بيتبعت لأي حد. ما تشاركهوش مع أي شخص، ولو شكيت إنه اتسرّب غيّره فورًا من Supabase.</p>
+      <div class="center">
+        <button class="btn btn-gold" id="sbLoadPendingBtn" type="button">📥 تحميل التقييمات قيد المراجعة</button>
+        <button class="btn btn-ghost btn-sm" id="sbClearKeyBtn" type="button">🗑️ مسح المفتاح من هذا الجهاز</button>
+      </div>
+      <div id="sbState" class="note" style="margin-top:10px"></div>
+      <div id="sbPendingList"></div>
+    </div>
     <div class="card">
       <h2>⭐ إضافة رأي عميل</h2>
       <p class="note">الرأي بيتحفظ في ملف <span class="ltr">reviews.json</span> في جذر المستودع العام (بيتنشئ تلقائيًا مع أول رأي) عشان يظهر في قسم آراء العملاء بالموقع. اكتب رأيًا حقيقيًا من عميل فعلي وبموافقته على النشر باسمه.</p>
@@ -2381,6 +2396,112 @@ el("reviewAddBtn").addEventListener("click", async function(){
   } catch (e) { showErr("reviewErr", "فشل نشر الرأي: " + (e.message || e)); }
   btn.disabled = false;
 });
+
+/* ---------- إشراف تقييمات Supabase (اعتماد/رفض قبل النشر) ---------- */
+/* ===== إعدادات Supabase للتقييمات =====
+   الصق هنا Project URL و anon public key من Supabase (Settings > API) — نفس القيم في index.html و review.html.
+   مفتاح anon آمن للنشر لأن الصلاحيات مقيدة بـ RLS.
+   ⚠️ مفتاح service_role سري جدًا — لا يُكتب هنا ولا في أي ملف بالمستودع أبدًا؛
+   بيتحفظ بس في localStorage على جهاز المالك من خانة الإشراف فوق. */
+var AFRAHNA_SUPABASE = { url: "https://sftpjwvxuoptxffsnaez.supabase.co", anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNmdHBqd3Z4dW9wdHhmZnNuYWV6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMzk4MjYsImV4cCI6MjExMjcxNTgyNn0.R4-Tp4yJwYOTZOWMAVpOzaj2F6yARtZtEWe3Vb2kes4" };
+var SB_KEY_STORAGE = "afrahna_supabase_service_key";
+function sbServiceKey(){
+  var typed = el("sb-service-key").value.trim();
+  if (typed){
+    try { localStorage.setItem(SB_KEY_STORAGE, typed); } catch(e){}
+    return typed;
+  }
+  try { return localStorage.getItem(SB_KEY_STORAGE) || ""; } catch(e){ return ""; }
+}
+function sbHeaders(key){
+  return { "apikey": key, "Authorization": "Bearer " + key, "Content-Type": "application/json" };
+}
+function sbBase(){ return AFRAHNA_SUPABASE.url.replace(/\/+$/, ""); }
+function sbHint(){
+  if (!AFRAHNA_SUPABASE.url || !AFRAHNA_SUPABASE.anonKey)
+    return "لسه ما اتظبطتش إعدادات Supabase: الصق Project URL و anon public key في AFRAHNA_SUPABASE في index.html و review.html و admin.html (شوف دليل الإعداد). لحد ما تظبطها، الإضافة اليدوية تحت شغالة عادي.";
+  var saved = "";
+  try { saved = localStorage.getItem(SB_KEY_STORAGE) || ""; } catch(e){}
+  return saved ? "المفتاح السري محفوظ في متصفح الجهاز ده ✓ — دوس «تحميل التقييمات قيد المراجعة»."
+               : "الصق مفتاح service_role السري من Supabase (Settings > API) مرة واحدة وهيتحفظ في متصفح الجهاز ده بس.";
+}
+el("sbState").textContent = sbHint();
+el("sbClearKeyBtn").addEventListener("click", function(){
+  try { localStorage.removeItem(SB_KEY_STORAGE); } catch(e){}
+  el("sb-service-key").value = "";
+  el("sbPendingList").innerHTML = "";
+  el("sbState").textContent = "اتمسح المفتاح السري من الجهاز ده.";
+  toast("اتمسح مفتاح Supabase من هذا الجهاز");
+});
+async function sbModerate(id, status){
+  var key = sbServiceKey();
+  var r = await fetch(sbBase() + "/rest/v1/reviews?id=eq." + encodeURIComponent(id), {
+    method: "PATCH",
+    headers: Object.assign(sbHeaders(key), { "Prefer": "return=minimal" }),
+    body: JSON.stringify({ status: status })
+  });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+}
+async function sbLoadPending(){
+  var state = el("sbState"), box = el("sbPendingList");
+  if (!AFRAHNA_SUPABASE.url || !AFRAHNA_SUPABASE.anonKey){ state.textContent = sbHint(); return; }
+  var key = sbServiceKey();
+  if (!key){ state.textContent = sbHint(); return; }
+  el("sb-service-key").value = "";
+  el("sb-service-key").placeholder = "المفتاح محفوظ في هذا المتصفح ✓ (الصق جديد لو عايز تغيّره)";
+  state.textContent = "جارٍ تحميل التقييمات قيد المراجعة…";
+  try {
+    var r = await fetch(sbBase() + "/rest/v1/reviews?status=eq.pending&select=id,created_at,name,occasion,stars,text,phone&order=created_at.desc", {
+      headers: sbHeaders(key)
+    });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    var list = await r.json();
+    box.innerHTML = "";
+    if (!Array.isArray(list) || !list.length){
+      state.textContent = "مفيش تقييمات قيد المراجعة دلوقتي ✓";
+      return;
+    }
+    state.textContent = "في " + list.length + " تقييم قيد المراجعة:";
+    list.forEach(function(rv){
+      var div = document.createElement("div"); div.className = "inv-card";
+      var head = document.createElement("div");
+      var t = document.createElement("span"); t.className = "t"; t.textContent = rv.name || "";
+      var st = document.createElement("span"); st.className = "stars"; st.textContent = " " + starsText(rv.stars);
+      var occ = document.createElement("span"); occ.className = "note";
+      occ.textContent = " — " + (OCCASION_LABELS[rv.occasion] || rv.occasion || "");
+      head.appendChild(t); head.appendChild(st); head.appendChild(occ);
+      var body = document.createElement("div"); body.textContent = rv.text || "";
+      var meta = document.createElement("div"); meta.className = "note";
+      var when = rv.created_at ? new Date(rv.created_at) : null;
+      meta.textContent = (when && !isNaN(when.getTime()) ? when.toLocaleString("ar-EG") : (rv.created_at || "")) +
+        (rv.phone ? " — 📱 " + rv.phone + " (خاص، مش هيتنشر)" : " — من غير رقم موبايل");
+      var actions = document.createElement("div"); actions.className = "center";
+      var ok = document.createElement("button"); ok.type = "button"; ok.className = "btn btn-gold btn-sm"; ok.textContent = "✅ اعتماد ونشر";
+      var no = document.createElement("button"); no.type = "button"; no.className = "btn btn-danger"; no.textContent = "🚫 رفض";
+      function act(status, label){
+        return async function(){
+          ok.disabled = true; no.disabled = true;
+          try {
+            await sbModerate(rv.id, status);
+            toast(label + " تقييم " + (rv.name || "") + " ✓");
+            sbLoadPending();
+          } catch (e) {
+            ok.disabled = false; no.disabled = false;
+            toast("فشل " + label + ": " + e.message);
+          }
+        };
+      }
+      ok.addEventListener("click", act("approved", "اعتماد"));
+      no.addEventListener("click", act("rejected", "رفض"));
+      actions.appendChild(ok); actions.appendChild(no);
+      div.appendChild(head); div.appendChild(body); div.appendChild(meta); div.appendChild(actions);
+      box.appendChild(div);
+    });
+  } catch (e) {
+    state.textContent = "تعذّر التحميل: " + e.message + " — اتأكد من المفتاح السري وإن مشروع Supabase شغال (مش متوقف).";
+  }
+}
+el("sbLoadPendingBtn").addEventListener("click", sbLoadPending);
 
 /* تبويبات RSVP/الآراء: تعبئة slug آخر دعوة + تحميل الآراء أول مرة */
 var reviewsTabLoaded = false;

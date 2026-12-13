@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#083F4A" />
+<title>قيّم تجربتك — أفراحنا</title>
+<link rel="icon" href="assets/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FFFBF2; --surface:#FFFFFF; --ink:#3A2317; --muted:#5A4A3A;
+    --gold:#B25F00; --gold-bright:#FFB300; --gold-soft:#FFE9BD;
+    --emerald:#0B7A74; --emerald-deep:#083F4A; --line:#F0D5A8;
+    --danger:#B3261E; --wa:#1DA851; --wa-dark:#128C4B;
+    --shadow:0 18px 40px rgba(194,109,0,.15); --radius:18px;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html,body{overflow-x:hidden}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo",system-ui,sans-serif;font-size:17px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:28px 16px 48px}
+  .ornament{text-align:center;color:var(--gold);letter-spacing:6px;font-size:.9rem}
+  h1{font-family:"Amiri",serif;font-size:clamp(1.8rem,6vw,2.4rem);text-align:center;margin:6px 0 4px;line-height:1.4}
+  .sub{text-align:center;color:var(--muted);margin:0 0 22px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 20px}
+  label.f{display:block;font-weight:700;margin:16px 0 6px}
+  label.f:first-child{margin-top:0}
+  .req{color:var(--danger)}
+  .hint{font-weight:400;color:var(--muted);font-size:.9rem}
+  input[type="text"],input[type="tel"],select,textarea{
+    width:100%;max-width:100%;min-height:48px;padding:10px 14px;
+    font-family:inherit;font-size:16px;color:var(--ink);
+    background:#FFFDF8;border:1.5px solid var(--line);border-radius:12px;
+  }
+  textarea{min-height:120px;resize:vertical;line-height:1.8}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-bright);outline-offset:1px;border-color:var(--gold)}
+  .counter{text-align:left;color:var(--muted);font-size:.85rem;margin-top:2px}
+  .stars{display:flex;gap:6px;direction:ltr;justify-content:flex-end}
+  .star-btn{
+    width:52px;height:52px;min-width:52px;padding:0;border-radius:14px;cursor:pointer;
+    background:#FFFDF8;border:1.5px solid var(--line);
+    font-size:1.7rem;line-height:1;color:#D8C3A0;font-family:inherit;
+  }
+  .star-btn.on{color:var(--gold-bright);border-color:var(--gold);background:var(--gold-soft)}
+  .star-btn:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+  .err{display:none;background:#FDECEA;color:var(--danger);border:1px solid #F3C2BE;border-radius:12px;padding:10px 14px;margin-top:16px;font-weight:600}
+  .err.show{display:block}
+  .notice{display:none;background:var(--gold-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:18px;font-weight:700;text-align:center}
+  .notice.show{display:block}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    min-height:52px;padding:12px 18px;margin-top:18px;border-radius:14px;border:0;cursor:pointer;
+    font-family:inherit;font-size:1.05rem;font-weight:800;text-decoration:none;text-align:center;
+  }
+  .btn-gold{background:linear-gradient(180deg,#FFC94D,var(--gold-bright));color:#4A2C00;box-shadow:0 8px 20px rgba(255,179,0,.35)}
+  .btn-gold:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn-wa:hover{background:var(--wa-dark)}
+  .back{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:14px;color:var(--emerald);font-weight:700;text-decoration:none}
+  .thanks{display:none;text-align:center;padding:12px 4px}
+  .thanks.show{display:block}
+  .thanks .big{font-size:2.6rem;line-height:1;color:var(--gold)}
+  .thanks h2{font-family:"Amiri",serif;margin:10px 0 6px;font-size:1.6rem}
+  .thanks p{color:var(--muted);margin:0}
+  /* honeypot: مخفي عن البشر، البوتات بس اللي بتملاه */
+  .hp{position:absolute!important;left:-9999px!important;top:auto;width:1px;height:1px;opacity:0;overflow:hidden}
+  @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ornament" aria-hidden="true">✦ ✦ ✦</div>
+  <h1>قيّم تجربتك مع أفراحنا</h1>
+  <p class="sub">رأيك بيفرق معانا وبيساعد عملاء تانيين يختاروا بثقة. التقييم بيظهر في الموقع بعد مراجعته.</p>
+
+  <div class="card">
+    <div class="notice" id="soonNotice">التقييمات هتفتح قريبًا — لحد ما تجهز، ابعتلنا تقييمك على واتساب من الزرار اللي تحت وهيوصلنا على طول.</div>
+
+    <form id="reviewForm" novalidate>
+      <label class="f" for="rvName">اسمك <span class="req">*</span></label>
+      <input type="text" id="rvName" maxlength="80" autocomplete="name" placeholder="مثال: محمود ودينا" />
+
+      <label class="f" for="rvOccasion">المناسبة</label>
+      <select id="rvOccasion">
+        <option value="wedding">زفاف</option>
+        <option value="engagement">خطوبة / كتب كتاب</option>
+        <option value="graduation">تخرج</option>
+        <option value="ijazah">إجازة قرآن</option>
+        <option value="sebo3">سبوع</option>
+        <option value="birthday">عيد ميلاد</option>
+      </select>
+
+      <label class="f" id="starsLabel">تقييمك بالنجوم <span class="req">*</span></label>
+      <div class="stars" role="radiogroup" aria-labelledby="starsLabel" id="starsBox"></div>
+
+      <label class="f" for="rvText">رأيك في التجربة <span class="req">*</span></label>
+      <textarea id="rvText" maxlength="600" placeholder="الدعوة طلعت تحفة والضيوف انبهروا بيها…"></textarea>
+      <div class="counter"><span id="charCount">0</span> / 600</div>
+
+      <label class="f" for="rvPhone">رقم موبايلك <span class="hint">(اختياري — خاص، مش هيظهر أبدًا في الموقع، بس عشان نقدر نتواصل معاك لو احتجنا)</span></label>
+      <input type="tel" id="rvPhone" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" />
+
+      <!-- honeypot ضد السبام: سيبه فاضي -->
+      <div class="hp" aria-hidden="true">
+        <label for="rvWebsite">الموقع الإلكتروني</label>
+        <input type="text" id="rvWebsite" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="err" id="rvErr" role="alert"></div>
+
+      <button class="btn btn-gold" id="rvSubmit" type="submit">إرسال التقييم ✦</button>
+      <a class="btn btn-wa" id="rvWhats" href="https://wa.me/201000783581" target="_blank" rel="noopener">ابعت تقييمك على واتساب</a>
+    </form>
+
+    <div class="thanks" id="thanksBox">
+      <div class="big" aria-hidden="true">✦</div>
+      <h2>شكرًا! تقييمك وصل وهيظهر بعد المراجعة</h2>
+      <p>سعداء إن تجربتك مع أفراحنا عجبتك، وربنا يتمم فرحتكم على خير.</p>
+    </div>
+  </div>
+
+  <a class="back" href="index.html">← رجوع لصفحة أفراحنا الرئيسية</a>
+</div>
+
+<script>
+"use strict";
+/* ===== إعدادات Supabase للتقييمات =====
+   الصق هنا Project URL و anon public key من Supabase (Settings > API).
+   مفتاح anon آمن للنشر في الموقع لأن الصلاحيات مقيدة بـ RLS.
+   ⚠️ مفتاح service_role سري جدًا — لا يُكتب هنا ولا في أي ملف بالمستودع أبدًا،
+   مكانه الوحيد خانة الإشراف في صفحة الإدارة (localStorage على جهاز المالك بس). */
+var AFRAHNA_SUPABASE = { url: "https://sftpjwvxuoptxffsnaez.supabase.co", anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNmdHBqd3Z4dW9wdHhmZnNuYWV6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMzk4MjYsImV4cCI6MjExMjcxNTgyNn0.R4-Tp4yJwYOTZOWMAVpOzaj2F6yARtZtEWe3Vb2kes4" };
+
+var OWNER_WHATS = "201000783581";
+var OCCASION_LABELS = { wedding: "زفاف", engagement: "خطوبة / كتب كتاب", graduation: "تخرج", ijazah: "إجازة قرآن", sebo3: "سبوع", birthday: "عيد ميلاد" };
+var configured = !!(AFRAHNA_SUPABASE.url && AFRAHNA_SUPABASE.anonKey);
+var stars = 0;
+
+function el(id){ return document.getElementById(id); }
+function showErr(msg){
+  var e = el("rvErr");
+  e.textContent = msg || "";
+  e.classList.toggle("show", !!msg);
+  if (msg) e.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+/* نجوم قابلة للمس (52px) */
+(function buildStars(){
+  var box = el("starsBox");
+  for (var i = 1; i <= 5; i++){
+    (function(n){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "star-btn";
+      b.textContent = "★";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", "false");
+      b.setAttribute("aria-label", n + " من 5 نجوم");
+      b.addEventListener("click", function(){
+        stars = n;
+        Array.prototype.forEach.call(box.children, function(c, idx){
+          c.classList.toggle("on", idx < stars);
+          c.setAttribute("aria-checked", idx + 1 === stars ? "true" : "false");
+        });
+        showErr("");
+        syncWhats();
+      });
+      box.appendChild(b);
+    })(i);
+  }
+})();
+
+el("rvText").addEventListener("input", function(){
+  el("charCount").textContent = String(el("rvText").value.length);
+  syncWhats();
+});
+["rvName", "rvOccasion", "rvPhone"].forEach(function(id){
+  el(id).addEventListener("input", syncWhats);
+  el(id).addEventListener("change", syncWhats);
+});
+
+/* رابط واتساب بنص التقييم جاهز — البديل الصادق لو الإرسال المباشر مش متاح */
+function syncWhats(){
+  var name = el("rvName").value.trim();
+  var text = el("rvText").value.trim();
+  var occ = OCCASION_LABELS[el("rvOccasion").value] || "";
+  var lines = ["السلام عليكم، ده تقييمي لتجربتي مع أفراحنا:"];
+  if (name) lines.push("الاسم: " + name);
+  if (occ) lines.push("المناسبة: " + occ);
+  if (stars) lines.push("التقييم: " + "★★★★★".slice(0, stars) + " (" + stars + "/5)");
+  if (text) lines.push("رأيي: " + text);
+  el("rvWhats").href = "https://wa.me/" + OWNER_WHATS + "?text=" + encodeURIComponent(lines.join("\n"));
+}
+syncWhats();
+
+function validate(){
+  var name = el("rvName").value.trim();
+  var text = el("rvText").value.trim();
+  var phone = el("rvPhone").value.trim();
+  if (!name) return "اكتب اسمك الأول عشان نعرف التقييم من مين.";
+  if (name.length > 80) return "الاسم طويل شوية — اختصره لـ 80 حرف بالكتير.";
+  if (!stars) return "اختار تقييمك بالنجوم (من نجمة لخمس نجوم).";
+  if (text.length < 3) return "اكتب رأيك في التجربة (3 حروف على الأقل).";
+  if (text.length > 600) return "رأيك أطول من 600 حرف — اختصره شوية.";
+  if (phone && !/^[+0-9][0-9\s-]{6,19}$/.test(phone)) return "رقم الموبايل شكله مش مظبوط — راجعه أو سيبه فاضي.";
+  return "";
+}
+
+if (!configured){
+  /* من غير إعدادات Supabase: مفيش نجاح وهمي أبدًا — النموذج بيجهّز رسالة واتساب بس */
+  el("soonNotice").classList.add("show");
+  var btn = el("rvSubmit");
+  btn.disabled = true;
+  btn.textContent = "التقييمات هتفتح قريبًا";
+}
+
+el("reviewForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  if (!configured) return;
+  showErr("");
+  var problem = validate();
+  if (problem){ showErr(problem); return; }
+
+  /* honeypot: لو اتملأ يبقى بوت — بنظهر الشكر من غير ما نبعت حاجة */
+  if (el("rvWebsite").value){
+    el("reviewForm").hidden = true;
+    el("thanksBox").classList.add("show");
+    return;
+  }
+
+  /* حد إرسال بسيط من جهة العميل: إرسال واحد كل 60 ثانية من نفس المتصفح
+     (حماية إضافية بس — الحماية الأساسية هي بوابة الاعتماد في الإدارة) */
+  var now = Date.now(), last = 0;
+  try { last = parseInt(localStorage.getItem("afrahna_review_last_submit") || "0", 10) || 0; } catch(e){}
+  if (now - last < 60000){
+    showErr("لسه باعت تقييم من شوية — استنى " + Math.ceil((60000 - (now - last)) / 1000) + " ثانية وحاول تاني.");
+    return;
+  }
+
+  var payload = {
+    name: el("rvName").value.trim(),
+    occasion: el("rvOccasion").value,
+    stars: stars,
+    text: el("rvText").value.trim(),
+    phone: el("rvPhone").value.trim() || null,
+    status: "pending"
+  };
+  var submitBtn = el("rvSubmit");
+  submitBtn.disabled = true;
+  submitBtn.textContent = "جارٍ الإرسال…";
+  try { localStorage.setItem("afrahna_review_last_submit", String(now)); } catch(e){}
+
+  fetch(AFRAHNA_SUPABASE.url.replace(/\/+$/, "") + "/rest/v1/reviews", {
+    method: "POST",
+    headers: {
+      "apikey": AFRAHNA_SUPABASE.anonKey,
+      "Authorization": "Bearer " + AFRAHNA_SUPABASE.anonKey,
+      "Content-Type": "application/json",
+      "Prefer": "return=minimal"
+    },
+    body: JSON.stringify(payload)
+  }).then(function(r){
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    el("reviewForm").hidden = true;
+    el("thanksBox").classList.add("show");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }).catch(function(){
+    submitBtn.disabled = false;
+    submitBtn.textContent = "إرسال التقييم ✦";
+    showErr("حصلت مشكلة في الإرسال — جرّب تاني، أو ابعت تقييمك على واتساب من الزرار اللي تحت.");
+  });
+});
+</script>
+</body>
+</html>
