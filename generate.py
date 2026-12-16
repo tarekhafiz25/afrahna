@@ -15,7 +15,7 @@
 import json
 import re
 import sys
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
 from pathlib import Path
 
 # ================= إعدادات =================
@@ -662,6 +662,14 @@ QR_TEMPLATE = """<!DOCTYPE html>
 """
 
 
+def close_after_iso(order):
+    """إغلاق تلقائي: دعوة الفرح الحقيقية (مش demo) تُغلق بعد أسبوع من تاريخ الفرح،
+    في نهاية اليوم السابع بتوقيت مصر. باقي المناسبات والديموهات لا تُغلق (قيمة فارغة)."""
+    if order.get("demo") or (order.get("occasion") or "wedding") != "wedding":
+        return ""
+    return f"{date.fromisoformat(order['date']) + timedelta(days=7)}T23:59:59{EGYPT_TZ}"
+
+
 def render_invitation(order, template_html, slug, recipient, archive_order, today=None):
     """يبني دعوة واحدة برقم مستلم واحد فقط: index.html + qr.html + order.json تحت <slug>/.
     رقم المستلم الثاني لا يصل إلى هذه الدعوة أبدًا (لا في الصفحة ولا في نسخة الطلب المؤرشفة)."""
@@ -689,6 +697,7 @@ def render_invitation(order, template_html, slug, recipient, archive_order, toda
         "NAMES_LINE_AR": names_ar,
         "NAMES_LINE_EN": names_en,
         "DATE_ISO": f"{order['date']}T{time_from}:00{EGYPT_TZ}",
+        "CLOSE_AFTER_ISO": close_after_iso(order),
         "DATE_TEXT_AR": date_ar,
         "DATE_TEXT_EN": date_en,
         "TIME_FROM": fmt_time_12h(time_from),
