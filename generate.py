@@ -638,7 +638,7 @@ QR_TEMPLATE = """<!DOCTYPE html>
   #qr svg { width:min(76vw,380px); height:auto; }
   .url { direction:ltr; font-size:13.5px; color:#6b5a33; word-break:break-all; margin-top:16px; }
   .hint { margin-top:8px; font-size:15px; }
-  button { font-family:inherit; margin-top:20px; background:linear-gradient(160deg,#e9cd6d,#b8912f); border:none; color:#241a02; font-weight:800; font-size:16px; padding:12px 34px; border-radius:999px; cursor:pointer; }
+  button { font-family:inherit; margin-top:20px; background:linear-gradient(160deg,#e9cd6d,#b8912f); border:2px solid #C9A227; color:#241a02; font-weight:800; font-size:16px; padding:12px 34px; border-radius:999px; cursor:pointer; }
   @media print { button { display:none; } body { background:#fff; } }
 </style>
 </head>
