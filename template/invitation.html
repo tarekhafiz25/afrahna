@@ -125,6 +125,7 @@
   label.f { display:block; font-weight:700; font-size:14px; margin:14px 0 6px; }
   input[type=text], input[type=number], input[type=tel], textarea, select { width:100%; font-family:inherit; font-size:15px; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
   textarea { min-height:74px; resize:vertical; }
+  input[type=file] { width:100%; max-width:100%; font-family:inherit; font-size:16px; padding:10px; border-radius:10px; border:1px dashed var(--gold); background:var(--bg); color:var(--ink); }
   .seg { display:flex; gap:8px; }
   .seg label { flex:1; border:1px solid var(--line); border-radius:10px; padding:10px; text-align:center; cursor:pointer; font-size:14px; font-weight:700; background:var(--bg); }
   .seg input { display:none; }
@@ -248,6 +249,19 @@
   body.vip h2.sec-title::after { width:120px; height:3px; }
   body.vip .cd .cell { border-width:3px; box-shadow:0 8px 22px var(--shadow), 0 0 16px rgba(212,175,55,.4), inset 0 0 0 3px var(--surface), inset 0 0 0 5px var(--gold2); }
   body.vip .btn-gold { box-shadow:0 8px 22px rgba(184,145,47,.45); }
+  /* VIP premium animated opening + larger story/gallery/video */
+  body.vip #envelopeScreen { transition:transform 1.45s cubic-bezier(.65,0,.25,1), opacity 1.45s ease; }
+  body.vip #envelopeScreen::after { content:"✦  ✦  ✦"; position:absolute; inset-inline:0; top:12%; text-align:center; color:#f0d47a; letter-spacing:1.2em; text-indent:1.2em; font-size:20px; text-shadow:0 0 18px rgba(240,212,122,.95); animation:vipSparkle 2.4s ease-in-out infinite; pointer-events:none; }
+  body.vip #sealMedallion::after { content:""; position:absolute; inset:-14px; border:1px solid rgba(240,212,122,.75); border-radius:50%; animation:vipRing 2.8s ease-out infinite; pointer-events:none; }
+  body.vip #tapHint { color:#f0d47a; text-shadow:0 2px 14px rgba(0,0,0,.65); }
+  @keyframes vipSparkle { 0%,100%{opacity:.35; transform:translateY(0)} 50%{opacity:1; transform:translateY(-8px)} }
+  @keyframes vipRing { 0%{transform:scale(.92); opacity:.85} 100%{transform:scale(1.18); opacity:0} }
+  body.vip .story .ev { padding-bottom:28px; }
+  body.vip .story .ev-photo { width:100%; max-height:360px; object-fit:cover; display:block; margin:12px 0 4px; border-radius:16px; border:2px solid var(--gold2); box-shadow:0 12px 30px var(--shadow); }
+  body.vip .gal { max-width:560px; }
+  body.vip .gal-track { scroll-behavior:smooth; border-radius:20px; }
+  body.vip .gal-slide img { height:min(82vw,470px); }
+  .story-video { width:min(100%,430px); aspect-ratio:9/16; max-height:76vh; object-fit:cover; display:block; margin:0 auto; border-radius:20px; border:3px solid var(--gold2); background:#111; box-shadow:0 16px 42px var(--shadow); }
   body.vip .map-embed, body.vip .couple-frame, body.vip .gal-track { border-width:3px; box-shadow:0 10px 30px var(--shadow), 0 0 18px rgba(212,175,55,.35); }
   body.vip #sealMedallion { border-width:3px; animation:vipGlow 3s ease-in-out infinite; }
   @keyframes vipGlow { 0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 0 0 5px var(--disc), inset 0 0 0 8px var(--gold), 0 0 12px rgba(212,175,55,.35)} 50%{box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 0 0 5px var(--disc), inset 0 0 0 8px var(--gold2), 0 0 38px rgba(212,175,55,.8)} }
@@ -255,7 +269,7 @@
   body.dark { --bg:#100d08; --bg2:#1a150d; --surface:#1f1910; --ink:#f4ecd8; --muted:#c2b28f; --gold:#d4af37; --gold2:#f0d47a; --line:#4a3d22; --shadow:rgba(0,0,0,.55); }
   body.dark input[type=text], body.dark input[type=number], body.dark input[type=tel], body.dark textarea, body.dark select { background:#14100a; }
   @media (prefers-reduced-motion: reduce) {
-    .gold-text, #sealMedallion, body.vip #sealMedallion, .occ-emblem, #petals .petal, #tapHint, #audioToggle.playing { animation:none !important; }
+    .gold-text, #sealMedallion, body.vip #sealMedallion, body.vip #sealMedallion::after, body.vip #envelopeScreen::after, .occ-emblem, #petals .petal, #tapHint, #audioToggle.playing { animation:none !important; }
     #petals { display:none !important; }
     #envelopeScreen { transition-duration:.01s !important; transition-delay:0s !important; }
   }
@@ -358,6 +372,7 @@ window.__AFRAHNA_CLOSED__ = (function(){
 %%COUPLE_PHOTO_SECTION%%
 %%STORY_SECTION%%
 %%GALLERY_SECTION%%
+%%STORY_VIDEO_SECTION%%
   <section id="cdSec">
     <h2 class="sec-title" data-ar="العد التنازلي للفرح" data-en="Countdown">العد التنازلي للفرح</h2>
     <div class="cd">
@@ -388,6 +403,7 @@ window.__AFRAHNA_CLOSED__ = (function(){
     </div>
   </section>
 
+%%RSVP_SECTION%%
   <section id="wishSec">
     <h2 class="sec-title" data-ar="أرسل تهنئتك" data-en="Send Your Wishes">أرسل تهنئتك</h2>
     <form id="wishForm" novalidate>
@@ -445,6 +461,7 @@ window.__AFRAHNA_CLOSED__ = (function(){
     </div>
   </section>
 
+%%GUEST_PHOTOS_SECTION%%
   <section id="finaleSec">
     <p class="closing serif" data-ar="بحضوركم تكتمل فرحتنا" data-en="Our joy is complete with you there">بحضوركم تكتمل فرحتنا</p>
     <p class="invite-line" data-ar="شكرًا لمشاركتكم أجمل لحظاتنا" data-en="Thank you for sharing our happiest moments">شكرًا لمشاركتكم أجمل لحظاتنا</p>
@@ -456,6 +473,7 @@ window.__AFRAHNA_CLOSED__ = (function(){
   <footer class="sig"><span data-ar="صُنعت عبر" data-en="Made with">صُنعت عبر</span> <a href="%%PLATFORM_URL%%" target="_blank" rel="noopener" data-ar="أفراحنا" data-en="Afrahna">أفراحنا</a> · <a href="qr.html" data-ar="QR للدعوة" data-en="Invitation QR">QR للدعوة</a><br><a class="sig-url" href="%%PLATFORM_URL%%" target="_blank" rel="noopener">tarekhafiz25.github.io/afrahna</a><br><span class="sig-cta"><span data-ar="عايز تعمل دعوتك؟" data-en="Want your own invitation?">عايز تعمل دعوتك؟</span> <a href="%%PLATFORM_URL%%" target="_blank" rel="noopener">tarekhafiz25.github.io/afrahna</a> <span data-ar="أو واتساب" data-en="or WhatsApp">أو واتساب</span> <a href="https://wa.me/201000783581" target="_blank" rel="noopener" dir="ltr">01000783581</a></span></footer>
 </main>
 
+<script src="../assets/guest-photos.js"></script>
 <script>
 "use strict";
 /* ===== Order data (filled by generate.py) ===== */
@@ -463,6 +481,7 @@ const OCCASION = "%%OCCASION%%";
 const SLUG = "%%SLUG%%";
 const DATE_ISO = "%%DATE_ISO%%";
 const CLOSE_AFTER_ISO = "%%CLOSE_AFTER_ISO%%";
+const GUEST_ALBUM_SLUG = "%%GUEST_ALBUM_SLUG%%";
 const INV_CLOSED = !!window.__AFRAHNA_CLOSED__;
 /* عند الإغلاق: CSS يخفي كل شيء عدا شاشة الإغلاق، ولا صوت يُحمّل أو يُشغّل. */
 const TIME_FROM = "%%TIME_FROM%%", TIME_TO = "%%TIME_TO%%";
@@ -772,7 +791,7 @@ function currentRecipient(){
   if (WA2){ const v = document.querySelector('input[name="rcpt"]:checked'); return (v && v.value === '2') ? WA2 : WA1; }
   return WA1;
 }
-function composeMessage(){
+function composeMessage(photoLink){
   const d = I18N[lang];
   const name = document.getElementById('w-name').value.trim();
   const attend = document.querySelector('input[name="w-attend"]:checked').value;
@@ -789,20 +808,31 @@ function composeMessage(){
   if (song) full += '🎵 ' + d.song + ': ' + song + '\n';
   full += '\n💬 ' + msg + '\n\n' +
     '🌹 ' + (isWed ? d.bless : d.blessGen) + ' 🌹';
-  if (photoFile) full += '\n📸 ' + d.photo;
+  if (photoLink) full += '\n📸 ' + (lang==='ar' ? 'صورتي مع التهنئة (الرابط بيقف بعد الفرح بأسبوع، نزّلها قبلها):' : 'My photo with the wishes (link closes one week after the wedding):') + '\n' + photoLink;
+  else if (photoFile) full += '\n📸 ' + d.photo;
   /* توقيع المنصة — آخر سطور الرسالة دائمًا، والرابط وحده في سطر ليظهر قابلًا للنقر في واتساب */
   full += '\n\n✨🌸✨🌸✨\n' + d.madeBy + '\n' + d.cta + '\nhttps://tarekhafiz25.github.io/afrahna';
   return full;
 }
 let lastMsg = '';
-document.getElementById('wishForm').addEventListener('submit', function(e){
+document.getElementById('wishForm').addEventListener('submit', async function(e){
   e.preventDefault();
   const name = document.getElementById('w-name').value.trim();
   const msg = document.getElementById('w-msg').value.trim();
   if (!name){ document.getElementById('w-name').focus(); return; }
   if (!msg){ document.getElementById('w-msg').focus(); return; }
   if (DEMO === '1' && !normalizePhone(document.getElementById('w-my-num').value)){ document.getElementById('w-my-num').focus(); return; }
-  lastMsg = composeMessage();
+  let photoLink = '';
+  if (photoFile && GUEST_ALBUM_SLUG && window.AfrahnaGuestPhotos){
+    const btn = document.querySelector('#wishForm button[type="submit"]');
+    const oldTxt = btn.textContent; btn.disabled = true; btn.textContent = lang==='ar' ? 'جارٍ رفع الصورة…' : 'Uploading photo…';
+    try {
+      const up = await window.AfrahnaGuestPhotos.uploadPhoto(GUEST_ALBUM_SLUG, photoFile, name, msg);
+      photoLink = 'https://tarekhafiz25.github.io/afrahna/photos.html?p=' + encodeURIComponent(up.path);
+    } catch(err) { /* fall back to share/attach steps below */ }
+    btn.disabled = false; btn.textContent = oldTxt;
+  }
+  lastMsg = composeMessage(photoLink);
   const num = currentRecipient();
   const waURL = 'https://wa.me/' + num + '?text=' + encodeURIComponent(lastMsg);
   document.getElementById('wdMsg').textContent = lastMsg;
@@ -810,7 +840,7 @@ document.getElementById('wishForm').addEventListener('submit', function(e){
   document.getElementById('wdOpenChat').href = waURL;
   const shareBtn = document.getElementById('wdShare');
   const steps = document.getElementById('wdPhotoSteps');
-  if (photoFile){
+  if (photoFile && !photoLink){
     if (navigator.canShare && navigator.canShare({ files:[photoFile] })){
       shareBtn.classList.remove('hidden'); steps.style.display = 'none';
     } else {
@@ -836,6 +866,47 @@ document.getElementById('wdAgain').addEventListener('click', function(){
   document.getElementById('wishDone').style.display = 'none';
   document.getElementById('wishForm').style.display = 'block';
 });
+
+/* ===== Guest photo album upload ===== */
+(function(){
+  const btn = document.getElementById('gpUploadBtn');
+  if (!btn || !GUEST_ALBUM_SLUG) return;
+  btn.addEventListener('click', async function(){
+    const files = Array.from(document.getElementById('gpFiles').files || []);
+    const err = document.getElementById('gpErr'), done = document.getElementById('gpDone');
+    err.textContent=''; done.textContent='';
+    if (!files.length){ err.textContent = lang==='ar' ? 'اختار صورة واحدة على الأقل.' : 'Choose at least one photo.'; return; }
+    if (files.length > 20){ err.textContent = lang==='ar' ? 'ارفع 20 صورة كحد أقصى في المرة الواحدة.' : 'Max 20 photos at a time.'; return; }
+    btn.disabled = true; let ok = 0;
+    for (let i=0;i<files.length;i++){
+      done.textContent = (lang==='ar' ? 'جارٍ رفع الصورة ' : 'Uploading ') + (i+1) + '/' + files.length + '…';
+      try { await window.AfrahnaGuestPhotos.uploadPhoto(GUEST_ALBUM_SLUG, files[i], document.getElementById('gpName').value.trim(), ''); ok++; }
+      catch(e){ err.textContent = e.message; }
+    }
+    done.textContent = ok ? (lang==='ar' ? 'وصلت ' + ok + ' صورة للعريس ✓ شكرًا لمشاركتك فرحته.' : ok + ' photo(s) sent ✓ Thank you!') : '';
+    btn.disabled = false;
+  });
+})();
+
+/* ===== Free RSVP guest count (private dashboard per invitation version) ===== */
+(function(){
+  const btn=document.getElementById('rsvpSubmitBtn');
+  if(!btn || DEMO==='1') return;
+  btn.addEventListener('click', async function(){
+    const name=document.getElementById('rsvpName').value.trim();
+    const attending=document.querySelector('input[name="rsvpAttend"]:checked').value==='yes';
+    const companions=Math.max(0,Math.min(20,parseInt(document.getElementById('rsvpCompanions').value,10)||0));
+    const err=document.getElementById('rsvpErr'), done=document.getElementById('rsvpDone');
+    err.textContent=''; done.textContent='';
+    if(name.length<2){err.textContent=lang==='ar'?'اكتب اسمك الأول.':'Enter your name.';return;}
+    btn.disabled=true;
+    try{
+      await window.AfrahnaGuestPhotos.submitRsvp(SLUG,name,attending,companions);
+      done.textContent=lang==='ar'?'وصل تأكيدك ✓ تقدر تعدّله من نفس الجهاز لو اتغيرت خطتك.':'RSVP received ✓';
+    }catch(e){err.textContent=lang==='ar'?'تعذّر إرسال التأكيد — جرّب تاني.':'Could not send RSVP.';}
+    btn.disabled=false;
+  });
+})();
 
 renderProgram();
 </script>

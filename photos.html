@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>ألبوم صور الضيوف — أفراحنا</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{font-family:'Cairo',sans-serif;background:#F2FBF0;color:#17351f;margin:0;padding:18px 14px 48px}
+.wrap{max-width:860px;margin:0 auto}h1{font-family:'Amiri',serif;color:#0A6B34;text-align:center;margin:8px 0 4px}
+.sub{text-align:center;color:#4a6b52;margin:0 0 18px;line-height:1.8}
+.card{background:#fff;border:1px solid #cfe6cf;border-radius:18px;padding:20px;box-shadow:0 6px 24px rgba(14,124,62,.08)}
+label{font-weight:800;display:block;margin:12px 0 6px}
+input{width:100%;min-width:0;font:inherit;font-size:16px;padding:12px;border:1px solid #b9d8ba;border-radius:12px;background:#fff}
+input.ltr{direction:ltr;text-align:left}
+.btn{display:inline-block;border:none;cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:13px 26px;min-height:48px;background:#0E7C3E;color:#fff;text-decoration:none;text-align:center}
+.btn:disabled{opacity:.55}.btn.ghost{background:#fff;color:#0A6B34;border:2px solid #0E7C3E}
+.btn.small{padding:8px 16px;min-height:44px;font-size:.95rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.note{color:#4a6b52;line-height:1.8}.warn{background:#fff7e0;border:1px solid #ecd28a;border-radius:12px;padding:12px 14px;line-height:1.8}
+.err{color:#B01E28;font-weight:700;min-height:1.4em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:18px}
+.ph{background:#fff;border:1px solid #d9ecd9;border-radius:14px;overflow:hidden}
+.ph img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#eef6ee}
+.ph .meta{padding:10px;font-size:.92rem;line-height:1.6;word-break:break-word}
+.ph .acts{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 12px}
+.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.82rem;font-weight:800}
+.badge.pending{background:#fff3cd;color:#7a5b00}.badge.approved{background:#dff3da;color:#0A6B34}
+#singleImg{width:100%;border-radius:14px;display:block}
+@media(max-width:480px){.grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>ألبوم صور الضيوف</h1>
+<p class="sub">صور ضيوف الفرح متجمعة في مكان واحد خاص بالعريس.</p>
+
+<section class="card" id="singleCard" hidden>
+  <img id="singleImg" alt="صورة من ضيف الفرح">
+  <div class="row"><button class="btn" id="singleDownload" type="button">تنزيل الصورة</button></div>
+  <p class="note" id="singleNote"></p>
+</section>
+
+<section class="card" id="uploadCard" hidden>
+  <h2 style="margin-top:0;color:#0A6B34">شارك صورك الحلوة 📸</h2>
+  <p class="note" id="uploadInfo">اختار صورك من الفرح وارفعها، وهتوصل للعريس في ألبومه الخاص. الصور مش بتتنشر لأي حد.</p>
+  <label for="guestName">اسمك (اختياري)</label>
+  <input id="guestName" maxlength="80" autocomplete="name">
+  <label for="guestFiles">الصور</label>
+  <input id="guestFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+  <div class="row"><button class="btn" id="uploadBtn" type="button">رفع الصور</button></div>
+  <p class="err" id="uploadErr" role="alert"></p>
+  <p class="note" id="uploadDone"></p>
+</section>
+
+<section class="card" id="loginCard" hidden>
+  <h2 style="margin-top:0;color:#0A6B34">دخول العريس</h2>
+  <p class="note">اكتب الكود السري اللي وصلك من أفراحنا عشان تشوف صور ضيوفك وتنزلها. الكود ده خاص بيك، ما تشاركهوش مع حد.</p>
+  <label for="secret">الكود السري</label>
+  <input id="secret" class="ltr" autocomplete="off" placeholder="XXXX-XXXX-XXXX">
+  <div class="row"><button class="btn" id="loginBtn" type="button">فتح الألبوم</button></div>
+  <p class="err" id="loginErr" role="alert"></p>
+</section>
+
+<section id="albumSection" hidden>
+  <div class="warn" id="closeWarn"></div>
+  <div class="row">
+    <button class="btn" id="zipBtn" type="button">تنزيل كل الصور ZIP بضغطة واحدة</button>
+    <a class="btn ghost" id="extendBtn" target="_blank" rel="noopener" href="https://wa.me/201000783581">طلب تمديد الألبوم</a>
+  </div>
+  <p class="note" id="albumCount"></p>
+  <p class="err" id="albumErr" role="alert"></p>
+  <div class="grid" id="grid"></div>
+</section>
+<p class="sub" style="margin-top:26px">صُنعت عبر <a href="./">أفراحنا</a></p>
+</div>
+<script src="assets/guest-photos.js"></script>
+<script>
+"use strict";
+var q=new URLSearchParams(location.search);
+var slug=(q.get("a")||"").trim(), singlePath=(q.get("p")||"").trim();
+var GP=window.AfrahnaGuestPhotos, photos=[], secret="";
+function el(id){return document.getElementById(id);}
+function fmtDate(iso){try{return new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(iso));}catch(e){return iso;}}
+function saveBlob(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+
+if(singlePath){
+  el("singleCard").hidden=false;
+  GP.fetchPhotoBlob(singlePath).then(function(blob){
+    el("singleImg").src=URL.createObjectURL(blob);
+    el("singleDownload").onclick=function(){saveBlob(blob,"guest-photo.jpg");};
+    el("singleNote").textContent="الصورة دي من ألبوم صور ضيوف الفرح. الرابط بيقف بعد الفرح بأسبوع، فالأفضل تنزيلها دلوقتي.";
+  }).catch(function(){el("singleNote").textContent="الصورة مش متاحة — ممكن الرابط يكون قفل بعد الفرح بأسبوع.";el("singleDownload").disabled=true;});
+}
+if(slug){
+  el("uploadCard").hidden=false; el("loginCard").hidden=false;
+  GP.albumInfo(slug).then(function(rows){
+    var info=rows&&rows[0];
+    if(!info){el("uploadInfo").textContent="الألبوم ده مش موجود.";el("uploadBtn").disabled=true;return;}
+    el("uploadInfo").textContent=info.is_open
+      ? "اختار صورك من الفرح وارفعها، وهتوصل للعريس في ألبومه الخاص. الصور مش بتتنشر لأي حد. الرفع بيقفل "+fmtDate(info.close_after)+"."
+      : "الألبوم قفل يوم "+fmtDate(info.close_after)+" (بعد الفرح بأسبوع).";
+    if(!info.is_open)el("uploadBtn").disabled=true;
+  }).catch(function(){});
+}
+el("uploadBtn").addEventListener("click",async function(){
+  var files=Array.from(el("guestFiles").files||[]),err=el("uploadErr"),done=el("uploadDone");
+  err.textContent="";done.textContent="";
+  if(!files.length){err.textContent="اختار صورة واحدة على الأقل.";return;}
+  if(files.length>20){err.textContent="ارفع 20 صورة كحد أقصى في المرة الواحدة.";return;}
+  this.disabled=true;var ok=0;
+  for(var i=0;i<files.length;i++){
+    done.textContent="جارٍ رفع الصورة "+(i+1)+" من "+files.length+"…";
+    try{await GP.uploadPhoto(slug,files[i],el("guestName").value.trim(),"");ok++;}
+    catch(e){err.textContent=e.message;}
+  }
+  done.textContent=ok?("وصلت "+ok+" صورة للعريس ✓ شكرًا لمشاركتك فرحته."):"";
+  this.disabled=false;
+});
+async function loadAlbum(){
+  photos=await GP.listPhotos(slug,secret);
+  el("loginCard").hidden=true;el("albumSection").hidden=false;
+  var close=photos.length?photos[0].close_after:null;
+  el("closeWarn").textContent="⚠️ الألبوم ده هيقفل بعد الفرح بأسبوع"+(close?(" — آخر يوم "+fmtDate(close)):"")+". نزّل صورك قبل التاريخ ده، ولو محتاج وقت أكتر اطلب التمديد من أفراحنا.";
+  el("extendBtn").href="https://wa.me/201000783581?text="+encodeURIComponent("أهلًا أفراحنا، عايز أمدد ألبوم صور الضيوف بتاع دعوة "+slug);
+  el("albumCount").textContent=photos.length?("عندك "+photos.length+" صورة من ضيوفك. الصور الجديدة بتظهر «قيد المراجعة» ومش بتتنشر لأي حد — اعتمادك بيخليها ضمن صورك المعتمدة بس."):"لسه مفيش صور وصلت. شارك رابط الدعوة أو QR القاعة مع ضيوفك.";
+  var grid=el("grid");grid.innerHTML="";
+  photos.forEach(function(p,idx){
+    var card=document.createElement("div");card.className="ph";
+    var img=document.createElement("img");img.alt="صورة ضيف";img.loading="lazy";card.appendChild(img);
+    GP.fetchPhotoBlob(p.storage_path).then(function(b){img.src=URL.createObjectURL(b);}).catch(function(){img.alt="تعذّر تحميل الصورة";});
+    var meta=document.createElement("div");meta.className="meta";
+    var badge=document.createElement("span");badge.className="badge "+p.status;
+    badge.textContent=p.status==="approved"?"معتمدة":"قيد المراجعة";meta.appendChild(badge);
+    var who=document.createElement("div");who.textContent=p.guest_name?("من: "+p.guest_name):"من ضيف";meta.appendChild(who);
+    if(p.message){var m=document.createElement("div");m.textContent=p.message;meta.appendChild(m);}
+    card.appendChild(meta);
+    var acts=document.createElement("div");acts.className="acts";
+    var dl=document.createElement("button");dl.className="btn small";dl.textContent="تنزيل";
+    dl.onclick=async function(){try{saveBlob(await GP.fetchPhotoBlob(p.storage_path),"guest-photo-"+(idx+1)+".jpg");}catch(e){el("albumErr").textContent=e.message;}};
+    acts.appendChild(dl);
+    if(p.status!=="approved"){
+      var ap=document.createElement("button");ap.className="btn ghost small";ap.textContent="اعتماد";
+      ap.onclick=async function(){await GP.moderate(slug,secret,p.id,"approved");loadAlbum();};
+      acts.appendChild(ap);
+    }
+    var rj=document.createElement("button");rj.className="btn ghost small";rj.textContent="حذف";
+    rj.onclick=async function(){if(confirm("حذف الصورة دي من الألبوم؟")){await GP.moderate(slug,secret,p.id,"rejected");loadAlbum();}};
+    acts.appendChild(rj);
+    card.appendChild(acts);grid.appendChild(card);
+  });
+}
+el("loginBtn").addEventListener("click",async function(){
+  secret=el("secret").value.trim().toUpperCase();el("loginErr").textContent="";
+  if(!secret){el("loginErr").textContent="اكتب الكود السري.";return;}
+  this.disabled=true;
+  try{await loadAlbum();}
+  catch(e){el("loginErr").textContent="الكود مش صحيح، اتأكد منه وحاول تاني.";}
+  this.disabled=false;
+});
+el("zipBtn").addEventListener("click",async function(){
+  if(!photos.length){el("albumErr").textContent="مفيش صور لتنزيلها.";return;}
+  this.disabled=true;this.textContent="جارٍ تجهيز ملف ZIP…";
+  try{
+    var files=[];
+    for(var i=0;i<photos.length;i++){
+      var blob=await GP.fetchPhotoBlob(photos[i].storage_path);
+      files.push({name:"guest-photo-"+String(i+1).padStart(3,"0")+".jpg",bytes:new Uint8Array(await blob.arrayBuffer())});
+    }
+    saveBlob(GP.makeZip(files),"afrahna-guest-photos-"+slug+".zip");
+  }catch(e){el("albumErr").textContent=e.message;}
+  this.disabled=false;this.textContent="تنزيل كل الصور ZIP بضغطة واحدة";
+});
+</script>
+</body>
+</html>

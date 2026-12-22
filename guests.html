@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عدّاد الضيوف — أفراحنا</title><meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,sans-serif;background:#f2fbf0;color:#17351f}
+.wrap{max-width:760px;margin:auto;padding:22px 16px 50px}h1{font-family:Amiri,serif;text-align:center;color:#0a6b34;margin:8px}
+.sub{text-align:center;color:#5b6b5e;line-height:1.9}.card{background:#fff;border:1px solid #cfe5d2;border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 10px 30px rgba(14,124,62,.12)}
+label{font-weight:800;display:block;margin:12px 0 6px}input{width:100%;font:inherit;font-size:16px;padding:13px;border:1px solid #b9d3be;border-radius:12px}
+button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:13px 24px;background:#0e7c3e;color:#fff;cursor:pointer;min-height:48px}
+button.ghost{background:#fff;color:#0a6b34;border:1px solid #0e7c3e}button.danger{background:#fff;color:#b01e28;border:1px solid #e5a3a8;padding:8px 14px;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stat{background:#dff3da;border-radius:16px;padding:18px;text-align:center}.stat b{font-size:38px;display:block;color:#0a6b34}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row input{flex:1;min-width:180px}.guest{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #cfe5d2;padding:13px 0}
+.badge{font-weight:800}.yes{color:#0a6b34}.no{color:#b01e28}.muted{color:#5b6b5e;font-size:14px}.err{color:#b01e28;font-weight:800}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat b{font-size:32px}}
+</style></head><body><main class="wrap">
+<h1>عدّاد الضيوف</h1><p class="sub">لوحة خاصة بصاحب الدعوة — التأكيدات بتتحدث تلقائيًا كل 10 ثوانٍ.<br>كل نسخة دعوة ليها لوحتها وكودها، وضيوف نسخة العروسة مش بيظهروا في نسخة العريس ولا العكس.</p>
+<section class="card" id="loginCard"><label for="slug">اسم لينك الدعوة</label><input id="slug" dir="ltr" placeholder="ahmed-lamia">
+<label for="secret">الكود السري</label><input id="secret" dir="ltr" type="password" autocomplete="current-password">
+<p><button id="openBtn">فتح اللوحة</button></p><p class="err" id="err"></p></section>
+<section id="dash" hidden>
+<div class="grid">
+<div class="stat"><b id="attending">0</b>هيحضروا</div><div class="stat"><b id="declined">0</b>اعتذروا</div>
+<div class="stat"><b id="companions">0</b>مرافقين</div><div class="stat"><b id="totalPeople">0</b>إجمالي الأشخاص</div>
+</div>
+<section class="card"><div class="row"><input id="search" placeholder="ابحث باسم الضيف"><button class="ghost" id="refreshBtn">تحديث الآن</button><button class="ghost" id="exportBtn">تنزيل Excel/CSV</button></div>
+<p class="muted" id="updated"></p><div id="list"></div></section></section>
+</main><script src="assets/guest-photos.js"></script><script>
+const $=id=>document.getElementById(id);let rows=[],timer=null;
+const q=new URLSearchParams(location.search);if(q.get('a'))$('slug').value=q.get('a');
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const attending=rows.filter(r=>r.attending),declined=rows.filter(r=>!r.attending);
+ const comp=attending.reduce((s,r)=>s+(+r.companions||0),0);
+ $('attending').textContent=attending.length;$('declined').textContent=declined.length;
+ $('companions').textContent=comp;$('totalPeople').textContent=attending.length+comp;
+ $('updated').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-EG')+' — تحديث تلقائي كل 10 ثوانٍ';
+ const term=$('search').value.trim();
+ const shown=rows.filter(r=>!term||r.guest_name.includes(term));
+ $('list').innerHTML=shown.length?shown.map(r=>`<div class="guest"><div><b>${esc(r.guest_name)}</b><div class="muted">${new Date(r.updated_at).toLocaleString('ar-EG')}</div></div><div><span class="badge ${r.attending?'yes':'no'}">${r.attending?'هيحضر':'اعتذر'}${r.attending&&r.companions?' +'+r.companions+' مرافق':''}</span> <button class="danger" data-del="${r.id}">حذف</button></div></div>`).join(''):'<p class="muted">لسه مفيش تأكيدات.</p>';
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('حذف التأكيد ده؟'))return;await AfrahnaGuestPhotos.deleteRsvp($('slug').value.trim(),$('secret').value.trim(),b.dataset.del);load();});
+}
+async function load(){
+ try{rows=await AfrahnaGuestPhotos.listRsvp($('slug').value.trim(),$('secret').value.trim());
+ $('err').textContent='';$('loginCard').hidden=true;$('dash').hidden=false;render();
+ if(!timer)timer=setInterval(load,10000);
+ }catch(e){$('err').textContent='الكود أو اسم اللينك غير صحيح، أو اللوحة قفلت.';}
+}
+$('openBtn').onclick=load;$('refreshBtn').onclick=load;$('search').oninput=render;
+$('exportBtn').onclick=()=>{
+ const csv='\ufeffالاسم,الحضور,المرافقين,آخر تحديث\n'+rows.map(r=>[r.guest_name,r.attending?'هيحضر':'اعتذر',r.companions,r.updated_at].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='guest-count.csv';a.click();
+};
+</script></body></html>

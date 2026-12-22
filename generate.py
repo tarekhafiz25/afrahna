@@ -303,10 +303,12 @@ def story_section(order):
         date_html = ""
         if ev.get("date"):
             date_html = f'<div class="ev-date">{_esc_html(ev["date"])}</div>'
+        photo = ev.get("photo") or ev.get("image") or ""
+        photo_html = f'<img class="ev-photo" src="{_esc_html(photo)}" alt="" loading="lazy">' if photo else ""
         events.append(
             '      <div class="ev"><span class="dot"></span>' + date_html
             + f'<div class="ev-title" data-ar="{_esc_html(title_ar)}" data-en="{_esc_html(title_en)}">{_esc_html(title_ar)}</div>'
-            + f'<p class="ev-text" data-ar="{_esc_html(text_ar)}" data-en="{_esc_html(text_en)}">{_esc_html(text_ar)}</p></div>')
+            + f'<p class="ev-text" data-ar="{_esc_html(text_ar)}" data-en="{_esc_html(text_en)}">{_esc_html(text_ar)}</p>' + photo_html + '</div>')
     if not events:
         return ""
     return ('<section id="storySec">\n'
@@ -662,6 +664,76 @@ QR_TEMPLATE = """<!DOCTYPE html>
 """
 
 
+def story_video_section(order):
+    """فيديو قصير داخل الدعوة — يظهر فقط عند وجود ملف فعلي story_video_file
+    (يرفعه الأدمن بجانب الدعوة)، فلا نعد بفيديو غير موجود."""
+    src = order.get("story_video_file") or ""
+    if not src or order.get("demo"):
+        return ""
+    return ('<section id="storyVideoSec">\n'
+            '    <h2 class="sec-title" data-ar="فيديو قصتنا" data-en="Our Story Video">فيديو قصتنا</h2>\n'
+            f'    <video class="story-video" src="{_esc_html(src)}" controls playsinline preload="metadata"></video>\n'
+            '  </section>')
+
+
+def normalize_vip(order):
+    """VIP +99 يشمل: ألبوم الضيوف، فيديو القصة، اللينك القصير، التذكير،
+    تعديلًا مجانيًا وأولوية تنفيذ. تطبيع واحد يمنع اختلاف المتجر/الأدمن/المولد."""
+    if order.get("vip"):
+        for key in ("guest_photos", "story_video", "custom_link", "reminder",
+                    "free_extra_edit", "vip_priority"):
+            order[key] = True
+    return order
+
+
+def rsvp_section(order, slug):
+    """عدّاد ضيوف مجاني في كل دعوة حقيقية — لوحة خاصة لكل نسخة على حدة."""
+    if order.get("demo"):
+        return ""
+    return ('<section id="rsvpSec">\n'
+            '  <h2 class="sec-title" data-ar="تأكيد الحضور" data-en="RSVP">تأكيد الحضور</h2>\n'
+            '  <p class="invite-line" data-ar="أكّد حضورك وعدد مرافقينك عشان نجهز لاستقبالك — تأكيدك بيظهر فورًا في لوحة صاحب الدعوة الخاصة." data-en="Confirm attendance and companions.">أكّد حضورك وعدد مرافقينك عشان نجهز لاستقبالك — تأكيدك بيظهر فورًا في لوحة صاحب الدعوة الخاصة.</p>\n'
+            '  <label class="f" for="rsvpName" data-ar="اسمك" data-en="Your name">اسمك</label>\n'
+            '  <input type="text" id="rsvpName" maxlength="80" autocomplete="name">\n'
+            '  <label class="f" data-ar="هتحضر؟" data-en="Will you attend?">هتحضر؟</label>\n'
+            '  <div class="seg"><label><input type="radio" name="rsvpAttend" value="yes" checked><span data-ar="سأحضر بإذن الله" data-en="Attending">سأحضر بإذن الله</span></label><label><input type="radio" name="rsvpAttend" value="no"><span data-ar="أعتذر عن الحضور" data-en="Cannot attend">أعتذر عن الحضور</span></label></div>\n'
+            '  <label class="f" for="rsvpCompanions" data-ar="عدد المرافقين" data-en="Companions">عدد المرافقين</label>\n'
+            '  <input type="number" id="rsvpCompanions" min="0" max="20" value="0" inputmode="numeric">\n'
+            '  <div style="text-align:center; margin-top:16px;"><button class="btn btn-gold" id="rsvpSubmitBtn" type="button" data-ar="تأكيد الحضور" data-en="Confirm RSVP">تأكيد الحضور</button></div>\n'
+            '  <p id="rsvpErr" style="color:#B01E28;font-weight:700;"></p>\n'
+            '  <p id="rsvpDone"></p>\n'
+            '</section>')
+
+
+def guest_album_slug(order, slug):
+    """ألبوم صور الضيوف: slug الألبوم = slug الدعوة الأساسي (نسخة العروسة تشارك نفس الألبوم)."""
+    if order.get("demo") or not order.get("guest_photos"):
+        return ""
+    return order.get("guest_album_slug") or (slug[:-6] if slug.endswith("-bride") else slug)
+
+
+def guest_photos_section(order, slug):
+    """قسم رفع صور الضيوف — يظهر بس لو الطلب فيه guest_photos (إضافة مدفوعة)."""
+    if not guest_album_slug(order, slug):
+        return ""
+    close = date.fromisoformat(order["date"]) + timedelta(days=7)
+    close_txt = f"{close.day}/{close.month}/{close.year}"
+    return (
+        '<section id="guestPhotosSec">\n'
+        '  <h2 class="sec-title" data-ar="ألبوم صور الضيوف" data-en="Guest Photo Album">ألبوم صور الضيوف</h2>\n'
+        '  <p class="invite-line" data-ar="صوّرت صور حلوة في الفرح؟ ارفعها هنا وهتوصل للعريس في ألبومه الخاص — الصور مش بتتنشر لأي حد." data-en="Took nice photos at the wedding? Upload them here and they will reach the groom in his private album.">صوّرت صور حلوة في الفرح؟ ارفعها هنا وهتوصل للعريس في ألبومه الخاص — الصور مش بتتنشر لأي حد.</p>\n'
+        '  <label class="f" for="gpName" data-ar="اسمك (اختياري)" data-en="Your name (optional)">اسمك (اختياري)</label>\n'
+        '  <input type="text" id="gpName" maxlength="80" autocomplete="name">\n'
+        '  <label class="f" for="gpFiles" data-ar="الصور (حتى 20 صورة في المرة)" data-en="Photos (up to 20 at a time)">الصور (حتى 20 صورة في المرة)</label>\n'
+        '  <input type="file" id="gpFiles" accept="image/jpeg,image/png,image/webp" multiple>\n'
+        '  <div style="text-align:center; margin-top:16px;"><button class="btn btn-gold" id="gpUploadBtn" type="button" data-ar="رفع الصور للعريس" data-en="Upload photos">رفع الصور للعريس</button></div>\n'
+        '  <p id="gpErr" style="color:#B01E28;font-weight:700;"></p>\n'
+        '  <p id="gpDone"></p>\n'
+        f'  <p class="demo-note" data-ar="الرفع بيقفل بعد الفرح بأسبوع — آخر يوم {close_txt}." data-en="Uploads close one week after the wedding.">الرفع بيقفل بعد الفرح بأسبوع — آخر يوم {close_txt}.</p>\n'
+        '</section>'
+    )
+
+
 def close_after_iso(order):
     """إغلاق تلقائي: دعوة الفرح الحقيقية (مش demo) تُغلق بعد أسبوع من تاريخ الفرح،
     في نهاية اليوم السابع بتوقيت مصر. باقي المناسبات والديموهات لا تُغلق (قيمة فارغة)."""
@@ -698,6 +770,9 @@ def render_invitation(order, template_html, slug, recipient, archive_order, toda
         "NAMES_LINE_EN": names_en,
         "DATE_ISO": f"{order['date']}T{time_from}:00{EGYPT_TZ}",
         "CLOSE_AFTER_ISO": close_after_iso(order),
+        "GUEST_ALBUM_SLUG": guest_album_slug(order, slug),
+        "GUEST_PHOTOS_SECTION": guest_photos_section(order, slug),
+        "RSVP_SECTION": rsvp_section(order, slug),
         "DATE_TEXT_AR": date_ar,
         "DATE_TEXT_EN": date_en,
         "TIME_FROM": fmt_time_12h(time_from),
@@ -724,6 +799,7 @@ def render_invitation(order, template_html, slug, recipient, archive_order, toda
         "COUPLE_PHOTO_SECTION": couple_photo_section(order),
         "STORY_SECTION": story_section(order),
         "GALLERY_SECTION": gallery_section(order),
+        "STORY_VIDEO_SECTION": story_video_section(order),
         "MAP_EMBED_SECTION": map_embed_section(order),
         "PROGRAM_JSON": json.dumps(order.get("program") or [], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
         "MONOGRAM": monogram_for(order),
@@ -768,6 +844,7 @@ def generate_order(order, template_html, today=None):
     الطلبات برقم واحد (أو التجريبية demo) تتولّد دعوة واحدة زي ما هي بالظبط.
     يرجّع قائمة نتائج: (slug, names, date, leftovers, label) — label فاضي للأساسية
     و«نسخة العروسة» لنسخة العروسة عشان تتعرض في list.html."""
+    order = normalize_vip(dict(order))
     slug = order["slug"]
     demo = bool(order.get("demo"))
     wa1 = "" if demo else str(order.get("whatsapp", "") or "").strip()
