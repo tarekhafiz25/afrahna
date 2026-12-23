@@ -11,6 +11,8 @@ button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:13px 24
 button.ghost{background:#fff;color:#0a6b34;border:1px solid #0e7c3e}button.danger{background:#fff;color:#b01e28;border:1px solid #e5a3a8;padding:8px 14px;min-height:44px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stat{background:#dff3da;border-radius:16px;padding:18px;text-align:center}.stat b{font-size:38px;display:block;color:#0a6b34}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row input{flex:1;min-width:180px}.guest{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #cfe5d2;padding:13px 0}
+textarea{width:100%;font:inherit;font-size:16px;padding:13px;border:1px solid #b9d3be;border-radius:12px;line-height:1.9;min-height:96px}
+.wa{display:inline-block;background:#25d366;color:#07351a;font-weight:800;border-radius:999px;padding:9px 16px;text-decoration:none;min-height:44px;line-height:26px}
 .badge{font-weight:800}.yes{color:#0a6b34}.no{color:#b01e28}.muted{color:#5b6b5e;font-size:14px}.err{color:#b01e28;font-weight:800}
 @media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat b{font-size:32px}}
 </style><style id="afrahna-gold-buttons">/* Golden frame on every button site-wide */button,.btn,input[type="button"],input[type="submit"],input[type="reset"],a.btn,[role="button"]{border:2px solid #C9A227!important;box-sizing:border-box}button:focus-visible,.btn:focus-visible,input[type="button"]:focus-visible,input[type="submit"]:focus-visible,a.btn:focus-visible,[role="button"]:focus-visible{outline:3px solid #8A6D1F!important;outline-offset:2px}</style>
@@ -24,12 +26,34 @@ button.ghost{background:#fff;color:#0a6b34;border:1px solid #0e7c3e}button.dange
 <div class="stat"><b id="attending">0</b>هيحضروا</div><div class="stat"><b id="declined">0</b>اعتذروا</div>
 <div class="stat"><b id="companions">0</b>مرافقين</div><div class="stat"><b id="totalPeople">0</b>إجمالي الأشخاص</div>
 </div>
+<section class="card" id="reminderCard"><h2 style="margin:4px 0;color:#0a6b34">تذكير صور الفرح 📸</h2>
+<p class="muted">الضيوف اللي وافقوا في تأكيد الحضور بس هم اللي أرقامهم بتظهر هنا. الإرسال التلقائي الرسمي على واتساب محتاج WhatsApp Business API، فاللي هنا تجهيز آمن للإرسال اليدوي/البرودكاست: انسخ النص والأرقام، أو افتح محادثة كل ضيف جاهزة بالرسالة. ابعت تاني يوم الفرح حوالين 12 الظهر، والتذكير الأخير قبل قفل الألبوم بيومين.</p>
+<p><b id="consentCount"></b></p>
+<label for="reminderText">نص تذكير تاني يوم الفرح</label><textarea id="reminderText" readonly></textarea>
+<div class="row" style="margin-top:10px"><button class="ghost" id="copyReminderBtn">نسخ النص</button><button class="ghost" id="copyNumbersBtn">نسخ أرقام الموافقين</button></div>
+<label for="finalReminderText">نص التذكير الأخير (قبل القفل بيومين)</label><textarea id="finalReminderText" readonly></textarea>
+<div class="row" style="margin-top:10px"><button class="ghost" id="copyFinalBtn">نسخ النص الأخير</button></div>
+<p class="muted" id="reminderMsg"></p><div id="reminderList"></div></section>
 <section class="card"><div class="row"><input id="search" placeholder="ابحث باسم الضيف"><button class="ghost" id="refreshBtn">تحديث الآن</button><button class="ghost" id="exportBtn">تنزيل Excel/CSV</button></div>
 <p class="muted" id="updated"></p><div id="list"></div></section></section>
 </main><script src="assets/guest-photos.js"></script><script>
 const $=id=>document.getElementById(id);let rows=[],timer=null;
 const q=new URLSearchParams(location.search);if(q.get('a'))$('slug').value=q.get('a');
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const INVITE_URLS={'mahmoud-dina-groom':'https://tarekhafiz25.github.io/Mahmoud-Dina/mahmoud-dina-wedding-invitation.html','mahmoud-dina-bride':'https://tarekhafiz25.github.io/Mahmoud-Dina/mahmoud-dina-wedding-invitation-bride-version.html','mahmoud-dina-siblings':'https://tarekhafiz25.github.io/Mahmoud-Dina/mahmoud-dina-wedding-invitation-siblings.html'};
+function inviteUrl(){const slug=$('slug').value.trim();return INVITE_URLS[slug]||('https://tarekhafiz25.github.io/afrahna/'+slug+'/');}
+function albumCloseText(){if(!rows.length||!rows[0].submit_close_after)return '[تاريخ القفل]';const d=new Date(new Date(rows[0].submit_close_after).getTime()+7*86400000);return d.getUTCDate()+'/'+(d.getUTCMonth()+1)+'/'+d.getUTCFullYear();}
+function reminderText(){return 'ذكرياتنا في كل صورة بنتصورها، عشان كده بنجمع صور الفرح كلها على اللينك ده: '+inviteUrl()+' — ارفع صورك من قسم ألبوم صور الضيوف، والرفع مفتوح لحد '+albumCloseText()+'.';}
+function finalReminderText(){return 'فاضل يومين ويقفل ألبوم صور الفرح 📸 ذكرياتنا في كل صورة بنتصورها، عشان كده بنجمع صور الفرح كلها على اللينك ده: '+inviteUrl()+' — ارفع صورك من قسم ألبوم صور الضيوف قبل '+albumCloseText()+'.';}
+function consented(){return rows.filter(r=>r.photo_reminder_consent&&r.whatsapp_phone);}
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t);$('reminderMsg').textContent=msg;}catch(e){$('reminderMsg').textContent='انسخ النص يدويًا من الخانة.';}}
+function renderReminder(){
+ const list=consented();
+ $('consentCount').textContent='وافق على تذكير صور الفرح: '+list.length+' ضيف';
+ $('reminderText').value=reminderText();$('finalReminderText').value=finalReminderText();
+ $('reminderList').innerHTML=list.length?list.map(r=>`<div class="guest"><div><b>${esc(r.guest_name)}</b><div class="muted" dir="ltr" style="text-align:right">${esc(r.whatsapp_phone)}</div><div class="muted">${r.reminder_sent_at?'اتعلّم إنه اتبعتله: '+new Date(r.reminder_sent_at).toLocaleString('ar-EG'):'لسه ما اتبعتش'}</div></div><div class="row"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/${r.whatsapp_phone.replace('+','')}?text=${encodeURIComponent(reminderText())}">واتساب جاهز</a><button class="ghost" data-sent="${r.id}">علّم كمُرسل</button></div></div>`).join(''):'<p class="muted">لسه مفيش ضيوف وافقوا على التذكير.</p>';
+ document.querySelectorAll('[data-sent]').forEach(b=>b.onclick=async()=>{await AfrahnaGuestPhotos.markReminderSent($('slug').value.trim(),$('secret').value.trim(),b.dataset.sent);load();});
+}
 function render(){
  const attending=rows.filter(r=>r.attending),declined=rows.filter(r=>!r.attending);
  const comp=attending.reduce((s,r)=>s+(+r.companions||0),0);
@@ -38,7 +62,8 @@ function render(){
  $('updated').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-EG')+' — تحديث تلقائي كل 10 ثوانٍ';
  const term=$('search').value.trim();
  const shown=rows.filter(r=>!term||r.guest_name.includes(term));
- $('list').innerHTML=shown.length?shown.map(r=>`<div class="guest"><div><b>${esc(r.guest_name)}</b><div class="muted">${new Date(r.updated_at).toLocaleString('ar-EG')}</div></div><div><span class="badge ${r.attending?'yes':'no'}">${r.attending?'هيحضر':'اعتذر'}${r.attending&&r.companions?' +'+r.companions+' مرافق':''}</span> <button class="danger" data-del="${r.id}">حذف</button></div></div>`).join(''):'<p class="muted">لسه مفيش تأكيدات.</p>';
+ $('list').innerHTML=shown.length?shown.map(r=>`<div class="guest"><div><b>${esc(r.guest_name)}</b><div class="muted">${new Date(r.updated_at).toLocaleString('ar-EG')}</div>${r.photo_reminder_consent&&r.whatsapp_phone?`<div class="muted">📸 موافق على تذكير الصور — <span dir="ltr">${esc(r.whatsapp_phone)}</span></div>`:''}</div><div><span class="badge ${r.attending?'yes':'no'}">${r.attending?'هيحضر':'اعتذر'}${r.attending&&r.companions?' +'+r.companions+' مرافق':''}</span> <button class="danger" data-del="${r.id}">حذف</button></div></div>`).join(''):'<p class="muted">لسه مفيش تأكيدات.</p>';
+ renderReminder();
  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('حذف التأكيد ده؟'))return;await AfrahnaGuestPhotos.deleteRsvp($('slug').value.trim(),$('secret').value.trim(),b.dataset.del);load();});
 }
 async function load(){
@@ -47,9 +72,12 @@ async function load(){
  if(!timer)timer=setInterval(load,10000);
  }catch(e){$('err').textContent='الكود أو اسم اللينك غير صحيح، أو اللوحة قفلت.';}
 }
+$('copyReminderBtn').onclick=()=>copyText(reminderText(),'اتنسخ نص التذكير ✓');
+$('copyFinalBtn').onclick=()=>copyText(finalReminderText(),'اتنسخ نص التذكير الأخير ✓');
+$('copyNumbersBtn').onclick=()=>copyText(consented().map(r=>r.whatsapp_phone).join('\n'),'اتنسخت أرقام الموافقين ✓');
 $('openBtn').onclick=load;$('refreshBtn').onclick=load;$('search').oninput=render;
 $('exportBtn').onclick=()=>{
- const csv='\ufeffالاسم,الحضور,المرافقين,آخر تحديث\n'+rows.map(r=>[r.guest_name,r.attending?'هيحضر':'اعتذر',r.companions,r.updated_at].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+ const csv='\ufeffالاسم,الحضور,المرافقين,رقم واتساب,موافقة تذكير الصور,التذكير اتبعت,آخر تحديث\n'+rows.map(r=>[r.guest_name,r.attending?'هيحضر':'اعتذر',r.companions,r.whatsapp_phone||'',r.photo_reminder_consent?'موافق':'',r.reminder_sent_at||'',r.updated_at].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='guest-count.csv';a.click();
 };
 </script></body></html>
