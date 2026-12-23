@@ -78,6 +78,20 @@ function makeZip(files){ /* files: [{name, bytes:Uint8Array}] */
   end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);
   return new Blob(chunks.concat(central,[new Uint8Array(end.buffer)]),{type:"application/zip"});
 }
+/* Normalize a WhatsApp number to +<country><number>, or "" if invalid.
+   Egyptian local 01xxxxxxxxx -> +201xxxxxxxxx. Explicit consent is enforced
+   by callers and again server-side: no consent, no stored number. */
+function normalizePhone(raw){
+  var s=String(raw||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);})
+    .replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);})
+    .replace(/[\s\-().]/g,"");
+  if(!s)return "";
+  if(s.indexOf("00")===0)s="+"+s.slice(2);
+  if(/^01[0125]\d{8}$/.test(s))s="+20"+s.slice(1);
+  else if(/^1[0125]\d{8}$/.test(s))s="+20"+s;
+  else if(/^\d+$/.test(s))s="+"+s;
+  return /^\+[1-9]\d{7,14}$/.test(s)?s:"";
+}
 function guestToken(slug){
   var k="afrahna_rsvp_token_"+slug,t=null;
   try{t=localStorage.getItem(k);}catch(e){}
@@ -89,8 +103,13 @@ window.AfrahnaGuestPhotos={
   albumInfo:function(slug){return rpc("guest_album_info",{p_slug:slug});},
   listPhotos:function(slug,secret){return rpc("list_guest_photos",{p_slug:slug,p_secret:secret});},
   moderate:function(slug,secret,id,status){return rpc("moderate_guest_photo",{p_slug:slug,p_secret:secret,p_photo:id,p_status:status});},
-  submitRsvp:function(slug,name,attending,companions){return rpc("submit_rsvp",{p_slug:slug,p_guest_token:guestToken(slug),p_guest_name:name,p_attending:!!attending,p_companions:attending?companions:0});},
+  normalizePhone:normalizePhone,
+  submitRsvp:function(slug,name,attending,companions,phone,consent){
+    var ok=!!consent, num=ok?normalizePhone(phone):"";
+    return rpc("submit_rsvp",{p_slug:slug,p_guest_token:guestToken(slug),p_guest_name:name,p_attending:!!attending,p_companions:attending?companions:0,p_whatsapp_phone:num||null,p_photo_reminder_consent:!!(ok&&num)});
+  },
   listRsvp:function(slug,secret){return rpc("list_rsvp_guests",{p_slug:slug,p_secret:secret});},
-  deleteRsvp:function(slug,secret,id){return rpc("delete_rsvp_guest",{p_slug:slug,p_secret:secret,p_guest:id});}
+  deleteRsvp:function(slug,secret,id){return rpc("delete_rsvp_guest",{p_slug:slug,p_secret:secret,p_guest:id});},
+  markReminderSent:function(slug,secret,id){return rpc("mark_rsvp_reminder_sent",{p_slug:slug,p_secret:secret,p_guest:id});}
 };
 })();
