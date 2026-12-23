@@ -898,12 +898,18 @@ document.getElementById('wdAgain').addEventListener('click', function(){
     const attending=document.querySelector('input[name="rsvpAttend"]:checked').value==='yes';
     const companions=Math.max(0,Math.min(20,parseInt(document.getElementById('rsvpCompanions').value,10)||0));
     const err=document.getElementById('rsvpErr'), done=document.getElementById('rsvpDone');
+    const phoneEl=document.getElementById('rsvpPhone'), consentEl=document.getElementById('rsvpReminderConsent');
+    const rawPhone=phoneEl?phoneEl.value.trim():'', consent=!!(consentEl&&consentEl.checked);
+    const phone=consent?window.AfrahnaGuestPhotos.normalizePhone(rawPhone):'';
     err.textContent=''; done.textContent='';
     if(name.length<2){err.textContent=lang==='ar'?'اكتب اسمك الأول.':'Enter your name.';return;}
+    if(consent&&!phone){err.textContent=lang==='ar'?'اكتب رقم واتساب صحيح عشان التذكير، أو شيل علامة الموافقة.':'Enter a valid WhatsApp number, or untick the reminder consent.';return;}
     btn.disabled=true;
     try{
-      await window.AfrahnaGuestPhotos.submitRsvp(SLUG,name,attending,companions);
-      done.textContent=lang==='ar'?'وصل تأكيدك ✓ تقدر تعدّله من نفس الجهاز لو اتغيرت خطتك.':'RSVP received ✓';
+      await window.AfrahnaGuestPhotos.submitRsvp(SLUG,name,attending,companions,phone,consent);
+      done.textContent=lang==='ar'
+        ?('وصل تأكيدك ✓ تقدر تعدّله من نفس الجهاز لو اتغيرت خطتك.'+(phone?' وهنبعتلك تذكير صور الفرح على واتساب تاني يوم الفرح.':(rawPhone?' رقمك ما اتحفظش لأن موافقة التذكير مش مفعّلة.':'')))
+        :'RSVP received ✓';
     }catch(e){err.textContent=lang==='ar'?'تعذّر إرسال التأكيد — جرّب تاني.':'Could not send RSVP.';}
     btn.disabled=false;
   });
