@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>تأكيدات الحضور — %%NAMES_AR%%</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,6 +35,14 @@
   a.back{color:var(--emerald);font-weight:800;text-decoration:none}
 </style>
 <style id="afrahna-gold-buttons">/* Golden frame on every button site-wide */button,.btn,input[type="button"],input[type="submit"],input[type="reset"],a.btn,[role="button"]{border:2px solid #C9A227!important;box-sizing:border-box}button:focus-visible,.btn:focus-visible,input[type="button"]:focus-visible,input[type="submit"]:focus-visible,a.btn:focus-visible,[role="button"]:focus-visible{outline:3px solid #8A6D1F!important;outline-offset:2px}</style>
+<style id="afrahna-mobile-qa-360">
+/* QA 360/390 (local): 44px+ targets, no escape, long names wrap */
+html,body{overflow-x:clip;max-width:100%}
+img,video,iframe{max-width:100%}
+button{min-height:48px}
+a.back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px}
+ul.guests li>*{min-width:0;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 <div class="wrap">
