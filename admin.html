@@ -103,6 +103,24 @@ html,body{overflow-x:hidden}
   input[type="date"],input[type="time"],input[type="datetime-local"]{direction:ltr;text-align:right;unicode-bidi:isolate}
   input[type="date"]::-webkit-datetime-edit,input[type="time"]::-webkit-datetime-edit{direction:ltr}
 </style>
+<style id="afrahna-phase2-admin">/* Phase 2: orders + follow-ups (gold frame, mobile cards, no wide tables) */
+.af-order-card{background:#FFFFFF;color:#000000;border:2px solid #C9A227;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 10px 26px rgba(160,95,0,.12);overflow-wrap:anywhere}
+.af-order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.af-order-code{direction:ltr;font-weight:900;background:#FFF6E0;color:#000;border:2px solid #C9A227;border-radius:999px;padding:2px 14px;overflow-wrap:anywhere}
+.af-status{display:inline-block;border:2px solid #C9A227;border-radius:999px;padding:2px 14px;font-weight:900;background:#F2FBF0;color:#0A6B34}
+.af-status.warn{background:#FFF6E0;color:#7A4A00}.af-status.bad{background:#FDECEA;color:#7A0C16}
+.af-order-meta{color:#1F2937;font-weight:700;line-height:1.9;margin-top:8px}
+.af-order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.af-order-actions .btn{flex:1 1 150px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;text-align:center;margin:0}
+.af-orders-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.af-orders-tools label{font-weight:900;display:grid;gap:6px}
+.af-orders-tools select,.af-orders-tools input,.af-detail-tools select,.af-detail-tools input,.af-detail-tools textarea{width:100%;min-height:52px;border:2px solid #C9A227;border-radius:14px;background:#fff;color:#000;padding:10px 14px;font:inherit;font-weight:700;box-sizing:border-box}
+.af-detail-tools{display:grid;gap:10px;margin-top:12px}
+.af-detail-tools label{font-weight:900;display:grid;gap:6px}
+.af-events{margin:10px 0;padding-inline-start:22px;line-height:1.9;font-weight:700;color:#1F2937}
+.af-json{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:#FFFDF7;color:#000;border:2px solid #C9A227;border-radius:14px;padding:12px;font-size:13px;max-height:420px;overflow:auto}
+@media(max-width:560px){.af-orders-tools{grid-template-columns:1fr}.af-order-actions .btn{flex:1 1 100%}}
+</style>
 <style id="afrahna-gold-buttons">/* Golden frame on every button site-wide */button,.btn,input[type="button"],input[type="submit"],input[type="reset"],a.btn,[role="button"]{border:2px solid #C9A227!important;box-sizing:border-box}button:focus-visible,.btn:focus-visible,input[type="button"]:focus-visible,input[type="submit"]:focus-visible,a.btn:focus-visible,[role="button"]:focus-visible{outline:3px solid #8A6D1F!important;outline-offset:2px}</style>
 <style id="afrahna-admin-inputs">input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],input[type=time],input[type=password],select,textarea{background:#fff!important;color:#000!important;-webkit-text-fill-color:#000!important;font-weight:700!important}input::placeholder,textarea::placeholder{color:#333!important;-webkit-text-fill-color:#333!important;font-weight:700!important;opacity:1}input:-webkit-autofill{-webkit-text-fill-color:#000!important;box-shadow:0 0 0 1000px #fff inset!important}</style><style id="afrahna-pending-reviews">.pending-review-card{background:linear-gradient(160deg,#fff,#F2FBF0 60%,#FFF6E0)!important;color:#17301F!important;border:2px solid #C9A227!important;border-radius:20px!important;padding:20px!important;box-shadow:0 12px 30px rgba(14,124,62,.16)}.pending-review-card .stars{color:#B8860B;font-size:22px}.pending-review-text{background:#fff;color:#000;border:2px solid #C9A227;border-radius:16px;padding:16px;margin:12px 0;font-weight:700;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere}.pending-review-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}.pending-review-actions button{min-height:52px;padding:12px 22px;font-size:1.05rem;font-weight:900}.pending-review-approve{background:linear-gradient(145deg,#0E7C3E,#0A6B34)!important;color:#fff!important;flex:1 1 220px}@media(max-width:560px){.pending-review-actions button{flex:1 1 100%}}.pending-review-photo{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #C9A227;display:block;margin:12px auto}.pending-review-avatar{width:96px;height:96px;border-radius:50%;overflow:hidden;border:3px solid #C9A227;margin:12px auto}.pending-review-avatar svg{width:100%;height:100%;display:block}.duplicate-flag{background:#FDECEA;color:#7A0C16;border:2px solid #D92B2B;border-radius:12px;padding:10px;font-weight:900;margin:10px 0}.pending-invite-photo{width:100%;max-height:240px;object-fit:cover;border-radius:16px;border:2px solid #C9A227;margin:10px 0}.review-admin-tools{background:#fff;color:#000;border:2px solid #C9A227;border-radius:16px;padding:14px;margin-top:12px}.review-admin-tools label{font-weight:900}.review-admin-tools textarea{width:100%;min-height:90px;background:#fff!important;color:#000!important;font-weight:700!important}</style></head>
 <body>
@@ -255,6 +273,7 @@ html,body{overflow-x:hidden}
   <nav class="tabs" id="tabsBar">
     <button type="button" data-tab="generate" class="on">✨ إنشاء دعوة</button>
     <button type="button" data-tab="dashboard">📊 نظرة عامة</button>
+    <button type="button" data-tab="orders">📦 الطلبات والمتابعة</button>
     <button type="button" data-tab="codes">🏷️ أكواد الخصم</button>
     <button type="button" data-tab="crm">👥 العملاء</button>
     <button type="button" data-tab="list">📋 الدعوات والإحصائيات</button>
@@ -589,6 +608,49 @@ html,body{overflow-x:hidden}
       <div id="reviewsList"></div>
     </div>
   </section>
+
+  <!-- ========== تبويب الطلبات والمتابعة (Phase 2) ========== -->
+  <section id="tab-orders" class="hidden">
+    <div class="card">
+      <h2>📦 طلبات الموقع (محفوظة قبل الواتساب)</h2>
+      <p class="note">كل طلب بيتحفظ هنا قبل ما العميل يروح واتساب، بكود طلب بيظهر في رسالته. البيانات دي من Supabase وبجلسة إيميل المدير بس — التأكيد والتحقق من الدفع يدوي زي ما هو.</p>
+      <div id="afOrdersStats" class="stat-grid"></div>
+      <div class="af-orders-tools">
+        <label>الحالة
+          <select id="afOrdersStatus">
+            <option value="">كل الحالات</option>
+            <option value="new">جديد (لسه ما فتحش واتساب)</option>
+            <option value="awaiting_payment">في انتظار الدفع</option>
+            <option value="payment_submitted">الدفع اتبعت — محتاج تحقق</option>
+            <option value="payment_verified">الدفع اتأكد</option>
+            <option value="payment_rejected">الدفع اترفض</option>
+            <option value="in_production">قيد التنفيذ</option>
+            <option value="delivered">اتسلّم</option>
+            <option value="completed">اكتمل</option>
+            <option value="cancelled">ملغي</option>
+          </select>
+        </label>
+        <label>بحث (كود / اسم / رقم)
+          <input type="search" id="afOrdersSearch" placeholder="AFR-… أو اسم العميل أو 01…" autocomplete="off">
+        </label>
+      </div>
+      <div class="center" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+        <button class="btn btn-gold" id="afOrdersLoadBtn" type="button">📥 تحميل الطلبات</button>
+        <button class="btn btn-ghost" id="afOrdersMoreBtn" type="button">عرض المزيد</button>
+      </div>
+      <div id="afOrdersState" class="note" style="margin-top:10px">افتح التبويب أو دوس «تحميل الطلبات».</div>
+      <div id="afOrdersList"></div>
+      <div id="afOrderDetail"></div>
+    </div>
+    <div class="card">
+      <h2>⏰ متابعة الطلبات غير المكتملة</h2>
+      <p class="note">طلبات اتحفظت ولسه ما اكتملش دفعها (من ساعتين أو أكتر، ومن غير تواصل في آخر ٢٤ ساعة) — الأقدم أولًا. ابعت واتساب بنفسك، وبعدين علّم «تم التواصل».</p>
+      <div class="center"><button class="btn btn-gold" id="afFollowupsLoadBtn" type="button">📥 تحميل قائمة المتابعة</button></div>
+      <div id="afFollowupsState" class="note" style="margin-top:10px"></div>
+      <div id="afFollowupsList"></div>
+    </div>
+  </section>
+
   <!-- ========== تبويب نظرة عامة / تقرير أسبوعي / نسخة احتياطية ========== -->
   <section id="tab-dashboard" class="hidden">
     <div class="card">
@@ -1509,8 +1571,9 @@ el("tabsBar").addEventListener("click", function(ev){
   var btn = ev.target.closest("button[data-tab]"); if (!btn) return;
   var name = btn.getAttribute("data-tab");
   Array.prototype.forEach.call(el("tabsBar").querySelectorAll("button"), function(b){ b.classList.toggle("on", b === btn); });
-  ["generate", "dashboard", "codes", "crm", "list", "rsvp", "reviews"].forEach(function(t){ el("tab-" + t).classList.toggle("hidden", t !== name); });
+  ["generate", "dashboard", "orders", "codes", "crm", "list", "rsvp", "reviews"].forEach(function(t){ el("tab-" + t).classList.toggle("hidden", t !== name); });
   if (name === "dashboard" && window.ownerDashboardOpen) ownerDashboardOpen();
+  if (name === "orders" && window.afrahnaOrdersOpen) afrahnaOrdersOpen();
   if (name === "codes" && !tabLoaded.codes){ tabLoaded.codes = true; codesLoad().then(renderCodes).catch(codesLoadError); }
   if (name === "crm" && !tabLoaded.crm){ tabLoaded.crm = true; crmLoad().then(renderCrm).catch(crmLoadError); }
   if (name === "list" && !tabLoaded.list){ tabLoaded.list = true; listLoad().catch(listLoadError); }
@@ -3276,6 +3339,331 @@ el("backupBtn").addEventListener("click", async function(){
     showErr("backupErr", "فشلت النسخة الاحتياطية: " + (e.message || e));
   }
   btn.disabled = false; btn.textContent = "⬇️ تنزيل نسخة احتياطية الآن";
+});
+
+
+/* ================= Phase 2: orders + follow-ups (Supabase RPCs) =================
+   Owner-email Supabase Auth session only (sbAccessToken enforces the owner
+   email; every RPC also re-checks the role server-side). No service_role,
+   no direct table writes from the browser. */
+var AF_STATUS_LABELS = {
+  "new":"جديد — لسه ما فتحش واتساب", awaiting_payment:"في انتظار الدفع",
+  payment_submitted:"الدفع اتبعت — محتاج تحقق", payment_verified:"الدفع اتأكد ✓",
+  payment_rejected:"الدفع اترفض", in_production:"قيد التنفيذ",
+  delivered:"اتسلّم 🎉", completed:"اكتمل ✓", cancelled:"ملغي"
+};
+var AF_PAYMENT_LABELS = { unpaid:"غير مدفوع", submitted:"اتبعت — قيد التحقق",
+  verified:"متأكد ✓", rejected:"مرفوض", refunded:"مسترجع" };
+var AF_OCC_LABELS = { wedding:"زفاف", engagement:"خطوبة / كتب كتاب", birthday:"عيد ميلاد",
+  graduation:"تخرج", ijazah:"إجازة قرآن", sebo3:"سبوع", other:"مناسبة أخرى" };
+var AF_TRANSITIONS = {
+  "new":["awaiting_payment","payment_submitted","cancelled"],
+  awaiting_payment:["payment_submitted","cancelled"],
+  payment_submitted:["payment_verified","payment_rejected","cancelled"],
+  payment_rejected:["payment_submitted","awaiting_payment","cancelled"],
+  payment_verified:["in_production","cancelled"],
+  in_production:["delivered","cancelled"],
+  delivered:["completed","in_production"],
+  completed:[], cancelled:["new"]
+};
+var afOrdersOffset = 0;
+var afOrdersLoadedOnce = false;
+var afCurrentDetail = null;
+
+async function afRpc(name, body){
+  var token = await sbAccessToken();
+  if (!token) throw new Error("سجّل دخول الإدارة بالإيميل الأول.");
+  var r = await fetch(sbBase() + "/rest/v1/rpc/" + name, {
+    method:"POST", headers:sbHeaders(token), body:JSON.stringify(body || {})
+  });
+  var data = await r.json().catch(function(){ return {}; });
+  if (!r.ok){
+    var msg = (data && (data.message || data.hint || data.details)) || ("HTTP " + r.status);
+    if (String(msg).indexOf("forbidden") >= 0) msg = "الجلسة دي مش مصرح لها — ادخل بإيميل المدير.";
+    if (String(msg).indexOf("invalid_transition") >= 0) msg = "الانتقال ده مش مسموح من الحالة الحالية (" + msg + ").";
+    throw new Error(msg);
+  }
+  return data;
+}
+function afPhoneIntl(phone){
+  var p = String(phone || "").replace(/\D/g, "");
+  if (/^01\d{9}$/.test(p)) return "20" + p.slice(1);
+  return p;
+}
+function afDate(v){
+  if (!v) return "—";
+  var d = new Date(v);
+  if (isNaN(d.getTime())) return String(v);
+  try {
+    return new Intl.DateTimeFormat("ar-EG", { day:"numeric", month:"short",
+      hour:"numeric", minute:"2-digit" }).format(d);
+  } catch(e){ return String(v).slice(0, 16).replace("T", " "); }
+}
+function afStatusBadge(status){
+  var cls = status === "payment_rejected" || status === "cancelled" ? "bad"
+    : (status === "new" || status === "awaiting_payment" || status === "payment_submitted") ? "warn" : "";
+  return '<span class="af-status ' + cls + '">' + esc(AF_STATUS_LABELS[status] || status || "—") + "</span>";
+}
+function afWaLink(phone, text){
+  return "https://wa.me/" + afPhoneIntl(phone) + "?text=" + encodeURIComponent(text);
+}
+function afOrderCard(o){
+  var waText = "أهلًا " + (o.customer_name || "") + " 🌿 معاك أفراحنا بخصوص طلبك " +
+    (o.order_code || "") + " — تحت أمرك في أي استفسار.";
+  var pay = AF_PAYMENT_LABELS[o.payment_status] || o.payment_status || "—";
+  if (o.payment_method) pay += " (" + (o.payment_method === "instapay" ? "إنستاباي" : o.payment_method === "vodafone_cash" ? "فودافون كاش" : o.payment_method) +
+    (o.payment_ref ? " — مرجع: " + o.payment_ref : "") + ")";
+  return '<article class="af-order-card">' +
+    '<div class="af-order-head"><span class="af-order-code">' + esc(o.order_code || "") + "</span>" +
+    afStatusBadge(o.status) + "</div>" +
+    '<div class="af-order-meta">' +
+    "<b>" + esc(o.customer_name || "—") + "</b> — " + esc(AF_OCC_LABELS[o.occasion] || o.occasion || "") + "<br>" +
+    '📱 <span dir="ltr">' + esc(o.customer_phone || "") + "</span> — الإجمالي: <b>" +
+      esc(o.quoted_total_egp != null ? o.quoted_total_egp : "—") + " جنيه</b><br>" +
+    "الدفع: " + esc(pay) + "<br>" +
+    "اتسجل: " + esc(afDate(o.created_at)) + " — واتساب: " +
+      (o.whatsapp_opened_at ? "اتفتح ✓ " + esc(afDate(o.whatsapp_opened_at)) : "لسه ما اتفتحش") +
+    (o.price_mismatch ? '<br><span class="warn-badge">⚠️ الإجمالي مختلف عن المتوقع' +
+      (o.expected_total_egp != null ? " (" + esc(o.expected_total_egp) + " جنيه)" : "") +
+      " — راجع الخصم/الإضافات</span>" : "") +
+    (o.discount_code ? "<br>كود خصم: " + esc(o.discount_code) : "") +
+    (o.contact_count ? "<br>تواصل سابق: " + esc(o.contact_count) + " مرة — آخرها " + esc(afDate(o.last_contacted_at)) : "") +
+    "</div>" +
+    '<div class="af-order-actions">' +
+    '<button type="button" class="btn btn-gold" data-af-detail="' + esc(o.id) + '">🔍 التفاصيل والإجراءات</button>' +
+    '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + esc(afWaLink(o.customer_phone, waText)) + '">💬 واتساب العميل</a>' +
+    '<button type="button" class="btn btn-ghost" data-af-contacted="' + esc(o.id) + '">✅ تم التواصل</button>' +
+    "</div></article>";
+}
+async function afLoadStats(){
+  try {
+    var s = await afRpc("afrahna_admin_stats", {});
+    var by = s.by_status || {};
+    var open = (by["new"] || 0) + (by.awaiting_payment || 0) + (by.payment_submitted || 0);
+    el("afOrdersStats").innerHTML =
+      '<div class="stat"><div class="n">' + esc(s.orders_today != null ? s.orders_today : 0) + '</div>طلبات النهارده</div>' +
+      '<div class="stat"><div class="n">' + esc(open) + '</div>طلبات مفتوحة</div>' +
+      '<div class="stat"><div class="n">' + esc(s.followups_due != null ? s.followups_due : 0) + '</div>متابعة مستحقة</div>' +
+      '<div class="stat"><div class="n">' + esc(s.revenue_verified_egp != null ? s.revenue_verified_egp : 0) + '</div>إيراد متأكد (جنيه)</div>';
+  } catch(e){ /* stats are a header only; list errors surface below */ }
+}
+async function afLoadOrders(append){
+  var state = el("afOrdersState"), box = el("afOrdersList");
+  if (!append){ afOrdersOffset = 0; box.innerHTML = ""; }
+  state.textContent = "جارٍ تحميل الطلبات…";
+  try {
+    var status = el("afOrdersStatus").value || null;
+    var search = el("afOrdersSearch").value.trim() || null;
+    var list = await afRpc("afrahna_admin_list_orders",
+      { p_status:status, p_search:search, p_limit:50, p_offset:afOrdersOffset });
+    if (!Array.isArray(list)) list = [];
+    if (!list.length && !append){
+      state.textContent = "مفيش طلبات مطابقة دلوقتي ✓";
+    } else {
+      state.textContent = "معروض " + (afOrdersOffset + list.length) + " طلب" +
+        (list.length === 50 ? " — دوس «عرض المزيد» للباقي." : ".");
+    }
+    box.innerHTML += list.map(afOrderCard).join("");
+    afOrdersOffset += list.length;
+    afOrdersLoadedOnce = true;
+    afLoadStats();
+  } catch(e){
+    state.textContent = "تعذّر تحميل الطلبات: " + (e.message || e);
+  }
+}
+async function afLoadFollowups(){
+  var state = el("afFollowupsState"), box = el("afFollowupsList");
+  state.textContent = "جارٍ تحميل قائمة المتابعة…";
+  try {
+    var list = await afRpc("afrahna_admin_followups",
+      { p_min_age_hours:2, p_cooldown_hours:24, p_limit:50 });
+    if (!Array.isArray(list)) list = [];
+    if (!list.length){
+      state.textContent = "مفيش طلبات محتاجة متابعة دلوقتي ✓";
+      box.innerHTML = "";
+      return;
+    }
+    state.textContent = list.length + " طلب محتاج متابعة (الأقدم أولًا):";
+    box.innerHTML = list.map(function(o){
+      var waText = "أهلًا " + (o.customer_name || "") + " 🌿 معاك أفراحنا. طلبك " +
+        (o.order_code || "") + " (" + (AF_OCC_LABELS[o.occasion] || o.occasion || "") +
+        " — " + (o.quoted_total_egp != null ? o.quoted_total_egp : "") +
+        " جنيه) لسه ما اكتملش. لو حابب تكمله أو عندك أي استفسار إحنا تحت أمرك 💌";
+      return '<article class="af-order-card">' +
+        '<div class="af-order-head"><span class="af-order-code">' + esc(o.order_code || "") + "</span>" +
+        afStatusBadge(o.status) + "</div>" +
+        '<div class="af-order-meta"><b>' + esc(o.customer_name || "—") + "</b> — " +
+        esc(AF_OCC_LABELS[o.occasion] || o.occasion || "") + "<br>" +
+        '📱 <span dir="ltr">' + esc(o.customer_phone || "") + "</span> — الإجمالي: <b>" +
+          esc(o.quoted_total_egp != null ? o.quoted_total_egp : "—") + " جنيه</b><br>" +
+        "من " + esc(o.age_hours != null ? o.age_hours : "—") + " ساعة — واتساب: " +
+          (o.whatsapp_opened ? "اتفتح قبل كده" : "لسه ما اتفتحش أصلًا") +
+        (o.contact_count ? " — تواصل سابق " + esc(o.contact_count) + " مرة" : "") +
+        "</div>" +
+        '<div class="af-order-actions">' +
+        '<a class="btn btn-wa" target="_blank" rel="noopener" href="' + esc(afWaLink(o.customer_phone, waText)) + '">💬 ابعت متابعة واتساب</a>' +
+        '<button type="button" class="btn btn-ghost" data-af-contacted="' + esc(o.order_id) + '">✅ تم التواصل</button>' +
+        '<button type="button" class="btn btn-gold" data-af-detail="' + esc(o.order_id) + '">🔍 التفاصيل</button>' +
+        "</div></article>";
+    }).join("");
+  } catch(e){
+    state.textContent = "تعذّر تحميل المتابعة: " + (e.message || e);
+  }
+}
+function afPayloadSummary(o){
+  var p = o.payload || {};
+  var a = p.admin_order || {};
+  var names = [a.groom_name, a.bride_name].filter(Boolean).join(" و ") || a.honoree_name || "";
+  var rows = [];
+  if (names) rows.push("الأسماء: <b>" + esc(names) + "</b>");
+  if (a.date) rows.push("تاريخ المناسبة: " + esc(a.date) +
+    (a.time_from ? " — من " + esc(a.time_from) + " لـ " + esc(a.time_to || "") : ""));
+  if (a.hall_name) rows.push("المكان: " + esc(a.hall_name) +
+    (a.hall_address ? " — " + esc(a.hall_address) : ""));
+  if (a.slug) rows.push('اللينك المطلوب: <span dir="ltr">' + esc(a.slug) + "</span>");
+  if (Array.isArray(o.addons) && o.addons.length){
+    rows.push("الإضافات: " + o.addons.map(function(x){
+      return esc(x.label || x.code || "") + " (" + esc(x.price != null ? x.price : "") + ")";
+    }).join(" + "));
+  }
+  if (a.notes) rows.push("ملحوظات العميل: " + esc(a.notes));
+  if (o.admin_note) rows.push("ملحوظة الإدارة: " + esc(o.admin_note));
+  if (o.invitation_url) rows.push('لينك الدعوة: <a target="_blank" rel="noopener" href="' +
+    esc(o.invitation_url) + '">' + esc(o.invitation_url) + "</a>");
+  return rows.length ? '<div class="af-order-meta">' + rows.join("<br>") + "</div>" : "";
+}
+async function afLoadDetail(id){
+  var box = el("afOrderDetail");
+  box.innerHTML = '<div class="af-order-card">جارٍ تحميل تفاصيل الطلب…</div>';
+  box.scrollIntoView({ behavior:"smooth", block:"start" });
+  try {
+    var res = await afRpc("afrahna_admin_order_detail", { p_order_id:id });
+    var o = res.order || {};
+    afCurrentDetail = o;
+    var allowed = AF_TRANSITIONS[o.status] || [];
+    var events = Array.isArray(res.events) ? res.events : [];
+    box.innerHTML = '<article class="af-order-card">' +
+      '<div class="af-order-head"><span class="af-order-code">' + esc(o.order_code || "") + "</span>" +
+      afStatusBadge(o.status) + "</div>" +
+      afOrderCardMetaOnly(o) + afPayloadSummary(o) +
+      '<div class="af-detail-tools">' +
+      (o.status === "payment_submitted"
+        ? '<div class="af-order-actions" style="margin-top:0">' +
+          '<button type="button" class="btn btn-gold" id="afVerifyBtn">✅ تأكيد الدفع</button>' +
+          '<button type="button" class="btn btn-ghost" id="afRejectBtn">❌ رفض الدفع</button></div>'
+        : '<p class="note">تأكيد/رفض الدفع بيظهر لما حالة الطلب تبقى «الدفع اتبعت — محتاج تحقق».</p>') +
+      "<label>تغيير الحالة<select id=\"afStatusSelect\">" +
+        (allowed.length
+          ? allowed.map(function(s){
+              return '<option value="' + esc(s) + '">' + esc(AF_STATUS_LABELS[s] || s) + "</option>";
+            }).join("")
+          : '<option value="">لا توجد انتقالات متاحة</option>') +
+      "</select></label>" +
+      '<label>ملحوظة (اختياري)<input type="text" id="afNoteInput" maxlength="500" placeholder="ملحوظة داخلية على الطلب"></label>' +
+      '<div class="row2">' +
+      '<label>Slug الدعوة (عند التسليم)<input type="text" id="afSlugInput" dir="ltr" value="' + esc(o.invitation_slug || "") + '" placeholder="ahmed-lamia"></label>' +
+      '<label>لينك الدعوة (عند التسليم)<input type="text" id="afUrlInput" dir="ltr" value="' + esc(o.invitation_url || "") + '" placeholder="https://…"></label>' +
+      "</div>" +
+      '<label>متابعة تانية امتى؟ (اختياري)<input type="datetime-local" id="afFollowupDueInput"></label>' +
+      '<div class="af-order-actions">' +
+      '<button type="button" class="btn btn-gold" id="afApplyStatusBtn"' + (allowed.length ? "" : " disabled") + '>💾 تطبيق الحالة</button>' +
+      '<button type="button" class="btn btn-ghost" id="afContactedBtn">✅ تم التواصل مع العميل</button>' +
+      "</div></div>" +
+      (events.length
+        ? "<h3>سجل الطلب</h3><ul class=\"af-events\">" + events.map(function(e){
+            return "<li>" + esc(afDate(e.created_at)) + " — " + esc(e.event_type || "") +
+              " (" + esc(e.actor || "") + ")" +
+              (e.detail && e.detail.note ? " — " + esc(e.detail.note) : "") + "</li>";
+          }).join("") + "</ul>"
+        : "") +
+      "<details><summary style=\"font-weight:900;cursor:pointer;min-height:48px;display:flex;align-items:center\">بيانات الطلب الكاملة (JSON)</summary>" +
+      '<pre class="af-json">' + esc(JSON.stringify(o.payload || {}, null, 2)) + "</pre></details>" +
+      "</article>";
+    var verifyBtn = el("afVerifyBtn"), rejectBtn = el("afRejectBtn");
+    if (verifyBtn) verifyBtn.addEventListener("click", function(){ afVerifyPayment(true); });
+    if (rejectBtn) rejectBtn.addEventListener("click", function(){
+      if (confirm("رفض الدفع؟ العميل هيحتاج يبعت إثبات دفع صحيح.")) afVerifyPayment(false);
+    });
+    el("afApplyStatusBtn").addEventListener("click", afApplyStatus);
+    el("afContactedBtn").addEventListener("click", function(){
+      afMarkContacted(o.id, el("afNoteInput").value.trim() || null,
+                      el("afFollowupDueInput").value || null);
+    });
+  } catch(e){
+    box.innerHTML = '<div class="af-order-card">تعذّر تحميل التفاصيل: ' + esc(e.message || e) + "</div>";
+  }
+}
+function afOrderCardMetaOnly(o){
+  var pay = AF_PAYMENT_LABELS[o.payment_status] || o.payment_status || "—";
+  if (o.payment_method) pay += " (" + o.payment_method +
+    (o.payment_ref ? " — مرجع: " + o.payment_ref : "") + ")";
+  return '<div class="af-order-meta"><b>' + esc(o.customer_name || "—") + "</b> — " +
+    esc(AF_OCC_LABELS[o.occasion] || o.occasion || "") + "<br>" +
+    '📱 <span dir="ltr">' + esc(o.customer_phone || "") + "</span> — الإجمالي: <b>" +
+      esc(o.quoted_total_egp != null ? o.quoted_total_egp : "—") + " جنيه</b>" +
+    (o.price_mismatch ? ' <span class="warn-badge">⚠️ مختلف عن المتوقع ' +
+      esc(o.expected_total_egp != null ? o.expected_total_egp : "") + "</span>" : "") + "<br>" +
+    "الدفع: " + esc(pay) + " — اتسجل: " + esc(afDate(o.created_at)) +
+    " — واتساب: " + (o.whatsapp_opened_at ? "اتفتح ✓" : "لسه ما اتفتحش") + "</div>";
+}
+async function afRefreshAfterAction(id){
+  await afLoadOrders(false);
+  await afLoadFollowups();
+  if (id) await afLoadDetail(id);
+}
+async function afVerifyPayment(approved){
+  if (!afCurrentDetail) return;
+  try {
+    await afRpc("afrahna_admin_verify_payment",
+      { p_order_id:afCurrentDetail.id, p_approved:approved,
+        p_note:el("afNoteInput").value.trim() || null });
+    toast(approved ? "اتأكد الدفع ✓" : "اترفض الدفع — العميل هيبعت إثبات تاني");
+    await afRefreshAfterAction(afCurrentDetail.id);
+  } catch(e){ toast("تعذّر: " + (e.message || e)); }
+}
+async function afApplyStatus(){
+  if (!afCurrentDetail) return;
+  var status = el("afStatusSelect").value;
+  if (!status) return;
+  if (status === "cancelled" && !confirm("إلغاء الطلب؟")) return;
+  try {
+    await afRpc("afrahna_admin_set_status",
+      { p_order_id:afCurrentDetail.id, p_status:status,
+        p_note:el("afNoteInput").value.trim() || null,
+        p_invitation_slug:el("afSlugInput").value.trim() || null,
+        p_invitation_url:el("afUrlInput").value.trim() || null });
+    toast("اتحدّثت حالة الطلب: " + (AF_STATUS_LABELS[status] || status) + " ✓");
+    await afRefreshAfterAction(afCurrentDetail.id);
+  } catch(e){ toast("تعذّر: " + (e.message || e)); }
+}
+async function afMarkContacted(id, note, dueLocal){
+  try {
+    var due = null;
+    if (dueLocal){
+      var d = new Date(dueLocal);
+      if (!isNaN(d.getTime())) due = d.toISOString();
+    }
+    await afRpc("afrahna_admin_mark_contacted",
+      { p_order_id:id, p_note:note || null, p_followup_due_at:due });
+    toast("اتسجل التواصل ✓ هيختفي من قائمة المتابعة مؤقتًا");
+    await afRefreshAfterAction(afCurrentDetail && afCurrentDetail.id === id ? id : null);
+  } catch(e){ toast("تعذّر: " + (e.message || e)); }
+}
+function afrahnaOrdersOpen(){
+  if (!afOrdersLoadedOnce){ afLoadOrders(false); afLoadFollowups(); }
+}
+el("afOrdersLoadBtn").addEventListener("click", function(){ afLoadOrders(false); });
+el("afOrdersMoreBtn").addEventListener("click", function(){ afLoadOrders(true); });
+el("afFollowupsLoadBtn").addEventListener("click", afLoadFollowups);
+el("afOrdersStatus").addEventListener("change", function(){ afLoadOrders(false); });
+el("afOrdersSearch").addEventListener("keydown", function(ev){
+  if (ev.key === "Enter"){ ev.preventDefault(); afLoadOrders(false); }
+});
+el("tab-orders").addEventListener("click", function(ev){
+  var detailBtn = ev.target.closest("[data-af-detail]");
+  if (detailBtn){ afLoadDetail(detailBtn.getAttribute("data-af-detail")); return; }
+  var contactedBtn = ev.target.closest("[data-af-contacted]");
+  if (contactedBtn) afMarkContacted(contactedBtn.getAttribute("data-af-contacted"), null, null);
 });
 
 /* ---------- تهيئة قسم المالك ---------- */
