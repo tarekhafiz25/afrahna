@@ -1,6 +1,6 @@
-/* Afrahna SW v3: network-first, timeout, self-healing. Never trap owner on stale/blank page. */
-const CACHE="afrahna-store-v3-blankfix1";
-const CORE=["./","index.html","review.html","manifest.webmanifest","assets/icon-192.png","assets/icon-512.png","assets/envelope-ivory.webp"];
+/* Afrahna SW v4: network-first, timeout, self-healing. review.html is never intercepted or cached. */
+const CACHE="afrahna-store-v4-reviewfix2";
+const CORE=["./","index.html","manifest.webmanifest","assets/icon-192.png","assets/icon-512.png","assets/envelope-ivory.webp"];
 self.addEventListener("install",e=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);await Promise.allSettled(CORE.map(u=>c.add(u)));await self.skipWaiting();})());});
 self.addEventListener("activate",e=>{e.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();})());});
 async function networkFirst(req){
@@ -10,8 +10,8 @@ async function networkFirst(req){
   return res;
  }catch(err){clearTimeout(timer);
   const cached=await caches.match(req,{ignoreSearch:true});if(cached)return cached;
-  if(req.mode==="navigate"){const url=new URL(req.url);const fallback=await caches.match(url.pathname.endsWith("review.html")?"review.html":"index.html",{ignoreSearch:true});if(fallback)return fallback;}
+  if(req.mode==="navigate"){const url=new URL(req.url);const fallback=await caches.match("index.html",{ignoreSearch:true});if(fallback)return fallback;}
   throw err;
  }
 }
-self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;const u=new URL(e.request.url);if(u.origin!==self.location.origin)return;e.respondWith(networkFirst(e.request));});
+self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;const u=new URL(e.request.url);if(u.origin!==self.location.origin)return;if(u.pathname.endsWith("/review.html"))return;e.respondWith(networkFirst(e.request));});
