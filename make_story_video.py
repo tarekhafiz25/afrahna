@@ -3,7 +3,7 @@
 
 Produces a 1080x1920 vertical MP4 (H.264 + AAC) from an envelope image,
 gold Arabic/Latin text overlay, gentle Ken Burns zoom, fades, and a
-vocals-only audio snippet (NO music — pass only vocals-only tracks).
+vocals-only audio snippet (NO music — pass only recitation or tracks with a documented commercial licence; unverified nasheeds are disabled).
 
 Arabic shaping: rendered to a transparent PNG with Pillow + libraqm
 (direction='rtl'), so no arabic_reshaper/python-bidi needed. Requires
@@ -14,7 +14,7 @@ Example:
     --names-ar "محمود ودينا" --names-en "Mahmoud & Dina" \
     --date-text "الجمعة 15 يناير 2027" \
     --envelope assets/envelope-ivory.webp \
-    --audio assets/audio/baraka-chorus.mp3 \
+    --audio assets/audio/rum-21-alafasy.mp3 \
     --output ~/workspace/your_files/afrahna-story-demo.mp4
 """
 import argparse

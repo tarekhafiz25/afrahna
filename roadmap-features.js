@@ -64,8 +64,46 @@
     return m ? m.payments.filter(function (p) { return p.enabled; }) : [];
   }
 
+  /* ---------- pricing defaults (owner-editable, 2026-12-25) ----------- */
+  /* DEFAULTS ONLY for the new/undecided items below — the owner can change
+   * every value here (keep supabase-pricing-defaults.sql in sync; the SQL
+   * config table is authoritative once applied). Settled live prices are
+   * NOT in this object and must not change via it: wedding 299, other
+   * occasions 149, VIP +99, guest album +99, bundle 498 (was 595), bride
+   * version +99, couple photo +49, extra edit +49, short link +99,
+   * reminder +49, story video +99. See docs-pricing-defaults.md. */
+  var PRICING_DEFAULTS = {
+    currency: "EGP",
+    ownerEditable: true,
+    /* New occasions: default price ready, still inactive until the owner
+     * activates them (template + activation are separate steps). */
+    newOccasionPricesEGP: { shop_opening: 249, iftar: 199, conference: 399 },
+    /* Memories retention after the free window: 12 months, or one-time
+     * for the lifetime of the platform. */
+    retentionEGP: { retention_paid: 99, retentionMonths: 12, lifetime: 249 },
+    /* Referral: buyer discount + referrer cash, each % of the order,
+     * each capped per order; cash paid out from the threshold, monthly,
+     * after delivery. One acquisition channel per order (referral XOR
+     * partner commission XOR reseller) — never stacked. */
+    referral: { buyerDiscountPercent: 10, buyerDiscountCapEGP: 50,
+                referrerCashPercentOfNet: 10, referrerCashCapEGP: 50,
+                payoutThresholdEGP: 100 },
+    /* Partner commission on net collected (after discount), capped per
+     * order, paid monthly from the threshold. Retention renewals excluded. */
+    commission: { hallPercent: 15, photographerPercent: 10, plannerPercent: 15,
+                  otherPercent: 10, capPerOrderEGP: 75, payoutThresholdEGP: 200 },
+    /* Reseller wholesale: % off retail (base + addons), prepaid
+     * (credit limit stays 0), advertised price at most 10% under retail.
+     * Volume rebate: extra % credited the next month at/above the monthly
+     * paid-order threshold (not an upfront discount). */
+    reseller: { wholesaleDiscountPercent: 30, creditLimitEGP: 0,
+                maxAdvertisedDiscountPercent: 10,
+                volumeRebatePercent: 5, volumeRebateMonthlyOrders: 20 }
+  };
+
   /* ---------- occasions incl. new shop_opening / iftar / conference --- */
-  /* priceEGP null + active:false for new ones = owner price/template pending. */
+  /* New ones carry their default price but stay active:false until the
+   * owner activates them; af_list_occasions returns active rows only. */
   var OCCASIONS = {
     wedding:      { labelAr: "زفاف", couple: true,  priceEGP: 299, active: true,  fields: ["groom", "bride", "date", "venue"] },
     engagement:   { labelAr: "خطوبة / كتب كتاب", couple: true, priceEGP: 149, active: true, fields: ["groom", "bride", "date", "venue"] },
@@ -73,9 +111,9 @@
     ijazah:       { labelAr: "إجازة قرآن", couple: false, priceEGP: 149, active: true, fields: ["name", "sheikh", "date", "venue"] },
     sebo3:        { labelAr: "سبوع", couple: false, priceEGP: 149, active: true,  fields: ["baby", "parents", "date", "venue"] },
     birthday:     { labelAr: "عيد ميلاد", couple: false, priceEGP: 149, active: true, fields: ["name", "age", "date", "venue"] },
-    shop_opening: { labelAr: "افتتاح محل", couple: false, priceEGP: null, active: false, fields: ["shop_name", "owner", "date", "address", "map_url", "offer"] },
-    iftar:        { labelAr: "إفطار رمضاني", couple: false, priceEGP: null, active: false, fields: ["host", "date", "venue", "guests_note"] },
-    conference:   { labelAr: "مؤتمر / فعالية", couple: false, priceEGP: null, active: false, fields: ["title", "organizer", "date", "venue", "agenda", "speakers"] }
+    shop_opening: { labelAr: "افتتاح محل", couple: false, priceEGP: 249, active: false, fields: ["shop_name", "owner", "date", "address", "map_url", "offer"] },
+    iftar:        { labelAr: "إفطار رمضاني", couple: false, priceEGP: 199, active: false, fields: ["host", "date", "venue", "guests_note"] },
+    conference:   { labelAr: "مؤتمر / فعالية", couple: false, priceEGP: 399, active: false, fields: ["title", "organizer", "date", "venue", "agenda", "speakers"] }
   };
 
   /* ---------- guest named link / seats / QR door check-in ------------- */
@@ -156,14 +194,18 @@
   }
 
   /* ---------- thank-you / memories retention fee ---------------------- */
-  /* Tiers are caller/owner supplied; no fee is invented by default. */
+  /* Default tiers from PRICING_DEFAULTS (owner-editable). A caller may
+   * override per plan; passing an explicit null for a plan still means
+   * "not offered" and returns retention_fee_not_set_by_owner. */
   function retentionQuote(plan, tiers, currency) {
     tiers = tiers || {};
     if (plan === "free_window") return { plan: plan, fee: 0, currency: currency || "EGP" };
-    var fee = tiers[plan];
+    var fee = Object.prototype.hasOwnProperty.call(tiers, plan)
+      ? tiers[plan] : PRICING_DEFAULTS.retentionEGP[plan];
     if (fee == null) return { plan: plan, fee: null, currency: currency || "EGP",
                               error: "retention_fee_not_set_by_owner" };
-    return { plan: plan, fee: roundMoney(fee, currency || "EGP"), currency: currency || "EGP" };
+    return { plan: plan, fee: roundMoney(fee, currency || "EGP"), currency: currency || "EGP",
+             months: plan === "retention_paid" ? PRICING_DEFAULTS.retentionEGP.retentionMonths : null };
   }
 
   /* ---------- referral / commission / reseller math (mirrors SQL) ---- */
@@ -185,6 +227,44 @@
     return roundMoney(Number(retail || 0) *
       (1 - (Number(reseller.wholesalePercent) || 0) / 100),
       currency || reseller.currency || "EGP");
+  }
+
+  /* Default-rate quotes (owner-editable via PRICING_DEFAULTS; per-code /
+   * per-partner / per-reseller negotiated rates still win when supplied
+   * through referralDiscount / commissionAmount / wholesaleAmount above).
+   * Caps keep total acquisition cost bounded on large orders. */
+  function referralQuote(subtotal, currency) {
+    var d = PRICING_DEFAULTS.referral, sub = Number(subtotal || 0);
+    var discount = Math.min(d.buyerDiscountCapEGP,
+      roundMoney(sub * d.buyerDiscountPercent / 100, currency));
+    var net = roundMoney(sub - discount, currency);
+    var cash = Math.min(d.referrerCashCapEGP,
+      roundMoney(net * d.referrerCashPercentOfNet / 100, currency));
+    return { discount: roundMoney(discount, currency), totalAfter: net,
+             cashRewardDue: roundMoney(cash, currency),
+             payoutThresholdEGP: d.payoutThresholdEGP };
+  }
+  function commissionQuote(netCollected, partnerType, currency) {
+    var d = PRICING_DEFAULTS.commission;
+    var pct = { hall: d.hallPercent, photographer: d.photographerPercent,
+                planner: d.plannerPercent, other: d.otherPercent }[partnerType];
+    if (pct == null) pct = d.otherPercent;
+    return { percent: pct,
+             commissionAmount: roundMoney(Math.min(d.capPerOrderEGP,
+               Number(netCollected || 0) * pct / 100), currency),
+             payoutThresholdEGP: d.payoutThresholdEGP };
+  }
+  function wholesaleQuote(retail, monthlyPaidOrders, currency) {
+    var d = PRICING_DEFAULTS.reseller;
+    var rebate = Number(monthlyPaidOrders || 0) >= d.volumeRebateMonthlyOrders
+      ? d.volumeRebatePercent : 0;
+    return { wholesaleDiscountPercent: d.wholesaleDiscountPercent,
+             wholesaleAmount: roundMoney(Number(retail || 0) *
+               (1 - d.wholesaleDiscountPercent / 100), currency),
+             volumeRebatePercentNextMonth: rebate,
+             effectiveDiscountPercent: d.wholesaleDiscountPercent + rebate,
+             creditLimitEGP: d.creditLimitEGP,
+             maxAdvertisedDiscountPercent: d.maxAdvertisedDiscountPercent };
   }
 
   /* ---------- auto payment / delivery state machine ------------------- */
@@ -252,6 +332,9 @@
   }
 
   return { MARKETS: MARKETS, OCCASIONS: OCCASIONS, TRANSITIONS: TRANSITIONS,
+    PRICING_DEFAULTS: PRICING_DEFAULTS,
+    referralQuote: referralQuote, commissionQuote: commissionQuote,
+    wholesaleQuote: wholesaleQuote,
     roundMoney: roundMoney, formatMoney: formatMoney, convert: convert,
     enabledPayments: enabledPayments, randomToken: randomToken,
     sha256Hex: sha256Hex, guestLink: guestLink,

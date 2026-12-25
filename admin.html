@@ -122,7 +122,19 @@ html,body{overflow-x:hidden}
 @media(max-width:560px){.af-orders-tools{grid-template-columns:1fr}.af-order-actions .btn{flex:1 1 100%}}
 </style>
 <style id="afrahna-gold-buttons">/* Golden frame on every button site-wide */button,.btn,input[type="button"],input[type="submit"],input[type="reset"],a.btn,[role="button"]{border:2px solid #C9A227!important;box-sizing:border-box}button:focus-visible,.btn:focus-visible,input[type="button"]:focus-visible,input[type="submit"]:focus-visible,a.btn:focus-visible,[role="button"]:focus-visible{outline:3px solid #8A6D1F!important;outline-offset:2px}</style>
-<style id="afrahna-admin-inputs">input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],input[type=time],input[type=password],select,textarea{background:#fff!important;color:#000!important;-webkit-text-fill-color:#000!important;font-weight:700!important}input::placeholder,textarea::placeholder{color:#333!important;-webkit-text-fill-color:#333!important;font-weight:700!important;opacity:1}input:-webkit-autofill{-webkit-text-fill-color:#000!important;box-shadow:0 0 0 1000px #fff inset!important}</style><style id="afrahna-pending-reviews">.pending-review-card{background:linear-gradient(160deg,#fff,#F2FBF0 60%,#FFF6E0)!important;color:#17301F!important;border:2px solid #C9A227!important;border-radius:20px!important;padding:20px!important;box-shadow:0 12px 30px rgba(14,124,62,.16)}.pending-review-card .stars{color:#B8860B;font-size:22px}.pending-review-text{background:#fff;color:#000;border:2px solid #C9A227;border-radius:16px;padding:16px;margin:12px 0;font-weight:700;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere}.pending-review-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}.pending-review-actions button{min-height:52px;padding:12px 22px;font-size:1.05rem;font-weight:900}.pending-review-approve{background:linear-gradient(145deg,#0E7C3E,#0A6B34)!important;color:#fff!important;flex:1 1 220px}@media(max-width:560px){.pending-review-actions button{flex:1 1 100%}}.pending-review-photo{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #C9A227;display:block;margin:12px auto}.pending-review-avatar{width:96px;height:96px;border-radius:50%;overflow:hidden;border:3px solid #C9A227;margin:12px auto}.pending-review-avatar svg{width:100%;height:100%;display:block}.duplicate-flag{background:#FDECEA;color:#7A0C16;border:2px solid #D92B2B;border-radius:12px;padding:10px;font-weight:900;margin:10px 0}.pending-invite-photo{width:100%;max-height:240px;object-fit:cover;border-radius:16px;border:2px solid #C9A227;margin:10px 0}.review-admin-tools{background:#fff;color:#000;border:2px solid #C9A227;border-radius:16px;padding:14px;margin-top:12px}.review-admin-tools label{font-weight:900}.review-admin-tools textarea{width:100%;min-height:90px;background:#fff!important;color:#000!important;font-weight:700!important}</style></head>
+<style id="afrahna-admin-inputs">input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],input[type=time],input[type=password],select,textarea{background:#fff!important;color:#000!important;-webkit-text-fill-color:#000!important;font-weight:700!important}input::placeholder,textarea::placeholder{color:#333!important;-webkit-text-fill-color:#333!important;font-weight:700!important;opacity:1}input:-webkit-autofill{-webkit-text-fill-color:#000!important;box-shadow:0 0 0 1000px #fff inset!important}</style><style id="afrahna-pending-reviews">.pending-review-card{background:linear-gradient(160deg,#fff,#F2FBF0 60%,#FFF6E0)!important;color:#17301F!important;border:2px solid #C9A227!important;border-radius:20px!important;padding:20px!important;box-shadow:0 12px 30px rgba(14,124,62,.16)}.pending-review-card .stars{color:#B8860B;font-size:22px}.pending-review-text{background:#fff;color:#000;border:2px solid #C9A227;border-radius:16px;padding:16px;margin:12px 0;font-weight:700;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere}.pending-review-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}.pending-review-actions button{min-height:52px;padding:12px 22px;font-size:1.05rem;font-weight:900}.pending-review-approve{background:linear-gradient(145deg,#0E7C3E,#0A6B34)!important;color:#fff!important;flex:1 1 220px}@media(max-width:560px){.pending-review-actions button{flex:1 1 100%}}.pending-review-photo{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #C9A227;display:block;margin:12px auto}.pending-review-avatar{width:96px;height:96px;border-radius:50%;overflow:hidden;border:3px solid #C9A227;margin:12px auto}.pending-review-avatar svg{width:100%;height:100%;display:block}.duplicate-flag{background:#FDECEA;color:#7A0C16;border:2px solid #D92B2B;border-radius:12px;padding:10px;font-weight:900;margin:10px 0}.pending-invite-photo{width:100%;max-height:240px;object-fit:cover;border-radius:16px;border:2px solid #C9A227;margin:10px 0}.review-admin-tools{background:#fff;color:#000;border:2px solid #C9A227;border-radius:16px;padding:14px;margin-top:12px}.review-admin-tools label{font-weight:900}.review-admin-tools textarea{width:100%;min-height:90px;background:#fff!important;color:#000!important;font-weight:700!important}</style><style id="afrahna-mobile-qa-360">
+/* QA 360/390 (local): every field full-width white/black/bold incl. email/datetime/file; LTR date/time/contact */
+input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]),select,textarea{width:100%;max-width:100%;min-width:0;background:#FFFFFF!important;color:#000000!important;-webkit-text-fill-color:#000000!important;font-weight:700!important;color-scheme:only light}
+input[type="date"],input[type="time"],input[type="datetime-local"],input[type="tel"],input[type="number"],input[type="email"],input[type="url"]{direction:ltr;text-align:left;unicode-bidi:isolate}
+summary{display:flex;align-items:center;min-height:48px}
+.tblwrap{max-width:100%;-webkit-overflow-scrolling:touch}
+img,video,iframe{max-width:100%}
+@media(max-width:480px){
+  .stat-grid,.summary-grid{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+  .card{padding:18px 14px}
+}
+</style>
+</head>
 <body>
 
 <!-- ================= بوابة دخول الإدارة ================= -->
@@ -379,14 +391,15 @@ html,body{overflow-x:hidden}
             <option value="isra9">الإسراء ٩ — العفاسي</option><option value="muzammil4">المزمل ٤ — العفاسي</option>
             <option value="kahf46">الكهف ٤٦ — العفاسي</option>
           </select></div>
-        <div><label class="f" for="f-nasheed">النشيد (أصوات فقط)</label>
+        <div><label class="f" for="f-nasheed">النشيد — موقوف حاليًا (تلاوة فقط)</label>
           <select id="f-nasheed">
-            <option value="baraka">بارك الله لكما — من الكورس</option><option value="baraka-full">بارك الله لكما — كامل</option>
-            <option value="omar">نشيد زفاف — عمر عيسى</option><option value="truelove">ماهر زين — True Love</option>
-            <option value="rest">ماهر زين — For the Rest of My Life</option>
-            <option value="layla">في ليلة من الليالي</option><option value="talaa">طلع البدر علينا — عمر عيسى</option>
-            <option value="none">بدون نشيد</option>
-          </select></div>
+            <option value="none" selected>بدون نشيد — تلاوة فقط</option>
+            <option value="baraka" disabled>بارك الله لكما — من الكورس (موقوف: لا يوجد ترخيص موثّق)</option><option value="baraka-full" disabled>بارك الله لكما — كامل (موقوف)</option>
+            <option value="omar" disabled>نشيد زفاف — عمر عيسى (موقوف)</option><option value="truelove" disabled>ماهر زين — True Love (موقوف)</option>
+            <option value="rest" disabled>ماهر زين — For the Rest of My Life (موقوف)</option>
+            <option value="layla" disabled>في ليلة من الليالي (موقوف)</option><option value="talaa" disabled>طلع البدر علينا — عمر عيسى (موقوف)</option>
+          </select>
+          <p class="note">الأناشيد موقوفة: لا تُختار ولا تُولَّد في أي دعوة غير لما يكون عندنا ترخيص استخدام تجاري موثّق لكل نشيد. أي طلب قديم فيه نشيد هيتولّد بالتلاوة فقط.</p></div>
       </div>
 
       <h3>الصور</h3>
@@ -762,6 +775,9 @@ var VERSES = {
   "kahf46": { "text": "الْمَالُ وَالْبَنُونَ زِينَةُ الْحَيَاةِ الدُّنْيَا ۖ وَالْبَاقِيَاتُ الصَّالِحَاتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًا وَخَيْرٌ أَمَلًا", "ref_ar": "سورة الكهف — الآية ٤٦", "ref_en": "Surah Al-Kahf — Verse 46", "basmala": "basmala-alafasy", "audio": "kahf-46-alafasy" }
 };
 var DEFAULT_VERSE = { "wedding": "rum21", "engagement": "rum21", "graduation": "taha114", "ijazah": "isra9", "sebo3": "kahf46", "birthday": "kahf46" };
+/* حقوق الأناشيد التجارية غير موثّقة: موقوفة (الملفات محفوظة من غير حذف).
+   لا تُفعَّل تاني غير بترخيص تجاري موثّق لكل نشيد — نفس بوابة generate.py. */
+var NASHEEDS_ENABLED = false;
 var NASHEEDS = { "baraka": "baraka-chorus", "baraka-full": "baraka-full", "omar": "omar-esa-wedding", "truelove": "maher-zain-true-love", "rest": "wedding-nasheed-2", "layla": "fi-layla", "talaa": "talaa-vocals", "none": null };
 var COLOR_KEYS = ["emerald", "ivory", "rose", "navy", "burgundy", "violet", "turquoise", "peach", "lavender", "charcoal"];
 var DEFAULT_COLOR = "emerald";
@@ -795,8 +811,12 @@ function buildPlaylist(order, verse){
   var audio = order.audio || {};
   var basmala = ("basmala" in audio) ? audio.basmala : verse.basmala;
   var verseAudio = ("verse" in audio) ? audio.verse : verse.audio;
-  var nasheedId = (order.nasheed === undefined || order.nasheed === null) ? "baraka" : order.nasheed;
-  var nasheed = audio.nasheed_file || (Object.prototype.hasOwnProperty.call(NASHEEDS, nasheedId) ? NASHEEDS[nasheedId] : NASHEEDS["baraka"]);
+  var nasheedId = (order.nasheed === undefined || order.nasheed === null) ? "none" : order.nasheed;
+  /* طول ما الأناشيد موقوفة: أي اختيار قديم أو nasheed_file مخصص يُتجاهل (تلاوة فقط) */
+  var nasheed = null;
+  if (NASHEEDS_ENABLED) {
+    nasheed = audio.nasheed_file || (Object.prototype.hasOwnProperty.call(NASHEEDS, nasheedId) ? NASHEEDS[nasheedId] : null);
+  }
   [basmala, verseAudio, nasheed].forEach(function(n){
     if (n) names.push(String(n).endsWith(".mp3") ? String(n) : String(n) + ".mp3");
   });
@@ -1673,7 +1693,7 @@ function fillForm(o){
   setField("f-hall", o.hall_name || ""); setField("f-address", o.hall_address || "");
   setField("f-maps", o.maps_url || "");
   setField("f-wa", o.whatsapp || ""); setField("f-wa2", o.whatsapp2 || "");
-  setField("f-verse", o.verse || "rum21"); setField("f-nasheed", o.nasheed || "baraka");
+  setField("f-verse", o.verse || "rum21"); setField("f-nasheed", "none"); /* الأناشيد موقوفة: طلب قديم فيه نشيد يُعبَّأ تلاوة فقط */
   el("f-hallphoto-check").checked = !!o.hall_photo;
   el("f-vip").checked = !!o.vip;
   el("f-guest-photos").checked = !!(o.guest_photos || o.vip);
@@ -1734,7 +1754,7 @@ function collectOrder(){
     style: el("f-style").value,
     initials: el("f-initials").value.trim(),
     verse: el("f-verse").value,
-    nasheed: el("f-nasheed").value,
+    nasheed: NASHEEDS_ENABLED ? el("f-nasheed").value : "none",
     hall_photo: false,
     platform_url: ""
   };

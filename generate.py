@@ -75,6 +75,10 @@ DEFAULT_VERSE = {"wedding": "rum21", "engagement": "rum21", "graduation": "taha1
                  "ijazah": "isra9", "sebo3": "kahf46", "birthday": "kahf46"}
 
 # ================= الأناشيد (أسماء ملفات بدون .mp3) =================
+# حقوق الاستخدام التجاري للأناشيد غير موثّقة (خصوصًا ماهر زين/عمر عيسى):
+# موقوفة من الاختيار والمعاينة والتوليد، والملفات محفوظة في assets/audio من غير حذف.
+# لا تُفعَّل تاني غير بترخيص تجاري موثّق لكل نشيد (تسجيل + أداء/تأليف).
+NASHEEDS_ENABLED = False
 NASHEEDS = {
     "baraka": "baraka-chorus",          # «بارك الله لكما» من الكورس لآخر النشيد
     "baraka-full": "baraka-full",       # «بارك الله لكما» كامل
@@ -588,8 +592,12 @@ def build_playlist(order, verse):
     audio = order.get("audio") or {}
     basmala = audio.get("basmala", verse["basmala"])
     verse_audio = audio.get("verse", verse["audio"])
-    nasheed_id = order.get("nasheed", "baraka")
-    nasheed = audio.get("nasheed_file") or NASHEEDS.get(nasheed_id, NASHEEDS["baraka"])
+    nasheed_id = order.get("nasheed", "none")
+    # طول ما الأناشيد موقوفة: أي اختيار قديم أو nasheed_file مخصص يُتجاهل،
+    # والدعوة بتتولّد بالتلاوة فقط.
+    nasheed = None
+    if NASHEEDS_ENABLED:
+        nasheed = audio.get("nasheed_file") or NASHEEDS.get(nasheed_id)
     for n in (basmala, verse_audio, nasheed):
         if n:
             names.append(n if n.endswith(".mp3") else n + ".mp3")

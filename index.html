@@ -1202,6 +1202,17 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
   .price-note{flex-basis:100%}
 }
 </style>
+<style id="afrahna-mobile-qa-360">
+/* QA 360/390 (local): no sideways table, readable numbers, 44px share links, LTR contact fields */
+.lux-share-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+input[type="tel"],input[type="url"],input[type="email"],input[type="number"]{direction:ltr;text-align:left;unicode-bidi:isolate}
+@media(max-width:480px){
+  .numbers-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .lux-compare{min-width:0;font-size:.85rem}
+  .lux-compare th,.lux-compare td{padding:9px 5px;overflow-wrap:anywhere}
+  .lux-compare thead th{font-size:.95rem}
+}
+</style>
 </head>
 <body>
 
@@ -1232,7 +1243,7 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
       <div class="lux-brand" aria-label="أفراحنا">أفراحنا</div>
       <h1>اعمل دعوتك <span class="goldword">بسهولة</span> 💌</h1>
       <p class="lead">اختار خطوة خطوة، وشوف السعر قدامك، وبعدين اكتب بياناتك. بسيطة زي ما طفل يختار.</p>
-      <details class="more"><summary>اعرف أكتر</summary><p>زفاف وخطوبة وتخرج وإجازة قرآن وسبوع وعيد ميلاد. ختم الظرف يحمل رمز المناسبة منسوجًا بداخله أول حرف من أسماء العروسين بالإنجليزية بخط انسيابي — أو أول حرف من اسم المحتفى به في باقي المناسبات — مع تلاوة وأناشيد بأصوات بشرية فقط، بدون أي موسيقى.</p></details>
+      <details class="more"><summary>اعرف أكتر</summary><p>زفاف وخطوبة وتخرج وإجازة قرآن وسبوع وعيد ميلاد. ختم الظرف يحمل رمز المناسبة منسوجًا بداخله أول حرف من أسماء العروسين بالإنجليزية بخط انسيابي — أو أول حرف من اسم المحتفى به في باقي المناسبات — مع تلاوة بأصوات بشرية فقط، بدون أي موسيقى.</p></details>
       <ul class="hero-points">
         <li><span class="hp-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="14" width="34" height="23" rx="3"/><path d="M8 16l16 12 16-12"/><path d="M14 14l10-8 10 8"/></svg></span> ظرف بيفتح بلمسة + تلاوة الروم 21</li>
         <li><span class="hp-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="27" r="15"/><path d="M24 19v8l6 4"/><path d="M18 6h12M24 6v6"/></svg></span> عدّاد تنازلي حي + إضافة للتقويم</li>
@@ -1240,7 +1251,7 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
         <li><span class="hp-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 43S10 30.5 10 18.5a14 14 0 0 1 28 0C38 30.5 24 43 24 43z"/><circle cx="24" cy="18.5" r="5.5"/></svg></span> موقع القاعة + تهاني على واتسابك</li>
         <li><span class="hp-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7h30a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H19l-9 8v-8H9a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z"/><path d="M24 28.5s-6-3.6-6-7.4c0-2 1.5-3.4 3.2-3.4 1.1 0 2.2.6 2.8 1.5.6-.9 1.7-1.5 2.8-1.5 1.7 0 3.2 1.4 3.2 3.4 0 3.8-6 7.4-6 7.4z"/></svg></span> عربي / إنجليزي + تمرير تلقائي</li>
       </ul>
-      <div class="nomusic-seal reveal"><div class="seal-disc" role="img" aria-label="ختم ذهبي: بدون موسيقى، أصوات بشرية فقط"><span><b>بدون موسيقى</b><small>أصوات بشرية فقط ✦</small></span></div><p>تلاوة وأناشيد بالأصوات البشرية فقط — بدون أي آلات موسيقية نهائيًا.</p></div>
+      <div class="nomusic-seal reveal"><div class="seal-disc" role="img" aria-label="ختم ذهبي: بدون موسيقى، أصوات بشرية فقط"><span><b>بدون موسيقى</b><small>أصوات بشرية فقط ✦</small></span></div><p>تلاوة بالأصوات البشرية فقط — بدون أي آلات موسيقية نهائيًا.</p></div>
       <div class="swatches" role="group" aria-label="ألوان الدعوات العشرة">
         <span class="sw-label">عشرة ألوان:</span>
         <button type="button" class="swatch" style="background:#E9D9AE" data-select-template="gold" aria-label="الذهبي العاجي" title="الذهبي العاجي"></button>
@@ -1321,7 +1332,7 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
       <div class="step reveal">
         <div class="lux-step-ico" aria-hidden="true"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="14" width="34" height="23" rx="3"/><path d="M8 16l16 12 16-12"/><path d="M14 14l10-8 10 8"/></svg></div><div class="num">1</div>
         <h3>اختار وعبّي بياناتك</h3>
-        <p>اللون والقارئ والنشيد وبياناتكم — في دقائق.</p><details class="more"><summary>اعرف أكتر</summary><p>اكتب أسماء العروسين والتاريخ والقاعة ورقم الواتساب اللي هتوصله التهاني، وأضف أي إضافات تحبها زي صورة العروسين أو نسخة ثانية لضيوف العروسة.</p></details>
+        <p>اللون والقارئ وبياناتكم — في دقائق.</p><details class="more"><summary>اعرف أكتر</summary><p>اكتب أسماء العروسين والتاريخ والقاعة ورقم الواتساب اللي هتوصله التهاني، وأضف أي إضافات تحبها زي صورة العروسين أو نسخة ثانية لضيوف العروسة.</p></details>
       </div>
       <div class="step reveal">
         <div class="lux-step-ico" aria-hidden="true"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="15" y="4" width="18" height="40" rx="4"/><path d="M21 39h6"/><path d="M20.5 21l3 3 6-7"/><path d="M20 10h8"/></svg></div><div class="num">2</div>
@@ -1427,7 +1438,7 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
     <div class="sec-head reveal">
       <div class="ornament"><span>✦</span></div>
       <h2>اختار لون دعوتك من عشرة ألوان</h2>
-      <p>نفس التجربة الكاملة في كل لون — والصور دي أظرفنا الحقيقية.</p><details class="more"><summary>اعرف أكتر</summary><p>فتح الظرف، التلاوة والنشيد، التمرير البطيء، العدّاد، والتهاني — التجربة والحركة والصوت متطابقة في العشرة ألوان، واللون بس هو اللي بيختلف.</p></details>
+      <p>نفس التجربة الكاملة في كل لون — والصور دي أظرفنا الحقيقية.</p><details class="more"><summary>اعرف أكتر</summary><p>فتح الظرف، التلاوة، التمرير البطيء، العدّاد، والتهاني — التجربة والحركة والصوت متطابقة في العشرة ألوان، واللون بس هو اللي بيختلف.</p></details>
     </div>
     <div class="templates">
       <article class="tpl-card reveal">
@@ -1753,17 +1764,17 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
 </section>
 
 <!-- ================= AUDIO ================= -->
-<!-- AUDIO COMMERCIAL-RIGHTS AUDIT (Phase 1): UNVERIFIED in this file.
-     Files: rum-21-alafasy/minshawi/husary, taha-114, mujadila-11, kahf-46, isra-9, muzammil-4,
-     baraka-full (Maher Zain), omar-esa-wedding, wedding-nasheed-2 (Maher Zain).
-     No licence/source proof is recorded here. Owner must verify commercial-use rights
-     (recording + composition/performer) or replace with licensed/original audio before scaling ads. -->
+<!-- AUDIO COMMERCIAL-RIGHTS (item 6): nasheeds DISABLED in customer UI/previews/order
+     until a documented commercial licence exists per track (Maher Zain / Omar Esa etc.).
+     Nasheed files are retained in assets/audio (not deleted, not referenced here).
+     Recitation previews kept per owner instruction; their recording rights are still
+     unverified here and must not be claimed as licensed. -->
 <section id="audio" class="audio-band">
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="ornament"><span>✦</span></div>
       <h2>صوتيات بأصوات بشرية فقط</h2>
-      <p>آيات وأناشيد بأصوات بشرية فقط — بدون موسيقى نهائيًا.</p><details class="more"><summary>اعرف أكتر</summary><p>اختار القارئ والنشيد اللي يليقوا بليلة عمرك، أو اكتفي بالتلاوة بس. كل الاختيارات بدون آلات موسيقية 100%.</p></details>
+      <p>آيات بأصوات بشرية فقط — بدون موسيقى نهائيًا.</p><details class="more"><summary>اعرف أكتر</summary><p>اختار القارئ اللي يليق بليلة عمرك. المتاح حاليًا التلاوة فقط، والأناشيد موقوفة لحين توثيق ترخيص استخدامها التجاري.</p></details>
     </div>
     <p class="verse reveal">﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ﴾</p>
     <p class="verse-src reveal">سورة الروم — الآية 21</p>
@@ -1803,43 +1814,14 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
     </div>
 
     <div class="audio-sub reveal">
-      <h3>ثانيًا: اختار نشيد الفرح</h3>
-      <p>بعد التلاوة أثناء التصفح — أصوات فقط (Vocals Only).</p>
+      <h3>ثانيًا: نشيد الفرح — موقوف حاليًا</h3>
+      <p>الأناشيد موقوفة حاليًا: مش هنعرض أو نختار أي نشيد غير لما يكون عندنا ترخيص استخدام تجاري موثّق. المتاح دلوقتي التلاوة فقط.</p>
     </div>
-    <div class="audio-grid">
-      <div class="audio-card reveal"><div class="audio-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="19" y="5" width="10" height="21" rx="5"/><path d="M14 20a10 10 0 0 0 20 0M24 31v9M16 42h16"/><path d="M8 15a14 14 0 0 0 0 10M40 15a14 14 0 0 1 0 10"/></svg></div>
-        <span class="kind">نشيد — اختيار 1</span>
-        <h3>«بارك الله لكما» — ماهر زين</h3>
-        <p>دعاء للعروسين — أصوات فقط.</p>
-        <div class="play-row">
-          <button type="button" class="play-btn" data-audio="assets/audio/baraka-full.mp3">▶ استمع للنشيد</button>
-          <button type="button" class="pick-btn" data-pick-nasheed="baraka">اختياره في الطلب</button>
-        </div>
-      </div>
-      <div class="audio-card reveal"><div class="audio-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="19" y="5" width="10" height="21" rx="5"/><path d="M14 20a10 10 0 0 0 20 0M24 31v9M16 42h16"/><path d="M8 15a14 14 0 0 0 0 10M40 15a14 14 0 0 1 0 10"/></svg></div>
-        <span class="kind">نشيد — اختيار 2</span>
-        <h3>نشيد زفاف — عمر عيسى</h3>
-        <p>زفاف هادئ ومبهج — أصوات فقط.</p>
-        <div class="play-row">
-          <button type="button" class="play-btn" data-audio="assets/audio/omar-esa-wedding.mp3">▶ استمع للنشيد</button>
-          <button type="button" class="pick-btn" data-pick-nasheed="omar">اختياره في الطلب</button>
-        </div>
-      </div>
-      <div class="audio-card reveal"><div class="audio-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="19" y="5" width="10" height="21" rx="5"/><path d="M14 20a10 10 0 0 0 20 0M24 31v9M16 42h16"/><path d="M8 15a14 14 0 0 0 0 10M40 15a14 14 0 0 1 0 10"/></svg></div>
-        <span class="kind">نشيد — اختيار 3</span>
-        <h3>«For the Rest of My Life» — ماهر زين</h3>
-        <p>وعد حب لليلة العمر — أصوات فقط.</p>
-        <div class="play-row">
-          <button type="button" class="play-btn" data-audio="assets/audio/wedding-nasheed-2.mp3">▶ استمع للنشيد</button>
-          <button type="button" class="pick-btn" data-pick-nasheed="rest">اختياره في الطلب</button>
-        </div>
-      </div>
-    </div>
-    <p class="no-music reveal">أو «تلاوة فقط» — كل الاختيارات بدون موسيقى 100% ✦</p>
+    <p class="no-music reveal">«تلاوة فقط» — بدون موسيقى 100% ✦</p>
 
     <div class="audio-sub reveal" style="margin-top:44px">
       <h3>آيات التخرج — بصوت العفاسي</h3>
-      <p>آيتا العلم بصوت العفاسي — اسمع واختار.</p><details class="more"><summary>اعرف أكتر</summary><p>في نموذج الطلب تقدر تضيف نشيد تخرج أو نجاح وتفوق (أصوات فقط)، أو تكتفي بالتلاوة.</p></details>
+      <p>آيتا العلم بصوت العفاسي — اسمع واختار.</p><details class="more"><summary>اعرف أكتر</summary><p>في نموذج الطلب تختار آية التخرج — والمتاح حاليًا التلاوة فقط، والأناشيد موقوفة لحين توثيق ترخيصها التجاري.</p></details>
     </div>
     <p class="verse reveal">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</p>
     <p class="verse-src reveal">سورة طه — الآية 114</p>
@@ -1864,7 +1846,7 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
 
     <div class="audio-sub reveal" style="margin-top:44px">
       <h3>آية السبوع — بصوت العفاسي</h3>
-      <p>آية زينة الحياة بصوت العفاسي.</p><details class="more"><summary>اعرف أكتر</summary><p>في النموذج تقدر تضيف أناشيد سبوع (أصوات فقط) أو تكتفي بالتلاوة.</p></details>
+      <p>آية زينة الحياة بصوت العفاسي.</p><details class="more"><summary>اعرف أكتر</summary><p>المتاح حاليًا تلاوة آية السبوع فقط، والأناشيد موقوفة لحين توثيق ترخيصها التجاري.</p></details>
     </div>
     <p class="verse reveal">﴿الْمَالُ وَالْبَنُونَ زِينَةُ الْحَيَاةِ الدُّنْيَا﴾</p>
     <p class="verse-src reveal">سورة الكهف — الآية 46</p>
@@ -1882,7 +1864,7 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
 
     <div class="audio-sub reveal">
       <h3>آيات إجازة القرآن — بصوت العفاسي</h3>
-      <p>آيتا هداية القرآن وترتيله بصوت العفاسي.</p><details class="more"><summary>اعرف أكتر</summary><p>ومعاهم نشيد «يا حامل القرآن» (أصوات فقط) أو تلاوة فقط — من نموذج الطلب.</p></details>
+      <p>آيتا هداية القرآن وترتيله بصوت العفاسي.</p><details class="more"><summary>اعرف أكتر</summary><p>المتاح حاليًا التلاوة فقط من نموذج الطلب، والأناشيد موقوفة لحين توثيق ترخيصها التجاري.</p></details>
     </div>
     <p class="verse reveal">﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾</p>
     <p class="verse-src reveal">سورة الإسراء — الآية 9</p>
@@ -1904,7 +1886,7 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
         </div>
       </div>
     </div>
-    <p class="audio-rights-note">ملحوظة حقوق بصراحة: إحنا بنراجع حقوق الاستخدام التجاري للتسجيلات والأناشيد المعروضة هنا، ومش هنعتبر أي تسجيل مرخّص تجاريًا غير لما يكون عندنا إثبات واضح. لو صاحب حق طلب الإيقاف أو الاستبدال، هنوقفه ونستبدله.</p>
+    <p class="audio-rights-note">ملحوظة حقوق بصراحة: الأناشيد موقوفة حاليًا: مش هنعرض أو نختار أي نشيد غير لما يكون عندنا ترخيص استخدام تجاري موثّق. المتاح دلوقتي التلاوة فقط. ولسه بنراجع حقوق الاستخدام التجاري للتسجيلات المعروضة هنا، ومش هنعتبر أي تسجيل مرخّصًا تجاريًا غير لما يكون عندنا إثبات واضح. لو صاحب حق طلب الإيقاف أو الاستبدال، هنوقفه ونستبدله.</p>
   </div>
 </section>
 
@@ -1977,7 +1959,7 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
     <div class="sec-head reveal"><div class="ornament"><span>✦</span></div>
       <h2>٣ باقات بأسعار واضحة</h2><p>الأساسية، الكاملة، أو VIP — الإجمالي بند بند قبل الدفع، من غير أي سعر مخفي.</p></div>
     <div class="lux-price-grid">
-      <div class="lux-price-card reveal"><h3>الأساسية</h3><div class="amount">299 جنيه</div><p>للزفاف بدل <span class="strike">350</span> — وباقي المناسبات <b>149 جنيه</b> بدل <span class="strike">249</span>.<br>ظرف تفاعلي + تلاوة ونشيد (أصوات فقط) + عدّاد + تهاني واتساب + RSVP مجاني + تعديل أسماء/تاريخ مرة مجانًا بعد التسليم.</p><button type="button" class="btn btn-gold" data-package="basic">اختار الأساسية</button></div>
+      <div class="lux-price-card reveal"><h3>الأساسية</h3><div class="amount">299 جنيه</div><p>للزفاف بدل <span class="strike">350</span> — وباقي المناسبات <b>149 جنيه</b> بدل <span class="strike">249</span>.<br>ظرف تفاعلي + تلاوة فقط + عدّاد + تهاني واتساب + RSVP مجاني + تعديل أسماء/تاريخ مرة مجانًا بعد التسليم.</p><button type="button" class="btn btn-gold" data-package="basic">اختار الأساسية</button></div>
       <div class="lux-price-card featured reveal"><span class="lux-pop">الأكثر طلبًا ✦</span><h3>الكاملة</h3><div class="amount">498 جنيه</div><p>إجمالي الزفاف بدل 595 — يعني الأساسية 299 + باقة الكل في واحد <b>+199</b>.<br>نسخة ثانية + صورة + تعديل إضافي + لينك مخصص. الخطوبة +199، والتخرج والإجازة +149.</p><button type="button" class="btn btn-gold" data-package="complete">اختار الكاملة</button></div>
       <div class="lux-price-card reveal"><h3>VIP</h3><div class="amount">+99 جنيه</div><p>فوق الأساسية — إجمالي الزفاف <b>398 جنيه</b>، وباقي المناسبات <b>248 جنيه</b>.<br>افتتاحية فاخرة + حكاية ومعرض + ألبوم صور الضيوف +99 لوحده مشمول + فيديو + تذكير + لينك قصير + أولوية. لا تُجمع مع الكاملة منعًا للدفع مرتين.</p><button type="button" class="btn btn-gold" data-package="vip">اختار VIP</button></div>
     </div>
@@ -1985,7 +1967,7 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
     <div class="lux-compare-wrap reveal"><table class="lux-compare">
       <thead><tr><th>المقارنة</th><th>الأساسية<br><span class="lux-price">299 جنيه زفاف</span></th><th class="col-bundle">الكاملة<br><span class="lux-price">498 جنيه زفاف</span></th><th>VIP<br><span class="lux-price">398 جنيه زفاف</span></th></tr></thead>
       <tbody>
-        <tr><td>ظرف تفاعلي + تلاوة ونشيد (أصوات فقط) + عدّاد + تهاني واتساب</td><td class="yes">✓</td><td class="yes col-bundle">✓</td><td class="yes">✓</td></tr>
+        <tr><td>ظرف تفاعلي + تلاوة فقط + عدّاد + تهاني واتساب</td><td class="yes">✓</td><td class="yes col-bundle">✓</td><td class="yes">✓</td></tr>
         <tr><td>عدّاد ضيوف RSVP مجاني: تأكيد حضور ومرافقين ولوحة خاصة بكود سري</td><td class="yes">✓ مجانًا</td><td class="yes col-bundle">✓ مجانًا</td><td class="yes">✓ مجانًا</td></tr>
         <tr><td>نسخة ثانية مستقلة لضيوف العروسة (+99 لوحدها)</td><td class="no">—</td><td class="yes col-bundle">✓ مشمولة</td><td class="no">—</td></tr>
         <tr><td>صورة العروسين داخل الدعوة (+49 لوحدها)</td><td class="no">—</td><td class="yes col-bundle">✓ مشمولة</td><td class="no">—</td></tr>
@@ -2043,7 +2025,7 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
             <input type="radio" name="occasion" value="wedding" checked />
             <span>
               <span class="o-name">دعوة زفاف</span>
-              <span class="o-desc">دعوة الفرح الكاملة: ظرف، تلاوة ونشيد، عدّاد، برنامج الحفلة، وقاعة وموقع وتهاني.</span>
+              <span class="o-desc">دعوة الفرح الكاملة: ظرف وتلاوة، عدّاد، برنامج الحفلة، وقاعة وموقع وتهاني.</span>
               <span class="o-price">299 جنيه <s>350 جنيه</s> — سعر الإطلاق</span>
             </span>
           </label>
@@ -2059,7 +2041,7 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
             <input type="radio" name="occasion" value="graduation" />
             <span>
               <span class="o-name">دعوة تخرج</span>
-              <span class="o-desc">دعوة حفل تخرج، وأول حرف من اسم الخريج بالإنجليزية منسوج جوه رمز المناسبة على ختم الظرف، وآيات العلم بصوت العفاسي ونشيد تخرج بأصوات فقط.</span>
+              <span class="o-desc">دعوة حفل تخرج، وأول حرف من اسم الخريج بالإنجليزية منسوج جوه رمز المناسبة على ختم الظرف، وآيات العلم بصوت العفاسي — تلاوة فقط حاليًا.</span>
               <span class="o-price">149 جنيه <s>249 جنيه</s> — سعر الإطلاق</span>
             </span>
           </label>
@@ -2067,7 +2049,7 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
             <input type="radio" name="occasion" value="sabou" />
             <span>
               <span class="o-name">دعوة سبوع مولود</span>
-              <span class="o-desc">دعوة سبوع، وأول حرف من اسم المولود بالإنجليزية منسوج جوه رمز المناسبة على ختم الظرف، وآية الكهف 46 بصوت العفاسي وأناشيد سبوع بأصوات فقط.</span>
+              <span class="o-desc">دعوة سبوع، وأول حرف من اسم المولود بالإنجليزية منسوج جوه رمز المناسبة على ختم الظرف، وآية الكهف 46 بصوت العفاسي — تلاوة فقط حاليًا.</span>
               <span class="o-price">149 جنيه <s>249 جنيه</s> — سعر الإطلاق</span>
             </span>
           </label>
@@ -2075,7 +2057,7 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
             <input type="radio" name="occasion" value="birthday" />
             <span>
               <span class="o-name">دعوة عيد ميلاد</span>
-              <span class="o-desc">دعوة عيد ميلاد، وأول حرف من اسم صاحب عيد الميلاد بالإنجليزية منسوج جوه رمز المناسبة على ختم الظرف، وصوتيات اختيارية: بدون صوت أو تلاوة أو أناشيد مناسبات.</span>
+              <span class="o-desc">دعوة عيد ميلاد، وأول حرف من اسم صاحب عيد الميلاد بالإنجليزية منسوج جوه رمز المناسبة على ختم الظرف، وصوتيات اختيارية: بدون صوت أو تلاوة.</span>
               <span class="o-price">149 جنيه <s>249 جنيه</s> — سعر الإطلاق</span>
             </span>
           </label>
@@ -2083,7 +2065,7 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
             <input type="radio" name="occasion" value="ijazah" />
             <span>
               <span class="o-name">حفل توقيع إجازة قرآن</span>
-              <span class="o-desc">دعوة إجازة قرآن، وأول حرف من اسم المجاز بالإنجليزية منسوج جوه رمز المناسبة على ختم الظرف، وآيات القرآن بصوت العفاسي ونشيد «يا حامل القرآن».</span>
+              <span class="o-desc">دعوة إجازة قرآن، وأول حرف من اسم المجاز بالإنجليزية منسوج جوه رمز المناسبة على ختم الظرف، وآيات القرآن بصوت العفاسي — تلاوة فقط حاليًا.</span>
               <span class="o-price">149 جنيه <s>249 جنيه</s> — سعر الإطلاق</span>
             </span>
           </label>
@@ -2265,7 +2247,7 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
       <!-- audio -->
       <fieldset>
         <legend><span class="stepdot">5</span> الصوتيات</legend>
-        <p class="field-hint">كل الصوتيات آيات وأناشيد بأصوات بشرية فقط، بدون أي موسيقى.</p>
+        <p class="field-hint">الصوتيات المتاحة حاليًا تلاوة فقط بأصوات بشرية، بدون أي موسيقى. الأناشيد موقوفة حاليًا: مش هنعرض أو نختار أي نشيد غير لما يكون عندنا ترخيص استخدام تجاري موثّق. المتاح دلوقتي التلاوة فقط.</p>
         <div id="weddingAudio">
         <p class="field-hint" style="font-weight:800;color:var(--ink);margin-bottom:8px">القارئ — التلاوة ثابتة في كل دعوة (البسملة + سورة الروم آية 21):</p>
         <label class="radio-row">
@@ -2283,26 +2265,11 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
           <span><span class="r-title">محمود خليل الحصري</span>
           <span class="r-desc">تجويد متقن مضبوط من شيخ المقرئين.</span></span>
         </label>
-        <p class="field-hint" style="font-weight:800;color:var(--ink);margin:16px 0 8px">نشيد الفرح — بيشتغل بعد التلاوة:</p>
+        <p class="field-hint" style="font-weight:800;color:var(--ink);margin:16px 0 8px">نشيد الفرح — موقوف حاليًا:</p>
         <label class="radio-row">
-          <input type="radio" name="nasheed" value="baraka" checked />
-          <span><span class="r-title">نشيد «بارك الله لكما» — ماهر زين (أصوات فقط)</span>
-          <span class="r-desc">الاختيار الأشهر — بيشتغل بعد التلاوة أثناء تصفح الدعوة.</span></span>
-        </label>
-        <label class="radio-row">
-          <input type="radio" name="nasheed" value="omar" />
-          <span><span class="r-title">نشيد زفاف — عمر عيسى (أصوات فقط)</span>
-          <span class="r-desc">بديل هادئ ومبهج بنفس أسلوب الأصوات فقط.</span></span>
-        </label>
-        <label class="radio-row">
-          <input type="radio" name="nasheed" value="rest" />
-          <span><span class="r-title">نشيد «For the Rest of My Life» — ماهر زين (أصوات فقط)</span>
-          <span class="r-desc">النشيد الرومانسي الأشهر لماهر زين بنسخة الأصوات فقط.</span></span>
-        </label>
-        <label class="radio-row">
-          <input type="radio" name="nasheed" value="none" />
+          <input type="radio" name="nasheed" value="none" checked />
           <span><span class="r-title">بدون نشيد — تلاوة فقط</span>
-          <span class="r-desc">الدعوة هتشتغل بالتلاوة بس، من غير أي نشيد بعدها.</span></span>
+            <span class="r-desc">الدعوة هتشتغل بالتلاوة بس. الأناشيد ترجع بس بترخيص استخدام تجاري موثّق.</span></span>
         </label>
         </div>
         <div id="gradAudio" hidden>
@@ -2317,41 +2284,21 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
             <span><span class="r-title">﴿يَرْفَعِ اللَّهُ الَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾ — سورة المجادلة 11</span>
             <span class="r-desc">رفعة أهل العلم عند الله درجات.</span></span>
           </label>
-          <p class="field-hint" style="font-weight:800;color:var(--ink);margin:16px 0 8px">نشيد التخرج — بيشتغل بعد التلاوة (أصوات فقط):</p>
+          <p class="field-hint" style="font-weight:800;color:var(--ink);margin:16px 0 8px">نشيد التخرج — موقوف حاليًا:</p>
           <label class="radio-row">
-            <input type="radio" name="gradNasheed" value="grad" checked />
-            <span><span class="r-title">نشيد تخرج (أصوات فقط)</span>
-            <span class="r-desc">نشيد احتفال بالتخرج بنسخة أصوات بشرية فقط.</span></span>
-          </label>
-          <label class="radio-row">
-            <input type="radio" name="gradNasheed" value="success" />
-            <span><span class="r-title">نشيد نجاح وتفوق (أصوات فقط)</span>
-            <span class="r-desc">نشيد فرحة النجاح والتفوق بنسخة أصوات بشرية فقط.</span></span>
-          </label>
-          <label class="radio-row">
-            <input type="radio" name="gradNasheed" value="none" />
+            <input type="radio" name="gradNasheed" value="none" checked />
             <span><span class="r-title">تلاوة فقط — بدون نشيد</span>
-            <span class="r-desc">الدعوة هتشتغل بتلاوة الآية بس.</span></span>
+            <span class="r-desc">الدعوة هتشتغل بتلاوة الآية بس. الأناشيد ترجع بس بترخيص استخدام تجاري موثّق.</span></span>
           </label>
         </div>
         <div id="sabouAudio" hidden>
           <p class="field-hint" style="font-weight:800;color:var(--ink);margin-bottom:8px">آية السبوع — بصوت مشاري راشد العفاسي (اسمع العينة في قسم الصوتيات فوق):</p>
           <div class="fixed-row"><span class="badge">ثابتة</span><span><span class="r-title" style="font-weight:800;display:block">﴿الْمَالُ وَالْبَنُونَ زِينَةُ الْحَيَاةِ الدُّنْيَا﴾ — سورة الكهف 46</span><span class="r-desc" style="color:var(--muted);font-size:1rem;line-height:1.7;display:block">تلاوة العفاسي مع فتح الظرف.</span></span></div>
-          <p class="field-hint" style="font-weight:800;color:var(--ink);margin:16px 0 8px">نشيد السبوع — بيشتغل بعد التلاوة (أصوات فقط):</p>
+          <p class="field-hint" style="font-weight:800;color:var(--ink);margin:16px 0 8px">نشيد السبوع — موقوف حاليًا:</p>
           <label class="radio-row">
-            <input type="radio" name="sabouNasheed" value="sabou" checked />
-            <span><span class="r-title">أناشيد سبوع (أصوات فقط)</span>
-            <span class="r-desc">أناشيد احتفال بالمولود بنسخ أصوات بشرية فقط.</span></span>
-          </label>
-          <label class="radio-row">
-            <input type="radio" name="sabouNasheed" value="talaa" />
-            <span><span class="r-title">نشيد «طلع البدر علينا» — عمر عيسى (أصوات فقط)</span>
-            <span class="r-desc">النشيد الأشهر لاستقبال الأحبة — أجمل ترحيب بمولودكم الجديد.</span></span>
-          </label>
-          <label class="radio-row">
-            <input type="radio" name="sabouNasheed" value="none" />
+            <input type="radio" name="sabouNasheed" value="none" checked />
             <span><span class="r-title">تلاوة فقط — بدون نشيد</span>
-            <span class="r-desc">الدعوة هتشتغل بتلاوة الآية بس.</span></span>
+            <span class="r-desc">الدعوة هتشتغل بتلاوة الآية بس. الأناشيد ترجع بس بترخيص استخدام تجاري موثّق.</span></span>
           </label>
         </div>
         <div id="birthdayAudio" hidden>
@@ -2366,16 +2313,6 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
             <span><span class="r-title">تلاوة سورة الروم 21 — العفاسي</span>
             <span class="r-desc">نفس تلاوة دعوات الزفاف الهادئة بصوت العفاسي.</span></span>
           </label>
-          <label class="radio-row">
-            <input type="radio" name="bdayAudio" value="nasheed" />
-            <span><span class="r-title">أناشيد مناسبات (أصوات فقط)</span>
-            <span class="r-desc">أناشيد احتفال بالمناسبات بنسخ أصوات بشرية فقط بدون موسيقى.</span></span>
-          </label>
-          <label class="radio-row">
-            <input type="radio" name="bdayAudio" value="talaa" />
-            <span><span class="r-title">نشيد «طلع البدر علينا» — عمر عيسى (أصوات فقط)</span>
-            <span class="r-desc">ترحيب احتفالي بصاحب عيد الميلاد بنسخة أصوات بشرية فقط.</span></span>
-          </label>
         </div>
         <div id="ijazahAudio" hidden>
           <p class="field-hint" style="font-weight:800;color:var(--ink);margin-bottom:8px">آية الإجازة — بصوت مشاري راشد العفاسي (اسمع العينات في قسم الصوتيات فوق):</p>
@@ -2389,16 +2326,11 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
             <span><span class="r-title">﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾ — سورة المزمل 4</span>
             <span class="r-desc">أمر الترتيل الذي قامت عليه الإجازة.</span></span>
           </label>
-          <p class="field-hint" style="font-weight:800;color:var(--ink);margin:16px 0 8px">نشيد الحفل — بيشتغل بعد التلاوة (أصوات فقط):</p>
+          <p class="field-hint" style="font-weight:800;color:var(--ink);margin:16px 0 8px">نشيد الحفل — موقوف حاليًا:</p>
           <label class="radio-row">
-            <input type="radio" name="ijazahNasheed" value="haml" checked />
-            <span><span class="r-title">«يا حامل القرآن» (أصوات فقط)</span>
-            <span class="r-desc">نشيد تكريم حامل كتاب الله بنسخة أصوات بشرية فقط.</span></span>
-          </label>
-          <label class="radio-row">
-            <input type="radio" name="ijazahNasheed" value="none" />
+            <input type="radio" name="ijazahNasheed" value="none" checked />
             <span><span class="r-title">تلاوة فقط — بدون نشيد</span>
-            <span class="r-desc">الدعوة هتشتغل بتلاوة الآية بس.</span></span>
+            <span class="r-desc">الدعوة هتشتغل بتلاوة الآية بس. الأناشيد ترجع بس بترخيص استخدام تجاري موثّق.</span></span>
           </label>
         </div>
       </fieldset>
@@ -2588,7 +2520,7 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
           <dt>الحضور</dt><dd id="sumTimes">—</dd>
           <dt id="sumHallLabel">القاعة</dt><dd id="sumHall">—</dd>
           <dt>نقش الختم</dt><dd id="sumSeal">—</dd>
-          <dt>الصوتيات</dt><dd id="sumAudio">تلاوة العفاسي + نشيد «بارك الله لكما»</dd>
+          <dt>الصوتيات</dt><dd id="sumAudio">تلاوة العفاسي فقط (بدون نشيد)</dd>
         </dl>
         <div class="promo-field">
           <div class="field">
@@ -2720,7 +2652,7 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
       </details>
       <details class="reveal">
         <summary>الصوتيات فعلًا من غير موسيقى؟</summary>
-        <p>أيوه 100%: تلاوة بقارئك (العفاسي/المنشاوي/الحصري) وأناشيد أصوات فقط — أو «تلاوة فقط». التخرج: طه 114/المجادلة 11، الإجازة: الإسراء 9/المزمل 4، بصوت العفاسي.</p>
+        <p>أيوه 100%: المتاح حاليًا «تلاوة فقط» بقارئك (العفاسي/المنشاوي/الحصري)، والأناشيد موقوفة لحين توثيق ترخيص استخدامها التجاري. التخرج: طه 114/المجادلة 11، الإجازة: الإسراء 9/المزمل 4، بصوت العفاسي.</p>
       </details>
       <details class="reveal">
         <summary>الضيوف هيفتحوا الدعوة إزاي؟</summary>
@@ -2780,8 +2712,8 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
     sabou:     { name:"دعوة سبوع مولود", price:149, oldPrice:null, couple:false },
     birthday:  { name:"دعوة عيد ميلاد", price:149, oldPrice:null, couple:false }
   };
-  var SABOU_NASHEEDS = { sabou:"أناشيد سبوع (أصوات فقط)", talaa:"نشيد «طلع البدر علينا» — عمر عيسى (أصوات فقط)", none:"تلاوة فقط — بدون نشيد" };
-  var BDAY_AUDIOS = { none:"بدون صوتيات", rum:"تلاوة سورة الروم 21 — العفاسي", nasheed:"أناشيد مناسبات (أصوات فقط)", talaa:"نشيد «طلع البدر علينا» — عمر عيسى (أصوات فقط)" };
+  var SABOU_NASHEEDS = { none:"تلاوة فقط — بدون نشيد (الأناشيد موقوفة لحين ترخيص موثّق)" };
+  var BDAY_AUDIOS = { none:"بدون صوتيات", rum:"تلاوة سورة الروم 21 — العفاسي" };
   var TEMPLATE_IMGS = { gold:"assets/envelope-ivory.webp", emerald:"assets/envelope-emerald.webp", rose:"assets/envelope-rose.webp", navy:"assets/envelope-navy.webp", burgundy:"assets/envelope-burgundy.webp", violet:"assets/envelope-violet.webp", turquoise:"assets/envelope-turquoise.webp", peach:"assets/envelope-peach.webp", lavender:"assets/envelope-lavender.webp", charcoal:"assets/envelope-charcoal.webp" };
   var TEMPLATE_TINTS = { gold:"#E9D9AE", emerald:"#0C3B2E", rose:"#B76E79", navy:"#16294D", burgundy:"#5E1224", violet:"#4B2E83", turquoise:"#2E8C83", peach:"#E0A173", lavender:"#A58BD0", charcoal:"#26262B" };
   var STYLES = { royal:"كلاسيكية", floral:"ورود", geometric:"هندسية إسلامية", minimal:"عصرية بسيطة" };
@@ -2837,19 +2769,12 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
     taha:"﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾ — سورة طه 114 — العفاسي",
     mujadila:"﴿يَرْفَعِ اللَّهُ الَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ﴾ — سورة المجادلة 11 — العفاسي"
   };
-  var GRAD_NASHEEDS = {
-    grad:"نشيد تخرج (أصوات فقط)",
-    success:"نشيد نجاح وتفوق (أصوات فقط)",
-    none:"تلاوة فقط — بدون نشيد"
-  };
+  var GRAD_NASHEEDS = { none:"تلاوة فقط — بدون نشيد (الأناشيد موقوفة لحين ترخيص موثّق)" };
   var IJAZAH_VERSES = {
     isra:"﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾ — سورة الإسراء 9 — العفاسي",
     muzammil:"﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾ — سورة المزمل 4 — العفاسي"
   };
-  var IJAZAH_NASHEEDS = {
-    haml:"نشيد «يا حامل القرآن» (أصوات فقط)",
-    none:"تلاوة فقط — بدون نشيد"
-  };
+  var IJAZAH_NASHEEDS = { none:"تلاوة فقط — بدون نشيد (الأناشيد موقوفة لحين ترخيص موثّق)" };
   function occKey(){ return radioVal("occasion") || "wedding"; }
   function isCouple(){ var o = OCCASIONS[occKey()]; return !!(o && o.couple); }
   var TEMPLATES = {
@@ -2859,12 +2784,8 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
     charcoal:"الفحمي الليلي"
   };
   var RECITERS = { alafasy:"مشاري راشد العفاسي", minshawi:"محمد صديق المنشاوي", husary:"محمود خليل الحصري" };
-  var NASHEEDS = {
-    baraka:"نشيد «بارك الله لكما» — ماهر زين (أصوات فقط)",
-    omar:"نشيد زفاف — عمر عيسى (أصوات فقط)",
-    rest:"نشيد «For the Rest of My Life» — ماهر زين (أصوات فقط)",
-    none:"بدون نشيد — تلاوة فقط"
-  };
+  /* الأناشيد موقوفة لحين ترخيص استخدام تجاري موثّق — المتاح تلاوة فقط */
+  var NASHEEDS = { none:"بدون نشيد — تلاوة فقط" };
   /* الإضافات اللي بره الباقة (بتتحسب لوحدها دايمًا): التذكير وقالب VIP وفيديو الستوري */
   var ADDONS = [
     { id:"addonSecond", price:99, label:"نسخة ثانية لضيوف العروسة (برقم واتساب مختلف)" },
@@ -2959,14 +2880,6 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
       updateSummary();
       el("order").scrollIntoView({behavior:"smooth"});
       showToast("تم اختيار لون «" + TEMPLATES[key] + "» — كمّل بياناتك تحت");
-    });
-  });
-  document.querySelectorAll("[data-pick-nasheed]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      setRadio("nasheed", btn.getAttribute("data-pick-nasheed"));
-      updateSummary();
-      el("order").scrollIntoView({behavior:"smooth"});
-      showToast("تم اختيار النشيد — كمّل بياناتك تحت");
     });
   });
   document.querySelectorAll("[data-pick-reciter]").forEach(function(btn){
@@ -3157,21 +3070,18 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
   function audioSummaryText(){
     var key = occKey();
     if(key === "graduation"){
-      var gv = GRAD_VERSES[radioVal("gradVerse")] || "", gn = GRAD_NASHEEDS[radioVal("gradNasheed")] || "";
-      return "آية: " + gv + (radioVal("gradNasheed") === "none" ? " — بدون نشيد" : " + " + gn);
+      return "آية: " + (GRAD_VERSES[radioVal("gradVerse")] || "") + " — تلاوة فقط (بدون نشيد)";
     }
     if(key === "ijazah"){
-      var iv = IJAZAH_VERSES[radioVal("ijazahVerse")] || "", insh = IJAZAH_NASHEEDS[radioVal("ijazahNasheed")] || "";
-      return "آية: " + iv + (radioVal("ijazahNasheed") === "none" ? " — بدون نشيد" : " + " + insh);
+      return "آية: " + (IJAZAH_VERSES[radioVal("ijazahVerse")] || "") + " — تلاوة فقط (بدون نشيد)";
     }
     if(key === "sabou"){
-      return "آية: ﴿الْمَالُ وَالْبَنُونَ زِينَةُ الْحَيَاةِ الدُّنْيَا﴾ — الكهف 46 — العفاسي" + (radioVal("sabouNasheed") === "none" ? " — بدون نشيد" : " + " + (SABOU_NASHEEDS[radioVal("sabouNasheed")] || ""));
+      return "آية: ﴿الْمَالُ وَالْبَنُونَ زِينَةُ الْحَيَاةِ الدُّنْيَا﴾ — الكهف 46 — العفاسي — تلاوة فقط (بدون نشيد)";
     }
     if(key === "birthday"){
       return BDAY_AUDIOS[radioVal("bdayAudio")] || "بدون صوتيات";
     }
-    var n = radioVal("nasheed"), r = RECITERS[radioVal("reciter")] || "";
-    return n === "none" ? ("تلاوة " + r + " فقط (بدون نشيد)") : ("تلاوة " + r + " + " + (NASHEEDS[n] || ""));
+    return "تلاوة " + (RECITERS[radioVal("reciter")] || "") + " فقط (بدون نشيد)";
   }
   function sealSummaryText(){
     if(!isCouple()){
@@ -3331,12 +3241,12 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
   function assembleAdminOrder(bill){
     var key = occKey(), couple = isCouple();
     var colorMap = { gold:"ivory", emerald:"emerald", rose:"rose", navy:"navy", burgundy:"burgundy", violet:"violet", turquoise:"turquoise", peach:"peach", lavender:"lavender", charcoal:"charcoal" };
-    var verse = "rum21", nasheed = "baraka";
-    if(key === "graduation"){ verse = radioVal("gradVerse") === "mujadila" ? "mujadila11" : "taha114"; nasheed = "none"; }
-    else if(key === "ijazah"){ verse = radioVal("ijazahVerse") === "muzammil" ? "muzammil4" : "isra9"; nasheed = "none"; }
-    else if(key === "sabou"){ verse = "kahf46"; nasheed = radioVal("sabouNasheed") === "talaa" ? "talaa" : "none"; }
-    else if(key === "birthday"){ verse = radioVal("bdayAudio") === "rum" ? "rum21" : "kahf46"; nasheed = radioVal("bdayAudio") === "talaa" ? "talaa" : "none"; }
-    else { var rc = radioVal("reciter"); verse = rc === "minshawi" ? "rum21-minshawi" : (rc === "husary" ? "rum21-husary" : "rum21"); nasheed = radioVal("nasheed") || "baraka"; }
+    var verse = "rum21", nasheed = "none"; /* الأناشيد موقوفة لحين ترخيص موثّق: كل الطلبات تلاوة فقط */
+    if(key === "graduation"){ verse = radioVal("gradVerse") === "mujadila" ? "mujadila11" : "taha114"; }
+    else if(key === "ijazah"){ verse = radioVal("ijazahVerse") === "muzammil" ? "muzammil4" : "isra9"; }
+    else if(key === "sabou"){ verse = "kahf46"; }
+    else if(key === "birthday"){ verse = radioVal("bdayAudio") === "rum" ? "rum21" : "kahf46"; }
+    else { var rc = radioVal("reciter"); verse = rc === "minshawi" ? "rum21-minshawi" : (rc === "husary" ? "rum21-husary" : "rum21"); }
     var gi = val("groomInitial").toUpperCase(), bi = val("brideInitial").toUpperCase();
     return {
       slug: (effChecked("addonLink") && val("customLinkName")) ? val("customLinkName") : "",
@@ -3466,18 +3376,18 @@ html[data-lux-dark="1"] .phase1-demo-note{color:#C7E3CE}
     lines.push((couple ? (radioVal("recipientChoice")==="bride" ? "رقم واتساب تهاني العروسة: " : "رقم واتساب تهاني العريس: ") : "رقم واتساب تهاني المحتفى به: ") + normalizePhone(val("whatsappNum")));
     if(key === "graduation"){
       lines.push("الآية: " + (GRAD_VERSES[radioVal("gradVerse")] || ""));
-      lines.push("النشيد: " + (GRAD_NASHEEDS[radioVal("gradNasheed")] || ""));
+      lines.push("الصوتيات: تلاوة فقط — بدون نشيد (الأناشيد موقوفة لحين ترخيص استخدام تجاري موثّق)");
     } else if(key === "ijazah"){
       lines.push("الآية: " + (IJAZAH_VERSES[radioVal("ijazahVerse")] || ""));
-      lines.push("النشيد: " + (IJAZAH_NASHEEDS[radioVal("ijazahNasheed")] || ""));
+      lines.push("الصوتيات: تلاوة فقط — بدون نشيد (الأناشيد موقوفة لحين ترخيص استخدام تجاري موثّق)");
     } else if(key === "sabou"){
       lines.push("الآية: ﴿الْمَالُ وَالْبَنُونَ زِينَةُ الْحَيَاةِ الدُّنْيَا﴾ — سورة الكهف 46 — العفاسي");
-      lines.push("النشيد: " + (SABOU_NASHEEDS[radioVal("sabouNasheed")] || ""));
+      lines.push("الصوتيات: تلاوة فقط — بدون نشيد (الأناشيد موقوفة لحين ترخيص استخدام تجاري موثّق)");
     } else if(key === "birthday"){
       lines.push("الصوتيات: " + (BDAY_AUDIOS[radioVal("bdayAudio")] || "بدون صوتيات"));
     } else {
       lines.push("التلاوة: سورة الروم آية 21 — " + (RECITERS[radioVal("reciter")] || "") + " (مع البسملة)");
-      lines.push("النشيد: " + (NASHEEDS[radioVal("nasheed")] || ""));
+      lines.push("الصوتيات: تلاوة فقط — بدون نشيد (الأناشيد موقوفة لحين ترخيص استخدام تجاري موثّق)");
     }
     lines.push("ــــــــــــــــــــــــــــــ");
     lines.push("تفاصيل الحساب:");

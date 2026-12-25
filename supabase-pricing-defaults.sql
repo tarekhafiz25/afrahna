@@ -1,0 +1,99 @@
+-- Afrahna pricing defaults (2026-12-25) — owner-editable DEFAULTS for the
+-- new/undecided items only. Idempotent and non-destructive:
+--   * Seeds use ON CONFLICT DO NOTHING / "where price is null", so re-running
+--     this file NEVER overwrites a value the owner has since changed.
+--   * Settled live prices are untouched: wedding 299, other occasions 149,
+--     VIP +99, guest album +99, bundle 498 (was 595), bride version +99,
+--     couple photo +49, extra edit +49, short link +99, reminder +49,
+--     story video +99. They are not stored here and not modified here.
+--   * New occasions keep active=false; only their default price is filled.
+-- Apply AFTER supabase-roadmap-phase34.sql (needs af_occasion_catalog +
+-- af_is_owner). Local file only until the owner approves applying it.
+-- Full rationale + how to change each value: docs-pricing-defaults.md
+create extension if not exists pgcrypto;
+
+create or replace function public.af_is_owner() returns boolean
+language sql stable as $$
+  select lower(coalesce(auth.jwt() ->> 'email','')) = 'tarekhafiz25@gmail.com'
+$$;
+revoke all on function public.af_is_owner() from public;
+
+-- ------------------------------------------------- owner-editable config
+-- One row per default. value_numeric for amounts/percents/counts.
+-- The owner edits a row (Supabase table editor or the UPDATE examples in
+-- docs-pricing-defaults.md); future admin UI reads via af_get_pricing_config.
+create table if not exists public.af_pricing_config (
+  key text primary key check (key ~ '^[a-z][a-z0-9_.]{2,80}$'),
+  value_numeric numeric(12,3) check (value_numeric is null or value_numeric >= 0),
+  value_json jsonb,
+  currency text not null default 'EGP'
+    check (currency in ('EGP','SAR','AED','KWD','QAR','BHD','OMR','USD')),
+  owner_editable boolean not null default true,
+  note_ar text check (note_ar is null or char_length(note_ar) <= 300),
+  updated_at timestamptz not null default now(),
+  check (value_numeric is not null or value_json is not null)
+);
+
+insert into public.af_pricing_config(key, value_numeric, note_ar) values
+  -- memories retention (after the free window)
+  ('retention.paid_12m_egp',        99,  'الاحتفاظ بالذكريات ١٢ شهرًا بعد الفترة المجانية'),
+  ('retention.paid_months',         12,  'مدة باقة الاحتفاظ المدفوعة بالشهور'),
+  ('retention.lifetime_egp',        249, 'الاحتفاظ مدى حياة المنصة — دفعة واحدة'),
+  -- referral: buyer discount + referrer cash, capped, threshold payout
+  ('referral.buyer_discount_percent', 10, 'خصم المشتري بكود إحالة %'),
+  ('referral.buyer_discount_cap_egp', 50, 'سقف خصم الإحالة للطلب الواحد'),
+  ('referral.cash_percent_of_net',    10, 'كاش صاحب الإحالة % من الصافي المدفوع'),
+  ('referral.cash_cap_egp',           50, 'سقف كاش الإحالة للطلب الواحد'),
+  ('referral.payout_threshold_egp',   100,'الحد الأدنى لصرف كاش الإحالة (شهريًا بعد التسليم)'),
+  -- partner commissions on net collected, capped, threshold payout
+  ('commission.hall_percent',         15, 'عمولة القاعة % من الصافي المحصّل'),
+  ('commission.photographer_percent', 10, 'عمولة المصور % من الصافي المحصّل'),
+  ('commission.planner_percent',      15, 'عمولة منظم الحفلات % من الصافي المحصّل'),
+  ('commission.other_percent',        10, 'عمولة شريك آخر % من الصافي المحصّل'),
+  ('commission.cap_per_order_egp',    75, 'سقف العمولة للطلب الواحد'),
+  ('commission.payout_threshold_egp', 200,'الحد الأدنى لصرف العمولات (شهريًا)'),
+  -- reseller wholesale
+  ('reseller.wholesale_discount_percent',      30, 'خصم الجملة للموزع % من سعر التجزئة (أساسي + إضافات)'),
+  ('reseller.credit_limit_egp',                0,  'حد الائتمان الافتراضي — صفر يعني دفع مقدم'),
+  ('reseller.max_advertised_discount_percent', 10, 'أقصى خصم معلن للموزع تحت سعر التجزئة %'),
+  ('reseller.volume_rebate_percent',           5,  'مكافأة حجم إضافية % تُحتسب الشهر التالي'),
+  ('reseller.volume_rebate_monthly_orders',    20, 'عدد الطلبات المدفوعة شهريًا لاستحقاق مكافأة الحجم')
+on conflict (key) do nothing;
+
+-- -------------------------------------- new occasion default prices only
+-- Fills the price where it is still NULL; never changes active (the three
+-- new occasions stay inactive until the owner activates them after their
+-- templates are ready) and never touches the six settled occasions.
+do $$
+begin
+  if to_regclass('public.af_occasion_catalog') is not null then
+    update public.af_occasion_catalog set price_egp = 249
+      where occasion = 'shop_opening' and price_egp is null;
+    update public.af_occasion_catalog set price_egp = 199
+      where occasion = 'iftar' and price_egp is null;
+    update public.af_occasion_catalog set price_egp = 399
+      where occasion = 'conference' and price_egp is null;
+  end if;
+end $$;
+
+-- ------------------------------------------------------------- RLS/grants
+-- Internal pricing policy (referral/commission/reseller margins) is owner
+-- only: no anon access, no public RPC. Customer-facing occasion prices
+-- remain served by af_list_occasions (active rows only) from phase34.
+alter table public.af_pricing_config enable row level security;
+revoke all on public.af_pricing_config from anon, authenticated;
+grant select, insert, update, delete on public.af_pricing_config to authenticated;
+drop policy if exists "owner manage af_pricing_config" on public.af_pricing_config;
+create policy "owner manage af_pricing_config" on public.af_pricing_config
+  for all to authenticated
+  using (public.af_is_owner()) with check (public.af_is_owner());
+
+create or replace function public.af_get_pricing_config()
+returns setof public.af_pricing_config
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.af_is_owner() then raise exception 'owner_only'; end if;
+  return query select * from public.af_pricing_config order by key;
+end $$;
+revoke all on function public.af_get_pricing_config() from public;
+grant execute on function public.af_get_pricing_config() to authenticated;
