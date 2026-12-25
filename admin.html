@@ -134,7 +134,13 @@ img,video,iframe{max-width:100%}
   .card{padding:18px 14px}
 }
 </style>
-</head>
+<style id="afrahna-admin-nav-restructure">
+.topbar{align-items:center}.account-menu{position:relative}.account-menu summary{cursor:pointer;font-weight:900;border:2px solid #C9A227;border-radius:999px;padding:8px 16px;background:#fff;color:#000;min-height:48px;display:flex;align-items:center}.account-actions{display:grid;gap:8px;margin-top:8px}.account-actions .btn{width:100%;margin:0;min-height:48px}#afRoleBadge{font-size:12px;padding:2px 10px}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;justify-content:stretch}.tabs button{width:100%;min-height:52px;padding:10px 8px;font-size:14.5px;border:2px solid #C9A227!important}
+.nav-group{grid-column:1/-1;font-weight:900;color:#083F4A;margin:8px 2px 0}
+@media(min-width:700px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+input,select,textarea{background:#fff!important;color:#000!important;font-weight:700!important}
+</style></head>
 <body>
 
 <!-- ================= بوابة دخول الإدارة ================= -->
@@ -275,29 +281,31 @@ img,video,iframe{max-width:100%}
 <div id="appView" class="wrap hidden">
   <div class="topbar">
     <h1 class="brand" style="text-align:right;margin:0">إدارة <b>أفراحنا</b></h1>
-    <div>
+    <details class="account-menu"><summary>👤 الحساب والأمان <span class="af-status" id="afRoleBadge">الصلاحية: —</span></summary><div class="account-actions">
       <button class="btn btn-ghost btn-sm" id="changePassBtn" type="button">🔐 تغيير كلمة السر</button>
       <button class="btn btn-ghost btn-sm" id="changeTokenBtn" type="button">🔑 إعدادات النشر</button>
-      <span class="af-status" id="afRoleBadge">الصلاحية: —</span>
       <button class="btn btn-ghost btn-sm" id="afNotifyBtn" type="button">🔔 الإشعارات <span id="afNotifyCount"></span></button>
       <button class="btn btn-ghost btn-sm" id="sbLogoutBtn" type="button">تسجيل خروج</button>
       <button class="btn btn-ghost btn-sm" id="sbLogoutAllBtn" type="button">خروج من كل الأجهزة</button>
-    </div>
+    </div></details>
   </div>
 
   <div id="tokenBanner" class="banner hidden">⚠️ مفتاح نشر GitHub مش مهيأ على الجهاز ده، فإنشاء/نشر الدعوات وبيانات GitHub ممكن ما تشتغلش. التقييمات وكل التبويبات مفتوحة عادي. <button class="btn btn-ghost btn-sm" id="openTokenSettingsBtn" type="button">فتح إعدادات النشر</button></div>
 
-  <nav class="tabs" id="tabsBar">
-    <button type="button" data-tab="generate" class="on">✨ إنشاء دعوة</button>
+  <nav class="tabs" id="tabsBar" aria-label="أقسام الإدارة">
+    <div class="nav-group">الرئيسية</div>
     <button type="button" data-tab="dashboard">📊 نظرة عامة</button>
-    <button type="button" data-tab="orders">📦 الطلبات والمتابعة</button>
-    <button type="button" data-tab="codes">🏷️ أكواد الخصم</button>
+    <button type="button" data-tab="orders">📦 الطلبات</button>
+    <div class="nav-group">إنشاء ومتابعة</div>
+    <button type="button" data-tab="generate" class="on">✨ إنشاء دعوة</button>
+    <button type="button" data-tab="list">📋 الدعوات</button>
+    <button type="button" data-tab="rsvp">✅ الحضور</button>
+    <button type="button" data-tab="reviews">⭐ التقييمات</button>
+    <div class="nav-group">العملاء والبيع</div>
     <button type="button" data-tab="crm">👥 العملاء</button>
-    <button type="button" data-tab="list">📋 الدعوات والإحصائيات</button>
-    <button type="button" data-tab="rsvp">✅ تأكيدات الحضور</button>
-    <button type="button" data-tab="reviews">⭐ آراء العملاء</button>
+    <button type="button" data-tab="codes">🏷️ الخصومات</button>
     <button type="button" data-tab="pricing">💰 الأسعار</button>
-    <button type="button" data-tab="security">🔐 الأمان والإشعارات</button>
+    <button type="button" data-tab="security">🔐 الأمان</button>
   </nav>
 
   <!-- ========== تبويب إنشاء دعوة ========== -->
@@ -1084,51 +1092,7 @@ function ogTexts(order, namesAr, dateText){
   return { title: _escHtml(title), description: _escHtml(desc) };
 }
 
-var QR_TEMPLATE = "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>QR — %%NAMES%%</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;800&display=swap\" rel=\"stylesheet\">\n<style>\n  body { font-family:'Cairo',sans-serif; background:#fdfaf2; color:#3d2c10; text-align:center; padding:34px 16px; }\n  .card { max-width:520px; margin:0 auto; background:#fff; border:2px solid #d4af37; border-radius:20px; padding:30px 22px 26px; }\n  h1 { font-family:'Amiri',serif; font-size:30px; color:#8a6d1f; margin:0 0 4px; }\n  .date { color:#8a764f; margin-bottom:18px; }\n  .sym { width:54px; margin:0 auto 12px; color:#b8912f; }\n  .sym svg { width:100%; height:auto; display:block; }\n  #qr svg { width:min(76vw,380px); height:auto; }\n  .url { direction:ltr; font-size:13.5px; color:#6b5a33; word-break:break-all; margin-top:16px; }\n  .hint { margin-top:8px; font-size:15px; }\n  button { font-family:inherit; margin-top:20px; background:linear-gradient(160deg,#e9cd6d,#b8912f); border:2px solid #C9A227; color:#241a02; font-weight:800; font-size:16px; padding:12px 34px; border-radius:999px; cursor:pointer; }\n  @media print { button { display:none; } body { background:#fff; } }\n</style>\n</head>\n<body>\n  <div class=\"card\">\n    <h1>%%NAMES%%</h1>\n    <div class=\"date\">%%DATE_TEXT%%</div>\n    <div class=\"sym\">%%SYMBOL%%</div>\n    <div id=\"qr\"></div>\n    <div class=\"hint\">امسح الكود بكاميرا الموبايل لفتح الدعوة</div>\n    <div class=\"url\">%%URL%%</div>\n    <button onclick=\"window.print()\">طباعة</button>\n  </div>\n  <script src=\"../assets/qrcode.js\"><\/script>\n  <script>\n    var qr = qrcode(0, 'M');\n    qr.addData('%%URL%%');\n    qr.make();\n    document.getElementById('qr').innerHTML = qr.createSvgTag(6, 14);\n  <\/script>\n
-<script>
-"use strict";
-/* تبويب الأسعار: مالك فقط عبر RPC، الأسعار المستقرة مقفولة في السيرفر. */
-async function afLoadPricing(){
-  var st=el("afPricingState"), occBox=el("afPricingOccasions"), cfgBox=el("afPricingConfig");
-  st.textContent="جارٍ التحميل…"; occBox.innerHTML=""; cfgBox.innerHTML="";
-  try{
-    var d=await afRpc("af_admin_pricing",{});
-    st.textContent="اتحمّلت الأسعار ✓ عدّل القيمة ودوس حفظ جنبها.";
-    (d.occasions||[]).forEach(function(o){
-      var div=document.createElement("div"); div.className="af-order-card";
-      div.innerHTML="<b>"+esc(o.label_ar)+"</b> — السعر (جنيه) "+
-        '<input type="number" min="0" step="1" dir="ltr" style="width:110px" value="'+esc(o.price_egp==null?"":o.price_egp)+'"> '+
-        '<label class="checkline" style="display:inline-flex"><input type="checkbox" '+(o.active?"checked":"")+'><span>مفعّلة للعملاء</span></label> '+
-        '<button type="button" class="btn btn-gold btn-sm">حفظ</button>'+
-        '<div class="note">التفعيل قبل جاهزية القالب هيعرضها للعملاء — سيبها مقفولة لحد ما توافق.</div>';
-      div.querySelector("button").addEventListener("click",async function(){
-        var price=parseFloat(div.querySelector("input[type=number]").value);
-        var active=div.querySelector("input[type=checkbox]").checked;
-        if(active && !confirm("تفعيل «"+o.label_ar+"» للعملاء قبل اكتمال قالبها؟")) return;
-        try{ await afRpc("af_update_new_occasion",{p_occasion:o.occasion,p_price:price,p_active:active});
-          toast("اتحفظ سعر "+o.label_ar+" ✓"); afLoadPricing();
-        }catch(e){ toast("تعذّر الحفظ: "+e.message); }
-      });
-      occBox.appendChild(div);
-    });
-    (d.config||[]).forEach(function(c){
-      var div=document.createElement("div"); div.className="af-order-card";
-      div.innerHTML="<b>"+esc(c.note_ar||c.key)+"</b> <span class=\"ltr\">"+esc(c.key)+"</span> "+
-        '<input type="number" min="0" step="any" dir="ltr" style="width:110px" value="'+esc(c.value_numeric==null?"":c.value_numeric)+'"> '+
-        '<button type="button" class="btn btn-gold btn-sm">حفظ</button>';
-      div.querySelector("button").addEventListener("click",async function(){
-        try{ await afRpc("af_update_pricing_config",{p_key:c.key,p_value:parseFloat(div.querySelector("input").value)});
-          toast("اتحفظت القيمة ✓");
-        }catch(e){ toast("تعذّر الحفظ: "+e.message); }
-      });
-      cfgBox.appendChild(div);
-    });
-  }catch(e){ st.textContent="تعذّر تحميل الأسعار: "+e.message+" (التبويب للمالك بس، ولازم دخول الإدارة بجوجل)."; }
-}
-window.afPricingOpen=function(){ afLoadPricing(); };
-el("afPricingReloadBtn").addEventListener("click",afLoadPricing);
-</script>
-</body>\n</html>\n";
+var QR_TEMPLATE = "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>QR — %%NAMES%%</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;800&display=swap\" rel=\"stylesheet\">\n<style>\n  body { font-family:'Cairo',sans-serif; background:#fdfaf2; color:#3d2c10; text-align:center; padding:34px 16px; }\n  .card { max-width:520px; margin:0 auto; background:#fff; border:2px solid #d4af37; border-radius:20px; padding:30px 22px 26px; }\n  h1 { font-family:'Amiri',serif; font-size:30px; color:#8a6d1f; margin:0 0 4px; }\n  .date { color:#8a764f; margin-bottom:18px; }\n  .sym { width:54px; margin:0 auto 12px; color:#b8912f; }\n  .sym svg { width:100%; height:auto; display:block; }\n  #qr svg { width:min(76vw,380px); height:auto; }\n  .url { direction:ltr; font-size:13.5px; color:#6b5a33; word-break:break-all; margin-top:16px; }\n  .hint { margin-top:8px; font-size:15px; }\n  button { font-family:inherit; margin-top:20px; background:linear-gradient(160deg,#e9cd6d,#b8912f); border:2px solid #C9A227; color:#241a02; font-weight:800; font-size:16px; padding:12px 34px; border-radius:999px; cursor:pointer; }\n  @media print { button { display:none; } body { background:#fff; } }\n</style>\n</head>\n<body>\n  <div class=\"card\">\n    <h1>%%NAMES%%</h1>\n    <div class=\"date\">%%DATE_TEXT%%</div>\n    <div class=\"sym\">%%SYMBOL%%</div>\n    <div id=\"qr\"></div>\n    <div class=\"hint\">امسح الكود بكاميرا الموبايل لفتح الدعوة</div>\n    <div class=\"url\">%%URL%%</div>\n    <button onclick=\"window.print()\">طباعة</button>\n  </div>\n  <script src=\"../assets/qrcode.js\"><\/script>\n  <script>\n    var qr = qrcode(0, 'M');\n    qr.addData('%%URL%%');\n    qr.make();\n    document.getElementById('qr').innerHTML = qr.createSvgTag(6, 14);\n  <\/script>\n</body>\n</html>\n";
 
 function storyVideoSection(order){
   var src = order.story_video_file || "";
@@ -4078,6 +4042,49 @@ el("sbLogoutAllBtn").addEventListener("click",async function(){
   sbClearSession(); afSecurityLoaded=false; showView("gate");
   showErr("gateErr","تم تسجيل الخروج من كل الأجهزة ✓ ادخل بحساب جوجل تاني.");
 });
+</script>
+<script>
+"use strict";
+/* تبويب الأسعار: مالك فقط عبر RPC، الأسعار المستقرة مقفولة في السيرفر. */
+async function afLoadPricing(){
+  var st=el("afPricingState"), occBox=el("afPricingOccasions"), cfgBox=el("afPricingConfig");
+  st.textContent="جارٍ التحميل…"; occBox.innerHTML=""; cfgBox.innerHTML="";
+  try{
+    var d=await afRpc("af_admin_pricing",{});
+    st.textContent="اتحمّلت الأسعار ✓ عدّل القيمة ودوس حفظ جنبها.";
+    (d.occasions||[]).forEach(function(o){
+      var div=document.createElement("div"); div.className="af-order-card";
+      div.innerHTML="<b>"+esc(o.label_ar)+"</b> — السعر (جنيه) "+
+        '<input type="number" min="0" step="1" dir="ltr" style="width:110px" value="'+esc(o.price_egp==null?"":o.price_egp)+'"> '+
+        '<label class="checkline" style="display:inline-flex"><input type="checkbox" '+(o.active?"checked":"")+'><span>مفعّلة للعملاء</span></label> '+
+        '<button type="button" class="btn btn-gold btn-sm">حفظ</button>'+
+        '<div class="note">التفعيل قبل جاهزية القالب هيعرضها للعملاء — سيبها مقفولة لحد ما توافق.</div>';
+      div.querySelector("button").addEventListener("click",async function(){
+        var price=parseFloat(div.querySelector("input[type=number]").value);
+        var active=div.querySelector("input[type=checkbox]").checked;
+        if(active && !confirm("تفعيل «"+o.label_ar+"» للعملاء قبل اكتمال قالبها؟")) return;
+        try{ await afRpc("af_update_new_occasion",{p_occasion:o.occasion,p_price:price,p_active:active});
+          toast("اتحفظ سعر "+o.label_ar+" ✓"); afLoadPricing();
+        }catch(e){ toast("تعذّر الحفظ: "+e.message); }
+      });
+      occBox.appendChild(div);
+    });
+    (d.config||[]).forEach(function(c){
+      var div=document.createElement("div"); div.className="af-order-card";
+      div.innerHTML="<b>"+esc(c.note_ar||c.key)+"</b> <span class=\"ltr\">"+esc(c.key)+"</span> "+
+        '<input type="number" min="0" step="any" dir="ltr" style="width:110px" value="'+esc(c.value_numeric==null?"":c.value_numeric)+'"> '+
+        '<button type="button" class="btn btn-gold btn-sm">حفظ</button>';
+      div.querySelector("button").addEventListener("click",async function(){
+        try{ await afRpc("af_update_pricing_config",{p_key:c.key,p_value:parseFloat(div.querySelector("input").value)});
+          toast("اتحفظت القيمة ✓");
+        }catch(e){ toast("تعذّر الحفظ: "+e.message); }
+      });
+      cfgBox.appendChild(div);
+    });
+  }catch(e){ st.textContent="تعذّر تحميل الأسعار: "+e.message+" (التبويب للمالك بس، ولازم دخول الإدارة بجوجل)."; }
+}
+window.afPricingOpen=function(){ afLoadPricing(); };
+el("afPricingReloadBtn").addEventListener("click",afLoadPricing);
 </script>
 </body>
 </html>
