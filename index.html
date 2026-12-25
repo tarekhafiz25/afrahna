@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="afrahna-version" content="20261225-inputfix6" />
+<meta name="afrahna-version" content="20261225-inputfix7" />
 <script>/* LUXURY: restore dark before paint */try{if(localStorage.getItem("afrahna_store_dark")==="1")document.documentElement.dataset.luxDark="1";}catch(e){}</script>
 <meta name="description" content="دعوات تفاعلية فاخرة بعشرة ألوان لست مناسبات: زفاف وخطوبة وتخرج وإجازة قرآن وسبوع وعيد ميلاد، مع معاينة فورية باسمك قبل الدفع. دعوة الزفاف 299 جنيه بدل 350، وباقي المناسبات 149 جنيه بدل 249." />
 <link rel="icon" href="assets/icon-192.png" />
@@ -1087,21 +1087,18 @@ html[data-lux-dark="1"] .play-btn.playing{background-color:#F7EFDB;color:#17301F
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <script>document.documentElement.classList.add("js-reveal");window.setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")});},3000);</script>
 <style id="afrahna-input-contrast-bold">
-/* Owner 2026-12-25: text inside every box bold + opposite readable colour.
-   Explicit paired bg/text with !important: base light bg previously overrode
-   dark-mode bg while keeping near-white text (white-on-white screenshot). */
-input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]):not([type="color"]):not([type="range"]):not([type="hidden"]),select,textarea{background-color:#FFFFFF!important;color:#000000!important;-webkit-text-fill-color:#000000;caret-color:#0A6B34;font-weight:700!important;color-scheme:light}
-input::placeholder,textarea::placeholder{color:#3D5445!important;-webkit-text-fill-color:#3D5445;opacity:1!important;font-weight:700!important}
-select option,select optgroup{background-color:#FFFFFF!important;color:#000000!important;font-weight:700}
-input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,textarea:-webkit-autofill,select:-webkit-autofill{-webkit-text-fill-color:#000000!important;caret-color:#0A6B34;font-weight:700!important;box-shadow:inset 0 0 0 1000px #FFFFFF!important;transition:background-color 9999s ease-in-out 0s}
-input[type="date"]::-webkit-datetime-edit,input[type="time"]::-webkit-datetime-edit,input[type="datetime-local"]::-webkit-datetime-edit{color:#000000;font-weight:700}
-input::selection,select::selection,textarea::selection{background:#BFE0C2;color:#000000}
-html[data-lux-dark="1"] input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]):not([type="color"]):not([type="range"]):not([type="hidden"]),html[data-lux-dark="1"] select,html[data-lux-dark="1"] textarea{background-color:#0F2A1B!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF;caret-color:#7BE495;font-weight:700!important;color-scheme:dark}
-html[data-lux-dark="1"] input::placeholder,html[data-lux-dark="1"] textarea::placeholder{color:#C7E3CE!important;-webkit-text-fill-color:#C7E3CE;opacity:1!important;font-weight:700!important}
-html[data-lux-dark="1"] select option,html[data-lux-dark="1"] select optgroup{background-color:#0F2A1B!important;color:#FFFFFF!important;font-weight:700}
-html[data-lux-dark="1"] input:-webkit-autofill,html[data-lux-dark="1"] input:-webkit-autofill:hover,html[data-lux-dark="1"] input:-webkit-autofill:focus,html[data-lux-dark="1"] textarea:-webkit-autofill,html[data-lux-dark="1"] select:-webkit-autofill{-webkit-text-fill-color:#FFFFFF!important;caret-color:#7BE495;font-weight:700!important;box-shadow:inset 0 0 0 1000px #0F2A1B!important;transition:background-color 9999s ease-in-out 0s}
-html[data-lux-dark="1"] input[type="date"]::-webkit-datetime-edit,html[data-lux-dark="1"] input[type="time"]::-webkit-datetime-edit,html[data-lux-dark="1"] input[type="datetime-local"]::-webkit-datetime-edit{color:#FFFFFF;font-weight:700}
-html[data-lux-dark="1"] input[type="date"]::-webkit-calendar-picker-indicator,html[data-lux-dark="1"] input[type="time"]::-webkit-calendar-picker-indicator{filter:invert(1)}
+/* Owner 2026-12-25 fix7: simplest rule, no dark variant for boxes.
+   Every input/select/textarea is ALWAYS white with black bold text,
+   regardless of dark mode, system theme, or autofill. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]):not([type="color"]):not([type="range"]):not([type="hidden"]),select,textarea{background:#FFFFFF!important;background-color:#FFFFFF!important;background-image:none!important;color:#000000!important;-webkit-text-fill-color:#000000!important;caret-color:#000000!important;font-weight:700!important;color-scheme:only light!important;opacity:1!important;text-shadow:none!important}
+input::placeholder,textarea::placeholder{color:#333333!important;-webkit-text-fill-color:#333333!important;opacity:1!important;font-weight:700!important}
+select option,select optgroup{background:#FFFFFF!important;background-color:#FFFFFF!important;color:#000000!important;-webkit-text-fill-color:#000000!important;font-weight:700!important}
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,input:-webkit-autofill:active,textarea:-webkit-autofill,select:-webkit-autofill{background:#FFFFFF!important;background-color:#FFFFFF!important;color:#000000!important;-webkit-text-fill-color:#000000!important;caret-color:#000000!important;font-weight:700!important;box-shadow:inset 0 0 0 1000px #FFFFFF!important;-webkit-box-shadow:inset 0 0 0 1000px #FFFFFF!important;transition:background-color 9999s ease-in-out 0s!important}
+input[type="date"]::-webkit-datetime-edit,input[type="time"]::-webkit-datetime-edit,input[type="datetime-local"]::-webkit-datetime-edit,input[type="date"]::-webkit-datetime-edit-fields-wrapper,input[type="date"]::-webkit-datetime-edit-text,input[type="date"]::-webkit-datetime-edit-month-field,input[type="date"]::-webkit-datetime-edit-day-field,input[type="date"]::-webkit-datetime-edit-year-field{color:#000000!important;-webkit-text-fill-color:#000000!important;font-weight:700!important}
+input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator{filter:none!important;opacity:1!important}
+input::selection,select::selection,textarea::selection{background:#BFE0C2!important;color:#000000!important;-webkit-text-fill-color:#000000!important}
+.star-btn{background:#FFFFFF!important;background-color:#FFFFFF!important;color:#47604F!important;-webkit-text-fill-color:#47604F!important;font-weight:700!important;opacity:1!important}
+.star-btn.on{background:#FFF6E0!important;background-color:#FFF6E0!important;color:#8A5A00!important;-webkit-text-fill-color:#8A5A00!important}
 </style>
 </head>
 <body>
@@ -1811,7 +1808,7 @@ html[data-lux-dark="1"] input[type="date"]::-webkit-calendar-picker-indicator,ht
       <div class="card-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5l15 5v12c0 10-6.5 17-15 21C15.5 39 9 32 9 22V10z"/><path d="M17 24l5 5 9-10"/></svg></div><h3>لسه مفيش تقييمات منشورة</h3>
       <p>أول ما توصلنا تقييمات حقيقية من عملائنا وتتراجع، هتظهر هنا على طول. لو عملت دعوتك معانا، قيّم تجربتك من الزرار اللي تحت.</p><details class="more"><summary>اعرف أكتر</summary><p>لحد ما تجهز، شوف مثال الدعوة فوق وجرّب التجربة بنفسك.</p></details>
     </div>
-    <p style="text-align:center;margin:24px 0 0"><a class="btn btn-ghost" href="review.html?v=20261225-reviewfix6">⭐ قيّم تجربتك مع أفراحنا</a></p>
+    <p style="text-align:center;margin:24px 0 0"><a class="btn btn-ghost" href="review.html?v=20261225-reviewfix7">⭐ قيّم تجربتك مع أفراحنا</a></p>
   </div>
 </section>
 
