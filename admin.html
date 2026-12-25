@@ -296,6 +296,7 @@ img,video,iframe{max-width:100%}
     <button type="button" data-tab="list">📋 الدعوات والإحصائيات</button>
     <button type="button" data-tab="rsvp">✅ تأكيدات الحضور</button>
     <button type="button" data-tab="reviews">⭐ آراء العملاء</button>
+    <button type="button" data-tab="pricing">💰 الأسعار</button>
     <button type="button" data-tab="security">🔐 الأمان والإشعارات</button>
   </nav>
 
@@ -749,6 +750,23 @@ img,video,iframe{max-width:100%}
     </div>
   </section>
 
+  <!-- ========== تبويب الأسعار (مالك فقط) ========== -->
+  <section id="tab-pricing" class="hidden">
+    <div class="card">
+      <h2>💰 أسعار المناسبات الجديدة والافتراضيات</h2>
+      <p class="note">التبويب ده للمالك بس. الأسعار المستقرة (زفاف 299، باقي المناسبات 149، VIP وألبوم الضيوف +99، الباقة 498) مقفولة ومش بتتغير من هنا. المناسبات الجديدة لسه غير مفعّلة لحد ما قوالبها تجهز وتوافق على تفعيلها.</p>
+      <div id="afPricingState" class="note">جارٍ التحميل…</div>
+      <div id="afPricingOccasions"></div>
+      <h3>افتراضيات الاحتفاظ والإحالة والعمولات والموزعين</h3>
+      <div id="afPricingConfig"></div>
+      <div class="center"><button class="btn btn-ghost" id="afPricingReloadBtn" type="button">🔄 إعادة تحميل الأسعار</button></div>
+    </div>
+    <div class="card">
+      <h2>👑 مراجعة سعر VIP (اقتراح — لم يتغير)</h2>
+      <p class="note">VIP حاليًا +99 جنيه ويشمل إضافات قيمتها منفصلة 395 جنيه (ألبوم 99 + فيديو 99 + رابط قصير 99 + تذكير 49 + تعديل 49)، غير الفتح الفاخر والقصة والمعرض الأكبر والأولوية. الاقتراح: رفعه إلى +149 عند إطلاقه كعرض افتتاحي، أو +199 كسعر نهائي، مع إبقاء الباقة الكاملة 498 كما هي حتى لا تتعارض. لم يُغيَّر أي سعر — القرار لك.</p>
+    </div>
+  </section>
+
 </div>
 
 <div id="toast"></div>
@@ -1066,7 +1084,51 @@ function ogTexts(order, namesAr, dateText){
   return { title: _escHtml(title), description: _escHtml(desc) };
 }
 
-var QR_TEMPLATE = "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>QR — %%NAMES%%</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;800&display=swap\" rel=\"stylesheet\">\n<style>\n  body { font-family:'Cairo',sans-serif; background:#fdfaf2; color:#3d2c10; text-align:center; padding:34px 16px; }\n  .card { max-width:520px; margin:0 auto; background:#fff; border:2px solid #d4af37; border-radius:20px; padding:30px 22px 26px; }\n  h1 { font-family:'Amiri',serif; font-size:30px; color:#8a6d1f; margin:0 0 4px; }\n  .date { color:#8a764f; margin-bottom:18px; }\n  .sym { width:54px; margin:0 auto 12px; color:#b8912f; }\n  .sym svg { width:100%; height:auto; display:block; }\n  #qr svg { width:min(76vw,380px); height:auto; }\n  .url { direction:ltr; font-size:13.5px; color:#6b5a33; word-break:break-all; margin-top:16px; }\n  .hint { margin-top:8px; font-size:15px; }\n  button { font-family:inherit; margin-top:20px; background:linear-gradient(160deg,#e9cd6d,#b8912f); border:2px solid #C9A227; color:#241a02; font-weight:800; font-size:16px; padding:12px 34px; border-radius:999px; cursor:pointer; }\n  @media print { button { display:none; } body { background:#fff; } }\n</style>\n</head>\n<body>\n  <div class=\"card\">\n    <h1>%%NAMES%%</h1>\n    <div class=\"date\">%%DATE_TEXT%%</div>\n    <div class=\"sym\">%%SYMBOL%%</div>\n    <div id=\"qr\"></div>\n    <div class=\"hint\">امسح الكود بكاميرا الموبايل لفتح الدعوة</div>\n    <div class=\"url\">%%URL%%</div>\n    <button onclick=\"window.print()\">طباعة</button>\n  </div>\n  <script src=\"../assets/qrcode.js\"><\/script>\n  <script>\n    var qr = qrcode(0, 'M');\n    qr.addData('%%URL%%');\n    qr.make();\n    document.getElementById('qr').innerHTML = qr.createSvgTag(6, 14);\n  <\/script>\n</body>\n</html>\n";
+var QR_TEMPLATE = "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>QR — %%NAMES%%</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;800&display=swap\" rel=\"stylesheet\">\n<style>\n  body { font-family:'Cairo',sans-serif; background:#fdfaf2; color:#3d2c10; text-align:center; padding:34px 16px; }\n  .card { max-width:520px; margin:0 auto; background:#fff; border:2px solid #d4af37; border-radius:20px; padding:30px 22px 26px; }\n  h1 { font-family:'Amiri',serif; font-size:30px; color:#8a6d1f; margin:0 0 4px; }\n  .date { color:#8a764f; margin-bottom:18px; }\n  .sym { width:54px; margin:0 auto 12px; color:#b8912f; }\n  .sym svg { width:100%; height:auto; display:block; }\n  #qr svg { width:min(76vw,380px); height:auto; }\n  .url { direction:ltr; font-size:13.5px; color:#6b5a33; word-break:break-all; margin-top:16px; }\n  .hint { margin-top:8px; font-size:15px; }\n  button { font-family:inherit; margin-top:20px; background:linear-gradient(160deg,#e9cd6d,#b8912f); border:2px solid #C9A227; color:#241a02; font-weight:800; font-size:16px; padding:12px 34px; border-radius:999px; cursor:pointer; }\n  @media print { button { display:none; } body { background:#fff; } }\n</style>\n</head>\n<body>\n  <div class=\"card\">\n    <h1>%%NAMES%%</h1>\n    <div class=\"date\">%%DATE_TEXT%%</div>\n    <div class=\"sym\">%%SYMBOL%%</div>\n    <div id=\"qr\"></div>\n    <div class=\"hint\">امسح الكود بكاميرا الموبايل لفتح الدعوة</div>\n    <div class=\"url\">%%URL%%</div>\n    <button onclick=\"window.print()\">طباعة</button>\n  </div>\n  <script src=\"../assets/qrcode.js\"><\/script>\n  <script>\n    var qr = qrcode(0, 'M');\n    qr.addData('%%URL%%');\n    qr.make();\n    document.getElementById('qr').innerHTML = qr.createSvgTag(6, 14);\n  <\/script>\n
+<script>
+"use strict";
+/* تبويب الأسعار: مالك فقط عبر RPC، الأسعار المستقرة مقفولة في السيرفر. */
+async function afLoadPricing(){
+  var st=el("afPricingState"), occBox=el("afPricingOccasions"), cfgBox=el("afPricingConfig");
+  st.textContent="جارٍ التحميل…"; occBox.innerHTML=""; cfgBox.innerHTML="";
+  try{
+    var d=await afRpc("af_admin_pricing",{});
+    st.textContent="اتحمّلت الأسعار ✓ عدّل القيمة ودوس حفظ جنبها.";
+    (d.occasions||[]).forEach(function(o){
+      var div=document.createElement("div"); div.className="af-order-card";
+      div.innerHTML="<b>"+esc(o.label_ar)+"</b> — السعر (جنيه) "+
+        '<input type="number" min="0" step="1" dir="ltr" style="width:110px" value="'+esc(o.price_egp==null?"":o.price_egp)+'"> '+
+        '<label class="checkline" style="display:inline-flex"><input type="checkbox" '+(o.active?"checked":"")+'><span>مفعّلة للعملاء</span></label> '+
+        '<button type="button" class="btn btn-gold btn-sm">حفظ</button>'+
+        '<div class="note">التفعيل قبل جاهزية القالب هيعرضها للعملاء — سيبها مقفولة لحد ما توافق.</div>';
+      div.querySelector("button").addEventListener("click",async function(){
+        var price=parseFloat(div.querySelector("input[type=number]").value);
+        var active=div.querySelector("input[type=checkbox]").checked;
+        if(active && !confirm("تفعيل «"+o.label_ar+"» للعملاء قبل اكتمال قالبها؟")) return;
+        try{ await afRpc("af_update_new_occasion",{p_occasion:o.occasion,p_price:price,p_active:active});
+          toast("اتحفظ سعر "+o.label_ar+" ✓"); afLoadPricing();
+        }catch(e){ toast("تعذّر الحفظ: "+e.message); }
+      });
+      occBox.appendChild(div);
+    });
+    (d.config||[]).forEach(function(c){
+      var div=document.createElement("div"); div.className="af-order-card";
+      div.innerHTML="<b>"+esc(c.note_ar||c.key)+"</b> <span class=\"ltr\">"+esc(c.key)+"</span> "+
+        '<input type="number" min="0" step="any" dir="ltr" style="width:110px" value="'+esc(c.value_numeric==null?"":c.value_numeric)+'"> '+
+        '<button type="button" class="btn btn-gold btn-sm">حفظ</button>';
+      div.querySelector("button").addEventListener("click",async function(){
+        try{ await afRpc("af_update_pricing_config",{p_key:c.key,p_value:parseFloat(div.querySelector("input").value)});
+          toast("اتحفظت القيمة ✓");
+        }catch(e){ toast("تعذّر الحفظ: "+e.message); }
+      });
+      cfgBox.appendChild(div);
+    });
+  }catch(e){ st.textContent="تعذّر تحميل الأسعار: "+e.message+" (التبويب للمالك بس، ولازم دخول الإدارة بجوجل)."; }
+}
+window.afPricingOpen=function(){ afLoadPricing(); };
+el("afPricingReloadBtn").addEventListener("click",afLoadPricing);
+</script>
+</body>\n</html>\n";
 
 function storyVideoSection(order){
   var src = order.story_video_file || "";
@@ -1647,13 +1709,14 @@ el("tabsBar").addEventListener("click", function(ev){
   var btn = ev.target.closest("button[data-tab]"); if (!btn) return;
   var name = btn.getAttribute("data-tab");
   Array.prototype.forEach.call(el("tabsBar").querySelectorAll("button"), function(b){ b.classList.toggle("on", b === btn); });
-  ["generate", "dashboard", "orders", "codes", "crm", "list", "rsvp", "reviews", "security"].forEach(function(t){ el("tab-" + t).classList.toggle("hidden", t !== name); });
+  ["generate", "dashboard", "orders", "codes", "crm", "list", "rsvp", "reviews", "pricing", "security"].forEach(function(t){ el("tab-" + t).classList.toggle("hidden", t !== name); });
   if (name === "dashboard" && window.ownerDashboardOpen) ownerDashboardOpen();
   if (name === "orders" && window.afrahnaOrdersOpen) afrahnaOrdersOpen();
   if (name === "codes" && !tabLoaded.codes){ tabLoaded.codes = true; codesLoad().then(renderCodes).catch(codesLoadError); }
   if (name === "crm" && !tabLoaded.crm){ tabLoaded.crm = true; crmLoad().then(renderCrm).catch(crmLoadError); }
   if (name === "list" && !tabLoaded.list){ tabLoaded.list = true; listLoad().catch(listLoadError); }
   if (name === "reviews" && window.sbLoadPending) sbLoadPending();
+  if (name === "pricing" && window.afPricingOpen) afPricingOpen();
   if (name === "security" && window.afSecurityOpen) afSecurityOpen();
 });
 

@@ -97,3 +97,62 @@ begin
 end $$;
 revoke all on function public.af_get_pricing_config() from public;
 grant execute on function public.af_get_pricing_config() to authenticated;
+
+-- ------------------------------------------------- admin pricing tab RPCs
+-- Owner-only. Settled occasion prices are NOT editable here (wedding 299,
+-- others 149, VIP/album/bundle in storefront code); only the three new
+-- occasions + af_pricing_config defaults can change from the admin tab.
+create or replace function public.af_admin_pricing()
+returns jsonb language plpgsql security definer set search_path = public as $$
+begin
+  if not public.afrahna_is_admin('owner') then raise exception 'forbidden'; end if;
+  return jsonb_build_object(
+    'config', coalesce((select jsonb_agg(to_jsonb(c) order by c.key)
+                         from public.af_pricing_config c), '[]'::jsonb),
+    'occasions', coalesce((select jsonb_agg(to_jsonb(o) order by o.sort)
+                            from public.af_occasion_catalog o
+                            where o.occasion in ('shop_opening','iftar','conference')),
+                           '[]'::jsonb));
+end $$;
+revoke all on function public.af_admin_pricing() from public;
+grant execute on function public.af_admin_pricing() to authenticated;
+
+create or replace function public.af_update_pricing_config(p_key text, p_value numeric)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare v_row public.af_pricing_config;
+begin
+  if not public.afrahna_is_admin('owner') then raise exception 'forbidden'; end if;
+  if p_value is null or p_value < 0 or p_value > 1000000 then
+    raise exception 'invalid_value'; end if;
+  update public.af_pricing_config
+     set value_numeric = p_value, updated_at = now()
+   where key = p_key and owner_editable
+   returning * into v_row;
+  if not found then raise exception 'unknown_key'; end if;
+  return to_jsonb(v_row);
+end $$;
+revoke all on function public.af_update_pricing_config(text,numeric) from public;
+grant execute on function public.af_update_pricing_config(text,numeric) to authenticated;
+
+create or replace function public.af_update_new_occasion(p_occasion text, p_price numeric, p_active boolean)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare v_row public.af_occasion_catalog;
+begin
+  if not public.afrahna_is_admin('owner') then raise exception 'forbidden'; end if;
+  if p_occasion not in ('shop_opening','iftar','conference') then
+    raise exception 'settled_price_locked'; end if;
+  if p_price is null or p_price < 0 or p_price > 1000000 then
+    raise exception 'invalid_value'; end if;
+  update public.af_occasion_catalog
+     set price_egp = p_price, active = coalesce(p_active, active)
+   where occasion = p_occasion
+   returning * into v_row;
+  if not found then raise exception 'unknown_occasion'; end if;
+  return to_jsonb(v_row);
+end $$;
+revoke all on function public.af_update_new_occasion(text,numeric,boolean) from public;
+grant execute on function public.af_update_new_occasion(text,numeric,boolean) to authenticated;
+revoke all on function public.af_admin_pricing() from anon;
+revoke all on function public.af_update_pricing_config(text,numeric) from anon;
+revoke all on function public.af_update_new_occasion(text,numeric,boolean) from anon;
+revoke all on function public.af_get_pricing_config() from anon;
