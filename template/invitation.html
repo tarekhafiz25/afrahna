@@ -91,7 +91,7 @@
   .verse { font-size:clamp(19px,5.4vw,26px); line-height:2.1; margin-top:14px; }
   .verse-ref { color:var(--muted); font-size:14px; margin-top:8px; }
   .invite-line { color:var(--muted); margin-top:16px; line-height:1.9; font-size:15px; }
-  .names { font-size:clamp(30px,9vw,44px); font-weight:700; line-height:1.5; margin:10px 0 2px; }
+  .names { font-size:clamp(30px,9vw,44px); font-weight:700; line-height:1.5; margin:10px 0 2px; text-align:center; } .names span{display:block} .names .amp{display:block;font-size:.55em}
   .names .amp { display:block; font-size:.55em; color:var(--gold); }
   .date-line { font-size:clamp(17px,5vw,21px); font-weight:700; margin-top:10px; }
   .time-line { color:var(--muted); margin-top:4px; font-size:15px; }
@@ -513,6 +513,7 @@ const WA1 = "%%WHATSAPP_NUMBER%%", WA2 = "%%WHATSAPP_NUMBER_2%%";
 const DEMO = "%%DEMO%%";
 const HALL_PHOTO = "%%HALL_PHOTO%%";
 const NAMES_AR = "%%NAMES_LINE_AR%%", NAMES_EN = "%%NAMES_LINE_EN%%";
+(function(){function stack(id,sep){var e=document.getElementById(id);if(!e)return;var t=e.textContent;var i=t.indexOf(sep);if(i<0)return;e.innerHTML="";[t.slice(0,i).trim(),sep.trim(),t.slice(i+sep.length).trim()].forEach(function(x,j){var sp=document.createElement("span");if(j===1)sp.className="amp";sp.textContent=x;e.appendChild(sp);});}stack("namesAr"," و ");stack("namesEn"," & ");})();
 const PLAYLIST = %%AUDIO_PLAYLIST%%;
 
 /* ===== Laurel wreath monogram (inline SVG, leaves generated) ===== */
