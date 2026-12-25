@@ -1,5 +1,5 @@
 /* Afrahna SW v5: network-first, timeout, self-healing. review.html and admin.html are never intercepted or cached. */
-const CACHE="afrahna-store-v5-adminfix1";
+const CACHE="afrahna-store-v6-emailgate1";
 const CORE=["./","index.html","manifest.webmanifest","assets/icon-192.png","assets/icon-512.png","assets/envelope-ivory.webp"];
 self.addEventListener("install",e=>{e.waitUntil((async()=>{const c=await caches.open(CACHE);await Promise.allSettled(CORE.map(u=>c.add(u)));await self.skipWaiting();})());});
 self.addEventListener("activate",e=>{e.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim();})());});

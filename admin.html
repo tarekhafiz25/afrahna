@@ -107,28 +107,30 @@ html,body{overflow-x:hidden}
 <style id="afrahna-admin-inputs">input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],input[type=time],input[type=password],select,textarea{background:#fff!important;color:#000!important;-webkit-text-fill-color:#000!important;font-weight:700!important}input::placeholder,textarea::placeholder{color:#333!important;-webkit-text-fill-color:#333!important;font-weight:700!important;opacity:1}input:-webkit-autofill{-webkit-text-fill-color:#000!important;box-shadow:0 0 0 1000px #fff inset!important}</style></head>
 <body>
 
-<!-- ================= بوابة كلمة السر ================= -->
+<!-- ================= بوابة دخول الإدارة بالإيميل ================= -->
 <div id="gateView" class="wrap">
   <h1 class="brand">إدارة <b>أفراحنا</b> 🔐</h1>
-  <p class="sub">صفحة خاصة بصاحب المنصة فقط — إنشاء الدعوات وإدارة العملاء</p>
+  <p class="sub">صفحة خاصة بصاحب المنصة فقط — إنشاء الدعوات وإدارة العملاء والتقييمات</p>
   <div class="card">
-    <h2>الدخول بكلمة السر</h2>
-    <p class="note">ادخل بكلمة السر من أي تليفون أو كمبيوتر — مش محتاج تلزق مفتاح GitHub في كل جهاز. مفتاح النشر محفوظ <b>مشفّرًا</b>، وكلمة السر القوية هي الوحيدة اللي بتفكّ تشفيره؛ من غيرها محدش يقدر يوصل للمفتاح حتى لو شاف ملف التشفير نفسه. ما تستخدمش كلمة السر دي في أي مكان تاني، وما تشاركهاش مع أي حد.</p>
+    <h2>دخول الإدارة بالإيميل</h2>
+    <p class="note">ادخل بإيميل المدير وكلمة السر من أي جهاز. بعد الدخول كل التبويبات — ومنها التقييمات — هتفتح على طول من غير كلمة سر تانية.</p>
     <form id="gateForm">
-      <label class="f" for="gatePass">كلمة السر</label>
-      <input type="password" id="gatePass" class="ltr" autocomplete="current-password" placeholder="••••••••">
-      <div class="center"><button class="btn btn-gold" type="submit" id="gateBtn">دخول</button></div>
+      <label class="f" for="sb-email">إيميل المدير</label>
+      <input type="email" id="sb-email" autocomplete="username" value="tarekhafiz25@gmail.com" readonly dir="ltr">
+      <label class="f" for="sb-password">كلمة السر</label>
+      <input type="password" id="sb-password" autocomplete="current-password" placeholder="كلمة السر" dir="ltr">
+      <div class="center"><button class="btn btn-gold" type="submit" id="sbLoginBtn">🔐 دخول الإدارة</button></div>
       <div class="err" id="gateErr"></div>
     </form>
-    <div class="center" style="margin-top:14px"><button class="btn btn-ghost btn-sm" id="gateManualBtn" type="button">أو الصق المفتاح يدويًا على هذا الجهاز فقط</button></div>
-    <div class="center" style="margin-top:6px"><button class="btn btn-ghost btn-sm" id="gateForgotBtn" type="button">نسيت كلمة السر؟</button></div>
+    <div class="center" style="margin-top:14px"><button class="btn btn-ghost btn-sm" id="sbMagicBtn" type="button">✉️ أول مرة / نسيت كلمة السر: ابعت رابط دخول</button></div>
+    <p class="note">أول مرة: اضغط «ابعت رابط دخول»، افتح الرابط من إيميلك على نفس الجهاز، وبعد الدخول عيّن كلمة سر من «تغيير كلمة السر» جوه الإدارة.</p>
   </div>
 </div>
 
 <!-- ================= إعداد مفتاح GitHub ================= -->
 <div id="tokenView" class="wrap hidden">
   <h1 class="brand">إدارة <b>أفراحنا</b> 🔑</h1>
-  <p class="sub">خطوة واحدة أول مرة فقط: ربط الصفحة بحساب GitHub للنشر التلقائي</p>
+  <p class="sub">إعدادات النشر — مفتاح GitHub على الجهاز ده بس، ومش بيمنع دخول الإدارة ولا التقييمات</p>
   <div class="card">
     <h2>مفتاح GitHub (Token)</h2>
     <p class="note">الصق مفتاح وصول GitHub خاص بيك (Fine-grained token) عنده صلاحية <b>Contents: Read and write</b> على مستودعين: <span class="ltr">afrahna</span> و<span class="ltr">afrahna-crm</span>. المفتاح بيتحفظ في متصفحك انت بس (على جهازك) ومش بيتبعت لأي حد تاني — كل عمليات النشر بتتم من جهازك لحسابك مباشرة.</p>
@@ -136,7 +138,17 @@ html,body{overflow-x:hidden}
     <input type="password" id="tokenInput" class="ltr" autocomplete="off" placeholder="github_pat_…">
     <div class="center"><button class="btn btn-teal" id="tokenSaveBtn" type="button">حفظ المفتاح والدخول</button></div>
     <div class="err" id="tokenErr"></div>
-    <div class="center" style="margin-top:14px"><button class="btn btn-ghost btn-sm" id="tokenBackBtn" type="button">الرجوع للدخول بكلمة السر</button></div>
+    <h3 style="margin-top:22px">أو فك خزنة المفتاح الحالية</h3>
+    <p class="note">لو المفتاح محفوظ أصلًا في خزنة أفراحنا المشفرة، اكتب كلمة سر الخزنة القديمة مرة واحدة على الجهاز ده وهيتفك المفتاح ويتحفظ محليًا. دي خطوة إعداد نشر بس، مش دخول للإدارة.</p>
+    <label class="f" for="vaultPass">كلمة سر الخزنة</label>
+    <input type="password" id="vaultPass" class="ltr" autocomplete="current-password" placeholder="••••••••">
+    <div class="center"><button class="btn btn-ghost" id="vaultUnlockBtn" type="button">🔓 فك الخزنة وحفظ المفتاح</button></div>
+    <div class="err" id="vaultErr"></div>
+    <div class="center" style="margin-top:14px">
+      <button class="btn btn-ghost btn-sm" id="openSetupBtn" type="button">إنشاء خزنة مفتاح جديدة</button>
+      <button class="btn btn-ghost btn-sm" id="openRecoveryBtn" type="button">استرجاع الخزنة بكود الاسترجاع</button>
+    </div>
+    <div class="center" style="margin-top:14px"><button class="btn btn-ghost btn-sm" id="tokenBackBtn" type="button">الرجوع للإدارة</button></div>
   </div>
 </div>
 
@@ -163,24 +175,20 @@ html,body{overflow-x:hidden}
   </div>
 </div>
 
-<!-- ================= تغيير كلمة السر ================= -->
+<!-- ================= تغيير كلمة سر الإيميل ================= -->
 <div id="passView" class="wrap hidden">
   <h1 class="brand">إدارة <b>أفراحنا</b> 🔐</h1>
-  <p class="sub">تغيير كلمة سر الدخول — المفتاح نفسه مش بيتغيّر، بيتعاد تشفيره بس</p>
+  <p class="sub">تعيين / تغيير كلمة سر دخول الإدارة بالإيميل</p>
   <div class="card">
-    <h2>تغيير كلمة السر</h2>
-    <p class="note">اكتب كلمة سر جديدة قوية (١٢ حرف على الأقل — جملة سهلة عليك وصعبة التخمين على غيرك، وما تستخدمهاش في أي مكان تاني). هيتعاد تشفير المفتاح بيها فورًا، ومن لحظتها الدخول من أي جهاز هيبقى بالجديدة بس. وبيتولّد معاها <b>كود استرجاع جديد</b> (القديم بيبطل يشتغل) — هيظهرلك بعد الحفظ عشان تحفظه.</p>
-    <form id="passForm">
-      <label class="f" for="newPass1">كلمة السر الجديدة</label>
-      <input type="password" id="newPass1" class="ltr" autocomplete="new-password" placeholder="١٢ حرف على الأقل">
-      <label class="f" for="newPass2">أكّد كلمة السر الجديدة</label>
-      <input type="password" id="newPass2" class="ltr" autocomplete="new-password" placeholder="نفس كلمة السر مرة تانية">
-      <div class="center">
-        <button class="btn btn-gold" type="submit" id="passSaveBtn">حفظ كلمة السر الجديدة</button>
-        <button class="btn btn-ghost" type="button" id="passCancelBtn">إلغاء</button>
-      </div>
-      <div class="err" id="passErr"></div>
-    </form>
+    <h2>كلمة سر الإدارة</h2>
+    <p class="note">دي كلمة سر الدخول بالإيميل من أي جهاز (10 حروف على الأقل). بعد حفظها، الدخول الجاي هيبقى بالإيميل وكلمة السر دي على طول.</p>
+    <label class="f" for="sb-new-password">كلمة السر الجديدة</label>
+    <input type="password" id="sb-new-password" autocomplete="new-password" placeholder="10 حروف على الأقل" dir="ltr">
+    <div class="center">
+      <button class="btn btn-gold" type="button" id="sbSetPasswordBtn">حفظ كلمة السر</button>
+      <button class="btn btn-ghost" type="button" id="passCancelBtn">إلغاء</button>
+    </div>
+    <div class="err" id="passErr"></div>
   </div>
 </div>
 
@@ -235,11 +243,14 @@ html,body{overflow-x:hidden}
   <div class="topbar">
     <h1 class="brand" style="text-align:right;margin:0">إدارة <b>أفراحنا</b></h1>
     <div>
+      <span class="note" id="ownerEmailText" dir="ltr"></span>
       <button class="btn btn-ghost btn-sm" id="changePassBtn" type="button">🔐 تغيير كلمة السر</button>
-      <button class="btn btn-ghost btn-sm" id="changeTokenBtn" type="button">🔑 تغيير المفتاح</button>
-      <button class="btn btn-ghost btn-sm" id="lockBtn" type="button">🔒 قفل</button>
+      <button class="btn btn-ghost btn-sm" id="changeTokenBtn" type="button">🔑 إعدادات النشر</button>
+      <button class="btn btn-ghost btn-sm" id="sbLogoutBtn" type="button">تسجيل خروج</button>
     </div>
   </div>
+
+  <div id="tokenBanner" class="banner hidden">⚠️ مفتاح نشر GitHub مش مهيأ على الجهاز ده، فإنشاء/نشر الدعوات وبيانات GitHub ممكن ما تشتغلش. التقييمات وكل التبويبات مفتوحة عادي. <button class="btn btn-ghost btn-sm" id="openTokenSettingsBtn" type="button">فتح إعدادات النشر</button></div>
 
   <nav class="tabs" id="tabsBar">
     <button type="button" data-tab="generate" class="on">✨ إنشاء دعوة</button>
@@ -527,25 +538,10 @@ html,body{overflow-x:hidden}
     <div class="card">
       <h2>🛡️ إشراف تقييمات العملاء (Supabase)</h2>
       <p class="note">التقييمات اللي العملاء بيبعتوها من صفحة <span class="ltr">review.html</span> بتوصل هنا «قيد المراجعة» ومش بتظهر في الموقع غير لما تعتمدها بنفسك. رقم موبايل العميل (لو كتبه) بيظهر لك هنا بس ومش بيتنشر أبدًا.</p>
-      <div id="sbLoginBox">
-        <label class="f" for="sb-email">إيميل الإدارة</label>
-        <input type="email" id="sb-email" autocomplete="username" value="tarekhafiz25@gmail.com" readonly dir="ltr">
-        <label class="f" for="sb-password">كلمة سر الإدارة</label>
-        <input type="password" id="sb-password" autocomplete="current-password" placeholder="كلمة السر" dir="ltr">
-        <div class="center">
-          <button class="btn btn-gold" id="sbLoginBtn" type="button">🔐 دخول بالإيميل</button>
-          <button class="btn btn-ghost btn-sm" id="sbMagicBtn" type="button">✉️ أول مرة / نسيت كلمة السر: ابعت رابط دخول</button>
-        </div>
-        <p class="note">أول مرة: اضغط «ابعت رابط دخول»، افتح الرابط من إيميلك، وبعدها عيّن كلمة سر. بعد كده تقدر تدخل بالإيميل وكلمة السر من أي جهاز.</p>
-      </div>
-      <div id="sbSessionBox" class="hidden">
+      <div id="sbSessionBox">
         <p class="note" id="sbSessionText"></p>
-        <label class="f" for="sb-new-password">تعيين / تغيير كلمة سر الإدارة</label>
-        <input type="password" id="sb-new-password" autocomplete="new-password" placeholder="10 حروف على الأقل" dir="ltr">
         <div class="center">
-          <button class="btn btn-ghost btn-sm" id="sbSetPasswordBtn" type="button">حفظ كلمة السر</button>
           <button class="btn btn-gold" id="sbLoadPendingBtn" type="button">📥 تحميل التقييمات قيد المراجعة</button>
-          <button class="btn btn-ghost btn-sm" id="sbLogoutBtn" type="button">تسجيل خروج</button>
         </div>
       </div>
       <div id="sbState" class="note" style="margin-top:10px"></div>
@@ -1325,9 +1321,20 @@ function showView(name){
   el("codeView").classList.toggle("hidden", name !== "code");
   el("appView").classList.toggle("hidden", name !== "app");
 }
+function ownerSession(){
+  try { var x = JSON.parse(localStorage.getItem("afrahna_admin_session") || "null");
+    return (x && String(x.email || "").toLowerCase() === "tarekhafiz25@gmail.com" && x.access_token) ? x : null;
+  } catch(e){ return null; }
+}
+function updateTokenBanner(){
+  var b = el("tokenBanner"); if (b) b.classList.toggle("hidden", !!ghToken());
+  var o = el("ownerEmailText"); var sess = ownerSession();
+  if (o) o.textContent = sess ? sess.email : "";
+}
 function enterApp(){
-  if (!ghToken()){ showView("gate"); return; }
-  showView("app"); initApp();
+  if (!ownerSession()){ showView("gate"); return; }
+  showView("app"); updateTokenBanner(); initApp();
+  if (window.sbRenderAuth) sbRenderAuth();
 }
 async function fetchVault(){
   var res = await fetch(VAULT_URL + "?t=" + Date.now(), { cache: "no-store" });
@@ -1364,16 +1371,7 @@ el("codeCopyBtn").addEventListener("click", async function(){
 });
 el("codeContinueBtn").addEventListener("click", function(){ enterApp(); });
 /* ================= استرجاع الدخول ================= */
-el("gateForgotBtn").addEventListener("click", function(){
-  showErr("recoveryErr", ""); showErr("recoveryPassErr", "");
-  el("recoveryNoCode").style.display = "none"; el("recoveryNoCode").innerHTML = "";
-  el("recoveryCodeInput").value = ""; el("recoveryPass1").value = ""; el("recoveryPass2").value = "";
-  el("recoveryForm").classList.remove("hidden");
-  el("recoveryPassForm").classList.add("hidden");
-  recoveryToken = null;
-  showView("recovery");
-});
-el("recoveryBackBtn").addEventListener("click", function(){ recoveryToken = null; showView("gate"); });
+el("recoveryBackBtn").addEventListener("click", function(){ recoveryToken = null; if (ownerSession()) enterApp(); else showView("gate"); });
 el("recoveryForm").addEventListener("submit", async function(ev){
   ev.preventDefault();
   showErr("recoveryErr", "");
@@ -1421,27 +1419,10 @@ el("recoveryPassForm").addEventListener("submit", async function(ev){
   } catch (e) { showErr("recoveryPassErr", e.message || "تعذّر تعيين كلمة السر الجديدة."); }
   btn.disabled = false; btn.textContent = "تعيين كلمة السر الجديدة";
 });
-el("gateForm").addEventListener("submit", async function(ev){
-  ev.preventDefault();
-  showErr("gateErr", "");
-  var pass = el("gatePass").value;
-  if (!pass){ showErr("gateErr", "اكتب كلمة السر الأول."); return; }
-  var btn = el("gateBtn"); btn.disabled = true; btn.textContent = "جارٍ التحقق…";
-  try {
-    var vault = await fetchVault();
-    if (!vault){ showView("setup"); toast("أهلًا بيك! دي أول مرة — جهّز الدخول من أي جهاز (خطوة واحدة بس)."); return; }
-    var token = null;
-    try { token = await vaultDecrypt(pass, vault); } catch (e) { token = null; }
-    if (!token){ showErr("gateErr", "كلمة السر غير صحيحة"); return; }
-    localStorage.setItem("afrahna_token", token);
-    sessionStorage.setItem("afrahna_unlocked", "1");
-    el("gatePass").value = "";
-    enterApp();
-  } catch (e) { showErr("gateErr", e.message || "تعذّر تسجيل الدخول."); }
-  btn.disabled = false; btn.textContent = "دخول";
-});
-el("gateManualBtn").addEventListener("click", function(){ showView("token"); });
-el("tokenBackBtn").addEventListener("click", function(){ showView("gate"); });
+el("tokenBackBtn").addEventListener("click", function(){ if (ownerSession()) enterApp(); else showView("gate"); });
+el("openTokenSettingsBtn").addEventListener("click", function(){ showView("token"); });
+el("openSetupBtn").addEventListener("click", function(){ showView("setup"); });
+el("openRecoveryBtn").addEventListener("click", function(){ showView("recovery"); });
 el("setupForm").addEventListener("submit", async function(ev){
   ev.preventDefault();
   showErr("setupErr", "");
@@ -1472,29 +1453,10 @@ el("setupForm").addEventListener("submit", async function(ev){
 });
 el("changePassBtn").addEventListener("click", function(){
   showErr("passErr", "");
-  el("newPass1").value = ""; el("newPass2").value = "";
+  el("sb-new-password").value = "";
   showView("pass");
 });
 el("passCancelBtn").addEventListener("click", function(){ showView("app"); });
-el("passForm").addEventListener("submit", async function(ev){
-  ev.preventDefault();
-  showErr("passErr", "");
-  var p1 = el("newPass1").value, p2 = el("newPass2").value;
-  if (p1.length < 12){ showErr("passErr", "كلمة السر قصيرة — لازم ١٢ حرف على الأقل."); return; }
-  if (p1 !== p2){ showErr("passErr", "كلمتا السر غير متطابقتين — اكتبهما زي بعض بالظبط."); return; }
-  var token = ghToken();
-  if (!token){ showErr("passErr", "لا يوجد مفتاح محفوظ على هذا الجهاز — سجّل الدخول الأول."); return; }
-  var btn = el("passSaveBtn"); btn.disabled = true; btn.textContent = "جارٍ الحفظ…";
-  try {
-    var newCode = generateRecoveryCode();
-    var vault = await vaultBuildVault(p1, token, newCode);
-    await apiPutFile(REPO_PUBLIC, "vault.json", JSON.stringify(vault, null, 2), "تغيير كلمة سر الإدارة — إعادة تشفير الخزنة وتدوير كود الاسترجاع (vault.json)");
-    el("newPass1").value = ""; el("newPass2").value = "";
-    showRecoveryCode(newCode);
-    toast("تم تغيير كلمة السر ✓ احفظ كود الاسترجاع الجديد — القديم بطّل يشتغل");
-  } catch (e) { showErr("passErr", e.message || "تعذّر تغيير كلمة السر."); }
-  btn.disabled = false; btn.textContent = "حفظ كلمة السر الجديدة";
-});
 el("tokenSaveBtn").addEventListener("click", async function(){
   var token = el("tokenInput").value.trim();
   showErr("tokenErr", "");
@@ -1505,18 +1467,28 @@ el("tokenSaveBtn").addEventListener("click", async function(){
     if (!res.ok) throw new Error(ghErrMsg(res.status, REPO_PUBLIC, ""));
     localStorage.setItem("afrahna_token", token);
     el("tokenInput").value = "";
-    showView("app"); initApp();
+    enterApp();
     toast("تم حفظ المفتاح بنجاح ✓");
   } catch (e) { showErr("tokenErr", e.message || "تعذّر التحقق من المفتاح."); }
   btn.disabled = false; btn.textContent = "حفظ المفتاح والدخول";
 });
-el("changeTokenBtn").addEventListener("click", function(){
-  localStorage.removeItem("afrahna_token");
-  showView("token");
-});
-el("lockBtn").addEventListener("click", function(){
-  sessionStorage.removeItem("afrahna_unlocked");
-  location.hash = ""; location.reload();
+el("changeTokenBtn").addEventListener("click", function(){ showView("token"); });
+el("vaultUnlockBtn").addEventListener("click", async function(){
+  showErr("vaultErr", "");
+  var pass = el("vaultPass").value;
+  if (!pass){ showErr("vaultErr", "اكتب كلمة سر الخزنة الأول."); return; }
+  var btn = el("vaultUnlockBtn"); btn.disabled = true; btn.textContent = "جارٍ الفك…";
+  try {
+    var vault = await fetchVault();
+    if (!vault) throw new Error("لا توجد خزنة محفوظة — الصق مفتاح GitHub يدويًا.");
+    var token = null;
+    try { token = await vaultDecrypt(pass, vault); } catch(e) { token = null; }
+    if (!token) throw new Error("كلمة سر الخزنة غير صحيحة.");
+    localStorage.setItem("afrahna_token", token);
+    el("vaultPass").value = "";
+    enterApp(); toast("اتفكّت الخزنة واتحفظ مفتاح النشر على الجهاز ده ✓");
+  } catch(e){ showErr("vaultErr", e.message || "تعذّر فك الخزنة."); }
+  btn.disabled = false; btn.textContent = "🔓 فك الخزنة وحفظ المفتاح";
 });
 
 /* ================= التبويبات ================= */
@@ -1530,6 +1502,7 @@ el("tabsBar").addEventListener("click", function(ev){
   if (name === "codes" && !tabLoaded.codes){ tabLoaded.codes = true; codesLoad().then(renderCodes).catch(codesLoadError); }
   if (name === "crm" && !tabLoaded.crm){ tabLoaded.crm = true; crmLoad().then(renderCrm).catch(crmLoadError); }
   if (name === "list" && !tabLoaded.list){ tabLoaded.list = true; listLoad().catch(listLoadError); }
+  if (name === "reviews" && window.sbLoadPending) sbLoadPending();
 });
 
 /* ================= نموذج الإنشاء ================= */
@@ -2179,7 +2152,7 @@ function initApp(){
   syncOccasionFields();
   parseFragment();
 }
-if (sessionStorage.getItem("afrahna_unlocked") === "1") enterApp();
+/* الدخول بجلسة إيميل المدير فقط — تُفحص وتُجدّد في قسم Supabase تحت. */
 </script>
 <script>
 "use strict";
@@ -2591,13 +2564,14 @@ async function sbAccessToken(){
 function sbRenderAuth(){
   var session = sbSession();
   var logged = !!(session && String(session.email || "").toLowerCase() === SB_OWNER_EMAIL);
-  el("sbLoginBox").classList.toggle("hidden", logged);
-  el("sbSessionBox").classList.toggle("hidden", !logged);
-  if (logged) el("sbSessionText").textContent = "داخل بالإيميل: " + session.email + " ✓ — الجلسة محفوظة على الجهاز ده، وتقدر تدخل بنفس الإيميل وكلمة السر من أي جهاز.";
+  if (el("sbSessionText")) el("sbSessionText").textContent = logged
+    ? "داخل بحساب المدير: " + session.email + " ✓ — التقييمات مفتوحة من غير كلمة سر تانية."
+    : "سجّل دخول الإدارة بالإيميل من البوابة الخارجية.";
+  if (window.updateTokenBanner) updateTokenBanner();
   return logged;
 }
 function sbHint(){
-  return sbRenderAuth() ? "اضغط «تحميل التقييمات قيد المراجعة»." : "سجّل دخول الإدارة بالإيميل عشان تشوف التقييمات قيد المراجعة.";
+  return sbRenderAuth() ? "اضغط «تحميل التقييمات قيد المراجعة»." : "سجّل دخول الإدارة بالإيميل من البوابة الخارجية.";
 }
 function sbCaptureAuthHash(){
   if (!location.hash || location.hash.indexOf("access_token=") < 0) return;
@@ -2605,50 +2579,66 @@ function sbCaptureAuthHash(){
   var session = sbSaveSession({ access_token:q.get("access_token"), refresh_token:q.get("refresh_token"),
     expires_in:parseInt(q.get("expires_in") || "3600", 10), user:{ email:SB_OWNER_EMAIL } });
   history.replaceState(null, "", location.pathname + location.search);
-  if (session) el("sbState").textContent = "تم الدخول من رابط الإيميل ✓ عيّن كلمة سر دلوقتي عشان تدخل بيها من أي جهاز.";
+  if (session){ enterApp(); toast("تم الدخول من رابط الإيميل ✓ عيّن كلمة سر من «تغيير كلمة السر» عشان تدخل بيها من أي جهاز."); }
 }
-el("sbLoginBtn").addEventListener("click", async function(){
+el("gateForm").addEventListener("submit", async function(ev){
+  ev.preventDefault();
   var password = el("sb-password").value;
-  if (!password){ el("sbState").textContent = "اكتب كلمة سر الإدارة، أو اضغط رابط الدخول لو أول مرة."; return; }
-  el("sbState").textContent = "جارٍ تسجيل الدخول…";
+  showErr("gateErr", "");
+  if (!password){ showErr("gateErr", "اكتب كلمة السر، أو اضغط رابط الدخول لو أول مرة."); return; }
+  var btn = el("sbLoginBtn"); btn.disabled = true; btn.textContent = "جارٍ تسجيل الدخول…";
   try {
     var data = await sbAuthRequest("/auth/v1/token?grant_type=password", { email:SB_OWNER_EMAIL, password:password });
     if (!data.user || String(data.user.email || "").toLowerCase() !== SB_OWNER_EMAIL) throw new Error("الإيميل ده مش إيميل الإدارة.");
-    sbSaveSession(data); el("sb-password").value = ""; sbRenderAuth();
-    el("sbState").textContent = "تم تسجيل الدخول ✓";
-    sbLoadPending();
-  } catch(e){ el("sbState").textContent = "تعذّر الدخول: " + e.message + " — لو أول مرة أو نسيت كلمة السر، ابعت رابط دخول."; }
+    sbSaveSession(data);
+    /* لو كلمة سر الإيميل هي نفس كلمة سر خزنة GitHub، فكّها تلقائيًا على الجهاز ده. */
+    if (!ghToken() && window.fetchVault && window.vaultDecrypt){
+      try {
+        var vault = await fetchVault();
+        if (vault){ var tok = await vaultDecrypt(password, vault); if (tok) localStorage.setItem("afrahna_token", tok); }
+      } catch(e){}
+    }
+    el("sb-password").value = "";
+    enterApp();
+    toast("تم دخول الإدارة ✓ كل التبويبات مفتوحة");
+  } catch(e){ showErr("gateErr", "تعذّر الدخول: " + e.message + " — لو أول مرة أو نسيت كلمة السر، ابعت رابط دخول."); }
+  btn.disabled = false; btn.textContent = "🔐 دخول الإدارة";
 });
 el("sbMagicBtn").addEventListener("click", async function(){
-  el("sbState").textContent = "جارٍ إرسال رابط الدخول للإيميل…";
+  showErr("gateErr", "جارٍ إرسال رابط الدخول للإيميل…");
   try {
     await sbAuthRequest("/auth/v1/otp?redirect_to=" + encodeURIComponent(location.origin + location.pathname),
       { email:SB_OWNER_EMAIL, create_user:true });
-    el("sbState").textContent = "اتبعت رابط دخول إلى " + SB_OWNER_EMAIL + " ✓ افتحه من نفس الجهاز، وبعد الدخول عيّن كلمة سر.";
-  } catch(e){ el("sbState").textContent = "تعذّر إرسال الرابط: " + e.message; }
+    showErr("gateErr", "اتبعت رابط دخول إلى " + SB_OWNER_EMAIL + " ✓ افتحه من نفس الجهاز، وبعد الدخول عيّن كلمة سر.");
+  } catch(e){ showErr("gateErr", "تعذّر إرسال الرابط: " + e.message); }
 });
 el("sbSetPasswordBtn").addEventListener("click", async function(){
   var password = el("sb-new-password").value;
-  if (password.length < 10){ el("sbState").textContent = "كلمة السر لازم تكون 10 حروف على الأقل."; return; }
+  if (password.length < 10){ showErr("passErr", "كلمة السر لازم تكون 10 حروف على الأقل."); return; }
   var token = await sbAccessToken();
-  if (!token){ el("sbState").textContent = sbHint(); return; }
+  if (!token){ showErr("passErr", sbHint()); return; }
   try {
     var r = await fetch(sbBase() + "/auth/v1/user", { method:"PUT", headers:sbHeaders(token),
       body:JSON.stringify({ password:password }) });
     var data = await r.json().catch(function(){ return {}; });
     if (!r.ok) throw new Error(data.msg || data.message || ("HTTP " + r.status));
     el("sb-new-password").value = "";
-    el("sbState").textContent = "اتحفظت كلمة السر ✓ تقدر تدخل بيها من أي جهاز.";
-    toast("اتحفظت كلمة سر الإدارة ✓");
-  } catch(e){ el("sbState").textContent = "تعذّر حفظ كلمة السر: " + e.message; }
+    enterApp();
+    toast("اتحفظت كلمة سر الإدارة ✓ تقدر تدخل بيها من أي جهاز");
+  } catch(e){ showErr("passErr", "تعذّر حفظ كلمة السر: " + e.message); }
 });
 el("sbLogoutBtn").addEventListener("click", async function(){
   var token = await sbAccessToken();
   if (token) { try { await sbAuthRequest("/auth/v1/logout", {}, token); } catch(e){} }
-  sbClearSession(); el("sbPendingList").innerHTML = ""; sbRenderAuth();
-  el("sbState").textContent = "تم تسجيل الخروج من الجهاز ده.";
+  sbClearSession(); el("sbPendingList").innerHTML = "";
+  sessionStorage.removeItem("afrahna_unlocked");
+  showView("gate"); showErr("gateErr", "تم تسجيل الخروج من الجهاز ده.");
 });
 sbCaptureAuthHash();
+if (!ownerSession()) showView("gate");
+else sbAccessToken().then(function(token){
+  if (token) enterApp(); else showView("gate");
+}).catch(function(){ showView("gate"); });
 el("sbState").textContent = el("sbState").textContent || sbHint();
 async function sbModerate(id, status){
   var key = await sbAccessToken();
