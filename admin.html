@@ -1028,7 +1028,7 @@ function renderInvitation(order, templateHtml, slug, recipient, archiveOrder, to
     ["VERSE_REF_EN", verse.ref_en],
     ["AUDIO_PLAYLIST", buildPlaylist(order, verse)],
     ["HALL_PHOTO", order.hall_photo ? "1" : "0"],
-    ["PLATFORM_URL", PUBLIC_BASE],
+    ["PLATFORM_URL", PUBLIC_BASE + "/"],
     ["OG_TITLE", og.title],
     ["OG_DESCRIPTION", og.description],
     ["SHARE_IMAGE_URL", PUBLIC_BASE + "/" + slug + "/share.png"]

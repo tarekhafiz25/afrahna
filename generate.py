@@ -20,7 +20,7 @@ from pathlib import Path
 
 # ================= إعدادات =================
 PUBLIC_BASE = "https://tarekhafiz25.github.io/afrahna"   # الرابط العام للاستضافة (GitHub Pages) — يمكن تغييره لاحقًا إلى دومين مخصص
-DEFAULT_PLATFORM_URL = "https://wa.me/201000783581"   # رابط «أفراحنا» أسفل كل دعوة
+DEFAULT_PLATFORM_URL = "https://tarekhafiz25.github.io/afrahna/"   # رابط «أفراحنا» أسفل كل دعوة
 EGYPT_TZ = "+02:00"
 
 ROOT = Path(__file__).resolve().parent
@@ -813,7 +813,7 @@ def render_invitation(order, template_html, slug, recipient, archive_order, toda
         "AUDIO_PLAYLIST": build_playlist(order, verse),
         "HALL_PHOTO": "1" if order.get("hall_photo") else "0",
         # توقيع المنصة أسفل الدعوة موحّد في كل الأوضاع (عادي وتجريبي): رابط موقع المنصة العام
-        "PLATFORM_URL": PUBLIC_BASE,
+        "PLATFORM_URL": DEFAULT_PLATFORM_URL,
         "OG_TITLE": og_title,
         "OG_DESCRIPTION": og_description,
         "SHARE_IMAGE_URL": f"{PUBLIC_BASE}/{slug}/share.png",
