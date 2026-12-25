@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="afrahna-version" content="20261225-reviews1" />
+<meta name="afrahna-version" content="20261225-blankfix1" />
 <script>/* LUXURY: restore dark before paint */try{if(localStorage.getItem("afrahna_store_dark")==="1")document.documentElement.dataset.luxDark="1";}catch(e){}</script>
 <meta name="description" content="دعوات تفاعلية فاخرة بعشرة ألوان لست مناسبات: زفاف وخطوبة وتخرج وإجازة قرآن وسبوع وعيد ميلاد، مع معاينة فورية باسمك قبل الدفع. دعوة الزفاف 299 جنيه بدل 350، وباقي المناسبات 149 جنيه بدل 249." />
 <link rel="icon" href="assets/icon-192.png" />
@@ -167,7 +167,7 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
   .ornament::before,.ornament::after{content:"";height:1px;width:64px;background:var(--gold-bright);opacity:.6}
   .ornament span{font-size:1.1rem;line-height:1}
 
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}html.js-reveal .reveal:not(.in){opacity:0;transform:translateY(18px);animation:afrahnaRevealFailsafe .01s linear 2.8s forwards}@keyframes afrahnaRevealFailsafe{to{opacity:1;transform:none}}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none} }
 
@@ -1083,6 +1083,9 @@ html[data-lux-dark="1"] .copy-summary-btn{color:#EAF7EC}
 html[data-lux-dark="1"] .play-btn.playing{background-color:#F7EFDB;color:#17301F}
 </style>
 <style id="afrahna-gold-buttons">/* Golden frame on every button site-wide */button,.btn,input[type="button"],input[type="submit"],input[type="reset"],a.btn,[role="button"]{border:2px solid #C9A227!important;box-sizing:border-box}button:focus-visible,.btn:focus-visible,input[type="button"]:focus-visible,input[type="submit"]:focus-visible,a.btn:focus-visible,[role="button"]:focus-visible{outline:3px solid #8A6D1F!important;outline-offset:2px}</style>
+<style id="afrahna-visibility-failsafe">html,body,header,main,.hero,.topnav{opacity:1!important;visibility:visible!important}body{display:block!important}.topnav,.hero{display:block!important}</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<script>document.documentElement.classList.add("js-reveal");window.setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")});},3000);</script>
 </head>
 <body>
 
@@ -1809,7 +1812,7 @@ html[data-lux-dark="1"] .play-btn.playing{background-color:#F7EFDB;color:#17301F
       <div class="card-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5l15 5v12c0 10-6.5 17-15 21C15.5 39 9 32 9 22V10z"/><path d="M17 24l5 5 9-10"/></svg></div><h3>لسه مفيش تقييمات منشورة</h3>
       <p>أول ما توصلنا تقييمات حقيقية من عملائنا وتتراجع، هتظهر هنا على طول. لو عملت دعوتك معانا، قيّم تجربتك من الزرار اللي تحت.</p><details class="more"><summary>اعرف أكتر</summary><p>لحد ما تجهز، شوف الأمثلة الحقيقية فوق وجرّب التجربة بنفسك.</p></details>
     </div>
-    <p style="text-align:center;margin:24px 0 0"><a class="btn btn-ghost" href="review.html?v=20261225-reviews1">⭐ قيّم تجربتك مع أفراحنا</a></p>
+    <p style="text-align:center;margin:24px 0 0"><a class="btn btn-ghost" href="review.html?v=20261225-blankfix1">⭐ قيّم تجربتك مع أفراحنا</a></p>
   </div>
 </section>
 
@@ -3721,7 +3724,8 @@ html[data-lux-dark="1"] .play-btn.playing{background-color:#F7EFDB;color:#17301F
     deferred.userChoice.then(function(){deferred=null;installBtn.classList.remove("show");});
   });
   if("serviceWorker" in navigator&&/^https?:$/.test(window.location.protocol)){
-    navigator.serviceWorker.register("sw.js").catch(function(){});
+    navigator.serviceWorker.register("sw.js?v=20261225-blankfix1",{updateViaCache:"none"}).then(function(reg){if(reg&&reg.update)reg.update();}).catch(function(){});
+    if(navigator.serviceWorker.controller){navigator.serviceWorker.addEventListener("controllerchange",function(){try{if(!sessionStorage.getItem("afrahna_sw_reloaded")){sessionStorage.setItem("afrahna_sw_reloaded","1");window.location.reload();}}catch(e){}});}
   }
 })();
 </script>
