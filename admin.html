@@ -104,7 +104,7 @@ html,body{overflow-x:hidden}
   input[type="date"]::-webkit-datetime-edit,input[type="time"]::-webkit-datetime-edit{direction:ltr}
 </style>
 <style id="afrahna-gold-buttons">/* Golden frame on every button site-wide */button,.btn,input[type="button"],input[type="submit"],input[type="reset"],a.btn,[role="button"]{border:2px solid #C9A227!important;box-sizing:border-box}button:focus-visible,.btn:focus-visible,input[type="button"]:focus-visible,input[type="submit"]:focus-visible,a.btn:focus-visible,[role="button"]:focus-visible{outline:3px solid #8A6D1F!important;outline-offset:2px}</style>
-</head>
+<style id="afrahna-admin-inputs">input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],input[type=time],input[type=password],select,textarea{background:#fff!important;color:#000!important;-webkit-text-fill-color:#000!important;font-weight:700!important}input::placeholder,textarea::placeholder{color:#333!important;-webkit-text-fill-color:#333!important;font-weight:700!important;opacity:1}input:-webkit-autofill{-webkit-text-fill-color:#000!important;box-shadow:0 0 0 1000px #fff inset!important}</style></head>
 <body>
 
 <!-- ================= بوابة كلمة السر ================= -->
@@ -390,7 +390,7 @@ html,body{overflow-x:hidden}
       <label class="checkline"><input type="checkbox" id="f-custom-link"><span>🔗 لينك قصير مخصص باسم العروسين — هو الـ slug فوق (مشمول في VIP؛ لو محجوز اقترح بديلًا)</span></label>
       <label class="checkline"><input type="checkbox" id="f-free-edit"><span>✏️ تعديل إضافي مجاني بعد التسليم (مشمول في VIP)</span></label>
       <label class="checkline"><input type="checkbox" id="f-vip-priority"><span>⚡ أولوية تنفيذ VIP</span></label>
-      <label class="checkline"><input type="checkbox" id="f-guest-photos"><span>📸 ألبوم صور الضيوف (+99) — رفع من الدعوة/QR، كود سري للعريس، إغلاق بعد الفرح بأسبوع (يحتاج مفتاح Supabase السري المحفوظ في تبويب الآراء)</span></label>
+      <label class="checkline"><input type="checkbox" id="f-guest-photos"><span>📸 ألبوم صور الضيوف (+99) — رفع من الدعوة/QR، كود سري للعريس، إغلاق بعد الفرح بأسبوع (يحتاج تسجيل دخول الإدارة بالإيميل في تبويب الآراء)</span></label>
       <label class="checkline"><input type="checkbox" id="f-catalog"><span>عرض نسخة في كتالوج الأعمال (نسخة عرض من غير أرقام — demo)</span></label>
 
       <div class="center" style="margin-top:16px">
@@ -527,12 +527,26 @@ html,body{overflow-x:hidden}
     <div class="card">
       <h2>🛡️ إشراف تقييمات العملاء (Supabase)</h2>
       <p class="note">التقييمات اللي العملاء بيبعتوها من صفحة <span class="ltr">review.html</span> بتوصل هنا «قيد المراجعة» ومش بتظهر في الموقع غير لما تعتمدها بنفسك. رقم موبايل العميل (لو كتبه) بيظهر لك هنا بس ومش بيتنشر أبدًا.</p>
-      <label class="f" for="sb-service-key">مفتاح Supabase السري (service_role)</label>
-      <input type="password" id="sb-service-key" autocomplete="off" placeholder="الصق المفتاح السري هنا مرة واحدة" dir="ltr">
-      <p class="note">⚠️ المفتاح ده سري جدًا وبيتحفظ في متصفح الجهاز ده بس (<span class="ltr">localStorage</span>) — مش بيترفع للمستودع ولا بيتبعت لأي حد. ما تشاركهوش مع أي شخص، ولو شكيت إنه اتسرّب غيّره فورًا من Supabase.</p>
-      <div class="center">
-        <button class="btn btn-gold" id="sbLoadPendingBtn" type="button">📥 تحميل التقييمات قيد المراجعة</button>
-        <button class="btn btn-ghost btn-sm" id="sbClearKeyBtn" type="button">🗑️ مسح المفتاح من هذا الجهاز</button>
+      <div id="sbLoginBox">
+        <label class="f" for="sb-email">إيميل الإدارة</label>
+        <input type="email" id="sb-email" autocomplete="username" value="tarekhafiz25@gmail.com" readonly dir="ltr">
+        <label class="f" for="sb-password">كلمة سر الإدارة</label>
+        <input type="password" id="sb-password" autocomplete="current-password" placeholder="كلمة السر" dir="ltr">
+        <div class="center">
+          <button class="btn btn-gold" id="sbLoginBtn" type="button">🔐 دخول بالإيميل</button>
+          <button class="btn btn-ghost btn-sm" id="sbMagicBtn" type="button">✉️ أول مرة / نسيت كلمة السر: ابعت رابط دخول</button>
+        </div>
+        <p class="note">أول مرة: اضغط «ابعت رابط دخول»، افتح الرابط من إيميلك، وبعدها عيّن كلمة سر. بعد كده تقدر تدخل بالإيميل وكلمة السر من أي جهاز.</p>
+      </div>
+      <div id="sbSessionBox" class="hidden">
+        <p class="note" id="sbSessionText"></p>
+        <label class="f" for="sb-new-password">تعيين / تغيير كلمة سر الإدارة</label>
+        <input type="password" id="sb-new-password" autocomplete="new-password" placeholder="10 حروف على الأقل" dir="ltr">
+        <div class="center">
+          <button class="btn btn-ghost btn-sm" id="sbSetPasswordBtn" type="button">حفظ كلمة السر</button>
+          <button class="btn btn-gold" id="sbLoadPendingBtn" type="button">📥 تحميل التقييمات قيد المراجعة</button>
+          <button class="btn btn-ghost btn-sm" id="sbLogoutBtn" type="button">تسجيل خروج</button>
+        </div>
       </div>
       <div id="sbState" class="note" style="margin-top:10px"></div>
       <div id="sbPendingList"></div>
@@ -2533,40 +2547,112 @@ el("reviewAddBtn").addEventListener("click", async function(){
 /* ===== إعدادات Supabase للتقييمات =====
    الصق هنا Project URL و anon public key من Supabase (Settings > API) — نفس القيم في index.html و review.html.
    مفتاح anon آمن للنشر لأن الصلاحيات مقيدة بـ RLS.
-   ⚠️ مفتاح service_role سري جدًا — لا يُكتب هنا ولا في أي ملف بالمستودع أبدًا؛
-   بيتحفظ بس في localStorage على جهاز المالك من خانة الإشراف فوق. */
+   إشراف التقييمات وإنشاء الألبوم/العدّاد بجلسة Supabase Auth لإيميل المالك فقط،
+   والصلاحيات مقيدة بـ RLS. لا يوجد مفتاح service_role في الصفحة. */
 var AFRAHNA_SUPABASE = { url: "https://sftpjwvxuoptxffsnaez.supabase.co", anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNmdHBqd3Z4dW9wdHhmZnNuYWV6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMzk4MjYsImV4cCI6MjExMjcxNTgyNn0.R4-Tp4yJwYOTZOWMAVpOzaj2F6yARtZtEWe3Vb2kes4" };
-var SB_KEY_STORAGE = "afrahna_supabase_service_key";
-function sbServiceKey(){
-  var typed = el("sb-service-key").value.trim();
-  if (typed){
-    try { localStorage.setItem(SB_KEY_STORAGE, typed); } catch(e){}
-    return typed;
-  }
-  try { return localStorage.getItem(SB_KEY_STORAGE) || ""; } catch(e){ return ""; }
+var SB_OWNER_EMAIL = "tarekhafiz25@gmail.com";
+var SB_SESSION_STORAGE = "afrahna_admin_session";
+try { localStorage.removeItem("afrahna_supabase_service_key"); } catch(e){}
+function sbSession(){
+  try { return JSON.parse(localStorage.getItem(SB_SESSION_STORAGE) || "null"); } catch(e){ return null; }
 }
-function sbHeaders(key){
-  return { "apikey": key, "Authorization": "Bearer " + key, "Content-Type": "application/json" };
+function sbSaveSession(data){
+  if (!data || !data.access_token) return null;
+  var session = { access_token:data.access_token, refresh_token:data.refresh_token || "",
+    expires_at:data.expires_at || (Math.floor(Date.now()/1000) + (data.expires_in || 3600)),
+    email:(data.user && data.user.email) || SB_OWNER_EMAIL };
+  try { localStorage.setItem(SB_SESSION_STORAGE, JSON.stringify(session)); } catch(e){}
+  return session;
+}
+function sbClearSession(){ try { localStorage.removeItem(SB_SESSION_STORAGE); } catch(e){} }
+function sbHeaders(token){
+  return { "apikey": AFRAHNA_SUPABASE.anonKey, "Authorization": "Bearer " + token, "Content-Type": "application/json" };
 }
 function sbBase(){ return AFRAHNA_SUPABASE.url.replace(/\/+$/, ""); }
-function sbHint(){
-  if (!AFRAHNA_SUPABASE.url || !AFRAHNA_SUPABASE.anonKey)
-    return "لسه ما اتظبطتش إعدادات Supabase: الصق Project URL و anon public key في AFRAHNA_SUPABASE في index.html و review.html و admin.html (شوف دليل الإعداد). لحد ما تظبطها، الإضافة اليدوية تحت شغالة عادي.";
-  var saved = "";
-  try { saved = localStorage.getItem(SB_KEY_STORAGE) || ""; } catch(e){}
-  return saved ? "المفتاح السري محفوظ في متصفح الجهاز ده ✓ — دوس «تحميل التقييمات قيد المراجعة»."
-               : "الصق مفتاح service_role السري من Supabase (Settings > API) مرة واحدة وهيتحفظ في متصفح الجهاز ده بس.";
+async function sbAuthRequest(path, body, token){
+  var headers = { "apikey": AFRAHNA_SUPABASE.anonKey, "Content-Type": "application/json" };
+  if (token) headers.Authorization = "Bearer " + token;
+  var r = await fetch(sbBase() + path, { method:"POST", headers:headers, body:JSON.stringify(body || {}) });
+  var data = await r.json().catch(function(){ return {}; });
+  if (!r.ok) throw new Error(data.msg || data.message || data.error_description || ("HTTP " + r.status));
+  return data;
 }
-el("sbState").textContent = sbHint();
-el("sbClearKeyBtn").addEventListener("click", function(){
-  try { localStorage.removeItem(SB_KEY_STORAGE); } catch(e){}
-  el("sb-service-key").value = "";
-  el("sbPendingList").innerHTML = "";
-  el("sbState").textContent = "اتمسح المفتاح السري من الجهاز ده.";
-  toast("اتمسح مفتاح Supabase من هذا الجهاز");
+async function sbAccessToken(){
+  var session = sbSession();
+  if (!session || String(session.email || "").toLowerCase() !== SB_OWNER_EMAIL) return "";
+  if (session.expires_at && session.expires_at > Math.floor(Date.now()/1000) + 60) return session.access_token;
+  if (!session.refresh_token){ sbClearSession(); sbRenderAuth(); return ""; }
+  try {
+    var data = await sbAuthRequest("/auth/v1/token?grant_type=refresh_token", { refresh_token:session.refresh_token });
+    session = sbSaveSession(data);
+    return session ? session.access_token : "";
+  } catch(e){ sbClearSession(); sbRenderAuth(); return ""; }
+}
+function sbRenderAuth(){
+  var session = sbSession();
+  var logged = !!(session && String(session.email || "").toLowerCase() === SB_OWNER_EMAIL);
+  el("sbLoginBox").classList.toggle("hidden", logged);
+  el("sbSessionBox").classList.toggle("hidden", !logged);
+  if (logged) el("sbSessionText").textContent = "داخل بالإيميل: " + session.email + " ✓ — الجلسة محفوظة على الجهاز ده، وتقدر تدخل بنفس الإيميل وكلمة السر من أي جهاز.";
+  return logged;
+}
+function sbHint(){
+  return sbRenderAuth() ? "اضغط «تحميل التقييمات قيد المراجعة»." : "سجّل دخول الإدارة بالإيميل عشان تشوف التقييمات قيد المراجعة.";
+}
+function sbCaptureAuthHash(){
+  if (!location.hash || location.hash.indexOf("access_token=") < 0) return;
+  var q = new URLSearchParams(location.hash.slice(1));
+  var session = sbSaveSession({ access_token:q.get("access_token"), refresh_token:q.get("refresh_token"),
+    expires_in:parseInt(q.get("expires_in") || "3600", 10), user:{ email:SB_OWNER_EMAIL } });
+  history.replaceState(null, "", location.pathname + location.search);
+  if (session) el("sbState").textContent = "تم الدخول من رابط الإيميل ✓ عيّن كلمة سر دلوقتي عشان تدخل بيها من أي جهاز.";
+}
+el("sbLoginBtn").addEventListener("click", async function(){
+  var password = el("sb-password").value;
+  if (!password){ el("sbState").textContent = "اكتب كلمة سر الإدارة، أو اضغط رابط الدخول لو أول مرة."; return; }
+  el("sbState").textContent = "جارٍ تسجيل الدخول…";
+  try {
+    var data = await sbAuthRequest("/auth/v1/token?grant_type=password", { email:SB_OWNER_EMAIL, password:password });
+    if (!data.user || String(data.user.email || "").toLowerCase() !== SB_OWNER_EMAIL) throw new Error("الإيميل ده مش إيميل الإدارة.");
+    sbSaveSession(data); el("sb-password").value = ""; sbRenderAuth();
+    el("sbState").textContent = "تم تسجيل الدخول ✓";
+    sbLoadPending();
+  } catch(e){ el("sbState").textContent = "تعذّر الدخول: " + e.message + " — لو أول مرة أو نسيت كلمة السر، ابعت رابط دخول."; }
 });
+el("sbMagicBtn").addEventListener("click", async function(){
+  el("sbState").textContent = "جارٍ إرسال رابط الدخول للإيميل…";
+  try {
+    await sbAuthRequest("/auth/v1/otp?redirect_to=" + encodeURIComponent(location.origin + location.pathname),
+      { email:SB_OWNER_EMAIL, create_user:true });
+    el("sbState").textContent = "اتبعت رابط دخول إلى " + SB_OWNER_EMAIL + " ✓ افتحه من نفس الجهاز، وبعد الدخول عيّن كلمة سر.";
+  } catch(e){ el("sbState").textContent = "تعذّر إرسال الرابط: " + e.message; }
+});
+el("sbSetPasswordBtn").addEventListener("click", async function(){
+  var password = el("sb-new-password").value;
+  if (password.length < 10){ el("sbState").textContent = "كلمة السر لازم تكون 10 حروف على الأقل."; return; }
+  var token = await sbAccessToken();
+  if (!token){ el("sbState").textContent = sbHint(); return; }
+  try {
+    var r = await fetch(sbBase() + "/auth/v1/user", { method:"PUT", headers:sbHeaders(token),
+      body:JSON.stringify({ password:password }) });
+    var data = await r.json().catch(function(){ return {}; });
+    if (!r.ok) throw new Error(data.msg || data.message || ("HTTP " + r.status));
+    el("sb-new-password").value = "";
+    el("sbState").textContent = "اتحفظت كلمة السر ✓ تقدر تدخل بيها من أي جهاز.";
+    toast("اتحفظت كلمة سر الإدارة ✓");
+  } catch(e){ el("sbState").textContent = "تعذّر حفظ كلمة السر: " + e.message; }
+});
+el("sbLogoutBtn").addEventListener("click", async function(){
+  var token = await sbAccessToken();
+  if (token) { try { await sbAuthRequest("/auth/v1/logout", {}, token); } catch(e){} }
+  sbClearSession(); el("sbPendingList").innerHTML = ""; sbRenderAuth();
+  el("sbState").textContent = "تم تسجيل الخروج من الجهاز ده.";
+});
+sbCaptureAuthHash();
+el("sbState").textContent = el("sbState").textContent || sbHint();
 async function sbModerate(id, status){
-  var key = sbServiceKey();
+  var key = await sbAccessToken();
+  if (!key) throw new Error("سجّل دخول الإدارة بالإيميل الأول.");
   var r = await fetch(sbBase() + "/rest/v1/reviews?id=eq." + encodeURIComponent(id), {
     method: "PATCH",
     headers: Object.assign(sbHeaders(key), { "Prefer": "return=minimal" }),
@@ -2577,10 +2663,8 @@ async function sbModerate(id, status){
 async function sbLoadPending(){
   var state = el("sbState"), box = el("sbPendingList");
   if (!AFRAHNA_SUPABASE.url || !AFRAHNA_SUPABASE.anonKey){ state.textContent = sbHint(); return; }
-  var key = sbServiceKey();
+  var key = await sbAccessToken();
   if (!key){ state.textContent = sbHint(); return; }
-  el("sb-service-key").value = "";
-  el("sb-service-key").placeholder = "المفتاح محفوظ في هذا المتصفح ✓ (الصق جديد لو عايز تغيّره)";
   state.textContent = "جارٍ تحميل التقييمات قيد المراجعة…";
   try {
     var r = await fetch(sbBase() + "/rest/v1/reviews?status=eq.pending&select=id,created_at,name,occasion,stars,text,phone&order=created_at.desc", {
@@ -2610,31 +2694,43 @@ async function sbLoadPending(){
       var actions = document.createElement("div"); actions.className = "center";
       var ok = document.createElement("button"); ok.type = "button"; ok.className = "btn btn-gold btn-sm"; ok.textContent = "✅ اعتماد ونشر";
       var no = document.createElement("button"); no.type = "button"; no.className = "btn btn-danger"; no.textContent = "🚫 رفض";
+      var del = document.createElement("button"); del.type = "button"; del.className = "btn btn-danger"; del.textContent = "🗑️ حذف";
       function act(status, label){
         return async function(){
-          ok.disabled = true; no.disabled = true;
+          ok.disabled = true; no.disabled = true; del.disabled = true;
           try {
             await sbModerate(rv.id, status);
             toast(label + " تقييم " + (rv.name || "") + " ✓");
             sbLoadPending();
           } catch (e) {
-            ok.disabled = false; no.disabled = false;
+            ok.disabled = false; no.disabled = false; del.disabled = false;
             toast("فشل " + label + ": " + e.message);
           }
         };
       }
       ok.addEventListener("click", act("approved", "اعتماد"));
       no.addEventListener("click", act("rejected", "رفض"));
-      actions.appendChild(ok); actions.appendChild(no);
+      del.addEventListener("click", async function(){
+        if (!confirm("حذف التقييم نهائيًا؟")) return;
+        ok.disabled = true; no.disabled = true; del.disabled = true;
+        try {
+          var token = await sbAccessToken();
+          var r = await fetch(sbBase() + "/rest/v1/reviews?id=eq." + encodeURIComponent(rv.id),
+            { method:"DELETE", headers:sbHeaders(token) });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          toast("اتحذف التقييم ✓"); sbLoadPending();
+        } catch(e){ ok.disabled = false; no.disabled = false; del.disabled = false; toast("فشل الحذف: " + e.message); }
+      });
+      actions.appendChild(ok); actions.appendChild(no); actions.appendChild(del);
       div.appendChild(head); div.appendChild(body); div.appendChild(meta); div.appendChild(actions);
       box.appendChild(div);
     });
   } catch (e) {
-    state.textContent = "تعذّر التحميل: " + e.message + " — اتأكد من المفتاح السري وإن مشروع Supabase شغال (مش متوقف).";
+    state.textContent = "تعذّر التحميل: " + e.message + " — اتأكد إنك داخل بإيميل الإدارة وإن مشروع Supabase شغال.";
   }
 }
 el("sbLoadPendingBtn").addEventListener("click", sbLoadPending);
-/* ---------- ألبوم صور الضيوف: إنشاء/تمديد (service_role على جهاز المالك فقط) ---------- */
+/* ---------- ألبوم صور الضيوف: إنشاء/تمديد (جلسة إيميل المالك فقط) ---------- */
 async function sha256Hex(text){
   var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return Array.from(new Uint8Array(buf)).map(function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
@@ -2646,8 +2742,8 @@ window.makeAfrahnaSecret = function(){
   return secret.slice(0,4) + "-" + secret.slice(4,8) + "-" + secret.slice(8,12);
 };
 window.createRsvpDashboards = async function(order){
-  var key = sbServiceKey();
-  if (!key) throw new Error("عدّاد الضيوف المجاني محتاج مفتاح Supabase السري مرة واحدة في تبويب «آراء العملاء» عشان ينشئ لوحة كل نسخة بكودها الخاص. الدعوة لم تُنشر.");
+  var key = await sbAccessToken();
+  if (!key) throw new Error("عدّاد الضيوف المجاني محتاج تسجيل دخول الإدارة بالإيميل في تبويب «آراء العملاء» عشان ينشئ لوحة كل نسخة بكودها الخاص. الدعوة لم تُنشر.");
   var slugs = [order.slug];
   if (order.whatsapp2) slugs.push(order.slug + "-bride");
   var p = String(order.date).split("-");
@@ -2669,8 +2765,8 @@ window.createRsvpDashboards = async function(order){
   return out;
 };
 window.createGuestAlbum = async function(order, existingSecret){
-  var key = sbServiceKey();
-  if (!key) throw new Error("ألبوم صور الضيوف محتاج مفتاح Supabase السري: الصقه مرة واحدة في تبويب «آراء العملاء» وبعدين أعد الإنشاء. الدعوة لم تُنشر.");
+  var key = await sbAccessToken();
+  if (!key) throw new Error("ألبوم صور الضيوف محتاج تسجيل دخول الإدارة بالإيميل في تبويب «آراء العملاء» وبعدين أعد الإنشاء. الدعوة لم تُنشر.");
   var secret = existingSecret || window.makeAfrahnaSecret();
   var p = String(order.date).split("-");
   var close = new Date(Date.UTC(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10)+7, 21, 59, 59));
@@ -2685,8 +2781,8 @@ window.createGuestAlbum = async function(order, existingSecret){
 };
 el("gpExtendBtn").addEventListener("click", async function(){
   var slug = el("gp-extend-slug").value.trim(), days = parseInt(el("gp-extend-days").value, 10) || 7;
-  var key = sbServiceKey(), st = el("gpExtendState");
-  if (!slug || !key){ st.textContent = "اكتب الـ slug واتأكد إن مفتاح Supabase السري محفوظ."; return; }
+  var key = await sbAccessToken(), st = el("gpExtendState");
+  if (!slug || !key){ st.textContent = "اكتب الـ slug وسجّل دخول الإدارة بالإيميل الأول."; return; }
   var close = new Date(Date.now() + days * 86400000);
   var r = await fetch(sbBase() + "/rest/v1/guest_albums?slug=eq." + encodeURIComponent(slug), {
     method: "PATCH", headers: Object.assign(sbHeaders(key), { "Prefer": "return=representation" }),
@@ -2695,7 +2791,7 @@ el("gpExtendBtn").addEventListener("click", async function(){
   var data = r.ok ? await r.json() : [];
   st.textContent = (r.ok && data.length)
     ? "اتمدد ألبوم " + slug + " لحد " + close.toLocaleDateString("ar-EG") + " ✓"
-    : "تعذّر التمديد — اتأكد من الـ slug والمفتاح.";
+    : "تعذّر التمديد — اتأكد من الـ slug وتسجيل دخول الإدارة.";
 });
 
 /* تبويبات RSVP/الآراء: تعبئة slug آخر دعوة + تحميل الآراء أول مرة */
