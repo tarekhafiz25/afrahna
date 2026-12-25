@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<meta name="afrahna-version" content="20261225-contrast1" />
 <script>/* LUXURY: restore dark before paint */try{if(localStorage.getItem("afrahna_store_dark")==="1")document.documentElement.dataset.luxDark="1";}catch(e){}</script>
 <meta name="description" content="دعوات تفاعلية فاخرة بعشرة ألوان لست مناسبات: زفاف وخطوبة وتخرج وإجازة قرآن وسبوع وعيد ميلاد، مع معاينة فورية باسمك قبل الدفع. دعوة الزفاف 299 جنيه بدل 350، وباقي المناسبات 149 جنيه بدل 249." />
 <link rel="icon" href="assets/icon-192.png" />
@@ -999,6 +1000,85 @@ details.simple-more[open]>summary{border-color:#8fce9f;background:#eaf7ec}
 input[type="date"],input[type="time"]{direction:ltr!important;text-align:left!important;unicode-bidi:isolate}
 @media (prefers-reduced-motion: reduce){.simple-step-body{animation:none}legend .simple-chevron,.simple-nav .simple-next,.simple-prev{transition:none}}
 @media(max-width:640px){body{font-size:17px}.hero-grid{gap:18px}.simple-progress{top:56px}.form-shell{padding:16px 12px}fieldset{padding:16px 12px}}
+</style>
+
+<style id="afrahna-contrast-fix">
+/* Contrast audit 2026-12-25: every box pairs background with opposite readable text (>=4.5:1 for body text). */
+/* Light: simple-flow boxes are light, so force dark text (they previously inherited dark-mode ink). */
+.simple-progress,.recipient-card,details.simple-more>summary,fieldset{background-color:#FFFFFF;color:#17301F}
+.simple-progress small,.recipient-card span{color:#47604F}
+.simple-total{color:#0A6B34}
+.recipient-card:has(input:checked),details.simple-more[open]>summary{background-color:#EAF7EC;color:#17301F}
+.simple-prev{background-color:#FFFFFF;color:#0A6B34}
+.play-btn.playing{background-color:#F7EFDB;color:#17301F}
+/* Dark: simple redesign must not keep white boxes / light body gradient. */
+html[data-lux-dark="1"]{--danger:#FFB4AB;--vf:#FF8A80}
+html[data-lux-dark="1"] body{background:linear-gradient(180deg,#0C1F16 0%,#0E2A44 48%,#0C1F16 100%);color:#EAF7EC}
+html[data-lux-dark="1"] .simple-progress,
+html[data-lux-dark="1"] .recipient-card,
+html[data-lux-dark="1"] details.simple-more>summary,
+html[data-lux-dark="1"] fieldset{background-color:#16301F;color:#EAF7EC;border-color:#2A5A3C}
+html[data-lux-dark="1"] .simple-progress small,
+html[data-lux-dark="1"] .recipient-card span,
+html[data-lux-dark="1"] .field-hint,
+html[data-lux-dark="1"] .field-note,
+html[data-lux-dark="1"] .o-desc,
+html[data-lux-dark="1"] .t-desc,
+html[data-lux-dark="1"] .r-desc,
+html[data-lux-dark="1"] .a-desc{color:#C7E3CE}
+html[data-lux-dark="1"] .simple-total{color:#7BE495}
+html[data-lux-dark="1"] .recipient-card:has(input:checked),
+html[data-lux-dark="1"] details.simple-more[open]>summary,
+html[data-lux-dark="1"] fieldset.simple-open{background-color:#173D27;color:#EAF7EC;border-color:#35C26E}
+html[data-lux-dark="1"] .simple-prev{background-color:#16301F;color:#EAF7EC}
+html[data-lux-dark="1"] .form-shell,
+html[data-lux-dark="1"] .step,
+html[data-lux-dark="1"] .tpl-card,
+html[data-lux-dark="1"] .feature,
+html[data-lux-dark="1"] .ex-card,
+html[data-lux-dark="1"] .review-card,
+html[data-lux-dark="1"] .reviews-empty,
+html[data-lux-dark="1"] .faq details,
+html[data-lux-dark="1"] .guest-step,
+html[data-lux-dark="1"] .ba-card,
+html[data-lux-dark="1"] .lux-occ,
+html[data-lux-dark="1"] .lux-work,
+html[data-lux-dark="1"] .custom-card,
+html[data-lux-dark="1"] .payment,
+html[data-lux-dark="1"] .pay-option,
+html[data-lux-dark="1"] .vf-box,
+html[data-lux-dark="1"] .summary,
+html[data-lux-dark="1"] .pay-bill{background-color:#16301F;color:#EAF7EC}
+html[data-lux-dark="1"] .occ-option,
+html[data-lux-dark="1"] .tpl-option,
+html[data-lux-dark="1"] .radio-row,
+html[data-lux-dark="1"] .addon-row,
+html[data-lux-dark="1"] .pay-mode-box,
+html[data-lux-dark="1"] .photo-note{background-color:#0F2A1B;color:#EAF7EC}
+html[data-lux-dark="1"] .occ-option:has(input:checked),
+html[data-lux-dark="1"] .tpl-option:has(input:checked),
+html[data-lux-dark="1"] .radio-row:has(input:checked),
+html[data-lux-dark="1"] .addon-row:has(input.a-check:checked),
+html[data-lux-dark="1"] .fixed-row,
+html[data-lux-dark="1"] .lux-occ.lux-selected{background-color:#173D27;color:#EAF7EC}
+html[data-lux-dark="1"] .field input,
+html[data-lux-dark="1"] .field textarea,
+html[data-lux-dark="1"] .field select{background-color:#0F2A1B;color:#EAF7EC;border-color:#2A5A3C}
+html[data-lux-dark="1"] .field input::placeholder,
+html[data-lux-dark="1"] .field textarea::placeholder{color:#A9CBB2;opacity:1}
+html[data-lux-dark="1"] .field select option{background-color:#0F2A1B;color:#EAF7EC}
+html[data-lux-dark="1"] .field-error,
+html[data-lux-dark="1"] .field label .req{color:#FFB4AB}
+html[data-lux-dark="1"] .edit-banner{background-color:#14324A;color:#EAF7EC}
+html[data-lux-dark="1"] .lux-price-card:not(.featured){background:linear-gradient(180deg,#16301F,#173D27);color:#EAF7EC}
+html[data-lux-dark="1"] .lux-compare-wrap{background-color:#16301F;color:#EAF7EC}
+html[data-lux-dark="1"] .lux-compare thead th{background:#173D27;color:#EAF7EC}
+html[data-lux-dark="1"] .chip,
+html[data-lux-dark="1"] .strip-item,
+html[data-lux-dark="1"] .lux-share-links a{background-color:#16301F;color:#EAF7EC}
+html[data-lux-dark="1"] .btn-ghost,
+html[data-lux-dark="1"] .copy-summary-btn{color:#EAF7EC}
+html[data-lux-dark="1"] .play-btn.playing{background-color:#F7EFDB;color:#17301F}
 </style>
 <style id="afrahna-gold-buttons">/* Golden frame on every button site-wide */button,.btn,input[type="button"],input[type="submit"],input[type="reset"],a.btn,[role="button"]{border:2px solid #C9A227!important;box-sizing:border-box}button:focus-visible,.btn:focus-visible,input[type="button"]:focus-visible,input[type="submit"]:focus-visible,a.btn:focus-visible,[role="button"]:focus-visible{outline:3px solid #8A6D1F!important;outline-offset:2px}</style>
 </head>
