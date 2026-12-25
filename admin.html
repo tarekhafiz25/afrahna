@@ -125,23 +125,26 @@ html,body{overflow-x:hidden}
 <style id="afrahna-admin-inputs">input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],input[type=time],input[type=password],select,textarea{background:#fff!important;color:#000!important;-webkit-text-fill-color:#000!important;font-weight:700!important}input::placeholder,textarea::placeholder{color:#333!important;-webkit-text-fill-color:#333!important;font-weight:700!important;opacity:1}input:-webkit-autofill{-webkit-text-fill-color:#000!important;box-shadow:0 0 0 1000px #fff inset!important}</style><style id="afrahna-pending-reviews">.pending-review-card{background:linear-gradient(160deg,#fff,#F2FBF0 60%,#FFF6E0)!important;color:#17301F!important;border:2px solid #C9A227!important;border-radius:20px!important;padding:20px!important;box-shadow:0 12px 30px rgba(14,124,62,.16)}.pending-review-card .stars{color:#B8860B;font-size:22px}.pending-review-text{background:#fff;color:#000;border:2px solid #C9A227;border-radius:16px;padding:16px;margin:12px 0;font-weight:700;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere}.pending-review-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}.pending-review-actions button{min-height:52px;padding:12px 22px;font-size:1.05rem;font-weight:900}.pending-review-approve{background:linear-gradient(145deg,#0E7C3E,#0A6B34)!important;color:#fff!important;flex:1 1 220px}@media(max-width:560px){.pending-review-actions button{flex:1 1 100%}}.pending-review-photo{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #C9A227;display:block;margin:12px auto}.pending-review-avatar{width:96px;height:96px;border-radius:50%;overflow:hidden;border:3px solid #C9A227;margin:12px auto}.pending-review-avatar svg{width:100%;height:100%;display:block}.duplicate-flag{background:#FDECEA;color:#7A0C16;border:2px solid #D92B2B;border-radius:12px;padding:10px;font-weight:900;margin:10px 0}.pending-invite-photo{width:100%;max-height:240px;object-fit:cover;border-radius:16px;border:2px solid #C9A227;margin:10px 0}.review-admin-tools{background:#fff;color:#000;border:2px solid #C9A227;border-radius:16px;padding:14px;margin-top:12px}.review-admin-tools label{font-weight:900}.review-admin-tools textarea{width:100%;min-height:90px;background:#fff!important;color:#000!important;font-weight:700!important}</style></head>
 <body>
 
-<!-- ================= بوابة دخول الإدارة بالإيميل ================= -->
+<!-- ================= بوابة دخول الإدارة ================= -->
 <div id="gateView" class="wrap">
   <h1 class="brand">إدارة <b>أفراحنا</b> 🔐</h1>
   <p class="sub">صفحة خاصة بصاحب المنصة فقط — إنشاء الدعوات وإدارة العملاء والتقييمات</p>
-  <div class="card">
-    <h2>دخول الإدارة بالإيميل</h2>
-    <p class="note">ادخل بإيميل المدير وكلمة السر من أي جهاز. بعد الدخول كل التبويبات — ومنها التقييمات — هتفتح على طول من غير كلمة سر تانية.</p>
-    <form id="gateForm">
-      <label class="f" for="sb-email">إيميل المدير</label>
-      <input type="email" id="sb-email" autocomplete="username" value="tarekhafiz25@gmail.com" readonly dir="ltr">
-      <label class="f" for="sb-password">كلمة السر</label>
-      <input type="password" id="sb-password" autocomplete="current-password" placeholder="كلمة السر" dir="ltr">
-      <div class="center"><button class="btn btn-gold" type="submit" id="sbLoginBtn">🔐 دخول الإدارة</button></div>
-      <div class="err" id="gateErr"></div>
-    </form>
-    <div class="center" style="margin-top:14px"><button class="btn btn-ghost btn-sm" id="sbMagicBtn" type="button">✉️ أول مرة / نسيت كلمة السر: ابعت رابط دخول</button></div>
-    <p class="note">أول مرة: اضغط «ابعت رابط دخول»، افتح الرابط من إيميلك على نفس الجهاز، وبعد الدخول عيّن كلمة سر من «تغيير كلمة السر» جوه الإدارة.</p>
+  <div class="card" style="text-align:center">
+    <h2>دخول الإدارة</h2>
+    <p class="note">اضغط الزر واختر حساب جوجل الخاص بالإدارة. لو الحساب صحيح هتدخل على طول، وكل التبويبات — ومنها التقييمات — هتفتح من غير كلمة سر تانية.</p>
+    <div class="center"><button class="btn btn-gold" type="button" id="sbGoogleBtn" style="min-height:60px;padding:14px 30px;font-size:1.15rem;font-weight:900;width:100%;max-width:420px">الدخول بحساب جوجل</button></div>
+    <div class="err" id="gateErr"></div>
+    <details style="margin-top:18px;text-align:right">
+      <summary style="cursor:pointer;font-weight:900;min-height:48px">دخول احتياطي</summary>
+      <form id="gateForm">
+        <label class="f" for="sb-email">البريد الإلكتروني</label>
+        <input type="email" id="sb-email" autocomplete="username" placeholder="اكتب بريد الإدارة" dir="ltr">
+        <label class="f" for="sb-password">كلمة السر</label>
+        <input type="password" id="sb-password" autocomplete="current-password" placeholder="كلمة السر" dir="ltr">
+        <div class="center"><button class="btn btn-ghost" type="submit" id="sbLoginBtn">دخول احتياطي</button></div>
+      </form>
+      <div class="center" style="margin-top:10px"><button class="btn btn-ghost btn-sm" id="sbMagicBtn" type="button">✉️ ابعت رابط دخول للبريد المكتوب</button></div>
+    </details>
   </div>
 </div>
 
@@ -196,10 +199,10 @@ html,body{overflow-x:hidden}
 <!-- ================= تغيير كلمة سر الإيميل ================= -->
 <div id="passView" class="wrap hidden">
   <h1 class="brand">إدارة <b>أفراحنا</b> 🔐</h1>
-  <p class="sub">تعيين / تغيير كلمة سر دخول الإدارة بالإيميل</p>
+  <p class="sub">تعيين / تغيير كلمة سر الدخول الاحتياطي</p>
   <div class="card">
     <h2>كلمة سر الإدارة</h2>
-    <p class="note">دي كلمة سر الدخول بالإيميل من أي جهاز (10 حروف على الأقل). بعد حفظها، الدخول الجاي هيبقى بالإيميل وكلمة السر دي على طول.</p>
+    <p class="note">دي كلمة سر الدخول الاحتياطي من أي جهاز (10 حروف على الأقل). الدخول الأساسي بزر جوجل.</p>
     <label class="f" for="sb-new-password">كلمة السر الجديدة</label>
     <input type="password" id="sb-new-password" autocomplete="new-password" placeholder="10 حروف على الأقل" dir="ltr">
     <div class="center">
@@ -261,10 +264,12 @@ html,body{overflow-x:hidden}
   <div class="topbar">
     <h1 class="brand" style="text-align:right;margin:0">إدارة <b>أفراحنا</b></h1>
     <div>
-      <span class="note" id="ownerEmailText" dir="ltr"></span>
       <button class="btn btn-ghost btn-sm" id="changePassBtn" type="button">🔐 تغيير كلمة السر</button>
       <button class="btn btn-ghost btn-sm" id="changeTokenBtn" type="button">🔑 إعدادات النشر</button>
+      <span class="af-status" id="afRoleBadge">الصلاحية: —</span>
+      <button class="btn btn-ghost btn-sm" id="afNotifyBtn" type="button">🔔 الإشعارات <span id="afNotifyCount"></span></button>
       <button class="btn btn-ghost btn-sm" id="sbLogoutBtn" type="button">تسجيل خروج</button>
+      <button class="btn btn-ghost btn-sm" id="sbLogoutAllBtn" type="button">خروج من كل الأجهزة</button>
     </div>
   </div>
 
@@ -279,6 +284,7 @@ html,body{overflow-x:hidden}
     <button type="button" data-tab="list">📋 الدعوات والإحصائيات</button>
     <button type="button" data-tab="rsvp">✅ تأكيدات الحضور</button>
     <button type="button" data-tab="reviews">⭐ آراء العملاء</button>
+    <button type="button" data-tab="security">🔐 الأمان والإشعارات</button>
   </nav>
 
   <!-- ========== تبويب إنشاء دعوة ========== -->
@@ -670,10 +676,63 @@ html,body{overflow-x:hidden}
     </div>
     <div class="card">
       <h2>💾 نسخة احتياطية</h2>
-      <p class="note">زرار واحد بينزّل ملف JSON فيه: العملاء + أكواد الخصم (من المستودع الخاص) + آراء العملاء + حالات الطلبات (من المستودع العام). ⚠️ الملف فيه بيانات عملاء خاصة — احفظه في مكان آمن وما تبعتهوش لحد. الموقع ثابت فمفيش نسخ احتياطي مجدول تلقائيًا؛ النسخة بتتعمل لما تدوس الزرار بس.</p>
+      <p class="note">زرار واحد بينزّل ملف JSON فيه: العملاء + أكواد الخصم (من المستودع الخاص) + آراء العملاء + حالات الطلبات (من المستودع العام). ⚠️ الملف فيه بيانات عملاء خاصة — احفظه في مكان آمن وما تبعتهوش لحد. وفي تبويب «الأمان والإشعارات» نسخة Supabase تلقائية للطلبات والتقييمات عند الدخول لو عدّى ٢٤ ساعة.</p>
       <div id="backupState" class="note"></div>
       <div class="center"><button class="btn btn-gold" id="backupBtn" type="button">⬇️ تنزيل نسخة احتياطية الآن</button></div>
       <div class="err" id="backupErr"></div>
+    </div>
+  </section>
+
+  <!-- ========== تبويب الأمان والإشعارات ========== -->
+  <section id="tab-security" class="hidden">
+    <div class="card">
+      <h2>🔎 بحث سريع</h2>
+      <p class="note">ابحث برقم موبايل العميل أو كود الطلب أو الاسم في الطلبات والتقييمات.</p>
+      <div class="af-orders-tools"><label>البحث<input type="search" id="afQuickSearch" placeholder="AFR-… أو 01… أو اسم العميل" autocomplete="off"></label></div>
+      <div class="center"><button class="btn btn-gold" id="afQuickSearchBtn" type="button">بحث</button></div>
+      <div id="afQuickResults"></div>
+    </div>
+    <div class="card">
+      <h2>🔔 إشعارات الإدارة</h2>
+      <p class="note">طلب جديد، تقييم جديد، أو محاولة دخول من حساب غير مصرح — بتظهر هنا أول ما تفتح الإدارة وبتتحدث كل دقيقة.</p>
+      <div id="afNotifyState" class="note">جارٍ التحميل…</div>
+      <div id="afNotifyList"></div>
+      <div class="center"><button class="btn btn-ghost" id="afNotifyReadBtn" type="button">تعليم الكل كمقروء</button></div>
+    </div>
+    <div class="card">
+      <h2>🛠️ وضع الصيانة وقفل الخمول</h2>
+      <label class="checkline"><input type="checkbox" id="afMaintenanceChk"><span><b>إيقاف الطلبات مؤقتًا (وضع الصيانة)</b></span></label>
+      <label class="f" for="afMaintenanceMsg">رسالة الصيانة للعميل</label>
+      <textarea id="afMaintenanceMsg" rows="3"></textarea>
+      <div class="row2"><div><label class="f" for="afIdleMinutes">قفل الإدارة بعد خمول (دقيقة)</label>
+      <input type="number" id="afIdleMinutes" min="2" max="240" value="15"></div></div>
+      <div class="center" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-gold" id="afMaintenanceSaveBtn" type="button">حفظ وضع الصيانة</button>
+        <button class="btn btn-ghost" id="afIdleSaveBtn" type="button">حفظ قفل الخمول</button>
+      </div>
+      <div id="afSecurityState" class="note"></div>
+    </div>
+    <div class="card" id="afRolesCard">
+      <h2>👥 الصلاحيات</h2>
+      <p class="note">مالك: كل حاجة وإدارة الصلاحيات. مشرف: تشغيل واعتماد وتعديل. مشاهد: قراءة بس. الحساب لازم يدخل بجوجل/الدخول الاحتياطي بنفس الإيميل المكتوب هنا.</p>
+      <div id="afAdminsList"></div>
+      <div class="row2">
+        <div><label class="f" for="afRoleEmail">إيميل الحساب</label><input type="email" id="afRoleEmail" dir="ltr" placeholder="name@example.com"></div>
+        <div><label class="f" for="afRoleSelect">الصلاحية</label><select id="afRoleSelect"><option value="viewer">مشاهد فقط</option><option value="admin">مشرف</option><option value="owner">مالك</option></select></div>
+      </div>
+      <label class="checkline"><input type="checkbox" id="afRoleActive" checked><span>الحساب مفعّل</span></label>
+      <div class="center"><button class="btn btn-gold" id="afRoleSaveBtn" type="button">حفظ الصلاحية</button></div>
+    </div>
+    <div class="card">
+      <h2>💾 نسخة احتياطية تلقائية (طلبات + تقييمات)</h2>
+      <p class="note">عند دخول الإدارة، لو عدّى أكتر من ٢٤ ساعة على آخر نسخة، بتنزل نسخة JSON تلقائيًا من Supabase فيها الطلبات والتقييمات والإشعارات وسجل الدخول. احفظها في مكان آمن.</p>
+      <div id="afAutoBackupState" class="note"></div>
+      <div class="center"><button class="btn btn-gold" id="afSupabaseBackupBtn" type="button">⬇️ تنزيل نسخة Supabase الآن</button></div>
+    </div>
+    <div class="card">
+      <h2>🧾 سجل الدخول</h2>
+      <p class="note">آخر دخول ناجح أو محاولة مرفوضة، بالوقت والجهاز.</p>
+      <div id="afLoginLog"></div>
     </div>
   </section>
 
@@ -987,7 +1046,186 @@ function ogTexts(order, namesAr, dateText){
   return { title: _escHtml(title), description: _escHtml(desc) };
 }
 
-var QR_TEMPLATE = "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>QR — %%NAMES%%</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;800&display=swap\" rel=\"stylesheet\">\n<style>\n  body { font-family:'Cairo',sans-serif; background:#fdfaf2; color:#3d2c10; text-align:center; padding:34px 16px; }\n  .card { max-width:520px; margin:0 auto; background:#fff; border:2px solid #d4af37; border-radius:20px; padding:30px 22px 26px; }\n  h1 { font-family:'Amiri',serif; font-size:30px; color:#8a6d1f; margin:0 0 4px; }\n  .date { color:#8a764f; margin-bottom:18px; }\n  .sym { width:54px; margin:0 auto 12px; color:#b8912f; }\n  .sym svg { width:100%; height:auto; display:block; }\n  #qr svg { width:min(76vw,380px); height:auto; }\n  .url { direction:ltr; font-size:13.5px; color:#6b5a33; word-break:break-all; margin-top:16px; }\n  .hint { margin-top:8px; font-size:15px; }\n  button { font-family:inherit; margin-top:20px; background:linear-gradient(160deg,#e9cd6d,#b8912f); border:2px solid #C9A227; color:#241a02; font-weight:800; font-size:16px; padding:12px 34px; border-radius:999px; cursor:pointer; }\n  @media print { button { display:none; } body { background:#fff; } }\n</style>\n</head>\n<body>\n  <div class=\"card\">\n    <h1>%%NAMES%%</h1>\n    <div class=\"date\">%%DATE_TEXT%%</div>\n    <div class=\"sym\">%%SYMBOL%%</div>\n    <div id=\"qr\"></div>\n    <div class=\"hint\">امسح الكود بكاميرا الموبايل لفتح الدعوة</div>\n    <div class=\"url\">%%URL%%</div>\n    <button onclick=\"window.print()\">طباعة</button>\n  </div>\n  <script src=\"../assets/qrcode.js\"><\/script>\n  <script>\n    var qr = qrcode(0, 'M');\n    qr.addData('%%URL%%');\n    qr.make();\n    document.getElementById('qr').innerHTML = qr.createSvgTag(6, 14);\n  <\/script>\n</body>\n</html>\n";
+var QR_TEMPLATE = "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>QR — %%NAMES%%</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;800&display=swap\" rel=\"stylesheet\">\n<style>\n  body { font-family:'Cairo',sans-serif; background:#fdfaf2; color:#3d2c10; text-align:center; padding:34px 16px; }\n  .card { max-width:520px; margin:0 auto; background:#fff; border:2px solid #d4af37; border-radius:20px; padding:30px 22px 26px; }\n  h1 { font-family:'Amiri',serif; font-size:30px; color:#8a6d1f; margin:0 0 4px; }\n  .date { color:#8a764f; margin-bottom:18px; }\n  .sym { width:54px; margin:0 auto 12px; color:#b8912f; }\n  .sym svg { width:100%; height:auto; display:block; }\n  #qr svg { width:min(76vw,380px); height:auto; }\n  .url { direction:ltr; font-size:13.5px; color:#6b5a33; word-break:break-all; margin-top:16px; }\n  .hint { margin-top:8px; font-size:15px; }\n  button { font-family:inherit; margin-top:20px; background:linear-gradient(160deg,#e9cd6d,#b8912f); border:2px solid #C9A227; color:#241a02; font-weight:800; font-size:16px; padding:12px 34px; border-radius:999px; cursor:pointer; }\n  @media print { button { display:none; } body { background:#fff; } }\n</style>\n</head>\n<body>\n  <div class=\"card\">\n    <h1>%%NAMES%%</h1>\n    <div class=\"date\">%%DATE_TEXT%%</div>\n    <div class=\"sym\">%%SYMBOL%%</div>\n    <div id=\"qr\"></div>\n    <div class=\"hint\">امسح الكود بكاميرا الموبايل لفتح الدعوة</div>\n    <div class=\"url\">%%URL%%</div>\n    <button onclick=\"window.print()\">طباعة</button>\n  </div>\n  <script src=\"../assets/qrcode.js\"><\/script>\n  <script>\n    var qr = qrcode(0, 'M');\n    qr.addData('%%URL%%');\n    qr.make();\n    document.getElementById('qr').innerHTML = qr.createSvgTag(6, 14);\n  <\/script>\n
+<script>
+"use strict";
+/* ===== Admin proposals: security/notifications/search/maintenance/backup ===== */
+var AF_ROLE_LABELS={owner:"مالك",admin:"مشرف",viewer:"مشاهد فقط"};
+var afDash=null, afIdleTimer=null, afIdleMinutes=15, afSecurityLoaded=false;
+function afDeviceLabel(){
+  var ua=navigator.userAgent||"";
+  var kind=/Android/i.test(ua)?"أندرويد":/iPhone|iPad/i.test(ua)?"آيفون/آيباد":/Windows/i.test(ua)?"ويندوز":/Mac/i.test(ua)?"ماك":"جهاز";
+  var browser=/Edg\//.test(ua)?"Edge":/Chrome\//.test(ua)?"Chrome":/Firefox\//.test(ua)?"Firefox":/Safari\//.test(ua)?"Safari":"متصفح";
+  return kind+" — "+browser+" — "+screen.width+"×"+screen.height;
+}
+async function afSecurityRpc(name,body){
+  var token=await sbAccessToken();
+  if(!token)throw new Error("سجّل دخول الإدارة الأول.");
+  var r=await fetch(sbBase()+"/rest/v1/rpc/"+name,{method:"POST",headers:sbHeaders(token),body:JSON.stringify(body||{})});
+  var data=await r.json().catch(function(){return {};});
+  if(!r.ok)throw new Error((data&&(data.message||data.hint))||("HTTP "+r.status));
+  return data;
+}
+function afApplyRoleUI(role){
+  var badge=el("afRoleBadge"); if(badge)badge.textContent="الصلاحية: "+(AF_ROLE_LABELS[role]||role||"—");
+  var viewer=role==="viewer";
+  document.body.classList.toggle("af-viewer",viewer);
+  if(viewer){
+    Array.prototype.forEach.call(document.querySelectorAll("#appView button"),function(b){
+      var t=b.textContent||"";
+      if(/موافق|رفض|حذف|حفظ|إنشاء|نشر|تمديد|اعتماد|تأكيد الدفع|تغيير الحالة/.test(t))b.disabled=true;
+    });
+    toast("داخل بصلاحية مشاهد فقط — القراءة بس، والتعديل مقفول من السيرفر كمان.");
+  }
+  var roles=el("afRolesCard"); if(roles)roles.style.display=role==="owner"?"":"none";
+}
+function afResetIdle(){
+  if(!ownerSession())return;
+  clearTimeout(afIdleTimer);
+  afIdleTimer=setTimeout(async function(){
+    var token=await sbAccessToken().catch(function(){return "";});
+    if(token){try{await sbAuthRequest("/auth/v1/logout",{},token);}catch(e){}}
+    sbClearSession(); showView("gate");
+    showErr("gateErr","الإدارة اتقفلت تلقائيًا بعد "+afIdleMinutes+" دقيقة خمول. ادخل بحساب جوجل تاني.");
+  },Math.max(2,afIdleMinutes)*60000);
+}
+["click","keydown","touchstart","mousemove"].forEach(function(ev){
+  document.addEventListener(ev,function(){if(!el("appView").classList.contains("hidden"))afResetIdle();},{passive:true});
+});
+function afRenderSecurity(d){
+  afDash=d; afApplyRoleUI(d.role);
+  var st=d.settings||{};
+  afIdleMinutes=st.idle_lock_minutes||15; afResetIdle();
+  el("afMaintenanceChk").checked=!!st.maintenance_enabled;
+  el("afMaintenanceMsg").value=st.maintenance_message||"";
+  el("afIdleMinutes").value=afIdleMinutes;
+  var unread=d.unread_notifications||0;
+  el("afNotifyCount").textContent=unread?("("+unread+")"):"";
+  el("afNotifyState").textContent=unread?("🔔 عندك "+unread+" إشعار جديد"):"مفيش إشعارات جديدة ✓";
+  var list=el("afNotifyList"); list.innerHTML="";
+  (d.notifications||[]).forEach(function(n){
+    var div=document.createElement("div"); div.className="af-order-card";
+    div.innerHTML="<b></b><div class='af-order-meta'></div>";
+    div.querySelector("b").textContent=(n.is_read?"":"🔔 ")+(n.title||"");
+    div.querySelector(".af-order-meta").textContent=(n.body||"")+(n.ref_code?" — "+n.ref_code:"")+" — "+afDate(n.created_at);
+    list.appendChild(div);
+  });
+  var admins=el("afAdminsList"); admins.innerHTML="";
+  (d.admins||[]).forEach(function(x){
+    var div=document.createElement("div"); div.className="af-order-card";
+    div.textContent=x.email+" — "+(AF_ROLE_LABELS[x.role]||x.role)+(x.is_active?" — مفعّل":" — موقوف");
+    admins.appendChild(div);
+  });
+  var log=el("afLoginLog"); log.innerHTML="";
+  (d.login_log||[]).forEach(function(x){
+    var div=document.createElement("div"); div.className="af-order-card";
+    div.textContent=(x.success?"✅ دخول ناجح":"⛔ محاولة مرفوضة")+" — "+x.actor_email+
+      (x.role?" ("+(AF_ROLE_LABELS[x.role]||x.role)+")":"")+" — "+afDate(x.created_at)+" — "+(x.device||"");
+    log.appendChild(div);
+  });
+  var last=""; try{last=localStorage.getItem("afrahna_supabase_backup_at")||"";}catch(e){}
+  el("afAutoBackupState").textContent=last?("آخر نسخة Supabase: "+last.slice(0,16).replace("T"," ")):"لسه ما اتعملتش نسخة Supabase من الجهاز ده.";
+}
+async function afLoadSecurity(){
+  try{var d=await afSecurityRpc("afrahna_admin_dashboard",{}); afRenderSecurity(d); return d;}
+  catch(e){el("afNotifyState").textContent="تعذّر تحميل الأمان والإشعارات: "+e.message; return null;}
+}
+async function afDownloadSupabaseBackup(auto){
+  var data=await afSecurityRpc("afrahna_admin_backup",{});
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="afrahna-supabase-backup-"+new Date().toISOString().slice(0,10)+".json"; a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  try{localStorage.setItem("afrahna_supabase_backup_at",new Date().toISOString());}catch(e){}
+  toast(auto?"نزلت النسخة الاحتياطية التلقائية ✓ احفظها في مكان آمن":"نزلت نسخة Supabase ✓");
+}
+async function afSecurityInit(){
+  if(afSecurityLoaded||!ownerSession())return; afSecurityLoaded=true;
+  var d=await afLoadSecurity(); if(!d)return;
+  if(d.unread_notifications)toast("🔔 عندك "+d.unread_notifications+" إشعار جديد في الإدارة");
+  var last=0; try{last=Date.parse(localStorage.getItem("afrahna_supabase_backup_at")||"")||0;}catch(e){}
+  if(d.settings&&d.settings.auto_backup_enabled&&d.role!=="viewer"&&Date.now()-last>86400000){
+    try{await afDownloadSupabaseBackup(true);}catch(e){}
+  }
+  setInterval(function(){if(ownerSession()&&!el("appView").classList.contains("hidden"))afLoadSecurity();},60000);
+}
+window.afSecurityOpen=function(){afLoadSecurity();};
+var _enterApp=enterApp;
+enterApp=function(){_enterApp(); if(ownerSession()){afResetIdle(); afSecurityInit();}};
+/* Log every gate verification (success or denied) with device/time. */
+var _sbVerifyAdmin=sbVerifyAdmin;
+sbVerifyAdmin=async function(session){
+  var verified=await _sbVerifyAdmin(session);
+  try{
+    await fetch(sbBase()+"/rest/v1/rpc/afrahna_log_login",{method:"POST",
+      headers:sbHeaders(session.access_token),body:JSON.stringify({p_device:afDeviceLabel()})});
+  }catch(e){}
+  return verified;
+};
+el("afNotifyBtn").addEventListener("click",function(){
+  document.querySelector('button[data-tab="security"]').click();
+});
+el("afNotifyReadBtn").addEventListener("click",async function(){
+  try{await afSecurityRpc("afrahna_admin_mark_notifications_read",{}); await afLoadSecurity(); toast("اتعلمت الإشعارات كمقروءة ✓");}
+  catch(e){toast("تعذّر: "+e.message);}
+});
+el("afMaintenanceSaveBtn").addEventListener("click",async function(){
+  try{
+    await afSecurityRpc("afrahna_admin_set_maintenance",
+      {p_enabled:el("afMaintenanceChk").checked,p_message:el("afMaintenanceMsg").value});
+    el("afSecurityState").textContent=el("afMaintenanceChk").checked?"وضع الصيانة شغال — الطلبات واقفة والرسالة ظاهرة للعميل ✓":"وضع الصيانة واقف — الطلبات شغالة ✓";
+    await afLoadSecurity();
+  }catch(e){el("afSecurityState").textContent="تعذّر حفظ الصيانة: "+e.message;}
+});
+el("afIdleSaveBtn").addEventListener("click",async function(){
+  try{
+    afIdleMinutes=await afSecurityRpc("afrahna_admin_set_idle_lock",
+      {p_minutes:parseInt(el("afIdleMinutes").value,10)||15});
+    afResetIdle(); el("afSecurityState").textContent="قفل الخمول بقى بعد "+afIdleMinutes+" دقيقة ✓";
+  }catch(e){el("afSecurityState").textContent="تعذّر حفظ قفل الخمول: "+e.message;}
+});
+el("afRoleSaveBtn").addEventListener("click",async function(){
+  try{
+    await afSecurityRpc("afrahna_admin_manage_role",
+      {p_email:el("afRoleEmail").value,p_role:el("afRoleSelect").value,p_active:el("afRoleActive").checked});
+    toast("اتحفظت الصلاحية ✓"); await afLoadSecurity();
+  }catch(e){toast("تعذّر حفظ الصلاحية: "+e.message);}
+});
+el("afSupabaseBackupBtn").addEventListener("click",async function(){
+  try{await afDownloadSupabaseBackup(false); await afLoadSecurity();}
+  catch(e){toast("فشلت النسخة: "+e.message);}
+});
+async function afQuickSearch(){
+  var q=el("afQuickSearch").value.trim(), box=el("afQuickResults");
+  if(q.length<2){box.textContent="اكتب رقم أو كود أو اسم (حرفين على الأقل).";return;}
+  box.textContent="جارٍ البحث…";
+  try{
+    var d=await afSecurityRpc("afrahna_admin_quick_search",{p_query:q});
+    box.innerHTML="";
+    (d.orders||[]).forEach(function(o){
+      var div=document.createElement("div");div.className="af-order-card";
+      div.textContent="📦 "+o.order_code+" — "+o.customer_name+" — "+o.customer_phone+" — "+(AF_STATUS_LABELS[o.status]||o.status)+" — "+o.quoted_total_egp+" جنيه";
+      box.appendChild(div);
+    });
+    (d.reviews||[]).forEach(function(r){
+      var div=document.createElement("div");div.className="af-order-card";
+      div.textContent="⭐ تقييم "+r.name+" — "+(r.phone||"من غير رقم")+" — "+r.status+" — "+r.stars+" نجوم";
+      box.appendChild(div);
+    });
+    if(!(d.orders||[]).length&&!(d.reviews||[]).length)box.textContent="مفيش نتائج للبحث ده.";
+  }catch(e){box.textContent="تعذّر البحث: "+e.message;}
+}
+el("afQuickSearchBtn").addEventListener("click",afQuickSearch);
+el("afQuickSearch").addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();afQuickSearch();}});
+el("sbLogoutAllBtn").addEventListener("click",async function(){
+  if(!confirm("تسجيل الخروج من كل الأجهزة؟ هتحتاج تدخل بجوجل تاني على كل جهاز."))return;
+  var token=await sbAccessToken();
+  if(token){try{await sbAuthRequest("/auth/v1/logout?scope=global",{},token);}catch(e){}}
+  sbClearSession(); afSecurityLoaded=false; showView("gate");
+  showErr("gateErr","تم تسجيل الخروج من كل الأجهزة ✓ ادخل بحساب جوجل تاني.");
+});
+</script>
+</body>\n</html>\n";
 
 function storyVideoSection(order){
   var src = order.story_video_file || "";
@@ -1397,13 +1635,11 @@ function showView(name){
 }
 function ownerSession(){
   try { var x = JSON.parse(localStorage.getItem("afrahna_admin_session") || "null");
-    return (x && String(x.email || "").toLowerCase() === "tarekhafiz25@gmail.com" && x.access_token) ? x : null;
+    return (x && x.access_token && x.verified_role) ? x : null;
   } catch(e){ return null; }
 }
 function updateTokenBanner(){
   var b = el("tokenBanner"); if (b) b.classList.toggle("hidden", !!ghToken());
-  var o = el("ownerEmailText"); var sess = ownerSession();
-  if (o) o.textContent = sess ? sess.email : "";
 }
 function enterApp(){
   if (!ownerSession()){ showView("gate"); return; }
@@ -1418,7 +1654,6 @@ async function fetchVault(){
 }
 /* ================= كود الاسترجاع: شاشة الحفظ ================= */
 var OWNER_WHATSAPP_INTL = "201000783581";
-var OWNER_EMAIL = "tarekhafiz25@gmail.com";
 var recoveryToken = null; /* المفتاح المفكوك أثناء جلسة الاسترجاع — في الذاكرة بس */
 function recoveryCodeMessage(code){
   return "🔐 أفراحنا — كود استرجاع صفحة الإدارة\nالكود: " + code + "\n⚠️ الكود ده لوحده يقدر يعيّن كلمة سر جديدة لصفحة الإدارة — احفظه في مكان آمن، وما تشاركه مع أي حد أبدًا.";
@@ -1426,7 +1661,7 @@ function recoveryCodeMessage(code){
 function showRecoveryCode(code){
   el("recoveryCodeBig").textContent = code;
   el("codeWaBtn").href = "https://wa.me/" + OWNER_WHATSAPP_INTL + "?text=" + encodeURIComponent(recoveryCodeMessage(code));
-  el("codeMailBtn").href = "mailto:" + OWNER_EMAIL + "?subject=" + encodeURIComponent("أفراحنا — كود استرجاع صفحة الإدارة") + "&body=" + encodeURIComponent(recoveryCodeMessage(code));
+  el("codeMailBtn").href = "mailto:?subject=" + encodeURIComponent("أفراحنا — كود استرجاع صفحة الإدارة") + "&body=" + encodeURIComponent(recoveryCodeMessage(code));
   el("codeSavedChk").checked = false;
   el("codeContinueBtn").disabled = true;
   showView("code");
@@ -1571,13 +1806,14 @@ el("tabsBar").addEventListener("click", function(ev){
   var btn = ev.target.closest("button[data-tab]"); if (!btn) return;
   var name = btn.getAttribute("data-tab");
   Array.prototype.forEach.call(el("tabsBar").querySelectorAll("button"), function(b){ b.classList.toggle("on", b === btn); });
-  ["generate", "dashboard", "orders", "codes", "crm", "list", "rsvp", "reviews"].forEach(function(t){ el("tab-" + t).classList.toggle("hidden", t !== name); });
+  ["generate", "dashboard", "orders", "codes", "crm", "list", "rsvp", "reviews", "security"].forEach(function(t){ el("tab-" + t).classList.toggle("hidden", t !== name); });
   if (name === "dashboard" && window.ownerDashboardOpen) ownerDashboardOpen();
   if (name === "orders" && window.afrahnaOrdersOpen) afrahnaOrdersOpen();
   if (name === "codes" && !tabLoaded.codes){ tabLoaded.codes = true; codesLoad().then(renderCodes).catch(codesLoadError); }
   if (name === "crm" && !tabLoaded.crm){ tabLoaded.crm = true; crmLoad().then(renderCrm).catch(crmLoadError); }
   if (name === "list" && !tabLoaded.list){ tabLoaded.list = true; listLoad().catch(listLoadError); }
   if (name === "reviews" && window.sbLoadPending) sbLoadPending();
+  if (name === "security" && window.afSecurityOpen) afSecurityOpen();
 });
 
 /* ================= نموذج الإنشاء ================= */
@@ -2595,10 +2831,9 @@ el("reviewAddBtn").addEventListener("click", async function(){
 /* ===== إعدادات Supabase للتقييمات =====
    الصق هنا Project URL و anon public key من Supabase (Settings > API) — نفس القيم في index.html و review.html.
    مفتاح anon آمن للنشر لأن الصلاحيات مقيدة بـ RLS.
-   إشراف التقييمات وإنشاء الألبوم/العدّاد بجلسة Supabase Auth لإيميل المالك فقط،
+   إشراف التقييمات وإنشاء الألبوم/العدّاد بجلسة Supabase Auth للمدير فقط،
    والصلاحيات مقيدة بـ RLS. لا يوجد مفتاح service_role في الصفحة. */
 var AFRAHNA_SUPABASE = { url: "https://sftpjwvxuoptxffsnaez.supabase.co", anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNmdHBqd3Z4dW9wdHhmZnNuYWV6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMzk4MjYsImV4cCI6MjExMjcxNTgyNn0.R4-Tp4yJwYOTZOWMAVpOzaj2F6yARtZtEWe3Vb2kes4" };
-var SB_OWNER_EMAIL = "tarekhafiz25@gmail.com";
 var SB_SESSION_STORAGE = "afrahna_admin_session";
 try { localStorage.removeItem("afrahna_supabase_service_key"); } catch(e){}
 function sbSession(){
@@ -2606,11 +2841,29 @@ function sbSession(){
 }
 function sbSaveSession(data){
   if (!data || !data.access_token) return null;
-  var session = { access_token:data.access_token, refresh_token:data.refresh_token || "",
+  var prev = sbSession() || {};
+  var session = { access_token:data.access_token, refresh_token:data.refresh_token || prev.refresh_token || "",
     expires_at:data.expires_at || (Math.floor(Date.now()/1000) + (data.expires_in || 3600)),
-    email:(data.user && data.user.email) || SB_OWNER_EMAIL };
+    email:(data.user && data.user.email) || prev.email || "",
+    verified_role:data.verified_role || prev.verified_role || "" };
   try { localStorage.setItem(SB_SESSION_STORAGE, JSON.stringify(session)); } catch(e){}
   return session;
+}
+async function sbVerifyAdmin(session){
+  if (!session || !session.access_token) return null;
+  var r = await fetch(sbBase() + "/rest/v1/rpc/afrahna_current_role", {
+    method:"POST", headers:sbHeaders(session.access_token), body:"{}" });
+  var role = await r.json().catch(function(){ return null; });
+  if (!r.ok || !role) return null;
+  session.verified_role = role;
+  try { localStorage.setItem(SB_SESSION_STORAGE, JSON.stringify(session)); } catch(e){}
+  return session;
+}
+async function sbDenySession(session, message){
+  if (session && session.access_token) {
+    try { await sbAuthRequest("/auth/v1/logout", {}, session.access_token); } catch(e){}
+  }
+  sbClearSession(); showView("gate"); showErr("gateErr", message);
 }
 function sbClearSession(){ try { localStorage.removeItem(SB_SESSION_STORAGE); } catch(e){} }
 function sbHeaders(token){
@@ -2627,7 +2880,7 @@ async function sbAuthRequest(path, body, token){
 }
 async function sbAccessToken(){
   var session = sbSession();
-  if (!session || String(session.email || "").toLowerCase() !== SB_OWNER_EMAIL) return "";
+  if (!session || !session.verified_role) return "";
   if (session.expires_at && session.expires_at > Math.floor(Date.now()/1000) + 60) return session.access_token;
   if (!session.refresh_token){ sbClearSession(); sbRenderAuth(); return ""; }
   try {
@@ -2638,34 +2891,46 @@ async function sbAccessToken(){
 }
 function sbRenderAuth(){
   var session = sbSession();
-  var logged = !!(session && String(session.email || "").toLowerCase() === SB_OWNER_EMAIL);
+  var logged = !!(session && session.verified_role);
   if (el("sbSessionText")) el("sbSessionText").textContent = logged
-    ? "داخل بحساب المدير: " + session.email + " ✓ — التقييمات مفتوحة من غير كلمة سر تانية."
-    : "سجّل دخول الإدارة بالإيميل من البوابة الخارجية.";
+    ? "داخل بحساب المدير ✓ — التقييمات مفتوحة من غير كلمة سر تانية."
+    : "سجّل دخول الإدارة بحساب جوجل من البوابة الخارجية.";
   if (window.updateTokenBanner) updateTokenBanner();
   return logged;
 }
 function sbHint(){
-  return sbRenderAuth() ? "اضغط «تحميل التقييمات قيد المراجعة»." : "سجّل دخول الإدارة بالإيميل من البوابة الخارجية.";
+  return sbRenderAuth() ? "اضغط «تحميل التقييمات قيد المراجعة»." : "سجّل دخول الإدارة بحساب جوجل من البوابة الخارجية.";
 }
-function sbCaptureAuthHash(){
-  if (!location.hash || location.hash.indexOf("access_token=") < 0) return;
-  var q = new URLSearchParams(location.hash.slice(1));
+async function sbCaptureAuthHash(){
+  var hash = location.hash || "";
+  var search = new URLSearchParams(location.search || "");
+  if (search.get("error") || hash.indexOf("error=") >= 0){
+    history.replaceState(null, "", location.pathname);
+    showView("gate"); showErr("gateErr", "تعذّر الدخول بحساب جوجل — حاول تاني واختر حساب الإدارة الصحيح.");
+    return true;
+  }
+  if (!hash || hash.indexOf("access_token=") < 0) return false;
+  var q = new URLSearchParams(hash.slice(1));
   var session = sbSaveSession({ access_token:q.get("access_token"), refresh_token:q.get("refresh_token"),
-    expires_in:parseInt(q.get("expires_in") || "3600", 10), user:{ email:SB_OWNER_EMAIL } });
-  history.replaceState(null, "", location.pathname + location.search);
-  if (session){ enterApp(); toast("تم الدخول من رابط الإيميل ✓ عيّن كلمة سر من «تغيير كلمة السر» عشان تدخل بيها من أي جهاز."); }
+    expires_in:parseInt(q.get("expires_in") || "3600", 10), verified_role:"" });
+  history.replaceState(null, "", location.pathname);
+  if (!session) return true;
+  var verified = await sbVerifyAdmin(session).catch(function(){ return null; });
+  if (!verified){ await sbDenySession(session, "الحساب ده مش حساب الإدارة، فتم تسجيل الخروج منه."); return true; }
+  enterApp(); toast("تم دخول الإدارة بحساب جوجل ✓ كل التبويبات مفتوحة");
+  return true;
 }
 el("gateForm").addEventListener("submit", async function(ev){
   ev.preventDefault();
+  var email = el("sb-email").value.trim().toLowerCase();
   var password = el("sb-password").value;
   showErr("gateErr", "");
-  if (!password){ showErr("gateErr", "اكتب كلمة السر، أو اضغط رابط الدخول لو أول مرة."); return; }
+  if (!email || !password){ showErr("gateErr", "اكتب البريد وكلمة السر للدخول الاحتياطي، أو ادخل بحساب جوجل."); return; }
   var btn = el("sbLoginBtn"); btn.disabled = true; btn.textContent = "جارٍ تسجيل الدخول…";
   try {
-    var data = await sbAuthRequest("/auth/v1/token?grant_type=password", { email:SB_OWNER_EMAIL, password:password });
-    if (!data.user || String(data.user.email || "").toLowerCase() !== SB_OWNER_EMAIL) throw new Error("الإيميل ده مش إيميل الإدارة.");
-    sbSaveSession(data);
+    var data = await sbAuthRequest("/auth/v1/token?grant_type=password", { email:email, password:password });
+    var session = sbSaveSession(Object.assign({}, data, { verified_role:"" }));
+    if (!await sbVerifyAdmin(session)){ await sbDenySession(session, "الحساب ده مش حساب الإدارة، فتم تسجيل الخروج منه."); return; }
     /* لو كلمة سر الإيميل هي نفس كلمة سر خزنة GitHub، فكّها تلقائيًا على الجهاز ده. */
     if (!ghToken() && window.fetchVault && window.vaultDecrypt){
       try {
@@ -2676,16 +2941,26 @@ el("gateForm").addEventListener("submit", async function(ev){
     el("sb-password").value = "";
     enterApp();
     toast("تم دخول الإدارة ✓ كل التبويبات مفتوحة");
-  } catch(e){ showErr("gateErr", "تعذّر الدخول: " + e.message + " — لو أول مرة أو نسيت كلمة السر، ابعت رابط دخول."); }
-  btn.disabled = false; btn.textContent = "🔐 دخول الإدارة";
+  } catch(e){ showErr("gateErr", "تعذّر الدخول الاحتياطي: " + e.message + " — جرّب الدخول بحساب جوجل."); }
+  btn.disabled = false; btn.textContent = "دخول احتياطي";
 });
 el("sbMagicBtn").addEventListener("click", async function(){
-  showErr("gateErr", "جارٍ إرسال رابط الدخول للإيميل…");
+  var email = el("sb-email").value.trim().toLowerCase();
+  if (!email){ showErr("gateErr", "اكتب البريد الأول عشان يتبعتله رابط الدخول."); return; }
+  showErr("gateErr", "جارٍ إرسال رابط الدخول…");
   try {
     await sbAuthRequest("/auth/v1/otp?redirect_to=" + encodeURIComponent(location.origin + location.pathname),
-      { email:SB_OWNER_EMAIL, create_user:true });
-    showErr("gateErr", "اتبعت رابط دخول إلى " + SB_OWNER_EMAIL + " ✓ افتحه من نفس الجهاز، وبعد الدخول عيّن كلمة سر.");
+      { email:email, create_user:false });
+    showErr("gateErr", "اتبعت رابط دخول للبريد المكتوب ✓ افتحه من نفس الجهاز.");
   } catch(e){ showErr("gateErr", "تعذّر إرسال الرابط: " + e.message); }
+});
+el("sbGoogleBtn").addEventListener("click", function(){
+  showErr("gateErr", "جارٍ تحويلك لجوجل…");
+  var redirect = location.origin + location.pathname;
+  location.href = sbBase() + "/auth/v1/authorize?provider=google"
+    + "&redirect_to=" + encodeURIComponent(redirect)
+    + "&scopes=" + encodeURIComponent("email profile")
+    + "&query_params=" + encodeURIComponent("prompt=select_account");
 });
 el("sbSetPasswordBtn").addEventListener("click", async function(){
   var password = el("sb-new-password").value;
@@ -2709,10 +2984,16 @@ el("sbLogoutBtn").addEventListener("click", async function(){
   sessionStorage.removeItem("afrahna_unlocked");
   showView("gate"); showErr("gateErr", "تم تسجيل الخروج من الجهاز ده.");
 });
-sbCaptureAuthHash();
-if (!ownerSession()) showView("gate");
-else sbAccessToken().then(function(token){
-  if (token) enterApp(); else showView("gate");
+sbCaptureAuthHash().then(async function(captured){
+  if (captured) return;
+  var session = sbSession();
+  if (!session || !session.access_token){ showView("gate"); return; }
+  var token = await sbAccessToken().catch(function(){ return ""; });
+  session = sbSession();
+  if (!token || !session){ showView("gate"); return; }
+  var verified = await sbVerifyAdmin(session).catch(function(){ return null; });
+  if (verified) enterApp();
+  else await sbDenySession(session, "الحساب ده مش حساب الإدارة، فتم تسجيل الخروج منه.");
 }).catch(function(){ showView("gate"); });
 el("sbState").textContent = el("sbState").textContent || sbHint();
 function sbHumanAvatar(gender){
@@ -2727,7 +3008,7 @@ async function sbDeleteReviewPhoto(path){
 }
 async function sbModerate(id, status, extra){
   var key = await sbAccessToken();
-  if (!key) throw new Error("سجّل دخول الإدارة بالإيميل الأول.");
+  if (!key) throw new Error("سجّل دخول الإدارة بحساب جوجل الأول.");
   var r = await fetch(sbBase() + "/rest/v1/reviews?id=eq." + encodeURIComponent(id), {
     method: "PATCH",
     headers: Object.assign(sbHeaders(key), { "Prefer": "return=minimal" }),
@@ -2902,7 +3183,7 @@ window.createGuestAlbum = async function(order, existingSecret){
 el("gpExtendBtn").addEventListener("click", async function(){
   var slug = el("gp-extend-slug").value.trim(), days = parseInt(el("gp-extend-days").value, 10) || 7;
   var key = await sbAccessToken(), st = el("gpExtendState");
-  if (!slug || !key){ st.textContent = "اكتب الـ slug وسجّل دخول الإدارة بالإيميل الأول."; return; }
+  if (!slug || !key){ st.textContent = "اكتب الـ slug وسجّل دخول الإدارة بحساب جوجل الأول."; return; }
   var close = new Date(Date.now() + days * 86400000);
   var r = await fetch(sbBase() + "/rest/v1/guest_albums?slug=eq." + encodeURIComponent(slug), {
     method: "PATCH", headers: Object.assign(sbHeaders(key), { "Prefer": "return=representation" }),
@@ -3372,7 +3653,7 @@ var afCurrentDetail = null;
 
 async function afRpc(name, body){
   var token = await sbAccessToken();
-  if (!token) throw new Error("سجّل دخول الإدارة بالإيميل الأول.");
+  if (!token) throw new Error("سجّل دخول الإدارة بحساب جوجل الأول.");
   var r = await fetch(sbBase() + "/rest/v1/rpc/" + name, {
     method:"POST", headers:sbHeaders(token), body:JSON.stringify(body || {})
   });
