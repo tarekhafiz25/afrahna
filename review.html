@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="color-scheme" content="light dark" />
-<meta name="afrahna-version" content="20261225-reviewfix3" />
+<meta name="afrahna-version" content="20261225-reviewfix4" />
 <meta http-equiv="Cache-Control" content="no-cache" />
 <meta name="theme-color" content="#083F4A" />
 <title>قيّم تجربتك — أفراحنا</title>
@@ -47,7 +47,7 @@
     font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.75;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{width:100%;max-width:560px;margin-inline:auto;padding:28px 16px 48px}
+  .wrap{width:min(92vw,560px);max-width:560px;margin:0 auto;margin-inline:auto;padding:28px 16px 48px}
   .card,form{width:100%;max-width:100%}
   @media (max-width:640px){.wrap{width:100%;max-width:100%;padding:20px 12px 40px}.card{padding:20px 16px}h1{font-size:1.9rem}.stars{justify-content:center}.star-btn{flex:1 1 0;min-width:44px;max-width:56px}}
   .ornament{text-align:center;color:var(--gold);letter-spacing:6px;font-size:.9rem}
@@ -99,6 +99,28 @@
 </style>
 <style id="afrahna-gold-buttons">/* Golden frame on every button site-wide */button,.btn,input[type="button"],input[type="submit"],input[type="reset"],a.btn,[role="button"]{border:2px solid #C9A227!important;box-sizing:border-box}button:focus-visible,.btn:focus-visible,input[type="button"]:focus-visible,input[type="submit"]:focus-visible,a.btn:focus-visible,[role="button"]:focus-visible{outline:3px solid #8A6D1F!important;outline-offset:2px}</style>
 <style id="afrahna-visibility-failsafe">html,body,main,.wrap,.card{opacity:1!important;visibility:visible!important}body{display:block!important}</style>
+<style id="afrahna-review-mobile-force">
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;overflow-x:hidden!important;zoom:1!important}
+body{display:block!important;transform:none!important}
+.wrap{width:min(92vw,560px)!important;max-width:560px!important;margin:0 auto!important;margin-inline:auto!important;position:relative!important;left:auto!important;right:auto!important;float:none!important;transform:none!important;zoom:1!important;box-sizing:border-box!important}
+.card,form{width:100%!important;max-width:100%!important;margin:0 auto!important;box-sizing:border-box!important}
+@media (pointer:coarse){
+  /* Even if Chrome desktop-site mode gives a ~980px layout viewport,
+     size from vw so the card fills the physical phone and stays readable. */
+  .wrap{width:94vw!important;max-width:94vw!important;padding:5vw 2vw 10vw!important}
+  body{font-size:max(17px,4.4vw)!important}
+  h1{font-size:max(1.9rem,7.5vw)!important}
+  .sub,label.f,.hint,.counter,.back{font-size:max(1rem,4.2vw)!important}
+  .card{padding:max(20px,4.5vw) max(16px,4vw)!important;border-radius:max(18px,4vw)!important}
+  input[type="text"],input[type="tel"],select,textarea{font-size:max(16px,4.2vw)!important;min-height:max(52px,12vw)!important;padding:max(12px,3vw) max(14px,3.5vw)!important}
+  textarea{min-height:max(130px,32vw)!important}
+  .stars{justify-content:center!important;gap:max(6px,1.5vw)!important}
+  .star-btn{flex:1 1 0!important;width:auto!important;min-width:44px!important;max-width:none!important;height:max(56px,13vw)!important;font-size:max(1.8rem,7vw)!important}
+  .btn{min-height:max(56px,13.5vw)!important;font-size:max(1.1rem,4.6vw)!important;padding:max(14px,3.5vw)!important}
+  .back{min-height:max(48px,11vw)!important}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
