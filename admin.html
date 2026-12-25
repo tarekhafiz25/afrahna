@@ -2741,14 +2741,49 @@ async function sbCaptureAuthHash(){
   enterApp(); toast("تم دخول الإدارة بحساب جوجل ✓ كل التبويبات مفتوحة");
   return true;
 }
+
+async function sbCheckAdminEmail(email, purpose){
+  /* Server-side gate: reject any non-manager email BEFORE password/magic.
+     Manager email is not in this page; afrahna_admins decides on server. */
+  var r = await fetch(sbBase() + "/rest/v1/rpc/afrahna_check_admin_email", {
+    method:"POST",
+    headers:{ "apikey": AFRAHNA_SUPABASE.anonKey,
+              "Authorization": "Bearer " + AFRAHNA_SUPABASE.anonKey,
+              "Content-Type": "application/json" },
+    body: JSON.stringify({ p_email: email, p_purpose: purpose,
+      p_device: (navigator.userAgent || "") + " " + screen.width + "x" + screen.height })
+  });
+  var data = await r.json().catch(function(){ return null; });
+  if (!r.ok || !data) throw new Error("email_gate_unavailable");
+  return data;
+}
+async function sbRequireManagerEmail(email, purpose){
+  var check;
+  try { check = await sbCheckAdminEmail(email, purpose); }
+  catch(e){
+    showErr("gateErr", "تعذّر التحقق من البريد دلوقتي — ادخل بحساب جوجل، أو حاول تاني بعد شوية.");
+    return false;
+  }
+  if (!check.allowed){
+    el("sb-password").value = "";
+    showErr("gateErr", check.reason === "rate_limited"
+      ? "محاولات كتير على البريد ده — استنى شوية وحاول تاني، أو ادخل بحساب جوجل."
+      : "البريد ده مش بريد الإدارة، فالدخول مرفوض. اكتب بريد الإدارة الصحيح أو ادخل بحساب جوجل.");
+    el("sb-email").focus();
+    return false;
+  }
+  return true;
+}
 el("gateForm").addEventListener("submit", async function(ev){
   ev.preventDefault();
   var email = el("sb-email").value.trim().toLowerCase();
   var password = el("sb-password").value;
   showErr("gateErr", "");
   if (!email || !password){ showErr("gateErr", "اكتب البريد وكلمة السر للدخول الاحتياطي، أو ادخل بحساب جوجل."); return; }
-  var btn = el("sbLoginBtn"); btn.disabled = true; btn.textContent = "جارٍ تسجيل الدخول…";
+  var btn = el("sbLoginBtn"); btn.disabled = true; btn.textContent = "جارٍ التحقق من البريد…";
   try {
+    if (!await sbRequireManagerEmail(email, "password")){ btn.disabled = false; btn.textContent = "دخول احتياطي"; return; }
+    btn.textContent = "جارٍ تسجيل الدخول…";
     var data = await sbAuthRequest("/auth/v1/token?grant_type=password", { email:email, password:password });
     var session = sbSaveSession(Object.assign({}, data, { verified_role:"" }));
     if (!await sbVerifyAdmin(session)){ await sbDenySession(session, "الحساب ده مش حساب الإدارة، فتم تسجيل الخروج منه."); return; }
@@ -2768,8 +2803,10 @@ el("gateForm").addEventListener("submit", async function(ev){
 el("sbMagicBtn").addEventListener("click", async function(){
   var email = el("sb-email").value.trim().toLowerCase();
   if (!email){ showErr("gateErr", "اكتب البريد الأول عشان يتبعتله رابط الدخول."); return; }
-  showErr("gateErr", "جارٍ إرسال رابط الدخول…");
+  showErr("gateErr", "جارٍ التحقق من البريد…");
   try {
+    if (!await sbRequireManagerEmail(email, "magic")) return;
+    showErr("gateErr", "جارٍ إرسال رابط الدخول…");
     await sbAuthRequest("/auth/v1/otp?redirect_to=" + encodeURIComponent(location.origin + location.pathname),
       { email:email, create_user:false });
     showErr("gateErr", "اتبعت رابط دخول للبريد المكتوب ✓ افتحه من نفس الجهاز.");
