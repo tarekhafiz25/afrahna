@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="afrahna-version" content="20261225-emailgate1" />
+<meta name="afrahna-version" content="20261225-reviewall1" />
 <script>/* LUXURY: restore dark before paint */try{if(localStorage.getItem("afrahna_store_dark")==="1")document.documentElement.dataset.luxDark="1";}catch(e){}</script>
 <meta name="description" content="دعوات تفاعلية فاخرة بعشرة ألوان لست مناسبات: زفاف وخطوبة وتخرج وإجازة قرآن وسبوع وعيد ميلاد، مع معاينة فورية باسمك قبل الدفع. دعوة الزفاف 299 جنيه بدل 350، وباقي المناسبات 149 جنيه بدل 249." />
 <link rel="icon" href="assets/icon-192.png" />
@@ -276,12 +276,26 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
   #reviews .reveal{opacity:1!important;transform:none!important}
   @media (max-width:980px){ .reviews{grid-template-columns:1fr 1fr} }
   @media (max-width:560px){ .reviews{grid-template-columns:1fr} }
-  .review-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px}
-  .review-stars{color:var(--gold-bright);font-size:1.05rem;letter-spacing:2px;line-height:1;margin-bottom:10px}
-  .review-card p{margin:0 0 12px;color:var(--ink);line-height:1.8}
-  .review-who{font-weight:800;color:var(--gold)}
-  .review-meta{color:var(--muted);font-size:.92rem;font-weight:600}
-  .reviews-empty{
+  /* joyful approved reviews: lovebird tints, gold frame, petals/confetti dots */
+  .review-card{position:relative;overflow:hidden;background:linear-gradient(160deg,#FFFFFF,#F2FBF0 58%,#FFF6E0);color:#17301F;border:2px solid #C9A227;border-radius:24px;padding:26px 22px 22px;box-shadow:0 14px 34px rgba(14,124,62,.16);display:flex;flex-direction:column}
+  .review-card:nth-child(3n+2){background:linear-gradient(160deg,#FFFFFF,#FFF0F0 58%,#FFF6E0)}
+  .review-card:nth-child(3n){background:linear-gradient(160deg,#FFFFFF,#EAF4FF 58%,#FFF6E0)}
+  .review-card::before{content:"❝";position:absolute;top:2px;inset-inline-start:16px;font-family:"Amiri",serif;font-size:4.2rem;line-height:1;color:rgba(201,162,39,.38);pointer-events:none}
+  .review-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(circle,#D92B2B 2.2px,transparent 2.8px),radial-gradient(circle,#1D6FB8 2px,transparent 2.6px),radial-gradient(circle,#0E7C3E 2px,transparent 2.6px),radial-gradient(circle,#C9A227 2.4px,transparent 3px);background-size:120px 90px,150px 110px,170px 130px,105px 95px;background-position:8px 10px,55px 28px,90px 6px,30px 62px}
+  .review-card>*{position:relative;z-index:1}
+  .review-stars{color:#B8860B;font-size:1.45rem;letter-spacing:4px;line-height:1;margin:18px 0 12px;text-shadow:0 1px 0 #FFF6E0}
+  .review-card p{margin:0 0 18px;color:#17301F;font-size:1.08rem;font-weight:700;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
+  .review-foot{display:flex;align-items:center;gap:12px;border-top:2px dashed rgba(201,162,39,.55);padding-top:14px}
+  .review-avatar{flex:0 0 56px;width:56px;height:56px;overflow:hidden;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#0E7C3E,#1D6FB8);color:#fff;border:2px solid #C9A227;font-family:"Amiri",serif;font-size:1.35rem;font-weight:800}
+  .review-card:nth-child(3n+2) .review-avatar{background:linear-gradient(145deg,#D92B2B,#B01E28)}
+  .review-card:nth-child(3n) .review-avatar{background:linear-gradient(145deg,#1D6FB8,#0E4D64)}
+  .review-who{font-weight:900;color:#0A6B34;font-size:1.05rem}
+  .review-card:nth-child(3n+2) .review-who{color:#B01E28}
+  .review-card:nth-child(3n) .review-who{color:#155A94}
+  .review-meta{color:#334155;font-size:.92rem;font-weight:800}
+  @media (hover:hover){.review-card{transition:transform .25s ease,box-shadow .25s ease}.review-card:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(14,124,62,.22)}}
+  @media (prefers-reduced-motion:reduce){.review-card{transition:none}.review-card:hover{transform:none}}
+  .review-summary{text-align:center;font-weight:900;font-size:1.25rem;color:#0A6B34;margin:0 0 14px}.review-tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 18px}.review-tools select,.review-tools button{min-height:48px;border:2px solid #C9A227;border-radius:14px;background:#fff;color:#000;font-weight:900;padding:10px 16px}.verified-badge{display:inline-block;background:#0E7C3E;color:#fff;border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:900;margin-inline-start:6px}.owner-reply{background:#fff;color:#000;border:2px solid #C9A227;border-radius:14px;padding:12px;margin-top:12px;font-weight:700;line-height:1.8}.review-invite-photo{width:100%;height:180px;object-fit:cover;border-radius:16px;border:2px solid #C9A227;margin:0 0 14px}.review-share{display:flex;gap:8px;margin-top:12px}.review-share a{flex:1;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;border:2px solid #C9A227;border-radius:12px;background:#fff;color:#000;font-weight:900;text-decoration:none}.reviews-empty{
     max-width:640px;margin:0 auto;text-align:center;background:var(--surface);
     border:1px dashed var(--gold-bright);border-radius:var(--radius);padding:34px 24px;
   }
@@ -1038,7 +1052,6 @@ html[data-lux-dark="1"] .step,
 html[data-lux-dark="1"] .tpl-card,
 html[data-lux-dark="1"] .feature,
 html[data-lux-dark="1"] .ex-card,
-html[data-lux-dark="1"] .review-card,
 html[data-lux-dark="1"] .reviews-empty,
 html[data-lux-dark="1"] .faq details,
 html[data-lux-dark="1"] .guest-step,
@@ -1804,12 +1817,17 @@ input::selection,select::selection,textarea::selection{background:#BFE0C2!import
       <h2>آراء عملائنا</h2>
       <p>كلام حقيقي من عملاء استلموا دعواتهم.</p>
     </div>
+    <p class="review-summary" id="reviewsSummary" hidden></p>
+    <div class="review-tools" id="reviewsTools" hidden>
+      <select id="reviewsFilter" aria-label="فلترة التقييمات بالمناسبة"><option value="">كل المناسبات</option><option value="زفاف">زفاف</option><option value="خطوبة / كتب كتاب">خطوبة / كتب كتاب</option><option value="تخرج">تخرج</option><option value="إجازة قرآن">إجازة قرآن</option><option value="سبوع">سبوع</option><option value="عيد ميلاد">عيد ميلاد</option></select>
+    </div>
     <div class="reviews" id="reviewsGrid" hidden></div>
+    <p style="text-align:center;margin:18px 0 0"><button type="button" class="btn btn-ghost" id="reviewsMore" hidden>عرض المزيد من التقييمات</button></p>
     <div class="reviews-empty reveal" id="reviewsEmpty">
       <div class="card-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5l15 5v12c0 10-6.5 17-15 21C15.5 39 9 32 9 22V10z"/><path d="M17 24l5 5 9-10"/></svg></div><h3>لسه مفيش تقييمات منشورة</h3>
       <p>أول ما توصلنا تقييمات حقيقية من عملائنا وتتراجع، هتظهر هنا على طول. لو عملت دعوتك معانا، قيّم تجربتك من الزرار اللي تحت.</p><details class="more"><summary>اعرف أكتر</summary><p>لحد ما تجهز، شوف مثال الدعوة فوق وجرّب التجربة بنفسك.</p></details>
     </div>
-    <p style="text-align:center;margin:24px 0 0"><a class="btn btn-ghost" href="review.html?v=20261225-reviewfix7">⭐ قيّم تجربتك مع أفراحنا</a></p>
+    <p style="text-align:center;margin:24px 0 0"><a class="btn btn-ghost" href="review.html?v=20261225-reviewall1">⭐ قيّم تجربتك مع أفراحنا</a></p>
   </div>
 </section>
 
@@ -3399,6 +3417,12 @@ input::selection,select::selection,textarea::selection{background:#BFE0C2!import
       if(isNaN(d.getTime())) return String(v);
       return MONTHS[d.getMonth()] + " " + d.getFullYear();
     }
+    function humanAvatar(gender){
+      var girl=gender==="girl";
+      var hair=girl?"#5B341F":"#2B2118", skin="#F2C49B", shirt=girl?"#D92B2B":"#1D6FB8";
+      var extra=girl?'<circle cx="18" cy="25" r="8" fill="'+hair+'"/><circle cx="46" cy="25" r="8" fill="'+hair+'"/><circle cx="32" cy="12" r="5" fill="#C9A227"/>':'';
+      return '<svg viewBox="0 0 64 64" width="56" height="56" role="img" aria-label="'+(girl?'أفاتار أنثى':'أفاتار ذكر')+'"><rect width="64" height="64" fill="#FFF6E0"/>'+extra+'<circle cx="32" cy="27" r="15" fill="'+skin+'"/><path d="M17 27c0-11 7-17 15-17s15 6 15 17c-5-7-9-9-15-9s-10 2-15 9z" fill="'+hair+'"/><circle cx="26" cy="28" r="2" fill="#222"/><circle cx="38" cy="28" r="2" fill="#222"/><path d="M26 35c4 4 8 4 12 0" fill="none" stroke="#8A4B2A" stroke-width="2.5" stroke-linecap="round"/><path d="M12 64c2-13 10-19 20-19s18 6 20 19z" fill="'+shirt+'"/></svg>';
+    }
     function normalize(r){
       if(!r || !(r.text || r.review)) return null;
       return {
@@ -3406,13 +3430,18 @@ input::selection,select::selection,textarea::selection{background:#BFE0C2!import
         occasion: r.occasion_label || OCC_LABELS[r.occasion] || r.occasion || "",
         stars: parseInt(r.stars != null ? r.stars : r.rating, 10),
         text: r.text || r.review,
+        photo_path: r.photo_path || null,
+        invitation_photo_path: r.invitation_photo_path || null,
+        verified: r.verified === true,
+        owner_reply: r.owner_reply || "",
+        gender: r.gender || null,
         date: dateLabel(r.created_at || r.date)
       };
     }
     function fromSupabase(){
       if(!AFRAHNA_SUPABASE.url || !AFRAHNA_SUPABASE.anonKey) return Promise.resolve([]);
       var url = AFRAHNA_SUPABASE.url.replace(/\/+$/, "") +
-        "/rest/v1/reviews?status=eq.approved&select=name,occasion,stars,text,created_at&order=created_at.desc&limit=30";
+        "/rest/v1/reviews?status=eq.approved&select=name,occasion,stars,text,created_at,photo_path,gender,verified,owner_reply,invitation_photo_path&order=created_at.desc&limit=100";
       return fetch(url, { headers: { "apikey": AFRAHNA_SUPABASE.anonKey, "Authorization": "Bearer " + AFRAHNA_SUPABASE.anonKey } })
         .then(function(r){ if(!r.ok) throw new Error("supabase " + r.status); return r.json(); })
         .then(function(list){ return Array.isArray(list) ? list : []; })
@@ -3434,37 +3463,55 @@ input::selection,select::selection,textarea::selection{background:#BFE0C2!import
         seen[key] = true;
         items.push(item);
       });
-      if(!items.length){ grid.hidden=true; empty.hidden=false; return; } /* حالة فارغة صادقة ظاهرة دائمًا */
-      items.forEach(function(r){
-        var card = document.createElement("article");
-        card.className = "review-card";
-        if(r.stars >= 1){
-          var st = document.createElement("div");
-          st.className = "review-stars";
-          st.setAttribute("aria-label", r.stars + " من 5 نجوم");
-          st.textContent = "★★★★★".slice(0, Math.min(5, r.stars));
-          card.appendChild(st);
-        }
-        var txt = document.createElement("p");
-        txt.textContent = r.text;
-        card.appendChild(txt);
-        if(r.name){
-          var who = document.createElement("div");
-          who.className = "review-who";
-          who.textContent = r.name;
-          card.appendChild(who);
-        }
-        var meta = [r.occasion, r.date].filter(Boolean).join(" — ");
-        if(meta){
-          var m = document.createElement("div");
-          m.className = "review-meta";
-          m.textContent = meta;
-          card.appendChild(m);
-        }
-        grid.appendChild(card);
-      });
-      empty.hidden = true;
-      grid.hidden = false;
+      if(!items.length){ grid.hidden=true; empty.hidden=false; return; }
+      var summary=el("reviewsSummary"), tools=el("reviewsTools"), filter=el("reviewsFilter"), more=el("reviewsMore");
+      var rated=items.filter(function(r){return r.stars>=1;});
+      var avg=rated.length?(rated.reduce(function(a,r){return a+r.stars;},0)/rated.length):0;
+      summary.textContent="⭐ "+avg.toFixed(1)+" من 5 — بناءً على "+items.length+" تقييم";
+      summary.hidden=false; tools.hidden=false;
+      var shown=6;
+      function loadPhoto(path,cb){
+        if(!path||!/^pending\/[0-9a-f-]{36}\.jpg$/.test(path))return;
+        fetch(AFRAHNA_SUPABASE.url.replace(/\/+$/,"")+"/storage/v1/object/review-photos/"+path,{headers:{"apikey":AFRAHNA_SUPABASE.anonKey,"Authorization":"Bearer "+AFRAHNA_SUPABASE.anonKey}})
+        .then(function(resp){if(!resp.ok)throw new Error(resp.status);return resp.blob();})
+        .then(function(blob){cb(URL.createObjectURL(blob));}).catch(function(){});
+      }
+      function renderReviews(){
+        var chosen=filter.value;
+        var list=items.filter(function(r){return !chosen||r.occasion===chosen;});
+        grid.innerHTML="";
+        list.slice(0,shown).forEach(function(r){
+          var card=document.createElement("article");card.className="review-card";
+          if(r.stars>=1){var st=document.createElement("div");st.className="review-stars";st.setAttribute("aria-label",r.stars+" من 5 نجوم");st.textContent="★★★★★".slice(0,Math.min(5,r.stars));card.appendChild(st);}
+          var txt=document.createElement("p");txt.textContent=r.text;card.appendChild(txt);
+          loadPhoto(r.invitation_photo_path,function(src){var im=document.createElement("img");im.className="review-invite-photo";im.alt="صورة دعوة "+(r.name||"العميل");im.src=src;card.insertBefore(im,txt.nextSibling);});
+          if(r.owner_reply){var rep=document.createElement("div");rep.className="owner-reply";rep.textContent="رد أفراحنا: "+r.owner_reply;card.appendChild(rep);}
+          var foot=document.createElement("div");foot.className="review-foot";
+          var avatar=document.createElement("div");avatar.className="review-avatar";avatar.innerHTML=humanAvatar(r.gender);
+          loadPhoto(r.photo_path,function(src){var img=document.createElement("img");img.alt="صورة "+(r.name||"العميل");img.style.cssText="width:100%;height:100%;object-fit:cover;display:block";img.src=src;avatar.innerHTML="";avatar.appendChild(img);});
+          foot.appendChild(avatar);
+          var identity=document.createElement("div");
+          var who=document.createElement("div");who.className="review-who";who.textContent=r.name||"عميل أفراحنا";
+          if(r.verified){var badge=document.createElement("span");badge.className="verified-badge";badge.textContent="✓ عميل موثّق";who.appendChild(badge);}
+          identity.appendChild(who);
+          var meta=[r.occasion,r.date].filter(Boolean).join(" — ");
+          if(meta){var m=document.createElement("div");m.className="review-meta";m.textContent=meta;identity.appendChild(m);}
+          foot.appendChild(identity);card.appendChild(foot);
+          var shareText="⭐ تقييم عميل في أفراحنا: "+r.text+" — "+(r.name||"")+"\n"+location.origin+location.pathname+"#reviews";
+          var share=document.createElement("div");share.className="review-share";
+          var wa=document.createElement("a");wa.target="_blank";wa.rel="noopener";wa.textContent="مشاركة واتساب";wa.href="https://wa.me/?text="+encodeURIComponent(shareText);
+          var fb=document.createElement("a");fb.target="_blank";fb.rel="noopener";fb.textContent="مشاركة فيسبوك";fb.href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(location.origin+location.pathname+"#reviews")+"&quote="+encodeURIComponent(shareText);
+          share.appendChild(wa);share.appendChild(fb);card.appendChild(share);
+          grid.appendChild(card);
+        });
+        empty.hidden=list.length>0;
+        if(!list.length)empty.querySelector("h3").textContent="مفيش تقييمات للمناسبة دي لسه";
+        grid.hidden=!list.length;
+        more.hidden=list.length<=shown;
+      }
+      filter.addEventListener("change",function(){shown=6;renderReviews();});
+      more.addEventListener("click",function(){shown+=6;renderReviews();});
+      renderReviews();
     });
   })();
 

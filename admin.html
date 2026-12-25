@@ -104,7 +104,7 @@ html,body{overflow-x:hidden}
   input[type="date"]::-webkit-datetime-edit,input[type="time"]::-webkit-datetime-edit{direction:ltr}
 </style>
 <style id="afrahna-gold-buttons">/* Golden frame on every button site-wide */button,.btn,input[type="button"],input[type="submit"],input[type="reset"],a.btn,[role="button"]{border:2px solid #C9A227!important;box-sizing:border-box}button:focus-visible,.btn:focus-visible,input[type="button"]:focus-visible,input[type="submit"]:focus-visible,a.btn:focus-visible,[role="button"]:focus-visible{outline:3px solid #8A6D1F!important;outline-offset:2px}</style>
-<style id="afrahna-admin-inputs">input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],input[type=time],input[type=password],select,textarea{background:#fff!important;color:#000!important;-webkit-text-fill-color:#000!important;font-weight:700!important}input::placeholder,textarea::placeholder{color:#333!important;-webkit-text-fill-color:#333!important;font-weight:700!important;opacity:1}input:-webkit-autofill{-webkit-text-fill-color:#000!important;box-shadow:0 0 0 1000px #fff inset!important}</style></head>
+<style id="afrahna-admin-inputs">input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],input[type=time],input[type=password],select,textarea{background:#fff!important;color:#000!important;-webkit-text-fill-color:#000!important;font-weight:700!important}input::placeholder,textarea::placeholder{color:#333!important;-webkit-text-fill-color:#333!important;font-weight:700!important;opacity:1}input:-webkit-autofill{-webkit-text-fill-color:#000!important;box-shadow:0 0 0 1000px #fff inset!important}</style><style id="afrahna-pending-reviews">.pending-review-card{background:linear-gradient(160deg,#fff,#F2FBF0 60%,#FFF6E0)!important;color:#17301F!important;border:2px solid #C9A227!important;border-radius:20px!important;padding:20px!important;box-shadow:0 12px 30px rgba(14,124,62,.16)}.pending-review-card .stars{color:#B8860B;font-size:22px}.pending-review-text{background:#fff;color:#000;border:2px solid #C9A227;border-radius:16px;padding:16px;margin:12px 0;font-weight:700;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere}.pending-review-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}.pending-review-actions button{min-height:52px;padding:12px 22px;font-size:1.05rem;font-weight:900}.pending-review-approve{background:linear-gradient(145deg,#0E7C3E,#0A6B34)!important;color:#fff!important;flex:1 1 220px}@media(max-width:560px){.pending-review-actions button{flex:1 1 100%}}.pending-review-photo{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #C9A227;display:block;margin:12px auto}.pending-review-avatar{width:96px;height:96px;border-radius:50%;overflow:hidden;border:3px solid #C9A227;margin:12px auto}.pending-review-avatar svg{width:100%;height:100%;display:block}.duplicate-flag{background:#FDECEA;color:#7A0C16;border:2px solid #D92B2B;border-radius:12px;padding:10px;font-weight:900;margin:10px 0}.pending-invite-photo{width:100%;max-height:240px;object-fit:cover;border-radius:16px;border:2px solid #C9A227;margin:10px 0}.review-admin-tools{background:#fff;color:#000;border:2px solid #C9A227;border-radius:16px;padding:14px;margin-top:12px}.review-admin-tools label{font-weight:900}.review-admin-tools textarea{width:100%;min-height:90px;background:#fff!important;color:#000!important;font-weight:700!important}</style></head>
 <body>
 
 <!-- ================= بوابة دخول الإدارة بالإيميل ================= -->
@@ -546,6 +546,18 @@ html,body{overflow-x:hidden}
       </div>
       <div id="sbState" class="note" style="margin-top:10px"></div>
       <div id="sbPendingList"></div>
+      <h3 style="margin-top:22px">💌 رسالة طلب تقييم بعد الفرح</h3>
+      <p class="note">اكتب اسم العميل ورقم واتسابه، وهنجهز رسالة مهذبة فيها رابط التقييم.</p>
+      <div class="row2">
+        <div><label class="f" for="reviewReqName">اسم العميل</label><input id="reviewReqName" type="text" placeholder="مثال: محمد مصطفى"></div>
+        <div><label class="f" for="reviewReqPhone">رقم واتساب العميل</label><input id="reviewReqPhone" type="tel" dir="ltr" placeholder="01xxxxxxxxx"></div>
+      </div>
+      <label class="f" for="reviewReqText">نص الرسالة الجاهز</label>
+      <textarea id="reviewReqText" rows="5"></textarea>
+      <div class="center" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-ghost" id="reviewReqCopy" type="button">نسخ الرسالة</button>
+        <a class="btn btn-gold" id="reviewReqWhats" href="#" target="_blank" rel="noopener">إرسال على واتساب</a>
+      </div>
       <h3 style="margin-top:22px">📸 تمديد ألبوم صور ضيوف</h3>
       <p class="note">اكتب slug الدعوة وعدد أيام التمديد من النهارده، وهيتحدث تاريخ إغلاق الألبوم فورًا.</p>
       <div class="row2">
@@ -2479,7 +2491,7 @@ function renderReviews(){
     var occ = document.createElement("span"); occ.className = "note";
     occ.textContent = " — " + (rv.occasion_label || OCCASION_LABELS[rv.occasion] || rv.occasion || "");
     head.appendChild(t); head.appendChild(st); head.appendChild(occ);
-    var body = document.createElement("div"); body.textContent = rv.text || "";
+    var body = document.createElement("div"); body.className = "pending-review-text"; body.textContent = rv.text || ""; /* exact customer wording */
     var del = document.createElement("button"); del.type = "button"; del.className = "btn btn-danger"; del.textContent = "🗑️ حذف الرأي";
     del.addEventListener("click", async function(){
       if (!confirm("حذف رأي " + (rv.name || "") + "؟")) return;
@@ -2487,7 +2499,7 @@ function renderReviews(){
       try { await reviewsSave(); renderReviews(); toast("اتحذف الرأي."); }
       catch (e) { toast("فشل الحذف: " + e.message); }
     });
-    div.appendChild(head); div.appendChild(body); div.appendChild(del);
+    div.appendChild(head); div.appendChild(photoBox); div.appendChild(body); div.appendChild(del);
     box.appendChild(div);
   });
 }
@@ -2640,13 +2652,23 @@ else sbAccessToken().then(function(token){
   if (token) enterApp(); else showView("gate");
 }).catch(function(){ showView("gate"); });
 el("sbState").textContent = el("sbState").textContent || sbHint();
-async function sbModerate(id, status){
+function sbHumanAvatar(gender){
+  var girl=gender==="girl",hair=girl?"#5B341F":"#2B2118",skin="#F2C49B",shirt=girl?"#D92B2B":"#1D6FB8";
+  var extra=girl?'<circle cx="18" cy="25" r="8" fill="'+hair+'"/><circle cx="46" cy="25" r="8" fill="'+hair+'"/><circle cx="32" cy="12" r="5" fill="#C9A227"/>':'';
+  return '<svg viewBox="0 0 64 64" role="img" aria-label="'+(girl?'أفاتار أنثى':'أفاتار ذكر')+'"><rect width="64" height="64" fill="#FFF6E0"/>'+extra+'<circle cx="32" cy="27" r="15" fill="'+skin+'"/><path d="M17 27c0-11 7-17 15-17s15 6 15 17c-5-7-9-9-15-9s-10 2-15 9z" fill="'+hair+'"/><circle cx="26" cy="28" r="2" fill="#222"/><circle cx="38" cy="28" r="2" fill="#222"/><path d="M26 35c4 4 8 4 12 0" fill="none" stroke="#8A4B2A" stroke-width="2.5" stroke-linecap="round"/><path d="M12 64c2-13 10-19 20-19s18 6 20 19z" fill="'+shirt+'"/></svg>';
+}
+async function sbDeleteReviewPhoto(path){
+  if(!path)return;
+  var token=await sbAccessToken(); if(!token)return;
+  await fetch(sbBase()+"/storage/v1/object/review-photos/"+path,{method:"DELETE",headers:sbHeaders(token)}).catch(function(){});
+}
+async function sbModerate(id, status, extra){
   var key = await sbAccessToken();
   if (!key) throw new Error("سجّل دخول الإدارة بالإيميل الأول.");
   var r = await fetch(sbBase() + "/rest/v1/reviews?id=eq." + encodeURIComponent(id), {
     method: "PATCH",
     headers: Object.assign(sbHeaders(key), { "Prefer": "return=minimal" }),
-    body: JSON.stringify({ status: status })
+    body: JSON.stringify(Object.assign({ status: status }, extra || {}))
   });
   if (!r.ok) throw new Error("HTTP " + r.status);
 }
@@ -2657,39 +2679,73 @@ async function sbLoadPending(){
   if (!key){ state.textContent = sbHint(); return; }
   state.textContent = "جارٍ تحميل التقييمات قيد المراجعة…";
   try {
-    var r = await fetch(sbBase() + "/rest/v1/reviews?status=eq.pending&select=id,created_at,name,occasion,stars,text,phone&order=created_at.desc", {
+    var r = await fetch(sbBase() + "/rest/v1/reviews?status=eq.pending&select=id,created_at,name,occasion,stars,text,phone,photo_path,gender,verified,owner_reply,invitation_photo_path,invitation_photo_consent&order=created_at.desc", {
       headers: sbHeaders(key)
     });
     if (!r.ok) throw new Error("HTTP " + r.status);
     var list = await r.json();
+    var allReviews=list;
+    try{
+      var allResp=await fetch(sbBase()+"/rest/v1/reviews?select=id,phone,text,status&order=created_at.desc&limit=200",{headers:sbHeaders(key)});
+      if(allResp.ok)allReviews=await allResp.json();
+      var nResp=await fetch(sbBase()+"/rest/v1/review_notifications?status=eq.queued&select=id",{headers:sbHeaders(key)});
+      if(nResp.ok){var queued=await nResp.json(); if(queued.length)state.textContent="🔔 "+queued.length+" إشعار تقييم جديد في قائمة الإرسال. ";}
+    }catch(e){}
     box.innerHTML = "";
     if (!Array.isArray(list) || !list.length){
       state.textContent = "مفيش تقييمات قيد المراجعة دلوقتي ✓";
       return;
     }
-    state.textContent = "في " + list.length + " تقييم قيد المراجعة:";
+    state.textContent = (state.textContent||"") + "في " + list.length + " تقييم قيد المراجعة:";
     list.forEach(function(rv){
-      var div = document.createElement("div"); div.className = "inv-card";
+      var div = document.createElement("div"); div.className = "inv-card pending-review-card";
       var head = document.createElement("div");
       var t = document.createElement("span"); t.className = "t"; t.textContent = rv.name || "";
       var st = document.createElement("span"); st.className = "stars"; st.textContent = " " + starsText(rv.stars);
       var occ = document.createElement("span"); occ.className = "note";
       occ.textContent = " — " + (OCCASION_LABELS[rv.occasion] || rv.occasion || "");
       head.appendChild(t); head.appendChild(st); head.appendChild(occ);
-      var body = document.createElement("div"); body.textContent = rv.text || "";
+      var photoBox=document.createElement("div"); photoBox.className="pending-review-avatar"; photoBox.innerHTML=sbHumanAvatar(rv.gender);
+      if(rv.photo_path){
+        fetch(sbBase()+"/storage/v1/object/review-photos/"+rv.photo_path,{headers:sbHeaders(key)})
+        .then(function(resp){if(!resp.ok)throw new Error(resp.status);return resp.blob();})
+        .then(function(blob){var img=document.createElement("img");img.className="pending-review-photo";img.alt="صورة العميل";img.src=URL.createObjectURL(blob);photoBox.replaceWith(img);})
+        .catch(function(){});
+      }
+      var body = document.createElement("div"); body.className="pending-review-text"; body.textContent = rv.text || "";
       var meta = document.createElement("div"); meta.className = "note";
       var when = rv.created_at ? new Date(rv.created_at) : null;
       meta.textContent = (when && !isNaN(when.getTime()) ? when.toLocaleString("ar-EG") : (rv.created_at || "")) +
         (rv.phone ? " — 📱 " + rv.phone + " (خاص، مش هيتنشر)" : " — من غير رقم موبايل");
-      var actions = document.createElement("div"); actions.className = "center";
-      var ok = document.createElement("button"); ok.type = "button"; ok.className = "btn btn-gold btn-sm"; ok.textContent = "✅ اعتماد ونشر";
+      var norm=function(v){return String(v||"").replace(/\s+/g," ").trim().toLowerCase();};
+      var dupPhone=rv.phone&&allReviews.some(function(x){return x.id!==rv.id&&norm(x.phone)===norm(rv.phone);});
+      var dupText=allReviews.some(function(x){return x.id!==rv.id&&norm(x.text)===norm(rv.text);});
+      var dupBox=null;
+      if(dupPhone||dupText){dupBox=document.createElement("div");dupBox.className="duplicate-flag";dupBox.textContent="⚠️ احتمال تكرار/تقييم مزيف: "+[dupPhone?"نفس رقم الموبايل ظهر قبل كده":"",dupText?"نفس نص التقييم ظهر قبل كده":""].filter(Boolean).join(" + ")+". راجع كويس قبل النشر.";}
+      var inviteImg=null;
+      if(rv.invitation_photo_path){
+        inviteImg=document.createElement("img");inviteImg.className="pending-invite-photo";inviteImg.alt="صورة دعوة العميل";
+        fetch(sbBase()+"/storage/v1/object/review-photos/"+rv.invitation_photo_path,{headers:sbHeaders(key)})
+        .then(function(resp){if(!resp.ok)throw new Error(resp.status);return resp.blob();})
+        .then(function(blob){inviteImg.src=URL.createObjectURL(blob);}).catch(function(){inviteImg.remove();});
+      }
+      var tools=document.createElement("div");tools.className="review-admin-tools";
+      var verifiedLabel=document.createElement("label");
+      var verifiedBox=document.createElement("input");verifiedBox.type="checkbox";verifiedBox.checked=rv.verified===true;verifiedBox.style.cssText="width:24px;height:24px;vertical-align:middle";
+      verifiedLabel.appendChild(verifiedBox);verifiedLabel.appendChild(document.createTextNode(" ✓ عميل موثّق (تظهر الشارة بعد النشر)"));
+      var replyLabel=document.createElement("label");replyLabel.textContent="رد أفراحنا تحت التقييم (اختياري)";
+      var replyBox=document.createElement("textarea");replyBox.maxLength=600;replyBox.value=rv.owner_reply||"";replyBox.placeholder="شكرًا لثقتكم في أفراحنا، وربنا يتمم فرحتكم على خير 🌸";
+      tools.appendChild(verifiedLabel);tools.appendChild(replyLabel);tools.appendChild(replyBox);
+      var actions = document.createElement("div"); actions.className = "pending-review-actions";
+      var ok = document.createElement("button"); ok.type = "button"; ok.className = "btn pending-review-approve"; ok.textContent = "✅ موافق للنشر";
       var no = document.createElement("button"); no.type = "button"; no.className = "btn btn-danger"; no.textContent = "🚫 رفض";
       var del = document.createElement("button"); del.type = "button"; del.className = "btn btn-danger"; del.textContent = "🗑️ حذف";
       function act(status, label){
         return async function(){
           ok.disabled = true; no.disabled = true; del.disabled = true;
           try {
-            await sbModerate(rv.id, status);
+            await sbModerate(rv.id, status, status==="approved"?{verified:verifiedBox.checked,owner_reply:replyBox.value.trim()||null}:{});
+            if(status==="rejected"){await sbDeleteReviewPhoto(rv.photo_path);await sbDeleteReviewPhoto(rv.invitation_photo_path);}
             toast(label + " تقييم " + (rv.name || "") + " ✓");
             sbLoadPending();
           } catch (e) {
@@ -2708,11 +2764,12 @@ async function sbLoadPending(){
           var r = await fetch(sbBase() + "/rest/v1/reviews?id=eq." + encodeURIComponent(rv.id),
             { method:"DELETE", headers:sbHeaders(token) });
           if (!r.ok) throw new Error("HTTP " + r.status);
+          await sbDeleteReviewPhoto(rv.photo_path);await sbDeleteReviewPhoto(rv.invitation_photo_path);
           toast("اتحذف التقييم ✓"); sbLoadPending();
         } catch(e){ ok.disabled = false; no.disabled = false; del.disabled = false; toast("فشل الحذف: " + e.message); }
       });
       actions.appendChild(ok); actions.appendChild(no); actions.appendChild(del);
-      div.appendChild(head); div.appendChild(body); div.appendChild(meta); div.appendChild(actions);
+      div.appendChild(head); div.appendChild(photoBox); if(dupBox)div.appendChild(dupBox); div.appendChild(body); if(inviteImg)div.appendChild(inviteImg); div.appendChild(tools); div.appendChild(meta); div.appendChild(actions);
       box.appendChild(div);
     });
   } catch (e) {
@@ -2720,6 +2777,16 @@ async function sbLoadPending(){
   }
 }
 el("sbLoadPendingBtn").addEventListener("click", sbLoadPending);
+function syncReviewRequest(){
+  var name=el("reviewReqName").value.trim(), phone=el("reviewReqPhone").value.replace(/\D/g,"");
+  if(phone.indexOf("0")===0)phone="20"+phone.slice(1);
+  var text="ألف مبروك يا "+(name||"أجمل عروسين")+" 🌸\nسعداء إننا كنا جزء من فرحتكم. رأيكم يهمنا ويساعد عرسان تانيين يختاروا بثقة.\nقيّموا تجربتكم مع أفراحنا من هنا:\nhttps://tarekhafiz25.github.io/afrahna/review.html\nشكرًا لثقتكم فينا 💌";
+  el("reviewReqText").value=text;
+  el("reviewReqWhats").href=phone?("https://wa.me/"+phone+"?text="+encodeURIComponent(text)):"#";
+}
+["reviewReqName","reviewReqPhone"].forEach(function(id){el(id).addEventListener("input",syncReviewRequest);});
+el("reviewReqCopy").addEventListener("click",function(){syncReviewRequest();navigator.clipboard&&navigator.clipboard.writeText(el("reviewReqText").value);toast("اتنسخت رسالة طلب التقييم ✓");});
+syncReviewRequest();
 /* ---------- ألبوم صور الضيوف: إنشاء/تمديد (جلسة إيميل المالك فقط) ---------- */
 async function sha256Hex(text){
   var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));

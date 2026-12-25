@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="color-scheme" content="light dark" />
-<meta name="afrahna-version" content="20261225-reviewfix7" />
+<meta name="afrahna-version" content="20261225-reviewall1" />
 <meta http-equiv="Cache-Control" content="no-cache" />
 <meta name="theme-color" content="#083F4A" />
 <title>قيّم تجربتك — أفراحنا</title>
@@ -135,6 +135,7 @@ input::selection,select::selection,textarea::selection{background:#BFE0C2!import
 .star-btn{background:#FFFFFF!important;background-color:#FFFFFF!important;color:#47604F!important;-webkit-text-fill-color:#47604F!important;font-weight:700!important;opacity:1!important}
 .star-btn.on{background:#FFF6E0!important;background-color:#FFF6E0!important;color:#8A5A00!important;-webkit-text-fill-color:#8A5A00!important}
 </style>
+<style id="afrahna-review-photo">.photo-box{background:#fff;color:#000;border:2px solid #C9A227;border-radius:16px;padding:14px;margin-top:8px}.photo-box p{margin:6px 0;color:#333;font-weight:700;line-height:1.8}.photo-pick{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid #C9A227;border-radius:14px;background:#FFF6E0;color:#000;font-weight:900;cursor:pointer;padding:12px}.photo-preview{display:none;align-items:center;gap:12px;margin-top:12px}.photo-preview.show{display:flex}.photo-preview img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #C9A227}.photo-remove{min-height:44px;border:2px solid #C9A227;border-radius:12px;background:#fff;color:#B01E28;font-weight:900;padding:8px 14px}.gender-row{display:flex;gap:10px}.gender-row label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;background:#fff;color:#000;border:2px solid #C9A227;border-radius:14px;font-weight:900;cursor:pointer}.gender-row input{width:22px;height:22px;accent-color:#0E7C3E}</style>
 </head>
 <body>
 <div class="wrap">
@@ -166,6 +167,27 @@ input::selection,select::selection,textarea::selection{background:#BFE0C2!import
       <textarea id="rvText" maxlength="600" placeholder="الدعوة طلعت تحفة والضيوف انبهروا بيها…"></textarea>
       <div class="counter"><span id="charCount">0</span> / 600</div>
 
+      <label class="f">الصورة الشخصية <span class="hint">(اختيارية)</span></label>
+      <div class="photo-box">
+        <label class="photo-pick" for="rvPhoto">📷 اختار صورة تظهر مع تقييمك</label>
+        <input type="file" id="rvPhoto" accept="image/jpeg,image/png,image/webp" hidden />
+        <p>الصورة مش هتتنشر غير بعد موافقة الإدارة على التقييم. هنصغّرها تلقائيًا قبل الرفع.</p>
+        <div class="photo-preview" id="rvPhotoPreview"><img id="rvPhotoImg" alt="معاينة صورتك" /><button type="button" class="photo-remove" id="rvPhotoRemove">حذف الصورة</button></div>
+      </div>
+
+      <label class="f">صورة الدعوة <span class="hint">(اختيارية)</span></label>
+      <div class="photo-box">
+        <label class="photo-pick" for="rvInvitePhoto">💌 اختار صورة الدعوة تظهر جنب تقييمك</label>
+        <input type="file" id="rvInvitePhoto" accept="image/jpeg,image/png,image/webp" hidden />
+        <p><label><input type="checkbox" id="rvInviteConsent" style="width:22px;height:22px;vertical-align:middle" /> أوافق على نشر صورة الدعوة جنب تقييمي بعد موافقة الإدارة.</label></p>
+        <div class="photo-preview" id="rvInvitePreview"><img id="rvInviteImg" alt="معاينة صورة الدعوة" style="border-radius:14px" /><button type="button" class="photo-remove" id="rvInviteRemove">حذف صورة الدعوة</button></div>
+      </div>
+      <label class="f">الأفاتار لو ما اخترتش صورة <span class="hint">(اختياري)</span></label>
+      <div class="gender-row" role="radiogroup" aria-label="اختيار الأفاتار">
+        <label><input type="radio" name="rvGender" value="boy" /> 👦 ذكر</label>
+        <label><input type="radio" name="rvGender" value="girl" /> 👧 أنثى</label>
+      </div>
+
       <label class="f" for="rvPhone">رقم موبايلك <span class="hint">(اختياري — خاص، مش هيظهر أبدًا في الموقع، بس عشان نقدر نتواصل معاك لو احتجنا)</span></label>
       <input type="tel" id="rvPhone" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="01xxxxxxxxx" />
 
@@ -184,7 +206,7 @@ input::selection,select::selection,textarea::selection{background:#BFE0C2!import
     <div class="thanks" id="thanksBox">
       <div class="big" aria-hidden="true">✦</div>
       <h2>شكرًا! تقييمك وصل وهيظهر بعد المراجعة</h2>
-      <p>سعداء إن تجربتك مع أفراحنا عجبتك، وربنا يتمم فرحتكم على خير.</p>
+      <p>سعداء إن تجربتك مع أفراحنا عجبتك، وربنا يتمم فرحتكم على خير.</p><a class="btn btn-wa" id="rvNotifyOwner" href="https://wa.me/201000783581" target="_blank" rel="noopener">📲 ابعت إشعار فوري للإدارة على واتساب</a>
     </div>
   </div>
 
@@ -240,6 +262,56 @@ el("rvText").addEventListener("input", function(){
   el(id).addEventListener("change", syncWhats);
 });
 
+var selectedPhotoBlob = null;
+var selectedInviteBlob = null;
+function compressReviewPhoto(file){
+  return new Promise(function(resolve,reject){
+    if(!file) return resolve(null);
+    if(["image/jpeg","image/png","image/webp"].indexOf(file.type)<0) return reject(new Error("اختار صورة JPG أو PNG أو WebP."));
+    if(file.size>8*1024*1024) return reject(new Error("الصورة أكبر من 8 ميجا — اختار صورة أصغر."));
+    var url=URL.createObjectURL(file), img=new Image();
+    img.onload=function(){
+      try{
+        var side=Math.min(img.naturalWidth,img.naturalHeight), out=Math.min(512,side);
+        var c=document.createElement("canvas"); c.width=out; c.height=out;
+        c.getContext("2d").drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,out,out);
+        URL.revokeObjectURL(url);
+        c.toBlob(function(b){ b&&b.size<=1048576?resolve(b):reject(new Error("تعذّر تصغير الصورة — جرّب صورة تانية.")); },"image/jpeg",0.82);
+      }catch(e){ URL.revokeObjectURL(url); reject(e); }
+    };
+    img.onerror=function(){ URL.revokeObjectURL(url); reject(new Error("الصورة دي مش صالحة — جرّب صورة تانية.")); };
+    img.src=url;
+  });
+}
+el("rvPhoto").addEventListener("change",function(){
+  var f=el("rvPhoto").files&&el("rvPhoto").files[0]; selectedPhotoBlob=null;
+  el("rvPhotoPreview").classList.remove("show");
+  if(!f)return;
+  compressReviewPhoto(f).then(function(b){
+    selectedPhotoBlob=b; el("rvPhotoImg").src=URL.createObjectURL(b);
+    el("rvPhotoPreview").classList.add("show"); showErr("");
+  }).catch(function(e){ el("rvPhoto").value=""; showErr(e.message||"تعذّر تجهيز الصورة."); });
+});
+el("rvPhotoRemove").addEventListener("click",function(){
+  selectedPhotoBlob=null; el("rvPhoto").value=""; el("rvPhotoPreview").classList.remove("show");
+});
+function uploadReviewPhoto(blob){
+  blob = blob || selectedPhotoBlob;
+  if(!blob) return Promise.resolve(null);
+  var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){var r=Math.random()*16|0,v=c==="x"?r:(r&3|8);return v.toString(16);});
+  var path="pending/"+id+".jpg";
+  return fetch(AFRAHNA_SUPABASE.url.replace(/\/+$/,"")+"/storage/v1/object/review-photos/"+path,{
+    method:"POST",headers:{"apikey":AFRAHNA_SUPABASE.anonKey,"Authorization":"Bearer "+AFRAHNA_SUPABASE.anonKey,"Content-Type":"image/jpeg","x-upsert":"false"},body:blob
+  }).then(function(r){ if(!r.ok)throw new Error("photo HTTP "+r.status); return path; });
+}
+
+el("rvInvitePhoto").addEventListener("change",function(){
+  var f=el("rvInvitePhoto").files&&el("rvInvitePhoto").files[0]; selectedInviteBlob=null;
+  el("rvInvitePreview").classList.remove("show"); if(!f)return;
+  compressReviewPhoto(f).then(function(b){selectedInviteBlob=b;el("rvInviteImg").src=URL.createObjectURL(b);el("rvInvitePreview").classList.add("show");showErr("");})
+  .catch(function(e){el("rvInvitePhoto").value="";showErr(e.message||"تعذّر تجهيز صورة الدعوة.");});
+});
+el("rvInviteRemove").addEventListener("click",function(){selectedInviteBlob=null;el("rvInvitePhoto").value="";el("rvInvitePreview").classList.remove("show");});
 /* رابط واتساب بنص التقييم جاهز — البديل الصادق لو الإرسال المباشر مش متاح */
 function syncWhats(){
   var name = el("rvName").value.trim();
@@ -263,6 +335,7 @@ function validate(){
   if (!stars) return "اختار تقييمك بالنجوم (من نجمة لخمس نجوم).";
   if (text.length < 3) return "اكتب رأيك في التجربة (3 حروف على الأقل).";
   if (text.length > 600) return "رأيك أطول من 600 حرف — اختصره شوية.";
+  if (selectedInviteBlob && !el("rvInviteConsent").checked) return "وافق على نشر صورة الدعوة أو احذفها قبل الإرسال.";
   if (phone && !/^[+0-9][0-9\s-]{6,19}$/.test(phone)) return "رقم الموبايل شكله مش مظبوط — راجعه أو سيبه فاضي.";
   return "";
 }
@@ -298,12 +371,17 @@ el("reviewForm").addEventListener("submit", function(ev){
     return;
   }
 
+  var genderEl=document.querySelector('input[name="rvGender"]:checked');
   var payload = {
     name: el("rvName").value.trim(),
     occasion: el("rvOccasion").value,
     stars: stars,
     text: el("rvText").value.trim(),
     phone: el("rvPhone").value.trim() || null,
+    gender: genderEl ? genderEl.value : null,
+    photo_path: null,
+    invitation_photo_path: null,
+    invitation_photo_consent: !!el("rvInviteConsent").checked,
     status: "pending"
   };
   var submitBtn = el("rvSubmit");
@@ -311,7 +389,10 @@ el("reviewForm").addEventListener("submit", function(ev){
   submitBtn.textContent = "جارٍ الإرسال…";
   try { localStorage.setItem("afrahna_review_last_submit", String(now)); } catch(e){}
 
-  fetch(AFRAHNA_SUPABASE.url.replace(/\/+$/, "") + "/rest/v1/reviews", {
+  Promise.all([uploadReviewPhoto(selectedPhotoBlob), uploadReviewPhoto(selectedInviteBlob)]).then(function(paths){
+    payload.photo_path = paths[0];
+    payload.invitation_photo_path = paths[1];
+    return fetch(AFRAHNA_SUPABASE.url.replace(/\/+$/, "") + "/rest/v1/reviews", {
     method: "POST",
     headers: {
       "apikey": AFRAHNA_SUPABASE.anonKey,
@@ -322,6 +403,7 @@ el("reviewForm").addEventListener("submit", function(ev){
     body: JSON.stringify(payload)
   }).then(function(r){
     if (!r.ok) throw new Error("HTTP " + r.status);
+    el("rvNotifyOwner").href = "https://wa.me/" + OWNER_WHATS + "?text=" + encodeURIComponent("⭐ تقييم جديد قيد المراجعة في أفراحنا\nالاسم: " + payload.name + "\nالتقييم: " + payload.stars + "/5\nافتح لوحة الإدارة للموافقة على النشر.");
     el("reviewForm").hidden = true;
     el("thanksBox").classList.add("show");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -329,6 +411,11 @@ el("reviewForm").addEventListener("submit", function(ev){
     submitBtn.disabled = false;
     submitBtn.textContent = "إرسال التقييم ✦";
     showErr("حصلت مشكلة في الإرسال — جرّب تاني، أو ابعت تقييمك على واتساب من الزرار اللي تحت.");
+  });
+  }).catch(function(){
+    submitBtn.disabled = false;
+    submitBtn.textContent = "إرسال التقييم ✦";
+    showErr("حصلت مشكلة في رفع الصورة أو الإرسال — جرّب تاني، أو احذف الصورة وابعت التقييم.");
   });
 });
 </script>
