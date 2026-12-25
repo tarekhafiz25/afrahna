@@ -1,6 +1,6 @@
 /* Afrahna storefront service worker — scope is this folder (/afrahna/ on GitHub Pages) */
-const CACHE = "afrahna-store-v1";
-const CORE = ["./", "index.html", "manifest.webmanifest", "assets/icon-192.png", "assets/icon-512.png", "assets/envelope-ivory.webp"];
+const CACHE = "afrahna-store-v2";
+const CORE = ["./", "index.html", "review.html", "manifest.webmanifest", "assets/icon-192.png", "assets/icon-512.png", "assets/envelope-ivory.webp"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
 });

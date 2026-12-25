@@ -4,7 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
-<meta name="color-scheme" content="light" />
+<meta name="color-scheme" content="light dark" />
+<meta name="afrahna-version" content="20261225-reviews1" />
+<meta http-equiv="Cache-Control" content="no-cache" />
+<script>try{if(localStorage.getItem("afrahna_store_dark")==="1")document.documentElement.dataset.luxDark="1";}catch(e){}</script>
 <meta name="theme-color" content="#083F4A" />
 <title>قيّم تجربتك — أفراحنا</title>
 <link rel="icon" href="assets/icon-192.png" />
@@ -20,6 +23,19 @@
     --shadow:0 18px 40px rgba(14,124,62,.16); --radius:18px;
     color-scheme:light;
   }
+  html[data-lux-dark="1"]{
+    --bg:#0C1F16; --surface:#16301F; --ink:#EAF7EC; --muted:#C7E3CE;
+    --gold:#7BE495; --gold-bright:#FF8A80; --gold-soft:#173D27;
+    --emerald:#35C26E; --line:#2A5A3C; --danger:#FFB4AB;
+    --shadow:0 18px 40px rgba(0,0,0,.5); color-scheme:dark;
+  }
+  html[data-lux-dark="1"] input[type="text"],html[data-lux-dark="1"] input[type="tel"],
+  html[data-lux-dark="1"] select,html[data-lux-dark="1"] textarea,
+  html[data-lux-dark="1"] .star-btn{background:#0F2A1B;color:#EAF7EC;border-color:#2A5A3C}
+  html[data-lux-dark="1"] input::placeholder,html[data-lux-dark="1"] textarea::placeholder{color:#A9CBB2;opacity:1}
+  html[data-lux-dark="1"] .err{background:#3A1712;color:#FFD9D2;border-color:#7A2E22}
+  html[data-lux-dark="1"] .star-btn{color:#8FB79A}
+  html[data-lux-dark="1"] .star-btn.on{color:#FFC24D;background:#3A2E10;border-color:#C9A227}
   *{box-sizing:border-box}
   html,body{overflow-x:hidden}
   body{
@@ -129,6 +145,7 @@
     </div>
   </div>
 
+  <noscript><p style="text-align:center;font-weight:700">فعّل الجافاسكريبت عشان تبعت التقييم، أو ابعته على واتساب من الزرار اللي فوق.</p></noscript>
   <a class="back" href="index.html">← رجوع لصفحة أفراحنا الرئيسية</a>
 </div>
 

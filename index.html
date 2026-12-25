@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="afrahna-version" content="20261225-contrast1" />
+<meta name="afrahna-version" content="20261225-reviews1" />
 <script>/* LUXURY: restore dark before paint */try{if(localStorage.getItem("afrahna_store_dark")==="1")document.documentElement.dataset.luxDark="1";}catch(e){}</script>
 <meta name="description" content="دعوات تفاعلية فاخرة بعشرة ألوان لست مناسبات: زفاف وخطوبة وتخرج وإجازة قرآن وسبوع وعيد ميلاد، مع معاينة فورية باسمك قبل الدفع. دعوة الزفاف 299 جنيه بدل 350، وباقي المناسبات 149 جنيه بدل 249." />
 <link rel="icon" href="assets/icon-192.png" />
@@ -272,6 +272,8 @@ window.AFRAHNA_OFFER = { enabled: false, endsAt: "", text: "عرض خاص لفت
 
   /* customer reviews (data: reviews.json) */
   .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .reviews[hidden],.reviews-empty[hidden]{display:none!important}
+  #reviews .reveal{opacity:1!important;transform:none!important}
   @media (max-width:980px){ .reviews{grid-template-columns:1fr 1fr} }
   @media (max-width:560px){ .reviews{grid-template-columns:1fr} }
   .review-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px}
@@ -1804,10 +1806,10 @@ html[data-lux-dark="1"] .play-btn.playing{background-color:#F7EFDB;color:#17301F
     </div>
     <div class="reviews" id="reviewsGrid" hidden></div>
     <div class="reviews-empty reveal" id="reviewsEmpty">
-      <div class="card-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5l15 5v12c0 10-6.5 17-15 21C15.5 39 9 32 9 22V10z"/><path d="M17 24l5 5 9-10"/></svg></div><h3>قريبًا آراء عملائنا</h3>
-      <p>لسه بنجمعها — هتظهر هنا قريبًا بإذن الله.</p><details class="more"><summary>اعرف أكتر</summary><p>لحد ما تجهز، شوف الأمثلة الحقيقية فوق وجرّب التجربة بنفسك.</p></details>
+      <div class="card-ico"><svg class="illu" viewBox="0 0 48 48" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5l15 5v12c0 10-6.5 17-15 21C15.5 39 9 32 9 22V10z"/><path d="M17 24l5 5 9-10"/></svg></div><h3>لسه مفيش تقييمات منشورة</h3>
+      <p>أول ما توصلنا تقييمات حقيقية من عملائنا وتتراجع، هتظهر هنا على طول. لو عملت دعوتك معانا، قيّم تجربتك من الزرار اللي تحت.</p><details class="more"><summary>اعرف أكتر</summary><p>لحد ما تجهز، شوف الأمثلة الحقيقية فوق وجرّب التجربة بنفسك.</p></details>
     </div>
-    <p style="text-align:center;margin:24px 0 0"><a class="btn btn-ghost" href="review.html">⭐ قيّم تجربتك مع أفراحنا</a></p>
+    <p style="text-align:center;margin:24px 0 0"><a class="btn btn-ghost" href="review.html?v=20261225-reviews1">⭐ قيّم تجربتك مع أفراحنا</a></p>
   </div>
 </section>
 
@@ -3431,7 +3433,7 @@ html[data-lux-dark="1"] .play-btn.playing{background-color:#F7EFDB;color:#17301F
         seen[key] = true;
         items.push(item);
       });
-      if(!items.length) return; /* حالة «قريبًا آراء عملائنا» الصادقة بتفضل ظاهرة */
+      if(!items.length){ grid.hidden=true; empty.hidden=false; return; } /* حالة فارغة صادقة ظاهرة دائمًا */
       items.forEach(function(r){
         var card = document.createElement("article");
         card.className = "review-card";
