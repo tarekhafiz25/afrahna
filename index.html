@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="afrahna-version" content="20261225-inputfix7" />
+<meta name="afrahna-version" content="20261225-adminfix1" />
 <script>/* LUXURY: restore dark before paint */try{if(localStorage.getItem("afrahna_store_dark")==="1")document.documentElement.dataset.luxDark="1";}catch(e){}</script>
 <meta name="description" content="دعوات تفاعلية فاخرة بعشرة ألوان لست مناسبات: زفاف وخطوبة وتخرج وإجازة قرآن وسبوع وعيد ميلاد، مع معاينة فورية باسمك قبل الدفع. دعوة الزفاف 299 جنيه بدل 350، وباقي المناسبات 149 جنيه بدل 249." />
 <link rel="icon" href="assets/icon-192.png" />
@@ -3720,7 +3720,7 @@ input::selection,select::selection,textarea::selection{background:#BFE0C2!import
     deferred.userChoice.then(function(){deferred=null;installBtn.classList.remove("show");});
   });
   if("serviceWorker" in navigator&&/^https?:$/.test(window.location.protocol)){
-    navigator.serviceWorker.register("sw.js?v=20261225-reviewfix2",{updateViaCache:"none"}).then(function(reg){if(reg&&reg.update)reg.update();}).catch(function(){});
+    navigator.serviceWorker.register("sw.js?v=20261225-adminfix1",{updateViaCache:"none"}).then(function(reg){if(reg&&reg.update)reg.update();}).catch(function(){});
     if(navigator.serviceWorker.controller){navigator.serviceWorker.addEventListener("controllerchange",function(){try{if(!sessionStorage.getItem("afrahna_sw_reloaded")){sessionStorage.setItem("afrahna_sw_reloaded","1");window.location.reload();}}catch(e){}});}
   }
 })();
