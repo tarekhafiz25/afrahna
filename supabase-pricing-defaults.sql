@@ -2,10 +2,10 @@
 -- new/undecided items only. Idempotent and non-destructive:
 --   * Seeds use ON CONFLICT DO NOTHING / "where price is null", so re-running
 --     this file NEVER overwrites a value the owner has since changed.
---   * Settled live prices are untouched: wedding 299, other occasions 149,
---     VIP +99, guest album +99, bundle 498 (was 595), bride version +99,
---     couple photo +49, extra edit +49, short link +99, reminder +49,
---     story video +99. They are not stored here and not modified here.
+--   * Settled live prices are untouched: wedding 349, other occasions 199,
+--     VIP +149, guest album +149, bundle 548 (was 645), bride version +149,
+--     couple photo +99, extra edit +99, short link +149, reminder +99,
+--     story video +149. They are not stored here and not modified here.
 --   * New occasions keep active=false; only their default price is filled.
 -- Apply AFTER supabase-roadmap-phase34.sql (needs af_occasion_catalog +
 -- af_is_owner). Local file only until the owner approves applying it.
@@ -36,9 +36,9 @@ create table if not exists public.af_pricing_config (
 
 insert into public.af_pricing_config(key, value_numeric, note_ar) values
   -- memories retention (after the free window)
-  ('retention.paid_12m_egp',        99,  'الاحتفاظ بالذكريات ١٢ شهرًا بعد الفترة المجانية'),
+  ('retention.paid_12m_egp',        149,  'الاحتفاظ بالذكريات ١٢ شهرًا بعد الفترة المجانية'),
   ('retention.paid_months',         12,  'مدة باقة الاحتفاظ المدفوعة بالشهور'),
-  ('retention.lifetime_egp',        249, 'الاحتفاظ مدى حياة المنصة — دفعة واحدة'),
+  ('retention.lifetime_egp',        299, 'الاحتفاظ مدى حياة المنصة — دفعة واحدة'),
   -- referral: buyer discount + referrer cash, capped, threshold payout
   ('referral.buyer_discount_percent', 10, 'خصم المشتري بكود إحالة %'),
   ('referral.buyer_discount_cap_egp', 50, 'سقف خصم الإحالة للطلب الواحد'),
@@ -67,11 +67,11 @@ on conflict (key) do nothing;
 do $$
 begin
   if to_regclass('public.af_occasion_catalog') is not null then
-    update public.af_occasion_catalog set price_egp = 249
+    update public.af_occasion_catalog set price_egp = 299
       where occasion = 'shop_opening' and price_egp is null;
-    update public.af_occasion_catalog set price_egp = 199
+    update public.af_occasion_catalog set price_egp = 249
       where occasion = 'iftar' and price_egp is null;
-    update public.af_occasion_catalog set price_egp = 399
+    update public.af_occasion_catalog set price_egp = 449
       where occasion = 'conference' and price_egp is null;
   end if;
 end $$;
@@ -99,8 +99,8 @@ revoke all on function public.af_get_pricing_config() from public;
 grant execute on function public.af_get_pricing_config() to authenticated;
 
 -- ------------------------------------------------- admin pricing tab RPCs
--- Owner-only. Settled occasion prices are NOT editable here (wedding 299,
--- others 149, VIP/album/bundle in storefront code); only the three new
+-- Owner-only. Settled occasion prices are NOT editable here (wedding 349,
+-- others 199, VIP/album/bundle in storefront code); only the three new
 -- occasions + af_pricing_config defaults can change from the admin tab.
 create or replace function public.af_admin_pricing()
 returns jsonb language plpgsql security definer set search_path = public as $$

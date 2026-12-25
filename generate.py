@@ -685,7 +685,7 @@ def story_video_section(order):
 
 
 def normalize_vip(order):
-    """VIP +99 يشمل: ألبوم الضيوف، فيديو القصة، اللينك القصير، التذكير،
+    """VIP +149 يشمل: ألبوم الضيوف، فيديو القصة، اللينك القصير، التذكير،
     تعديلًا مجانيًا وأولوية تنفيذ. تطبيع واحد يمنع اختلاف المتجر/الأدمن/المولد."""
     if order.get("vip"):
         for key in ("guest_photos", "story_video", "custom_link", "reminder",

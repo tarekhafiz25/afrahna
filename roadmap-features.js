@@ -68,19 +68,19 @@
   /* DEFAULTS ONLY for the new/undecided items below — the owner can change
    * every value here (keep supabase-pricing-defaults.sql in sync; the SQL
    * config table is authoritative once applied). Settled live prices are
-   * NOT in this object and must not change via it: wedding 299, other
-   * occasions 149, VIP +99, guest album +99, bundle 498 (was 595), bride
-   * version +99, couple photo +49, extra edit +49, short link +99,
-   * reminder +49, story video +99. See docs-pricing-defaults.md. */
+   * NOT in this object and must not change via it: wedding 349, other
+   * occasions 199, VIP +149, guest album +149, bundle 548 (was 645), bride
+   * version +149, couple photo +99, extra edit +99, short link +149,
+   * reminder +99, story video +149. See docs-pricing-defaults.md. */
   var PRICING_DEFAULTS = {
     currency: "EGP",
     ownerEditable: true,
     /* New occasions: default price ready, still inactive until the owner
      * activates them (template + activation are separate steps). */
-    newOccasionPricesEGP: { shop_opening: 249, iftar: 199, conference: 399 },
+    newOccasionPricesEGP: { shop_opening: 299, iftar: 249, conference: 449 },
     /* Memories retention after the free window: 12 months, or one-time
      * for the lifetime of the platform. */
-    retentionEGP: { retention_paid: 99, retentionMonths: 12, lifetime: 249 },
+    retentionEGP: { retention_paid: 149, retentionMonths: 12, lifetime: 299 },
     /* Referral: buyer discount + referrer cash, each % of the order,
      * each capped per order; cash paid out from the threshold, monthly,
      * after delivery. One acquisition channel per order (referral XOR
@@ -105,15 +105,15 @@
   /* New ones carry their default price but stay active:false until the
    * owner activates them; af_list_occasions returns active rows only. */
   var OCCASIONS = {
-    wedding:      { labelAr: "زفاف", couple: true,  priceEGP: 299, active: true,  fields: ["groom", "bride", "date", "venue"] },
-    engagement:   { labelAr: "خطوبة / كتب كتاب", couple: true, priceEGP: 149, active: true, fields: ["groom", "bride", "date", "venue"] },
-    graduation:   { labelAr: "تخرج", couple: false, priceEGP: 149, active: true,  fields: ["name", "degree", "date", "venue"] },
-    ijazah:       { labelAr: "إجازة قرآن", couple: false, priceEGP: 149, active: true, fields: ["name", "sheikh", "date", "venue"] },
-    sebo3:        { labelAr: "سبوع", couple: false, priceEGP: 149, active: true,  fields: ["baby", "parents", "date", "venue"] },
-    birthday:     { labelAr: "عيد ميلاد", couple: false, priceEGP: 149, active: true, fields: ["name", "age", "date", "venue"] },
-    shop_opening: { labelAr: "افتتاح محل", couple: false, priceEGP: 249, active: false, fields: ["shop_name", "owner", "date", "address", "map_url", "offer"] },
-    iftar:        { labelAr: "إفطار رمضاني", couple: false, priceEGP: 199, active: false, fields: ["host", "date", "venue", "guests_note"] },
-    conference:   { labelAr: "مؤتمر / فعالية", couple: false, priceEGP: 399, active: false, fields: ["title", "organizer", "date", "venue", "agenda", "speakers"] }
+    wedding:      { labelAr: "زفاف", couple: true,  priceEGP: 349, active: true,  fields: ["groom", "bride", "date", "venue"] },
+    engagement:   { labelAr: "خطوبة / كتب كتاب", couple: true, priceEGP: 199, active: true, fields: ["groom", "bride", "date", "venue"] },
+    graduation:   { labelAr: "تخرج", couple: false, priceEGP: 199, active: true,  fields: ["name", "degree", "date", "venue"] },
+    ijazah:       { labelAr: "إجازة قرآن", couple: false, priceEGP: 199, active: true, fields: ["name", "sheikh", "date", "venue"] },
+    sebo3:        { labelAr: "سبوع", couple: false, priceEGP: 199, active: true,  fields: ["baby", "parents", "date", "venue"] },
+    birthday:     { labelAr: "عيد ميلاد", couple: false, priceEGP: 199, active: true, fields: ["name", "age", "date", "venue"] },
+    shop_opening: { labelAr: "افتتاح محل", couple: false, priceEGP: 299, active: false, fields: ["shop_name", "owner", "date", "address", "map_url", "offer"] },
+    iftar:        { labelAr: "إفطار رمضاني", couple: false, priceEGP: 249, active: false, fields: ["host", "date", "venue", "guests_note"] },
+    conference:   { labelAr: "مؤتمر / فعالية", couple: false, priceEGP: 449, active: false, fields: ["title", "organizer", "date", "venue", "agenda", "speakers"] }
   };
 
   /* ---------- guest named link / seats / QR door check-in ------------- */
