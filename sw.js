@@ -1,6 +1,6 @@
 /* Afrahna SW roadmap1: network-first for index/admin/review; old caches deleted on activate.
    Admin/review are fetched fresh (no-store) and never stored in Cache Storage. */
-const CACHE = "afrahna-store-v10-prices50";
+const CACHE = "afrahna-store-v11-wedding299";
 const CORE = ["./", "index.html", "manifest.webmanifest", "assets/icon-192.png", "assets/icon-512.png", "assets/envelope-ivory.webp"];
 
 self.addEventListener("install", (e) => {

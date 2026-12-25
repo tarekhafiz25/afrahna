@@ -2,8 +2,8 @@
 -- new/undecided items only. Idempotent and non-destructive:
 --   * Seeds use ON CONFLICT DO NOTHING / "where price is null", so re-running
 --     this file NEVER overwrites a value the owner has since changed.
---   * Settled live prices are untouched: wedding 349, other occasions 199,
---     VIP +149, guest album +149, bundle 548 (was 645), bride version +149,
+--   * Settled live prices are untouched: wedding 299, other occasions 199,
+--     VIP +149, guest album +149, bundle 498 (was 795), bride version +149,
 --     couple photo +99, extra edit +99, short link +149, reminder +99,
 --     story video +149. They are not stored here and not modified here.
 --   * New occasions keep active=false; only their default price is filled.
@@ -99,7 +99,7 @@ revoke all on function public.af_get_pricing_config() from public;
 grant execute on function public.af_get_pricing_config() to authenticated;
 
 -- ------------------------------------------------- admin pricing tab RPCs
--- Owner-only. Settled occasion prices are NOT editable here (wedding 349,
+-- Owner-only. Settled occasion prices are NOT editable here (wedding 299,
 -- others 199, VIP/album/bundle in storefront code); only the three new
 -- occasions + af_pricing_config defaults can change from the admin tab.
 create or replace function public.af_admin_pricing()

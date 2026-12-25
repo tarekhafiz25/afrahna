@@ -68,8 +68,8 @@
   /* DEFAULTS ONLY for the new/undecided items below — the owner can change
    * every value here (keep supabase-pricing-defaults.sql in sync; the SQL
    * config table is authoritative once applied). Settled live prices are
-   * NOT in this object and must not change via it: wedding 349, other
-   * occasions 199, VIP +149, guest album +149, bundle 548 (was 645), bride
+   * NOT in this object and must not change via it: wedding 299, other
+   * occasions 199, VIP +149, guest album +149, bundle 498 (was 795), bride
    * version +149, couple photo +99, extra edit +99, short link +149,
    * reminder +99, story video +149. See docs-pricing-defaults.md. */
   var PRICING_DEFAULTS = {
@@ -105,7 +105,7 @@
   /* New ones carry their default price but stay active:false until the
    * owner activates them; af_list_occasions returns active rows only. */
   var OCCASIONS = {
-    wedding:      { labelAr: "زفاف", couple: true,  priceEGP: 349, active: true,  fields: ["groom", "bride", "date", "venue"] },
+    wedding:      { labelAr: "زفاف", couple: true,  priceEGP: 299, active: true,  fields: ["groom", "bride", "date", "venue"] },
     engagement:   { labelAr: "خطوبة / كتب كتاب", couple: true, priceEGP: 199, active: true, fields: ["groom", "bride", "date", "venue"] },
     graduation:   { labelAr: "تخرج", couple: false, priceEGP: 199, active: true,  fields: ["name", "degree", "date", "venue"] },
     ijazah:       { labelAr: "إجازة قرآن", couple: false, priceEGP: 199, active: true, fields: ["name", "sheikh", "date", "venue"] },
