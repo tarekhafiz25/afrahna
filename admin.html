@@ -1046,186 +1046,7 @@ function ogTexts(order, namesAr, dateText){
   return { title: _escHtml(title), description: _escHtml(desc) };
 }
 
-var QR_TEMPLATE = "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>QR — %%NAMES%%</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;800&display=swap\" rel=\"stylesheet\">\n<style>\n  body { font-family:'Cairo',sans-serif; background:#fdfaf2; color:#3d2c10; text-align:center; padding:34px 16px; }\n  .card { max-width:520px; margin:0 auto; background:#fff; border:2px solid #d4af37; border-radius:20px; padding:30px 22px 26px; }\n  h1 { font-family:'Amiri',serif; font-size:30px; color:#8a6d1f; margin:0 0 4px; }\n  .date { color:#8a764f; margin-bottom:18px; }\n  .sym { width:54px; margin:0 auto 12px; color:#b8912f; }\n  .sym svg { width:100%; height:auto; display:block; }\n  #qr svg { width:min(76vw,380px); height:auto; }\n  .url { direction:ltr; font-size:13.5px; color:#6b5a33; word-break:break-all; margin-top:16px; }\n  .hint { margin-top:8px; font-size:15px; }\n  button { font-family:inherit; margin-top:20px; background:linear-gradient(160deg,#e9cd6d,#b8912f); border:2px solid #C9A227; color:#241a02; font-weight:800; font-size:16px; padding:12px 34px; border-radius:999px; cursor:pointer; }\n  @media print { button { display:none; } body { background:#fff; } }\n</style>\n</head>\n<body>\n  <div class=\"card\">\n    <h1>%%NAMES%%</h1>\n    <div class=\"date\">%%DATE_TEXT%%</div>\n    <div class=\"sym\">%%SYMBOL%%</div>\n    <div id=\"qr\"></div>\n    <div class=\"hint\">امسح الكود بكاميرا الموبايل لفتح الدعوة</div>\n    <div class=\"url\">%%URL%%</div>\n    <button onclick=\"window.print()\">طباعة</button>\n  </div>\n  <script src=\"../assets/qrcode.js\"><\/script>\n  <script>\n    var qr = qrcode(0, 'M');\n    qr.addData('%%URL%%');\n    qr.make();\n    document.getElementById('qr').innerHTML = qr.createSvgTag(6, 14);\n  <\/script>\n
-<script>
-"use strict";
-/* ===== Admin proposals: security/notifications/search/maintenance/backup ===== */
-var AF_ROLE_LABELS={owner:"مالك",admin:"مشرف",viewer:"مشاهد فقط"};
-var afDash=null, afIdleTimer=null, afIdleMinutes=15, afSecurityLoaded=false;
-function afDeviceLabel(){
-  var ua=navigator.userAgent||"";
-  var kind=/Android/i.test(ua)?"أندرويد":/iPhone|iPad/i.test(ua)?"آيفون/آيباد":/Windows/i.test(ua)?"ويندوز":/Mac/i.test(ua)?"ماك":"جهاز";
-  var browser=/Edg\//.test(ua)?"Edge":/Chrome\//.test(ua)?"Chrome":/Firefox\//.test(ua)?"Firefox":/Safari\//.test(ua)?"Safari":"متصفح";
-  return kind+" — "+browser+" — "+screen.width+"×"+screen.height;
-}
-async function afSecurityRpc(name,body){
-  var token=await sbAccessToken();
-  if(!token)throw new Error("سجّل دخول الإدارة الأول.");
-  var r=await fetch(sbBase()+"/rest/v1/rpc/"+name,{method:"POST",headers:sbHeaders(token),body:JSON.stringify(body||{})});
-  var data=await r.json().catch(function(){return {};});
-  if(!r.ok)throw new Error((data&&(data.message||data.hint))||("HTTP "+r.status));
-  return data;
-}
-function afApplyRoleUI(role){
-  var badge=el("afRoleBadge"); if(badge)badge.textContent="الصلاحية: "+(AF_ROLE_LABELS[role]||role||"—");
-  var viewer=role==="viewer";
-  document.body.classList.toggle("af-viewer",viewer);
-  if(viewer){
-    Array.prototype.forEach.call(document.querySelectorAll("#appView button"),function(b){
-      var t=b.textContent||"";
-      if(/موافق|رفض|حذف|حفظ|إنشاء|نشر|تمديد|اعتماد|تأكيد الدفع|تغيير الحالة/.test(t))b.disabled=true;
-    });
-    toast("داخل بصلاحية مشاهد فقط — القراءة بس، والتعديل مقفول من السيرفر كمان.");
-  }
-  var roles=el("afRolesCard"); if(roles)roles.style.display=role==="owner"?"":"none";
-}
-function afResetIdle(){
-  if(!ownerSession())return;
-  clearTimeout(afIdleTimer);
-  afIdleTimer=setTimeout(async function(){
-    var token=await sbAccessToken().catch(function(){return "";});
-    if(token){try{await sbAuthRequest("/auth/v1/logout",{},token);}catch(e){}}
-    sbClearSession(); showView("gate");
-    showErr("gateErr","الإدارة اتقفلت تلقائيًا بعد "+afIdleMinutes+" دقيقة خمول. ادخل بحساب جوجل تاني.");
-  },Math.max(2,afIdleMinutes)*60000);
-}
-["click","keydown","touchstart","mousemove"].forEach(function(ev){
-  document.addEventListener(ev,function(){if(!el("appView").classList.contains("hidden"))afResetIdle();},{passive:true});
-});
-function afRenderSecurity(d){
-  afDash=d; afApplyRoleUI(d.role);
-  var st=d.settings||{};
-  afIdleMinutes=st.idle_lock_minutes||15; afResetIdle();
-  el("afMaintenanceChk").checked=!!st.maintenance_enabled;
-  el("afMaintenanceMsg").value=st.maintenance_message||"";
-  el("afIdleMinutes").value=afIdleMinutes;
-  var unread=d.unread_notifications||0;
-  el("afNotifyCount").textContent=unread?("("+unread+")"):"";
-  el("afNotifyState").textContent=unread?("🔔 عندك "+unread+" إشعار جديد"):"مفيش إشعارات جديدة ✓";
-  var list=el("afNotifyList"); list.innerHTML="";
-  (d.notifications||[]).forEach(function(n){
-    var div=document.createElement("div"); div.className="af-order-card";
-    div.innerHTML="<b></b><div class='af-order-meta'></div>";
-    div.querySelector("b").textContent=(n.is_read?"":"🔔 ")+(n.title||"");
-    div.querySelector(".af-order-meta").textContent=(n.body||"")+(n.ref_code?" — "+n.ref_code:"")+" — "+afDate(n.created_at);
-    list.appendChild(div);
-  });
-  var admins=el("afAdminsList"); admins.innerHTML="";
-  (d.admins||[]).forEach(function(x){
-    var div=document.createElement("div"); div.className="af-order-card";
-    div.textContent=x.email+" — "+(AF_ROLE_LABELS[x.role]||x.role)+(x.is_active?" — مفعّل":" — موقوف");
-    admins.appendChild(div);
-  });
-  var log=el("afLoginLog"); log.innerHTML="";
-  (d.login_log||[]).forEach(function(x){
-    var div=document.createElement("div"); div.className="af-order-card";
-    div.textContent=(x.success?"✅ دخول ناجح":"⛔ محاولة مرفوضة")+" — "+x.actor_email+
-      (x.role?" ("+(AF_ROLE_LABELS[x.role]||x.role)+")":"")+" — "+afDate(x.created_at)+" — "+(x.device||"");
-    log.appendChild(div);
-  });
-  var last=""; try{last=localStorage.getItem("afrahna_supabase_backup_at")||"";}catch(e){}
-  el("afAutoBackupState").textContent=last?("آخر نسخة Supabase: "+last.slice(0,16).replace("T"," ")):"لسه ما اتعملتش نسخة Supabase من الجهاز ده.";
-}
-async function afLoadSecurity(){
-  try{var d=await afSecurityRpc("afrahna_admin_dashboard",{}); afRenderSecurity(d); return d;}
-  catch(e){el("afNotifyState").textContent="تعذّر تحميل الأمان والإشعارات: "+e.message; return null;}
-}
-async function afDownloadSupabaseBackup(auto){
-  var data=await afSecurityRpc("afrahna_admin_backup",{});
-  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
-  var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
-  a.download="afrahna-supabase-backup-"+new Date().toISOString().slice(0,10)+".json"; a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-  try{localStorage.setItem("afrahna_supabase_backup_at",new Date().toISOString());}catch(e){}
-  toast(auto?"نزلت النسخة الاحتياطية التلقائية ✓ احفظها في مكان آمن":"نزلت نسخة Supabase ✓");
-}
-async function afSecurityInit(){
-  if(afSecurityLoaded||!ownerSession())return; afSecurityLoaded=true;
-  var d=await afLoadSecurity(); if(!d)return;
-  if(d.unread_notifications)toast("🔔 عندك "+d.unread_notifications+" إشعار جديد في الإدارة");
-  var last=0; try{last=Date.parse(localStorage.getItem("afrahna_supabase_backup_at")||"")||0;}catch(e){}
-  if(d.settings&&d.settings.auto_backup_enabled&&d.role!=="viewer"&&Date.now()-last>86400000){
-    try{await afDownloadSupabaseBackup(true);}catch(e){}
-  }
-  setInterval(function(){if(ownerSession()&&!el("appView").classList.contains("hidden"))afLoadSecurity();},60000);
-}
-window.afSecurityOpen=function(){afLoadSecurity();};
-var _enterApp=enterApp;
-enterApp=function(){_enterApp(); if(ownerSession()){afResetIdle(); afSecurityInit();}};
-/* Log every gate verification (success or denied) with device/time. */
-var _sbVerifyAdmin=sbVerifyAdmin;
-sbVerifyAdmin=async function(session){
-  var verified=await _sbVerifyAdmin(session);
-  try{
-    await fetch(sbBase()+"/rest/v1/rpc/afrahna_log_login",{method:"POST",
-      headers:sbHeaders(session.access_token),body:JSON.stringify({p_device:afDeviceLabel()})});
-  }catch(e){}
-  return verified;
-};
-el("afNotifyBtn").addEventListener("click",function(){
-  document.querySelector('button[data-tab="security"]').click();
-});
-el("afNotifyReadBtn").addEventListener("click",async function(){
-  try{await afSecurityRpc("afrahna_admin_mark_notifications_read",{}); await afLoadSecurity(); toast("اتعلمت الإشعارات كمقروءة ✓");}
-  catch(e){toast("تعذّر: "+e.message);}
-});
-el("afMaintenanceSaveBtn").addEventListener("click",async function(){
-  try{
-    await afSecurityRpc("afrahna_admin_set_maintenance",
-      {p_enabled:el("afMaintenanceChk").checked,p_message:el("afMaintenanceMsg").value});
-    el("afSecurityState").textContent=el("afMaintenanceChk").checked?"وضع الصيانة شغال — الطلبات واقفة والرسالة ظاهرة للعميل ✓":"وضع الصيانة واقف — الطلبات شغالة ✓";
-    await afLoadSecurity();
-  }catch(e){el("afSecurityState").textContent="تعذّر حفظ الصيانة: "+e.message;}
-});
-el("afIdleSaveBtn").addEventListener("click",async function(){
-  try{
-    afIdleMinutes=await afSecurityRpc("afrahna_admin_set_idle_lock",
-      {p_minutes:parseInt(el("afIdleMinutes").value,10)||15});
-    afResetIdle(); el("afSecurityState").textContent="قفل الخمول بقى بعد "+afIdleMinutes+" دقيقة ✓";
-  }catch(e){el("afSecurityState").textContent="تعذّر حفظ قفل الخمول: "+e.message;}
-});
-el("afRoleSaveBtn").addEventListener("click",async function(){
-  try{
-    await afSecurityRpc("afrahna_admin_manage_role",
-      {p_email:el("afRoleEmail").value,p_role:el("afRoleSelect").value,p_active:el("afRoleActive").checked});
-    toast("اتحفظت الصلاحية ✓"); await afLoadSecurity();
-  }catch(e){toast("تعذّر حفظ الصلاحية: "+e.message);}
-});
-el("afSupabaseBackupBtn").addEventListener("click",async function(){
-  try{await afDownloadSupabaseBackup(false); await afLoadSecurity();}
-  catch(e){toast("فشلت النسخة: "+e.message);}
-});
-async function afQuickSearch(){
-  var q=el("afQuickSearch").value.trim(), box=el("afQuickResults");
-  if(q.length<2){box.textContent="اكتب رقم أو كود أو اسم (حرفين على الأقل).";return;}
-  box.textContent="جارٍ البحث…";
-  try{
-    var d=await afSecurityRpc("afrahna_admin_quick_search",{p_query:q});
-    box.innerHTML="";
-    (d.orders||[]).forEach(function(o){
-      var div=document.createElement("div");div.className="af-order-card";
-      div.textContent="📦 "+o.order_code+" — "+o.customer_name+" — "+o.customer_phone+" — "+(AF_STATUS_LABELS[o.status]||o.status)+" — "+o.quoted_total_egp+" جنيه";
-      box.appendChild(div);
-    });
-    (d.reviews||[]).forEach(function(r){
-      var div=document.createElement("div");div.className="af-order-card";
-      div.textContent="⭐ تقييم "+r.name+" — "+(r.phone||"من غير رقم")+" — "+r.status+" — "+r.stars+" نجوم";
-      box.appendChild(div);
-    });
-    if(!(d.orders||[]).length&&!(d.reviews||[]).length)box.textContent="مفيش نتائج للبحث ده.";
-  }catch(e){box.textContent="تعذّر البحث: "+e.message;}
-}
-el("afQuickSearchBtn").addEventListener("click",afQuickSearch);
-el("afQuickSearch").addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();afQuickSearch();}});
-el("sbLogoutAllBtn").addEventListener("click",async function(){
-  if(!confirm("تسجيل الخروج من كل الأجهزة؟ هتحتاج تدخل بجوجل تاني على كل جهاز."))return;
-  var token=await sbAccessToken();
-  if(token){try{await sbAuthRequest("/auth/v1/logout?scope=global",{},token);}catch(e){}}
-  sbClearSession(); afSecurityLoaded=false; showView("gate");
-  showErr("gateErr","تم تسجيل الخروج من كل الأجهزة ✓ ادخل بحساب جوجل تاني.");
-});
-</script>
-</body>\n</html>\n";
+var QR_TEMPLATE = "<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>QR — %%NAMES%%</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@600;800&display=swap\" rel=\"stylesheet\">\n<style>\n  body { font-family:'Cairo',sans-serif; background:#fdfaf2; color:#3d2c10; text-align:center; padding:34px 16px; }\n  .card { max-width:520px; margin:0 auto; background:#fff; border:2px solid #d4af37; border-radius:20px; padding:30px 22px 26px; }\n  h1 { font-family:'Amiri',serif; font-size:30px; color:#8a6d1f; margin:0 0 4px; }\n  .date { color:#8a764f; margin-bottom:18px; }\n  .sym { width:54px; margin:0 auto 12px; color:#b8912f; }\n  .sym svg { width:100%; height:auto; display:block; }\n  #qr svg { width:min(76vw,380px); height:auto; }\n  .url { direction:ltr; font-size:13.5px; color:#6b5a33; word-break:break-all; margin-top:16px; }\n  .hint { margin-top:8px; font-size:15px; }\n  button { font-family:inherit; margin-top:20px; background:linear-gradient(160deg,#e9cd6d,#b8912f); border:2px solid #C9A227; color:#241a02; font-weight:800; font-size:16px; padding:12px 34px; border-radius:999px; cursor:pointer; }\n  @media print { button { display:none; } body { background:#fff; } }\n</style>\n</head>\n<body>\n  <div class=\"card\">\n    <h1>%%NAMES%%</h1>\n    <div class=\"date\">%%DATE_TEXT%%</div>\n    <div class=\"sym\">%%SYMBOL%%</div>\n    <div id=\"qr\"></div>\n    <div class=\"hint\">امسح الكود بكاميرا الموبايل لفتح الدعوة</div>\n    <div class=\"url\">%%URL%%</div>\n    <button onclick=\"window.print()\">طباعة</button>\n  </div>\n  <script src=\"../assets/qrcode.js\"><\/script>\n  <script>\n    var qr = qrcode(0, 'M');\n    qr.addData('%%URL%%');\n    qr.make();\n    document.getElementById('qr').innerHTML = qr.createSvgTag(6, 14);\n  <\/script>\n</body>\n</html>\n";
 
 function storyVideoSection(order){
   var src = order.story_video_file || "";
@@ -3959,6 +3780,184 @@ if (location.hash.indexOf("#o=") === 0){
     if (prefillObj && typeof prefillObj === "object") ownerOnPrefill(prefillObj);
   } catch (e) { /* رسالة الخطأ الأصلية من parseFragment كفاية */ }
 }
+</script>
+<script>
+"use strict";
+/* ===== Admin proposals: security/notifications/search/maintenance/backup ===== */
+var AF_ROLE_LABELS={owner:"مالك",admin:"مشرف",viewer:"مشاهد فقط"};
+var afDash=null, afIdleTimer=null, afIdleMinutes=15, afSecurityLoaded=false;
+function afDeviceLabel(){
+  var ua=navigator.userAgent||"";
+  var kind=/Android/i.test(ua)?"أندرويد":/iPhone|iPad/i.test(ua)?"آيفون/آيباد":/Windows/i.test(ua)?"ويندوز":/Mac/i.test(ua)?"ماك":"جهاز";
+  var browser=/Edg\//.test(ua)?"Edge":/Chrome\//.test(ua)?"Chrome":/Firefox\//.test(ua)?"Firefox":/Safari\//.test(ua)?"Safari":"متصفح";
+  return kind+" — "+browser+" — "+screen.width+"×"+screen.height;
+}
+async function afSecurityRpc(name,body){
+  var token=await sbAccessToken();
+  if(!token)throw new Error("سجّل دخول الإدارة الأول.");
+  var r=await fetch(sbBase()+"/rest/v1/rpc/"+name,{method:"POST",headers:sbHeaders(token),body:JSON.stringify(body||{})});
+  var data=await r.json().catch(function(){return {};});
+  if(!r.ok)throw new Error((data&&(data.message||data.hint))||("HTTP "+r.status));
+  return data;
+}
+function afApplyRoleUI(role){
+  var badge=el("afRoleBadge"); if(badge)badge.textContent="الصلاحية: "+(AF_ROLE_LABELS[role]||role||"—");
+  var viewer=role==="viewer";
+  document.body.classList.toggle("af-viewer",viewer);
+  if(viewer){
+    Array.prototype.forEach.call(document.querySelectorAll("#appView button"),function(b){
+      var t=b.textContent||"";
+      if(/موافق|رفض|حذف|حفظ|إنشاء|نشر|تمديد|اعتماد|تأكيد الدفع|تغيير الحالة/.test(t))b.disabled=true;
+    });
+    toast("داخل بصلاحية مشاهد فقط — القراءة بس، والتعديل مقفول من السيرفر كمان.");
+  }
+  var roles=el("afRolesCard"); if(roles)roles.style.display=role==="owner"?"":"none";
+}
+function afResetIdle(){
+  if(!ownerSession())return;
+  clearTimeout(afIdleTimer);
+  afIdleTimer=setTimeout(async function(){
+    var token=await sbAccessToken().catch(function(){return "";});
+    if(token){try{await sbAuthRequest("/auth/v1/logout",{},token);}catch(e){}}
+    sbClearSession(); showView("gate");
+    showErr("gateErr","الإدارة اتقفلت تلقائيًا بعد "+afIdleMinutes+" دقيقة خمول. ادخل بحساب جوجل تاني.");
+  },Math.max(2,afIdleMinutes)*60000);
+}
+["click","keydown","touchstart","mousemove"].forEach(function(ev){
+  document.addEventListener(ev,function(){if(!el("appView").classList.contains("hidden"))afResetIdle();},{passive:true});
+});
+function afRenderSecurity(d){
+  afDash=d; afApplyRoleUI(d.role);
+  var st=d.settings||{};
+  afIdleMinutes=st.idle_lock_minutes||15; afResetIdle();
+  el("afMaintenanceChk").checked=!!st.maintenance_enabled;
+  el("afMaintenanceMsg").value=st.maintenance_message||"";
+  el("afIdleMinutes").value=afIdleMinutes;
+  var unread=d.unread_notifications||0;
+  el("afNotifyCount").textContent=unread?("("+unread+")"):"";
+  el("afNotifyState").textContent=unread?("🔔 عندك "+unread+" إشعار جديد"):"مفيش إشعارات جديدة ✓";
+  var list=el("afNotifyList"); list.innerHTML="";
+  (d.notifications||[]).forEach(function(n){
+    var div=document.createElement("div"); div.className="af-order-card";
+    div.innerHTML="<b></b><div class='af-order-meta'></div>";
+    div.querySelector("b").textContent=(n.is_read?"":"🔔 ")+(n.title||"");
+    div.querySelector(".af-order-meta").textContent=(n.body||"")+(n.ref_code?" — "+n.ref_code:"")+" — "+afDate(n.created_at);
+    list.appendChild(div);
+  });
+  var admins=el("afAdminsList"); admins.innerHTML="";
+  (d.admins||[]).forEach(function(x){
+    var div=document.createElement("div"); div.className="af-order-card";
+    div.textContent=x.email+" — "+(AF_ROLE_LABELS[x.role]||x.role)+(x.is_active?" — مفعّل":" — موقوف");
+    admins.appendChild(div);
+  });
+  var log=el("afLoginLog"); log.innerHTML="";
+  (d.login_log||[]).forEach(function(x){
+    var div=document.createElement("div"); div.className="af-order-card";
+    div.textContent=(x.success?"✅ دخول ناجح":"⛔ محاولة مرفوضة")+" — "+x.actor_email+
+      (x.role?" ("+(AF_ROLE_LABELS[x.role]||x.role)+")":"")+" — "+afDate(x.created_at)+" — "+(x.device||"");
+    log.appendChild(div);
+  });
+  var last=""; try{last=localStorage.getItem("afrahna_supabase_backup_at")||"";}catch(e){}
+  el("afAutoBackupState").textContent=last?("آخر نسخة Supabase: "+last.slice(0,16).replace("T"," ")):"لسه ما اتعملتش نسخة Supabase من الجهاز ده.";
+}
+async function afLoadSecurity(){
+  try{var d=await afSecurityRpc("afrahna_admin_dashboard",{}); afRenderSecurity(d); return d;}
+  catch(e){el("afNotifyState").textContent="تعذّر تحميل الأمان والإشعارات: "+e.message; return null;}
+}
+async function afDownloadSupabaseBackup(auto){
+  var data=await afSecurityRpc("afrahna_admin_backup",{});
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="afrahna-supabase-backup-"+new Date().toISOString().slice(0,10)+".json"; a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  try{localStorage.setItem("afrahna_supabase_backup_at",new Date().toISOString());}catch(e){}
+  toast(auto?"نزلت النسخة الاحتياطية التلقائية ✓ احفظها في مكان آمن":"نزلت نسخة Supabase ✓");
+}
+async function afSecurityInit(){
+  if(afSecurityLoaded||!ownerSession())return; afSecurityLoaded=true;
+  var d=await afLoadSecurity(); if(!d)return;
+  if(d.unread_notifications)toast("🔔 عندك "+d.unread_notifications+" إشعار جديد في الإدارة");
+  var last=0; try{last=Date.parse(localStorage.getItem("afrahna_supabase_backup_at")||"")||0;}catch(e){}
+  if(d.settings&&d.settings.auto_backup_enabled&&d.role!=="viewer"&&Date.now()-last>86400000){
+    try{await afDownloadSupabaseBackup(true);}catch(e){}
+  }
+  setInterval(function(){if(ownerSession()&&!el("appView").classList.contains("hidden"))afLoadSecurity();},60000);
+}
+window.afSecurityOpen=function(){afLoadSecurity();};
+var _enterApp=enterApp;
+enterApp=function(){_enterApp(); if(ownerSession()){afResetIdle(); afSecurityInit();}};
+/* Log every gate verification (success or denied) with device/time. */
+var _sbVerifyAdmin=sbVerifyAdmin;
+sbVerifyAdmin=async function(session){
+  var verified=await _sbVerifyAdmin(session);
+  try{
+    await fetch(sbBase()+"/rest/v1/rpc/afrahna_log_login",{method:"POST",
+      headers:sbHeaders(session.access_token),body:JSON.stringify({p_device:afDeviceLabel()})});
+  }catch(e){}
+  return verified;
+};
+el("afNotifyBtn").addEventListener("click",function(){
+  document.querySelector('button[data-tab="security"]').click();
+});
+el("afNotifyReadBtn").addEventListener("click",async function(){
+  try{await afSecurityRpc("afrahna_admin_mark_notifications_read",{}); await afLoadSecurity(); toast("اتعلمت الإشعارات كمقروءة ✓");}
+  catch(e){toast("تعذّر: "+e.message);}
+});
+el("afMaintenanceSaveBtn").addEventListener("click",async function(){
+  try{
+    await afSecurityRpc("afrahna_admin_set_maintenance",
+      {p_enabled:el("afMaintenanceChk").checked,p_message:el("afMaintenanceMsg").value});
+    el("afSecurityState").textContent=el("afMaintenanceChk").checked?"وضع الصيانة شغال — الطلبات واقفة والرسالة ظاهرة للعميل ✓":"وضع الصيانة واقف — الطلبات شغالة ✓";
+    await afLoadSecurity();
+  }catch(e){el("afSecurityState").textContent="تعذّر حفظ الصيانة: "+e.message;}
+});
+el("afIdleSaveBtn").addEventListener("click",async function(){
+  try{
+    afIdleMinutes=await afSecurityRpc("afrahna_admin_set_idle_lock",
+      {p_minutes:parseInt(el("afIdleMinutes").value,10)||15});
+    afResetIdle(); el("afSecurityState").textContent="قفل الخمول بقى بعد "+afIdleMinutes+" دقيقة ✓";
+  }catch(e){el("afSecurityState").textContent="تعذّر حفظ قفل الخمول: "+e.message;}
+});
+el("afRoleSaveBtn").addEventListener("click",async function(){
+  try{
+    await afSecurityRpc("afrahna_admin_manage_role",
+      {p_email:el("afRoleEmail").value,p_role:el("afRoleSelect").value,p_active:el("afRoleActive").checked});
+    toast("اتحفظت الصلاحية ✓"); await afLoadSecurity();
+  }catch(e){toast("تعذّر حفظ الصلاحية: "+e.message);}
+});
+el("afSupabaseBackupBtn").addEventListener("click",async function(){
+  try{await afDownloadSupabaseBackup(false); await afLoadSecurity();}
+  catch(e){toast("فشلت النسخة: "+e.message);}
+});
+async function afQuickSearch(){
+  var q=el("afQuickSearch").value.trim(), box=el("afQuickResults");
+  if(q.length<2){box.textContent="اكتب رقم أو كود أو اسم (حرفين على الأقل).";return;}
+  box.textContent="جارٍ البحث…";
+  try{
+    var d=await afSecurityRpc("afrahna_admin_quick_search",{p_query:q});
+    box.innerHTML="";
+    (d.orders||[]).forEach(function(o){
+      var div=document.createElement("div");div.className="af-order-card";
+      div.textContent="📦 "+o.order_code+" — "+o.customer_name+" — "+o.customer_phone+" — "+(AF_STATUS_LABELS[o.status]||o.status)+" — "+o.quoted_total_egp+" جنيه";
+      box.appendChild(div);
+    });
+    (d.reviews||[]).forEach(function(r){
+      var div=document.createElement("div");div.className="af-order-card";
+      div.textContent="⭐ تقييم "+r.name+" — "+(r.phone||"من غير رقم")+" — "+r.status+" — "+r.stars+" نجوم";
+      box.appendChild(div);
+    });
+    if(!(d.orders||[]).length&&!(d.reviews||[]).length)box.textContent="مفيش نتائج للبحث ده.";
+  }catch(e){box.textContent="تعذّر البحث: "+e.message;}
+}
+el("afQuickSearchBtn").addEventListener("click",afQuickSearch);
+el("afQuickSearch").addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();afQuickSearch();}});
+el("sbLogoutAllBtn").addEventListener("click",async function(){
+  if(!confirm("تسجيل الخروج من كل الأجهزة؟ هتحتاج تدخل بجوجل تاني على كل جهاز."))return;
+  var token=await sbAccessToken();
+  if(token){try{await sbAuthRequest("/auth/v1/logout?scope=global",{},token);}catch(e){}}
+  sbClearSession(); afSecurityLoaded=false; showView("gate");
+  showErr("gateErr","تم تسجيل الخروج من كل الأجهزة ✓ ادخل بحساب جوجل تاني.");
+});
 </script>
 </body>
 </html>
